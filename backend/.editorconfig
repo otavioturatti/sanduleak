@@ -1,0 +1,17 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yaml,yml,props,csproj,xml}]
+indent_size = 2
+
+[*.cs]
+# Namespace "Shared" vem da estrutura v3; o projeto não tem consumidor em VB.
+dotnet_diagnostic.CA1716.severity = none
+# Nomes do domínio (Permission, Collection) vêm do desenho; a regra de sufixo não agrega aqui.
+dotnet_diagnostic.CA1711.severity = none

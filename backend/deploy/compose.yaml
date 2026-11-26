@@ -1,0 +1,94 @@
+# Ambiente local, só com dado fictício. Segredos em deploy/.env (fora do git; modelo em .env.exemplo).
+name: sanduleak
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sanduleak_admin
+      POSTGRES_PASSWORD: ${SENHA_ADMIN:?defina em deploy/.env}
+      POSTGRES_DB: sanduleak
+      SENHA_OWNER: ${SENHA_OWNER:?defina em deploy/.env}
+      SENHA_APP: ${SENHA_APP:?defina em deploy/.env}
+      SENHA_WORKER: ${SENHA_WORKER:?defina em deploy/.env}
+      SENHA_REVIEW: ${SENHA_REVIEW:?defina em deploy/.env}
+      SENHA_AUDIT: ${SENHA_AUDIT:?defina em deploy/.env}
+    volumes:
+      - ./postgres/initdb:/docker-entrypoint-initdb.d:ro
+      - ./postgres/sql:/sanduleak-sql:ro
+      - dados-postgres:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sanduleak_admin -d sanduleak"]
+      interval: 2s
+      retries: 30
+
+  s3:
+    # Armazenamento com interface S3 em contêiner (cofre, D63 e D80: portabilidade só nas interfaces).
+    image: chrislusf/seaweedfs:4.55
+    entrypoint: ["/bin/sh", "/iniciar.sh"]
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?defina em deploy/.env}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?defina em deploy/.env}
+    volumes:
+      - ./seaweedfs/iniciar.sh:/iniciar.sh:ro
+      - dados-s3:/data
+    ports:
+      - "127.0.0.1:8333:8333"
+
+  migrar:
+    # Passo único: aplica as migrações com o papel dono e sai.
+    build: { context: .., dockerfile: src/Sanduleak.Api/Dockerfile }
+    command: ["migrar"]
+    environment:
+      ConnectionStrings__Owner: Host=postgres;Database=sanduleak;Username=sanduleak_owner;Password=${SENHA_OWNER}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    build: { context: .., dockerfile: src/Sanduleak.Api/Dockerfile }
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      App__Origem: http://localhost:8080
+      App__ChaveDeIndice: ${CHAVE_DE_INDICE:?defina em deploy/.env (32+ caracteres aleatórios)}
+      # Só em desenvolvimento local: sem HTTPS, o Postman não mandaria cookie Secure. Produção sempre Secure.
+      Sessao__CookieSeguro: "false"
+      ConnectionStrings__App: Host=postgres;Database=sanduleak;Username=sanduleak_app;Password=${SENHA_APP}
+      ConnectionStrings__Review: Host=postgres;Database=sanduleak;Username=sanduleak_review;Password=${SENHA_REVIEW}
+      S3__Endpoint: http://s3:8333
+      S3__AccessKey: ${S3_ACCESS_KEY}
+      S3__SecretKey: ${S3_SECRET_KEY}
+      # O simulador do motor roda no computador (python -m ia.simulador --porta 8120), fora do compose.
+      Ingestao__Url: http://host.docker.internal:8120
+      Ingestao__Codigo: ${INGESTAO_CODIGO:?defina em deploy/.env o mesmo código do simulador}
+      Avisos__Pasta: /caixa-de-saida
+    volumes:
+      - ./caixa-de-saida:/caixa-de-saida
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+      s3: { condition: service_started }
+
+  worker:
+    build: { context: .., dockerfile: src/Sanduleak.Worker/Dockerfile }
+    environment:
+      ConnectionStrings__Worker: Host=postgres;Database=sanduleak;Username=sanduleak_worker;Password=${SENHA_WORKER}
+      # Conferência diária da cadeia: só lê o registro.
+      ConnectionStrings__AuditReader: Host=postgres;Database=sanduleak;Username=sanduleak_audit_reader;Password=${SENHA_AUDIT}
+      Ingestao__Url: http://host.docker.internal:8120
+      Ingestao__Codigo: ${INGESTAO_CODIGO}
+      Avisos__Pasta: /caixa-de-saida
+    volumes:
+      - ./caixa-de-saida:/caixa-de-saida
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+
+volumes:
+  dados-postgres:
+  dados-s3:

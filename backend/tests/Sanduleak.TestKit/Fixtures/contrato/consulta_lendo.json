@@ -1,0 +1,75 @@
+{
+  "protocolo": "0f3c9a52-7b1e-4c1d-9a55-2f6d1c0e8b11",
+  "estado": "lendo",
+  "versoes": {
+    "modulo": "0.1.0",
+    "leitura": "0.1.0",
+    "imagem_da_caixa": "0.1.0",
+    "isolamento": "microvm",
+    "modelo": "Qwen/Qwen3.5-4B",
+    "servidor_do_modelo": "vLLM 0.34.0",
+    "pedido": "3",
+    "regras": "2",
+    "catalogo": "0.1.0"
+  },
+  "documento": {
+    "paginas": 2,
+    "copia_limpa": "/leituras/0f3c9a52-7b1e-4c1d-9a55-2f6d1c0e8b11/copia-limpa.pdf",
+    "laboratorio": "Laboratório Aurora",
+    "paciente": "Criança Fictícia 07",
+    "data_liberacao": "2026-03-15"
+  },
+  "paginas": [
+    {
+      "numero": 1,
+      "estado": "pronta",
+      "imagem": "/leituras/0f3c9a52-7b1e-4c1d-9a55-2f6d1c0e8b11/paginas/1.png",
+      "endireitada": false,
+      "itens": [
+        {
+          "ordem": 1,
+          "impresso": {
+            "exame": "Hemoglobina",
+            "valor": "13,2",
+            "unidade": "g/dL",
+            "referencia": "11,5 a 15,5"
+          },
+          "exame_id": "hemoglobina",
+          "valor": 13.2,
+          "unidade": "g/dL",
+          "valor_padrao": 13.2,
+          "unidade_padrao": "g/dL",
+          "situacao": "aceitar",
+          "motivos": [],
+          "ajustes": []
+        },
+        {
+          "ordem": 2,
+          "impresso": {
+            "exame": "TGO (AST)",
+            "valor": "31",
+            "unidade": "U/L",
+            "referencia": "até 40"
+          },
+          "exame_id": null,
+          "valor": 31,
+          "unidade": "U/L",
+          "valor_padrao": null,
+          "unidade_padrao": null,
+          "situacao": "confirmar",
+          "motivos": [
+            "nome_nao_reconhecido"
+          ],
+          "ajustes": []
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "estado": "lendo",
+      "imagem": "/leituras/0f3c9a52-7b1e-4c1d-9a55-2f6d1c0e8b11/paginas/2.png",
+      "endireitada": false,
+      "itens": []
+    }
+  ]
+}

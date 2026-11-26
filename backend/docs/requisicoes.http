@@ -1,0 +1,331 @@
+### Sanduleak back-end: todas as rotas dos Planos 1, 2 e 3, na ordem do guia de teste. Só dado fictício.
+### Suba antes: o simulador do João (porta 8120, com o INGESTAO_CODIGO do deploy/.env) e
+### "docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build".
+### Links e códigos caem em deploy/caixa-de-saida/*.txt (simulador de e-mail e SMS).
+### Limite: 5 pedidos de login por minuto por computador (link, código, código do dia, aceitar convite).
+### A família usa @base (localhost); a outra pessoa (revisor, profissional, escola, visitante) usa @base2 (127.0.0.1),
+### assim cada uma tem o seu cookie de sessão.
+@base = http://localhost:8080/api/v1
+@base2 = http://127.0.0.1:8080/api/v1
+@origem = http://localhost:8080
+@childId = COLE_O_CHILD_ID
+@documentId = COLE_O_DOCUMENT_ID
+@readingId = COLE_O_READING_ID
+@itemId = COLE_O_ITEM_ID
+@alertId = COLE_O_ALERT_ID
+@grantId = COLE_O_GRANT_ID
+
+### ===== 1. Família: login =====
+### 1a. Pedir o link. Copie o que vem depois de "#t=" no arquivo da caixa de saída.
+POST {{base}}/auth/link
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "email": "familia-teste@exemplo.invalid", "celular": "+5534999990001" }
+
+### 1b. Confirmar o link. Aparelho novo: 202 e o código de 6 dígitos chega por SMS (caixa de saída).
+POST {{base}}/auth/link/confirm
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "token": "COLE_O_TOKEN", "deviceId": "meu-aparelho" }
+
+### 1c. Confirmar o código do aparelho.
+POST {{base}}/auth/device/confirm
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "token": "COLE_O_TOKEN", "deviceId": "meu-aparelho", "codigo": "000000" }
+
+### 1d. Pedir o código do dia (para baixar arquivos). 1e confirma.
+POST {{base}}/auth/step-up
+Origin: {{origem}}
+Content-Type: application/json
+
+{}
+
+### 1e. Confirmar o código do dia.
+POST {{base}}/auth/step-up
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "codigo": "000000" }
+
+### 1g. Trocar canal (use conta descartável: trava downloads por 24 h).
+POST {{base}}/auth/channel
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "canal": "celular", "novoValor": "+5534988887777" }
+
+### ===== 2. Família: histórico =====
+### 2a. Criar o histórico com as duas provas de vínculo (PDF, JPEG ou PNG fictícios).
+POST {{base}}/children
+Origin: {{origem}}
+Content-Type: multipart/form-data; boundary=fronteira
+
+--fronteira
+Content-Disposition: form-data; name="nome"
+
+Criança Fictícia
+--fronteira
+Content-Disposition: form-data; name="dataNascimento"
+
+2020-03-14
+--fronteira
+Content-Disposition: form-data; name="certidao"; filename="certidao.png"
+Content-Type: image/png
+
+< ./exemplos/prova-ficticia.png
+--fronteira
+Content-Disposition: form-data; name="documentoResponsavel"; filename="documento.png"
+Content-Type: image/png
+
+< ./exemplos/prova-ficticia.png
+--fronteira--
+
+### 2b. Minhas crianças.
+GET {{base}}/me/children
+Origin: {{origem}}
+
+### 2c. Sobre a criança: escrever (versão nova).
+POST {{base}}/children/{{childId}}/about
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "conteudo": "Gosta de música e de desenho." }
+
+### 2d. Sobre a criança: ler.
+GET {{base}}/children/{{childId}}/about
+Origin: {{origem}}
+
+### 2e. Pedir segundo responsável (entra pendente na fila do time).
+POST {{base}}/children/{{childId}}/guardians
+Origin: {{origem}}
+Content-Type: multipart/form-data; boundary=fronteira
+
+--fronteira
+Content-Disposition: form-data; name="email"
+
+segundo-responsavel@exemplo.invalid
+--fronteira
+Content-Disposition: form-data; name="celular"
+
++5534977776666
+--fronteira
+Content-Disposition: form-data; name="certidao"; filename="certidao.png"
+Content-Type: image/png
+
+< ./exemplos/prova-ficticia.png
+--fronteira
+Content-Disposition: form-data; name="documentoResponsavel"; filename="documento.png"
+Content-Type: image/png
+
+< ./exemplos/prova-ficticia.png
+--fronteira--
+
+### ===== 3. Revisor (base2). Antes: criar a conta por comando, na pasta backend:
+### docker compose -f deploy/compose.yaml --env-file deploy/.env run --rm api criar-revisor revisor@exemplo.invalid +5534999990002
+### Depois faça o login (como em 1a a 1c) trocando @base por @base2 e o e-mail pelo do revisor.
+### 3d. Fila de vínculo.
+GET {{base2}}/review/queue?tipo=vinculo
+Origin: {{origem}}
+
+### 3e. Ver a prova 1 (n=2 para a segunda).
+GET {{base2}}/review/{{itemId}}/evidence?n=1
+Origin: {{origem}}
+
+### 3f. Decidir vínculo.
+POST {{base2}}/review/{{itemId}}/decision
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "decisao": "aprovado", "base": "Certidão e documento conferem (teste)." }
+
+### 3g. Fila de selo.
+GET {{base2}}/review/queue?tipo=selo
+Origin: {{origem}}
+
+### 3h. Aprovar selo.
+POST {{base2}}/review/{{itemId}}/decision
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "decisao": "aprovado", "base": "Registro ativo (teste).", "conselho": "CRM", "numero": "123456", "uf": "MG" }
+
+### ===== 4. Família: laudo e conferência =====
+### 4a. Enviar um laudo fictício do acervo do simulador (troque o caminho).
+POST {{base}}/children/{{childId}}/documents
+Origin: {{origem}}
+Content-Type: application/pdf
+
+< ../../sanduleak-simulador-2026-11-24-v2/sanduleak-simulador/ia/simulador/acervo/para-enviar/L-20261121-01/crianca01_laudo01.pdf
+
+### 4b. Andamento (repita até aguardando_conferencia).
+GET {{base}}/documents/{{documentId}}
+Origin: {{origem}}
+
+### 4c. Imagem da página 1.
+GET {{base}}/documents/{{documentId}}/pages/1
+Origin: {{origem}}
+
+### 4d. Leituras.
+GET {{base}}/documents/{{documentId}}/readings
+Origin: {{origem}}
+
+### 4e. Decidir um item marcado para conferir.
+POST {{base}}/readings/{{readingId}}/decision
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "decisao": "corrigido", "valorCorrigido": 31 }
+
+### 4f. Confirmar a página 1.
+POST {{base}}/documents/{{documentId}}/pages/1/confirm
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "dataColeta": "2026-03-14" }
+
+### 4g. Validar documento da família (profissional com nível tudo, em base2).
+POST {{base2}}/documents/{{documentId}}/validate
+Origin: {{origem}}
+Content-Type: application/json
+
+{}
+
+### 4h. Registrar à mão (só documento sem leitura automática).
+POST {{base}}/documents/{{documentId}}/manual
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "data": "2026-03-14", "tipo": "Receita" }
+
+### ===== 5. Exames e linha do tempo =====
+GET {{base}}/children/{{childId}}/exams
+Origin: {{origem}}
+
+###
+GET {{base}}/children/{{childId}}/exams/hemoglobina/series
+Origin: {{origem}}
+
+###
+GET {{base}}/children/{{childId}}/timeline
+Origin: {{origem}}
+
+### ===== 6. Acesso =====
+### 6a. Convidar (o link "#c=" chega ao contato informado).
+POST {{base}}/children/{{childId}}/invites
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "contato": "profissional-teste@exemplo.invalid", "tipoContato": "email", "tipoUsuario": "profissional", "nivel": "tudo" }
+
+### 6b. Aceitar, passo 1 (o código vai ao contato preso ao convite).
+POST {{base2}}/invites/COLE_O_TOKEN_DO_CONVITE/accept
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "contato": "profissional-teste@exemplo.invalid" }
+
+### 6c. Aceitar, passo 2.
+POST {{base2}}/invites/COLE_O_TOKEN_DO_CONVITE/accept
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "codigo": "000000", "nome": "Profissional Fictício", "email": "profissional-teste@exemplo.invalid",
+  "celular": "+5534999990003", "deviceId": "aparelho-profissional" }
+
+### 6d. Código pessoal do profissional.
+GET {{base2}}/me/personal-code
+Origin: {{origem}}
+
+### 6e. Conceder pelo código pessoal.
+POST {{base}}/children/{{childId}}/grants
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "codigoPessoal": "COLE_O_CODIGO", "nivel": "tudo", "ateRevogar": false }
+
+### 6f. Quem tem acesso.
+GET {{base}}/children/{{childId}}/grants
+Origin: {{origem}}
+
+### 6g. Mudar nível.
+PATCH {{base}}/children/{{childId}}/grants/{{grantId}}
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "nivel": "essencial" }
+
+### 6h. Revogar.
+DELETE {{base}}/children/{{childId}}/grants/{{grantId}}
+Origin: {{origem}}
+
+### 6j. Liberar o documento completo a um profissional (granteeId de 6f).
+POST {{base}}/documents/{{documentId}}/release
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "granteeId": "COLE_O_GRANTEE_ID", "desfazer": false }
+
+### 6k. Gerar link de visita ("#v=").
+POST {{base}}/children/{{childId}}/visit-links
+Origin: {{origem}}
+
+### 6l. Abrir link de visita (visitante).
+POST {{base2}}/visit-links/COLE_O_TOKEN_DA_VISITA/open
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "deviceId": "aparelho-visita" }
+
+### 6m. Cancelar link de visita.
+DELETE {{base}}/children/{{childId}}/visit-links
+Origin: {{origem}}
+
+### ===== 7. Alertas e escola =====
+POST {{base2}}/children/{{childId}}/alerts
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "texto": "Retorno em 30 dias.", "destinatarios": "todos" }
+
+###
+GET {{base}}/children/{{childId}}/alerts
+Origin: {{origem}}
+
+###
+POST {{base}}/alerts/{{alertId}}/ack
+Origin: {{origem}}
+
+### Família tentando encerrar alerta do profissional: 404.
+POST {{base}}/alerts/{{alertId}}/close
+Origin: {{origem}}
+
+### Escola (base2): observação e visão da escola.
+POST {{base2}}/children/{{childId}}/observations
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "tema": "rotina", "texto": "Participou bem da roda." }
+
+###
+GET {{base2}}/children/{{childId}}/school
+Origin: {{origem}}
+
+### ===== 8. Registro e downloads (downloads pedem o código do dia, 1d e 1e) =====
+GET {{base}}/children/{{childId}}/audit
+Origin: {{origem}}
+
+###
+GET {{base}}/documents/{{documentId}}/download
+Origin: {{origem}}
+
+###
+GET {{base}}/children/{{childId}}/downloads/timeline.pdf
+Origin: {{origem}}
+
+### Sair.
+POST {{base}}/auth/logout
+Origin: {{origem}}

@@ -1,0 +1,3 @@
+[*.cs]
+# Nomes BDD Given_X_When_Y_Then_Z usam sublinhado (padrão de testes do projeto).
+dotnet_diagnostic.CA1707.severity = none

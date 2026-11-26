@@ -1,0 +1,11 @@
+{
+  "modulo": "0.1.0",
+  "leitura": "0.1.0",
+  "imagem_da_caixa": "0.1.0",
+  "isolamento": "microvm",
+  "modelo": "Qwen/Qwen3.5-4B",
+  "servidor_do_modelo": "vLLM 0.34.0",
+  "pedido": "3",
+  "regras": "2",
+  "catalogo": "0.1.0"
+}

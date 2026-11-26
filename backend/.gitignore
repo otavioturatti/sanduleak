@@ -1,0 +1,13 @@
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+.idea/
+.env
+deploy/.env
+deploy/caixa-de-saida/
+.superpowers/
+TestResults/
+*.pdf
+!tests/Sanduleak.TestKit/Fixtures/**/*.pdf

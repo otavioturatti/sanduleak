@@ -1,0 +1,2309 @@
+{
+  "info": {
+    "_postman_id": "1e815fbd-7abb-5837-9910-93f4a6641f1a",
+    "name": "Sanduleak back-end (Planos 1, 2 e 3)",
+    "description": "Todas as rotas do back-end, cada uma com guia de teste. **Só dado fictício.**\n\n**Preparação:** veja o guia em backend/docs/relatorio-backend.html e o README do back.\n\n**Duas pessoas ao mesmo tempo:** a família em `{{base}}` (localhost) e a outra pessoa em `{{base2}}` (127.0.0.1). O Postman guarda um cookie de sessão por endereço.\n\n**Links e códigos:** caem em arquivos `.txt` em `backend/deploy/caixa-de-saida/` (simulador de e-mail e SMS).\n\n**Limite:** 5 pedidos de login por minuto por computador (link, código, código do dia, aceitar convite). Recebeu `429`, espere 1 minuto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Família: login e conta",
+      "description": "A família usa `{{base}}` (localhost). Faça 1a, 1b e, se pedir código, 1c. Para sair e entrar de novo, use 1f.",
+      "item": [
+        {
+          "name": "1a. Pedir link de entrada (família)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/link",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "link"
+              ]
+            },
+            "description": "**O que faz:** pede o link mágico (sem senha, D66). A resposta é sempre 202, exista ou não a conta.\n\n**Antes:** confira as variáveis `email` e `celular` (fictícias; e-mail termina em `.invalid`).\n\n**Esperado:** `202`. O link cai num arquivo `.txt` novo em `backend/deploy/caixa-de-saida/` (linha `para:` com o e-mail).\nCopie o que vem depois de `#t=` e cole na variável `token`.\n\n**Erros para testar:**\n- Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).\n- `celular` com letras: `400 dados_invalidos`.\n- Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar\n  link, código do aparelho, código do dia e aceitar convite: é o mesmo limite.)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"celular\": \"{{celular}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1b. Confirmar link (família)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/link/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "link",
+                "confirm"
+              ]
+            },
+            "description": "**O que faz:** troca o token do link pela sessão. Aparelho novo pede um código de 6 dígitos pelo SMS (o canal contrário\nao do link).\n\n**Esperado:** aparelho já confiável: `204` e a sessão abre (cookie `sdlk_sessao`). Aparelho novo: `202` com\n`{ \"precisaCodigo\": true, \"canal\": \"sms\" }`; o código cai na caixa de saída (linha `para:` com o celular). Cole em `codigo`.\n\n**Erros para testar:**\n- Usar o mesmo token duas vezes, ou depois de 15 minutos: `400 link_invalido`.\n- `deviceId` com espaço ou acento: `400`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"deviceId\": \"{{aparelho}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('202 ou 204', () => pm.expect([202, 204]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1c. Confirmar código do aparelho (família)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/device/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "device",
+                "confirm"
+              ]
+            },
+            "description": "**O que faz:** confirma o código do aparelho novo e abre a sessão de 30 dias. O aparelho fica confiável: no próximo\nlogin pelo mesmo `aparelho` o código não é pedido.\n\n**Esperado:** `204` e o cookie de sessão.\n\n**Erros para testar:**\n- Código errado: `400`. Na quinta tentativa errada o código deixa de valer, mesmo certo depois.\n- Pedir o link de novo para o mesmo aparelho não gera outro código (não zera as tentativas).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"deviceId\": \"{{aparelho}}\",\n  \"codigo\": \"{{codigo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1d. Pedir código do dia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/step-up",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "step-up"
+              ]
+            },
+            "description": "**O que faz:** pede o código do dia, exigido para baixar arquivos (rotas com * da v3). Vale até o fim do dia em Brasília\ne só para esta sessão.\n\n**Esperado:** `202`; o código cai na caixa de saída (SMS). Cole em `codigo` e rode 1e.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1e. Confirmar código do dia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/step-up",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "step-up"
+              ]
+            },
+            "description": "**Esperado:** `204`. A partir daqui os downloads (pasta 8) passam.\n\n**Erros para testar:** código errado: `400`; 5 erros invalidam o código.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{codigo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1f. Sair",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/logout",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "**O que faz:** derruba a sessão no banco. **Esperado:** `204`; depois disso qualquer rota dá `401` até entrar de novo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1g. Trocar canal perdido (use uma conta descartável)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/channel",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "channel"
+              ]
+            },
+            "description": "**O que faz:** troca o e-mail ou o celular da conta (D66). O contato antigo recebe o aviso \"Um contato da sua conta foi\ntrocado\". Downloads travam por 24 horas, e o outro canal não pode ser trocado nesse período.\n\n**Cuidado:** trava os downloads desta conta por 24 h. Teste com uma conta separada (troque `email` e entre de novo).\n\n**Esperado:** `204`; aviso ao contato antigo na caixa de saída.\n\n**Erros para testar:**\n- Trocar o outro canal logo depois: `409 troca_recente`.\n- Contato que já é de outra conta: `409 contato_em_uso`.\n- Download logo depois (8b): `423 downloads_travados`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"canal\": \"celular\",\n  \"novoValor\": \"+5534988887777\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Família: histórico da criança",
+      "description": "O histórico só vale depois que o time aprova o vínculo (pasta 3). Até lá, toda rota da criança dá 404.",
+      "item": [
+        {
+          "name": "2a. Criar histórico com as duas provas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children"
+              ]
+            },
+            "description": "**O que faz:** cria a criança e manda as duas provas de vínculo (certidão e documento do responsável) para a fila do time\n(D67). As provas vão ao armazenamento sem abrir e são apagadas depois da decisão.\n\n**Antes:** na aba Body, em `certidao` e `documentoResponsavel`, escolha o arquivo `backend/docs/exemplos/prova-ficticia.png`.\n\n**Esperado:** `201` com `childId` (salvo sozinho na variável `childId`).\n\n**Erros para testar:**\n- Arquivo que não é PDF, JPEG nem PNG (por exemplo um `.txt`): `400`.\n- Falta uma das provas, ou arquivo acima de 10 MB: `400`.\n- Data de nascimento no futuro ou fora de AAAA-MM-DD: `400`.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nome",
+                  "value": "Criança Fictícia",
+                  "type": "text"
+                },
+                {
+                  "key": "dataNascimento",
+                  "value": "2020-03-14",
+                  "type": "text"
+                },
+                {
+                  "key": "certidao",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "documentoResponsavel",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('childId', pm.response.json().childId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2b. Minhas crianças",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/me/children",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "me",
+                "children"
+              ]
+            },
+            "description": "**Esperado:** `200`. Antes da aprovação a criança aparece como aguardando conferência; depois, com o perfil `responsavel`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2c. Sobre a criança: escrever",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/about",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "about"
+              ]
+            },
+            "description": "**O que faz:** grava uma versão nova do cartão (D61). Nada se apaga: cada POST é versão nova apontando para a anterior.\n\n**Esperado:** `201`. **Erros:** texto vazio ou com mais de 4000 caracteres: `400`. Profissional tentando: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conteudo\": \"Gosta de música e de desenho.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2d. Sobre a criança: ler",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/about",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "about"
+              ]
+            },
+            "description": "**Esperado:** `200` com a versão mais nova. Antes da aprovação do vínculo: `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2e. Pedir segundo responsável",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/guardians",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "guardians"
+              ]
+            },
+            "description": "**O que faz:** o responsável aprovado pede o segundo, com e-mail, celular e as duas provas. Entra pendente na fila do time;\nsó depois da aprovação o segundo tem os mesmos poderes. Não existe rota para um remover o outro.\n\n**Antes:** escolha `prova-ficticia.png` nos dois arquivos.\n\n**Esperado:** `201 { \"vinculo\": \"pendente\" }`.\n\n**Erros para testar:** repetir a mesma pessoa: `409 ja_e_responsavel`; e-mail de conta de profissional: `409 conta_de_outro_tipo`;\n`DELETE {{base}}/children/{{childId}}/guardians/<id>`: `404` ou `405` (não existe).",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "segundo-responsavel@exemplo.invalid",
+                  "type": "text"
+                },
+                {
+                  "key": "celular",
+                  "value": "+5534977776666",
+                  "type": "text"
+                },
+                {
+                  "key": "certidao",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "documentoResponsavel",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Revisor: fila do time",
+      "description": "**Antes:** crie a conta de revisor (só por comando, nunca por rota), na pasta `backend`:\n\n`docker compose -f deploy/compose.yaml --env-file deploy/.env run --rm api criar-revisor {{emailOutro}} {{celularOutro}}`\n\n(troque pelos valores das variáveis `emailOutro` e `celularOutro`). Depois faça 3a, 3b, 3c: o revisor usa `{{base2}}`.",
+      "item": [
+        {
+          "name": "3a. Pedir link de entrada (revisor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/auth/link",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "auth",
+                "link"
+              ]
+            },
+            "description": "**O que faz:** pede o link mágico (sem senha, D66). A resposta é sempre 202, exista ou não a conta.\n\n**Antes:** confira as variáveis `emailOutro` e `celularOutro` (fictícias; e-mail termina em `.invalid`).\n\n**Esperado:** `202`. O link cai num arquivo `.txt` novo em `backend/deploy/caixa-de-saida/` (linha `para:` com o e-mail).\nCopie o que vem depois de `#t=` e cole na variável `token`.\n\n**Erros para testar:**\n- Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).\n- `celular` com letras: `400 dados_invalidos`.\n- Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar\n  link, código do aparelho, código do dia e aceitar convite: é o mesmo limite.)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailOutro}}\",\n  \"celular\": \"{{celularOutro}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3b. Confirmar link (revisor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/auth/link/confirm",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "auth",
+                "link",
+                "confirm"
+              ]
+            },
+            "description": "**O que faz:** troca o token do link pela sessão. Aparelho novo pede um código de 6 dígitos pelo SMS (o canal contrário\nao do link).\n\n**Esperado:** aparelho já confiável: `204` e a sessão abre (cookie `sdlk_sessao`). Aparelho novo: `202` com\n`{ \"precisaCodigo\": true, \"canal\": \"sms\" }`; o código cai na caixa de saída (linha `para:` com o celular). Cole em `codigo`.\n\n**Erros para testar:**\n- Usar o mesmo token duas vezes, ou depois de 15 minutos: `400 link_invalido`.\n- `deviceId` com espaço ou acento: `400`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"deviceId\": \"{{aparelho}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('202 ou 204', () => pm.expect([202, 204]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3c. Confirmar código do aparelho (revisor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/auth/device/confirm",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "auth",
+                "device",
+                "confirm"
+              ]
+            },
+            "description": "**O que faz:** confirma o código do aparelho novo e abre a sessão de 30 dias. O aparelho fica confiável: no próximo\nlogin pelo mesmo `aparelho` o código não é pedido.\n\n**Esperado:** `204` e o cookie de sessão.\n\n**Erros para testar:**\n- Código errado: `400`. Na quinta tentativa errada o código deixa de valer, mesmo certo depois.\n- Pedir o link de novo para o mesmo aparelho não gera outro código (não zera as tentativas).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"deviceId\": \"{{aparelho}}\",\n  \"codigo\": \"{{codigo}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3d. Fila de vínculo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/review/queue?tipo=vinculo",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "review",
+                "queue"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "vinculo"
+                }
+              ]
+            },
+            "description": "**O que faz:** lista os pedidos pendentes, do mais antigo para o mais novo, sem dado da criança nem dado clínico: tipo,\nquem pediu (`subjectId`), quando e o link de cada prova. O `itemId` do último item é salvo em `itemId`.\n\n**Esperado:** `200`. **Erros:** a família (`{{base}}`) chamando: `404`. `tipo=outro`: `400`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('itemId', pm.response.json().items.slice(-1)[0].itemId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3e. Ver a prova 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/review/{{itemId}}/evidence?n=1",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "review",
+                "{{itemId}}",
+                "evidence"
+              ],
+              "query": [
+                {
+                  "key": "n",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "**Esperado:** `200` com a imagem, como anexo e sem cache (`Cache-Control: no-store`). A abertura vai para o registro da\ncriança (`vinculo.ver_prova`). Troque `n=2` para a segunda prova. Depois da decisão: `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3f. Decidir vínculo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/review/{{itemId}}/decision",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "review",
+                "{{itemId}}",
+                "decision"
+              ]
+            },
+            "description": "**O que faz:** aprova ou recusa, com a base (até 500 caracteres). Grava quem, quando e com base em quê; as provas são\napagadas do armazenamento.\n\n**Esperado:** `204`. Depois disso a família vê a criança (2b, 2d).\n\n**Erros para testar:** decidir de novo: `409 ja_decidido`; `decisao` fora de aprovado|recusado ou `base` vazia: `400`;\nrevisor chamando qualquer rota de criança (por exemplo `{{base2}}/children/{{childId}}/about`): `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decisao\": \"aprovado\",\n  \"base\": \"Certidão e documento conferem (teste).\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3g. Fila de selo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/review/queue?tipo=selo",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "review",
+                "queue"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "selo"
+                }
+              ]
+            },
+            "description": "**O que faz:** pedidos de selo de profissional (nascem quando um profissional aceita convite, pasta 6). Traz o nome\ninformado no convite. O `itemId` do último é salvo em `itemId`.\n\n**Antes:** faça a pasta 6 até 6d e entre de novo como revisor (3a a 3c)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('itemId', pm.response.json().items.slice(-1)[0].itemId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3h. Aprovar selo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/review/{{itemId}}/decision",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "review",
+                "{{itemId}}",
+                "decision"
+              ]
+            },
+            "description": "**O que faz:** aprova o selo por 12 meses com conselho, número e UF. A partir daí os registros do profissional saem com\n`verificado: true` (alertas e linha do tempo).\n\n**Esperado:** `204`. **Erros:** sem conselho, número ou UF: `400`. Revisor decidindo pedido dele mesmo: `409 proprio_item`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decisao\": \"aprovado\",\n  \"base\": \"Registro ativo no conselho (teste).\",\n  \"conselho\": \"CRM\",\n  \"numero\": \"123456\",\n  \"uf\": \"MG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Família: laudo e conferência",
+      "description": "**Antes:** o simulador do motor do João de pé (porta 8120, com o mesmo `INGESTAO_CODIGO` do `deploy/.env`).\nLaudos fictícios prontos: `sanduleak-simulador-2026-11-24-v2/sanduleak-simulador/ia/simulador/acervo/para-enviar/`.",
+      "item": [
+        {
+          "name": "4a. Enviar laudo ao motor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/pdf"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/documents",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "documents"
+              ]
+            },
+            "description": "**O que faz:** repassa o PDF ao motor sem abrir nem guardar (D73). Só com o protocolo aceito o documento nasce. O envio\nnão segura conexão do banco enquanto o arquivo sobe.\n\n**Antes:** na aba Body (binary), escolha um laudo de `para-enviar/`.\n\n**Esperado:** `202` com `documentId` (salvo) e `status: recebido`.\n\n**Erros para testar:** arquivo acima de 50 MB: `413`; escola enviando: `404`; tipo diferente de `application/pdf`: `415`;\nsimulador parado: `503 motor_indisponivel`.",
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": ""
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.response.to.have.status(202));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('documentId', pm.response.json().documentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4b. Consultar documento (andamento)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}"
+              ]
+            },
+            "description": "**Esperado:** `200`. Repita até `status` virar `aguardando_conferencia` (o Worker consulta o motor a cada 2 s).\nOutros finais: `sem_leitura_automatica` (nenhuma página lida, use 4h), `recusado`, `indisponivel_no_motor`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4c. Imagem da página",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}/pages/1",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "pages",
+                "1"
+              ]
+            },
+            "description": "**Esperado:** `200` com PNG, sem cache. Profissional vê só o que enviou ou o que a família liberou (6j). Escola: `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4d. Leituras do documento",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}/readings",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "readings"
+              ]
+            },
+            "description": "**O que faz:** itens lidos com texto impresso, situação (`aceitar` ou `confirmar`) e motivos. Nada de \"alto\" ou \"baixo\".\nO primeiro item marcado para conferir é salvo em `readingId`.\n\n**Esperado:** `200`. Com o interruptor `Documentos__ExigirValidacaoDocumentoFamilia=true`, documento da família sem\nvalidação dá `404` (D17)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const it = pm.response.json().paginas.flatMap(p => p.itens).find(i => i.situacao === 'confirmar');",
+                  "if (it) pm.collectionVariables.set('readingId', it.readingId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4e. Decidir um item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/readings/{{readingId}}/decision",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "readings",
+                "{{readingId}}",
+                "decision"
+              ]
+            },
+            "description": "**O que faz:** decide o item: `certo` (só se houver conversão segura), `corrigido` (com `valorCorrigido`) ou `nao_e_exame`.\n\n**Esperado:** `204`. **Erros:** `corrigido` sem valor: `400`; `certo` em item sem conversão: `400`; página já confirmada: `409`;\npessoa que não enviou nem validou: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decisao\": \"corrigido\",\n  \"valorCorrigido\": 31\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4f. Confirmar página",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}/pages/1/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "pages",
+                "1",
+                "confirm"
+              ]
+            },
+            "description": "**O que faz:** grava os valores da página na curva, com autoria e versões. Quando todas as páginas lidas estão confirmadas,\no documento vira `conferido` e nasce a entrada na linha do tempo.\n\n**Esperado:** `201 { \"resultados\": n }`. **Erros:** item a conferir sem decisão: `409 decisoes_pendentes`; confirmar de novo:\n`409 pagina_ja_confirmada`; laudo sem data de coleta: `400 data_coleta_obrigatoria` (mande `dataColeta`).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dataColeta\": \"2026-03-14\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4g. Validar documento da família (profissional)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/documents/{{documentId}}/validate",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "validate"
+              ]
+            },
+            "description": "**Quem:** profissional com nível tudo, logado em `{{base2}}` (pasta 6). **O que faz:** dá a ele o direito de decidir e\nconfirmar as leituras daquele documento da família (D17).\n\n**Esperado:** `204`. **Erros:** documento enviado por profissional: `409`; família ou visitante validando: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4h. Registrar à mão (sem leitura automática)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}/manual",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "manual"
+              ]
+            },
+            "description": "**O que faz:** quando o motor não leu nada, quem enviou informa data e tipo; nasce a entrada `manual` na linha do tempo,\nsem dado clínico (D42).\n\n**Esperado:** `201` só em documento `sem_leitura_automatica`. **Erros:** documento com leitura: `409`; segunda vez: `409`;\noutra pessoa: `404`; data no futuro (dia de Brasília) ou fora de AAAA-MM-DD: `400`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"2026-03-14\",\n  \"tipo\": \"Receita\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Exames e linha do tempo",
+      "description": "",
+      "item": [
+        {
+          "name": "5a. Exames da criança",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/exams",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "exams"
+              ]
+            },
+            "description": "**Esperado:** `200`: cada exame com o último valor confirmado. O primeiro `exameId` é salvo. Escola e profissional\nessencial: `404` (D79)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const e = pm.response.json().items[0]; if (e) pm.collectionVariables.set('exameId', e.exameId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5b. Curva do exame",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/exams/{{exameId}}/series",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "exams",
+                "{{exameId}}",
+                "series"
+              ]
+            },
+            "description": "**Esperado:** `200` com os pontos (data da coleta, valor, laboratório, referência impressa)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5c. Linha do tempo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/timeline",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "timeline"
+              ]
+            },
+            "description": "**O que faz:** entradas conferidas mais documentos ainda não conferidos (\"aguardando\", só data). Nenhum valor de exame.\nProfissional essencial, escola, visitante e revogado veem só o que enviaram. `verificado` mostra o selo do autor.\n\n**Esperado:** `200`; paginação por `nextCursor` (`?cursor=`). **Erros:** cursor inventado: `400`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Acesso: convites, concessões, liberação e visita",
+      "description": "A outra pessoa (profissional, escola ou visitante) usa `{{base2}}`. Para trocar de pessoa em `{{base2}}`, troque\n`emailOutro` e `celularOutro` e entre de novo.",
+      "item": [
+        {
+          "name": "6a. Convidar profissional",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/invites",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "invites"
+              ]
+            },
+            "description": "**O que faz:** manda um convite preso ao contato informado (7 dias). O texto do aviso não traz nome de criança.\n\n**Antes:** use em `emailOutro` um e-mail ainda sem conta (para profissional novo).\n\n**Esperado:** `201`. O link cai na caixa de saída para `emailOutro`: copie o que vem depois de `#c=` e cole em `conviteToken`.\n**Erros:** `tipoUsuario` fora de profissional|escola|instrutor: `400`; profissional convidando: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contato\": \"{{emailOutro}}\",\n  \"tipoContato\": \"email\",\n  \"tipoUsuario\": \"profissional\",\n  \"nivel\": \"tudo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6b. Aceitar convite: passo 1 (pede o código)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/invites/{{conviteToken}}/accept",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "invites",
+                "{{conviteToken}}",
+                "accept"
+              ]
+            },
+            "description": "**O que faz:** a pessoa repete o contato; o código só sai se for o contato preso ao convite. A resposta é a mesma nos dois\ncasos (não serve para testar contato).\n\n**Esperado:** `202`; o código cai na caixa de saída para `emailOutro`. Cole em `codigo`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contato\": \"{{emailOutro}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6c. Aceitar convite: passo 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/invites/{{conviteToken}}/accept",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "invites",
+                "{{conviteToken}}",
+                "accept"
+              ]
+            },
+            "description": "**O que faz:** com o código certo, cria a conta (do tipo do convite), a concessão e abre a sessão em `{{base2}}`.\nProfissional novo entra na fila do selo (3g).\n\n**Esperado:** `204`.\n\n**Erros para testar:**\n- Convite encaminhado: outra pessoa sem o código: `400`, sem concessão.\n- E-mail de uma conta que já existe e não está logada: `409 entre_na_conta` (ninguém entra na conta de outro só pelo convite).\n- 5 códigos errados: o convite trava, mesmo pedindo código novo.\n- Quem já tem acesso: `409 ja_tem_acesso`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{codigo}}\",\n  \"nome\": \"Profissional Fictício\",\n  \"email\": \"{{emailOutro}}\",\n  \"celular\": \"{{celularOutro}}\",\n  \"deviceId\": \"{{aparelho}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6d. Código pessoal (profissional)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/me/personal-code",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "me",
+                "personal-code"
+              ]
+            },
+            "description": "**O que faz:** gera o código pessoal de 8 letras que o profissional passa à família (cada pedido gera um novo e invalida o\nanterior). **Esperado:** `200`. Responsável: `404`. Salva em `codigoPessoal`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('codigoPessoal', pm.response.json().codigo);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6e. Conceder pelo código pessoal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/grants",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "grants"
+              ]
+            },
+            "description": "**O que faz:** a família concede acesso pelo código pessoal: 12 meses ou `ateRevogar`. Nível padrão: essencial.\n\n**Esperado:** `201`. **Erros:** quem já tem acesso: `409 ja_tem_acesso`; dois cliques ao mesmo tempo: um `201`, um `409`;\ncódigo desconhecido: `400`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoPessoal\": \"{{codigoPessoal}}\",\n  \"nivel\": \"tudo\",\n  \"ateRevogar\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6f. Quem tem acesso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/grants",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "grants"
+              ]
+            },
+            "description": "**Esperado:** `200`. O primeiro `grantId` e `granteeId` de profissional são salvos."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const g = pm.response.json().items.find(i => i.tipoUsuario === 'profissional' && !i.revogada);",
+                  "if (g) { pm.collectionVariables.set('grantId', g.grantId); pm.collectionVariables.set('granteeId', g.granteeId); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6g. Mudar nível",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/grants/{{grantId}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "grants",
+                "{{grantId}}"
+              ]
+            },
+            "description": "**Esperado:** `204`. Com `essencial`, o profissional deixa de ver exames (5a dá `404` para ele).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nivel\": \"essencial\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6h. Revogar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/grants/{{grantId}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "grants",
+                "{{grantId}}"
+              ]
+            },
+            "description": "**O que faz:** revoga na hora: a próxima chamada do profissional já dá `404`. Ele ainda vê o que ele mesmo enviou, e tem\n7 dias para confirmar documento que esteja aguardando (depois vira `nao_confirmado`, pelo Worker).\n\n**Esperado:** `204`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6i. Profissional depois da revogação",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/children/{{childId}}/about",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "about"
+              ]
+            },
+            "description": "**Esperado:** `404` logo depois de 6h."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6j. Liberar documento completo ao profissional",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}/release",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "release"
+              ]
+            },
+            "description": "**O que faz:** a família libera a imagem do documento a um profissional com nível tudo (D23). `desfazer: true` desfaz.\n\n**Esperado:** `201` ou `204`. **Erros:** pessoa sem acesso ativo: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"granteeId\": \"{{granteeId}}\",\n  \"desfazer\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6k. Gerar link de visita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/visit-links",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "visit-links"
+              ]
+            },
+            "description": "**O que faz:** link de 24 h, nível tudo, preso ao primeiro aparelho que abrir. Gerar outro cancela o anterior.\n\n**Esperado:** `201` com `link`; o que vem depois de `#v=` é salvo em `visitaToken`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('visitaToken', pm.response.json().link.split('#v=')[1]);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6l. Abrir link de visita (visitante)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/visit-links/{{visitaToken}}/open",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "visit-links",
+                "{{visitaToken}}",
+                "open"
+              ]
+            },
+            "description": "**Antes:** nada. Abrir o link troca a sessão de `{{base2}}` pela do visitante (o visitante não tem login).\n\n**Esperado:** `204`; o visitante lê exames e alertas, mas não concede nem escreve alerta. A família recebe o aviso do\nprimeiro uso. **Erros:** abrir de novo com outro `deviceId`: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"aparelho-visita\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6m. Cancelar link de visita",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/visit-links",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "visit-links"
+              ]
+            },
+            "description": "**Esperado:** `204`; o visitante passa a receber `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Alertas e escola",
+      "description": "Para a escola: convide com `tipoUsuario: escola` (6a a 6c com outro `emailOutro`).",
+      "item": [
+        {
+          "name": "7a. Escrever alerta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/children/{{childId}}/alerts",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "alerts"
+              ]
+            },
+            "description": "**Quem:** profissional (ou família em `{{base}}`). **O que faz:** só texto, de 1 a 1000 caracteres, sem link. `destinatarios`:\n`\"todos\"` (quem tem acesso agora) ou lista de ids. Os destinatários recebem o aviso \"Há uma novidade\", sem o texto.\n\n**Esperado:** `201` com `alertId` (salvo). **Erros:** 1001 caracteres: `400`; texto com `http://`, `https://` ou `www.`:\n`400`; destinatário sem acesso: `400`; visitante escrevendo: `404`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"Retorno em 30 dias.\",\n  \"destinatarios\": \"todos\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code < 300) pm.collectionVariables.set('alertId', pm.response.json().alertId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7b. Listar alertas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/alerts",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "alerts"
+              ]
+            },
+            "description": "**Esperado:** `200`, não lidos primeiro, com `origem`, `verificado` (selo do autor) e quem deu ciente. Família e visitante\nveem todos; os outros, os que escreveram ou receberam."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7c. Ciente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/alerts/{{alertId}}/ack",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "alerts",
+                "{{alertId}}",
+                "ack"
+              ]
+            },
+            "description": "**Esperado:** `204`. Quem não é destinatário: `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7d. Encerrar (família tenta, deve falhar)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/alerts/{{alertId}}/close",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "alerts",
+                "{{alertId}}",
+                "close"
+              ]
+            },
+            "description": "**Esperado:** `404`: só o autor encerra; o alerta continua aberto. Rode em `{{base2}}` com o autor para ver `204`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7e. Observação da escola",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/children/{{childId}}/observations",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "observations"
+              ]
+            },
+            "description": "**Quem:** escola em `{{base2}}`. **Esperado:** `201`. **Erros:** profissional: `404`; texto acima de 1000 ou tema vazio: `400`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tema\": \"rotina\",\n  \"texto\": \"Participou bem da roda.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7f. Visão da escola",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/children/{{childId}}/school",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "school"
+              ]
+            },
+            "description": "**Esperado:** `200` com o cartão, os alertas abertos e as observações da própria escola. Nenhum exame. Profissional: `404`.\nA família (`{{base}}`) vê todas as observações."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Registro de acessos e downloads",
+      "description": "",
+      "item": [
+        {
+          "name": "8a. Registro de acessos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/audit",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "audit"
+              ]
+            },
+            "description": "**O que faz:** quem fez o quê, inclusive as negações (404 registrados). A família vê tudo; profissional e escola, só os\neventos deles (rode em `{{base2}}`). Paginação por `nextCursor`.\n\n**Esperado:** `200`. Visitante: `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8b. Baixar cópia limpa",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/documents/{{documentId}}/download",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents",
+                "{{documentId}}",
+                "download"
+              ]
+            },
+            "description": "**O que faz:** PDF da cópia limpa do motor (o original nunca sai; não há rota para ele). Cada download vai para o registro.\n\n**Antes:** código do dia (1d, 1e).\n\n**Esperado:** `200 application/pdf`. **Erros:** sem código do dia: `403 codigo_do_dia`; troca de canal nas últimas 24 h:\n`423 downloads_travados`; profissional baixando o que não enviou: `404`; escola: `404`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8c. Baixar linha do tempo em PDF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/children/{{childId}}/downloads/timeline.pdf",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "children",
+                "{{childId}}",
+                "downloads",
+                "timeline.pdf"
+              ]
+            },
+            "description": "**Esperado:** `200 application/pdf` com datas, tipos, autores e situação, sem nenhum valor de exame. Profissional essencial\nrecebe só as entradas dele. Mesmos erros de 8b."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "base2",
+      "value": "http://127.0.0.1:8080/api/v1"
+    },
+    {
+      "key": "origem",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "email",
+      "value": "familia-arthur@exemplo.invalid"
+    },
+    {
+      "key": "celular",
+      "value": "+5534999990001"
+    },
+    {
+      "key": "emailOutro",
+      "value": "outra-pessoa-arthur@exemplo.invalid"
+    },
+    {
+      "key": "celularOutro",
+      "value": "+5534999990002"
+    },
+    {
+      "key": "aparelho",
+      "value": "postman-arthur"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "codigo",
+      "value": ""
+    },
+    {
+      "key": "childId",
+      "value": ""
+    },
+    {
+      "key": "documentId",
+      "value": ""
+    },
+    {
+      "key": "readingId",
+      "value": ""
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    },
+    {
+      "key": "alertId",
+      "value": ""
+    },
+    {
+      "key": "grantId",
+      "value": ""
+    },
+    {
+      "key": "granteeId",
+      "value": ""
+    },
+    {
+      "key": "conviteToken",
+      "value": ""
+    },
+    {
+      "key": "visitaToken",
+      "value": ""
+    },
+    {
+      "key": "codigoPessoal",
+      "value": ""
+    },
+    {
+      "key": "exameId",
+      "value": "hemoglobina"
+    }
+  ]
+}
