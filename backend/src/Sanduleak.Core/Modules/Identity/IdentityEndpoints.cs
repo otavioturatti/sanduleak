@@ -17,7 +17,9 @@ public static class IdentityEndpoints
         auth.MapPost("/link/confirm", ConfirmarLink.ConfirmarLink.Handle).AllowAnonymous().RequireRateLimiting(LoginRateLimit);
         auth.MapPost("/device/confirm", ConfirmarAparelho.ConfirmarAparelho.Handle).AllowAnonymous().RequireRateLimiting(LoginRateLimit);
         auth.MapPost("/step-up", CodigoDoDia.CodigoDoDia.Handle).RequireAuthorization().RequireRateLimiting(LoginRateLimit);
-        auth.MapPost("/channel", TrocarCanal.TrocarCanal.Handle).RequireUserTransaction();
+        // A troca de canal abre a própria transação (o erro de código grava a tentativa) e manda código a um contato novo:
+        // entra no limite por IP como os outros pedidos de código.
+        auth.MapPost("/channel", TrocarCanal.TrocarCanal.Handle).RequireAuthorization().RequireRateLimiting(LoginRateLimit);
         auth.MapPost("/logout", Sair.Sair.Handle).RequireAuthorization();
         api.MapGet("/me/personal-code", CodigoPessoal.CodigoPessoal.Handle).RequireUserTransaction().WithTags("Login");
         return api;

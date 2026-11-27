@@ -12,6 +12,12 @@ public enum ChildAction
     CopiaLimpa,
     EnviarDocumento,
     ConfirmarLeitura,
+
+    /// <summary>
+    /// As leituras de um documento, para conferir. Não está na v3: quem confirma precisa ver o que confirma, mesmo sem
+    /// as curvas (achado R2-2).
+    /// </summary>
+    LeiturasDoDocumento,
     EscreverAlerta,
     LerAlertas,
     ConcederERevogar,

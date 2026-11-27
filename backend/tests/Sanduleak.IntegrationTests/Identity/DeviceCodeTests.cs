@@ -101,6 +101,34 @@ public sealed class DeviceCodeTests(SanduleakApiFactory api)
     }
 
     [Fact]
+    public async Task Given_five_wrong_codes_When_confirming_link_again_on_same_device_Then_no_new_sms_and_right_code_still_400()
+    {
+        // Given (achado R1-6: pedir de novo não gera outro código nem zera as tentativas)
+        var email = UserFactory.NewEmail();
+        var (client, token, phone) = await LinkAsync(email);
+        await client.PostAsJsonAsync("/api/v1/auth/link/confirm", new { token, deviceId = "aparelho-novo" });
+        var right = api.LastCode(phone);
+        var wrong = right == "000000" ? "111111" : "000000";
+        for (var i = 0; i < 5; i++)
+        {
+            var miss = await api.CreateApiClient().PostAsJsonAsync("/api/v1/auth/device/confirm", new { token, deviceId = "aparelho-novo", codigo = wrong });
+            Assert.Equal(HttpStatusCode.BadRequest, miss.StatusCode);
+        }
+
+        var smsBefore = api.Notifications.Sent.Count(m => m.To == phone);
+
+        // When
+        var again = await api.CreateApiClient().PostAsJsonAsync("/api/v1/auth/link/confirm", new { token, deviceId = "aparelho-novo" });
+        var response = await api.CreateApiClient().PostAsJsonAsync("/api/v1/auth/device/confirm", new { token, deviceId = "aparelho-novo", codigo = right });
+
+        // Then
+        Assert.Equal(HttpStatusCode.Accepted, again.StatusCode);
+        Assert.Equal(smsBefore, api.Notifications.Sent.Count(m => m.To == phone));
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.False(response.Headers.Contains("Set-Cookie"));
+    }
+
+    [Fact]
     public async Task Given_trusted_device_When_confirming_link_Then_no_code_needed()
     {
         // Given

@@ -22,7 +22,7 @@ Desenho: `docs/desenho-backend.html`. Planos: `docs/plano-1-fundacao-e-poc.html`
 
 ## Testar à mão
 
-- Postman: importe `docs/postman/sanduleak.postman_collection.json` (53 requisições, cada uma com guia de teste).
+- Postman: importe `docs/postman/sanduleak.postman_collection.json` (55 requisições, cada uma com guia de teste).
   Para gerar de novo: `python docs/postman/gerar_colecao.py`.
 - Arquivo `.http` (VS Code REST Client ou Rider): `docs/requisicoes.http`.
 - Conferência automática do caminho inteiro contra a pilha de pé: `python docs/roteiro/conferir_ponta_a_ponta.py`

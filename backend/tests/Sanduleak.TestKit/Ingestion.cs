@@ -28,6 +28,11 @@ public static class IngestionQueryFactory
         new(ordem, new IngestionPrinted(exameImpresso, valor?.ToString(System.Globalization.CultureInfo.InvariantCulture), "U/L", "até 40"),
             exameId, valor, "U/L", null, null, "confirmar", [motivo], []);
 
+    /// <summary>Exame reconhecido numa unidade que o motor não converte: sem valor nem unidade padrão.</summary>
+    public static IngestionItem SemConversao(int ordem, string exameId, decimal valor, string unidade) =>
+        new(ordem, new IngestionPrinted(exameId, valor.ToString(System.Globalization.CultureInfo.InvariantCulture), unidade, null),
+            exameId, valor, unidade, null, null, "confirmar", ["sem_unidade_para_converter"], []);
+
     public static IngestionQuery Recebido(string p) => new(p, "recebido", null, new Dictionary<string, string> { ["modulo"] = "0.1.0" }, null, null);
 
     public static IngestionQuery Abrindo(string p) => Recebido(p) with { Estado = "abrindo" };
@@ -162,14 +167,19 @@ public sealed class FakeIngestion : IIngestionClient
         return HasDocument(protocol) ? CleanPdf : null;
     }
 
-    public Task<IngestionCatalog> GetCatalogAsync(CancellationToken ct) =>
-        Task.FromResult(new IngestionCatalog("0.1.0",
-            new Dictionary<string, string> { ["hematologia"] = "Hematologia", ["bioquimica"] = "Bioquímica" },
-            [
-                new CatalogExam("hemoglobina", "Hemoglobina", "hematologia", "g/dL", 1),
-                new CatalogExam("glicose_jejum", "Glicose de jejum", "bioquimica", "mg/dL", 0),
-                new CatalogExam("tgo", "TGO (AST)", "bioquimica", "U/L", 0),
-            ]));
+    /// <summary>O catálogo 0.1.0, o das leituras de IngestionQueryFactory.</summary>
+    public static readonly IngestionCatalog DefaultCatalog = new("0.1.0",
+        new Dictionary<string, string> { ["hematologia"] = "Hematologia", ["bioquimica"] = "Bioquímica" },
+        [
+            new CatalogExam("hemoglobina", "Hemoglobina", "hematologia", "g/dL", 1),
+            new CatalogExam("glicose_jejum", "Glicose de jejum", "bioquimica", "mg/dL", 0),
+            new CatalogExam("tgo", "TGO (AST)", "bioquimica", "U/L", 0),
+        ]);
+
+    /// <summary>O catálogo que o motor publica agora. Quem troca devolve o <see cref="DefaultCatalog"/> no fim.</summary>
+    public IngestionCatalog Catalog { get; set; } = DefaultCatalog;
+
+    public Task<IngestionCatalog> GetCatalogAsync(CancellationToken ct) => Task.FromResult(Catalog);
 
     private bool HasDocument(string protocol) =>
         _last.TryGetValue(protocol, out var q) && IngestionStates.ComDocumento.Contains(q.Estado);

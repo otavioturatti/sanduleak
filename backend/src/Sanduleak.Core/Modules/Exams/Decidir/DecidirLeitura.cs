@@ -87,8 +87,10 @@ public static class DecidirLeitura
         return Results.NoContent();
     }
 
-    /// <summary>ConfirmarLeitura é "SoProprios" em todos os perfis: só quem enviou o documento (P26 em aberto).</summary>
-    /// <summary>"Só os próprios" em ConfirmarLeitura: quem enviou, ou o profissional que validou o documento da família (D17).</summary>
+    /// <summary>
+    /// "Só os próprios" em ConfirmarLeitura e em LeiturasDoDocumento: quem enviou (P26 em aberto), ou o profissional que
+    /// validou o documento da família (D17).
+    /// </summary>
     internal static bool CanConfirm(HttpContext http, Guid uploadedBy, UserId user, bool validatedByUser) =>
         http.GetAccessDecision().Permission == Permission.Sim || uploadedBy == user.Value || validatedByUser;
 }

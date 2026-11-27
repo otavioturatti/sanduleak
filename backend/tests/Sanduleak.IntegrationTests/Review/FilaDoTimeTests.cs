@@ -60,13 +60,24 @@ public sealed class FilaDoTimeTests(SanduleakApiFactory api)
         var token = api.LastInviteToken(email);
         var client = api.CreateApiClient();
         await client.PostAsJsonAsync($"/api/v1/invites/{token}/accept", new { contato = email });
-        var accepted = await client.PostAsJsonAsync($"/api/v1/invites/{token}/accept", new
+        var code = api.LastCode(email);
+        // Conta nova: o celular digitado recebe o próprio código antes de a conta nascer (achado R1-1).
+        await client.PostAsJsonAsync($"/api/v1/invites/{token}/accept", new
         {
-            codigo = api.LastCode(email),
+            codigo = code,
             nome = "Profissional Fictícia",
             email,
             celular = phone,
             deviceId = "aparelho-convite",
+        });
+        var accepted = await client.PostAsJsonAsync($"/api/v1/invites/{token}/accept", new
+        {
+            codigo = code,
+            nome = "Profissional Fictícia",
+            email,
+            celular = phone,
+            deviceId = "aparelho-convite",
+            codigoDoOutroContato = api.LastCode(phone),
         });
         Assert.Equal(HttpStatusCode.NoContent, accepted.StatusCode);
         return (child, new TestUser(await api.UserIdAsync(email), email, phone, client));

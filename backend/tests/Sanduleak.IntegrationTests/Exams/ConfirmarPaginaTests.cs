@@ -222,6 +222,41 @@ public sealed class ConfirmarPaginaTests(SanduleakApiFactory api)
     }
 
     [Fact]
+    public async Task Given_api_cache_with_older_catalog_When_confirming_corrected_item_Then_saved_in_unit_of_document_catalog()
+    {
+        // Given: a API guarda o catálogo 0.1.0 em memória; o motor passa a publicar o 0.2.0, que traz a ferritina, e lê
+        // o laudo com ele. A tela abriu as leituras em outra instância da API (por isso o id sai do banco, por fora).
+        api.Clock.Advance(TimeSpan.FromHours(1));
+        var versions = new Dictionary<string, string>(Q.VersoesLeitura) { ["catalogo"] = "0.2.0" };
+        var doc = await api.SendDocumentAsync(p => Q.Pronto(p, Q.SemConversao(1, "ferritina", 80m, "ug/L")) with { Versoes = versions });
+        await doc.Child.Guardian.Client.GetAsync($"/api/v1/children/{doc.Child.Id}/exams");
+        api.Ingestion.Catalog = FakeIngestion.DefaultCatalog with
+        {
+            Versao = "0.2.0",
+            Exames = [.. FakeIngestion.DefaultCatalog.Exames, new("ferritina", "Ferritina", "bioquimica", "ng/mL", 0)],
+        };
+        try
+        {
+            await api.PollAsync();
+            var reading = await ReadingIdAsync(doc.Id);
+            await doc.Child.Guardian.Client.PostAsJsonAsync($"/api/v1/readings/{reading}/decision", new { decisao = "corrigido", valorCorrigido = 80m });
+
+            // When
+            var response = await ConfirmAsync(doc);
+
+            // Then: gravado na unidade do catálogo do documento, a mesma que a rota de leituras mostra.
+            Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+            var readings = await doc.Child.Guardian.Client.GetFromJsonAsync<JsonElement>($"/api/v1/documents/{doc.Id}/readings");
+            var shown = readings.GetProperty("paginas")[0].GetProperty("itens")[0].GetProperty("unidadePadrao").GetString();
+            Assert.Equal(("ng/mL", "ng/mL"), (Assert.Single(await ResultsAsync(doc)).Unit, shown));
+        }
+        finally
+        {
+            api.Ingestion.Catalog = FakeIngestion.DefaultCatalog;
+        }
+    }
+
+    [Fact]
     public async Task Given_user_who_did_not_send_When_confirming_Then_404()
     {
         var (doc, _) = await ReadyAsync([Q.Aceitar(1, "hemoglobina", 13.2m)]);
@@ -278,7 +313,16 @@ public sealed class ConfirmarPaginaTests(SanduleakApiFactory api)
         Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, error.SqlState);
     }
 
-    private sealed record ResultRow(string Code, decimal Value, string Unit, string? Ref, string? Lab, DateTime Collected, Guid Author, string Versions);
+    private async Task<Guid> ReadingIdAsync(Guid document)
+    {
+        await using var conn = new NpgsqlConnection(api.Database.AdminConnection);
+        await conn.OpenAsync();
+        await using var cmd = new NpgsqlCommand("select id from exams.readings where document_id = @d", conn);
+        cmd.Parameters.AddWithValue("d", document);
+        return (Guid)(await cmd.ExecuteScalarAsync())!;
+    }
+
+    private sealed record ResultRow(string Code, decimal Value, string? Unit, string? Ref, string? Lab, DateTime Collected, Guid Author, string Versions);
 
     private async Task<List<ResultRow>> ResultsAsync(SentDocument doc)
     {
@@ -293,7 +337,7 @@ public sealed class ConfirmarPaginaTests(SanduleakApiFactory api)
         await using var r = await cmd.ExecuteReaderAsync();
         while (await r.ReadAsync())
         {
-            rows.Add(new ResultRow(r.GetString(0), r.GetDecimal(1), r.GetString(2), r.IsDBNull(3) ? null : r.GetString(3),
+            rows.Add(new ResultRow(r.GetString(0), r.GetDecimal(1), r.IsDBNull(2) ? null : r.GetString(2), r.IsDBNull(3) ? null : r.GetString(3),
                 r.IsDBNull(4) ? null : r.GetString(4), r.GetDateTime(5), r.GetGuid(6), r.GetString(7)));
         }
 

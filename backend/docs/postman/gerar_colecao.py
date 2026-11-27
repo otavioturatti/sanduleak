@@ -64,7 +64,7 @@ Copie o que vem depois de `#t=` e cole na variável `token`.
 - Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).
 - `celular` com letras: `400 dados_invalidos`.
 - Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar
-  link, código do aparelho, código do dia e aceitar convite: é o mesmo limite.)
+  link, código do aparelho, código do dia, trocar canal e aceitar convite: é o mesmo limite.)
 """, {"email": f"{{{{{email_var}}}}}", "celular": f"{{{{{phone_var}}}}}"}, expect(202)),
         req(f"{prefix}b. Confirmar link ({who})", "POST", f"{{{{{base}}}}}/auth/link/confirm", """
 **O que faz:** troca o token do link pela sessão. Aparelho novo pede um código de 6 dígitos pelo SMS (o canal contrário
@@ -107,24 +107,37 @@ e só para esta sessão.
         req("1e. Confirmar código do dia", "POST", "{{base}}/auth/step-up", """
 **Esperado:** `204`. A partir daqui os downloads (pasta 8) passam.
 
-**Erros para testar:** código errado: `400`; 5 erros invalidam o código.
+**Erros para testar:** código errado: `400`; 5 erros invalidam o código. Pedir outro (1d) não zera as tentativas: com
+os 5 gastos, 1d responde `202` e nenhum SMS sai até o último código vencer (10 minutos).
 """, {"codigo": "{{codigo}}"}, expect(204)),
         req("1f. Sair", "POST", "{{base}}/auth/logout", """
 **O que faz:** derruba a sessão no banco. **Esperado:** `204`; depois disso qualquer rota dá `401` até entrar de novo.
 """, None, expect(204)),
-        req("1g. Trocar canal perdido (use uma conta descartável)", "POST", "{{base}}/auth/channel", """
-**O que faz:** troca o e-mail ou o celular da conta (D66). O contato antigo recebe o aviso "Um contato da sua conta foi
-trocado". Downloads travam por 24 horas, e o outro canal não pode ser trocado nesse período.
+        req("1g. Trocar canal perdido: passo 1 (código ao contato novo; use uma conta descartável)", "POST",
+            "{{base}}/auth/channel", """
+**O que faz:** começa a troca do e-mail ou do celular da conta (D66). Manda um código de 6 dígitos ao contato novo e
+não grava nada: o contato só muda em 1h, com esse código.
 
-**Cuidado:** trava os downloads desta conta por 24 h. Teste com uma conta separada (troque `email` e entre de novo).
+**Cuidado:** 1h trava os downloads desta conta por 24 h. Teste com uma conta separada (troque `email` e entre de novo).
+
+**Esperado:** `202`; o código cai na caixa de saída para o contato novo (aqui, SMS para `+5534988887777`). Cole em
+`codigo` e rode 1h.
+
+**Erros para testar:**
+- Trocar o outro canal até 24 h depois de 1h: `409 troca_recente`.
+- Contato que já é de outra conta: `409 contato_em_uso`.
+""", {"canal": "celular", "novoValor": "+5534988887777"}, expect(202)),
+        req("1h. Trocar canal perdido: passo 2 (com o código)", "POST", "{{base}}/auth/channel", """
+**O que faz:** confere o código que chegou no contato novo e troca o contato. O contato antigo recebe o aviso "Um contato
+da sua conta foi trocado". Downloads travam por 24 horas, e o outro canal não pode ser trocado nesse período.
 
 **Esperado:** `204`; aviso ao contato antigo na caixa de saída.
 
 **Erros para testar:**
-- Trocar o outro canal logo depois: `409 troca_recente`.
-- Contato que já é de outra conta: `409 contato_em_uso`.
+- Código errado, vencido (10 minutos) ou pedido para outro contato: `400 codigo_invalido`, nada muda. Na quinta
+  tentativa errada o código deixa de valer, e pedir outro (1g) não zera as tentativas.
 - Download logo depois (8b): `423 downloads_travados`.
-""", {"canal": "celular", "novoValor": "+5534988887777"}, expect(204)),
+""", {"canal": "celular", "novoValor": "+5534988887777", "codigo": "{{codigo}}"}, expect(204)),
     ]))
 
     items.append(folder("2. Família: histórico da criança", """
@@ -231,21 +244,27 @@ simulador parado: `503 motor_indisponivel`.
 """, file="", tests=expect(202, save("documentId", "pm.response.json().documentId"))),
         req("4b. Consultar documento (andamento)", "GET", "{{base}}/documents/{{documentId}}", """
 **Esperado:** `200`. Repita até `status` virar `aguardando_conferencia` (o Worker consulta o motor a cada 2 s).
-Outros finais: `sem_leitura_automatica` (nenhuma página lida, use 4h), `recusado`, `indisponivel_no_motor`.
+Outros finais: `sem_leitura_automatica` (nenhuma página lida, use 4h), `recusado` (também depois de a leitura começar:
+`tempo_esgotado`, `memoria_esgotada`, `pagina_grande_demais`), `indisponivel_no_motor`.
 """, None, expect(200)),
         req("4c. Imagem da página", "GET", "{{base}}/documents/{{documentId}}/pages/1", """
 **Esperado:** `200` com PNG, sem cache. Profissional vê só o que enviou ou o que a família liberou (6j). Escola: `404`.
 """, None, expect(200)),
         req("4d. Leituras do documento", "GET", "{{base}}/documents/{{documentId}}/readings", """
 **O que faz:** itens lidos com texto impresso, situação (`aceitar` ou `confirmar`) e motivos. Nada de "alto" ou "baixo".
-O primeiro item marcado para conferir é salvo em `readingId`.
+O primeiro item marcado para conferir é salvo em `readingId`. `unidadePadrao` é a unidade em que o valor entra na curva
+ao confirmar, também no item sem conversão (o `valorCorrigido` de 4e é gravado nela).
 
 **Esperado:** `200`. Com o interruptor `Documentos__ExigirValidacaoDocumentoFamilia=true`, documento da família sem
 validação dá `404` (D17).
+
+**Erros para testar:** escola: `404`. Profissional essencial e revogado: `200` só no documento que podem confirmar (o que
+enviaram ou validaram), `404` nos outros; para o autor revogado, `nomeConfere` vem nulo.
 """, None, expect(200, "const it = pm.response.json().paginas.flatMap(p => p.itens).find(i => i.situacao === 'confirmar');",
                   "if (it) pm.collectionVariables.set('readingId', it.readingId);")),
         req("4e. Decidir um item", "POST", "{{base}}/readings/{{readingId}}/decision", """
-**O que faz:** decide o item: `certo` (só se houver conversão segura), `corrigido` (com `valorCorrigido`) ou `nao_e_exame`.
+**O que faz:** decide o item: `certo` (só se houver conversão segura), `corrigido` (com `valorCorrigido`, na
+`unidadePadrao` do item em 4d) ou `nao_e_exame`.
 
 **Esperado:** `204`. **Erros:** `corrigido` sem valor: `400`; `certo` em item sem conversão: `400`; página já confirmada: `409`;
 pessoa que não enviou nem validou: `404`.
@@ -306,11 +325,14 @@ casos (não serve para testar contato).
 
 **Esperado:** `202`; o código cai na caixa de saída para `emailOutro`. Cole em `codigo`.
 """, {"contato": "{{emailOutro}}"}, expect(202)),
-        req("6c. Aceitar convite: passo 2", "POST", "{{base2}}/invites/{{conviteToken}}/accept", """
-**O que faz:** com o código certo, cria a conta (do tipo do convite), a concessão e abre a sessão em `{{base2}}`.
-Profissional novo entra na fila do selo (3g).
+        req("6c. Aceitar convite: passo 2 (conta nova pede o código do outro contato)", "POST",
+            "{{base2}}/invites/{{conviteToken}}/accept", """
+**O que faz:** confere o código de 6b e o contato. Conta nova: o contato que não está preso ao convite (aqui o celular,
+porque o convite foi por e-mail) recebe um segundo código e nada é criado ainda; a conta nasce em 6c2. Conta que já
+existe e está logada em `{{base2}}`: o acesso é somado a ela aqui mesmo.
 
-**Esperado:** `204`.
+**Esperado:** conta nova: `202 { "precisaCodigo": true, "canal": "sms" }`; o código cai na caixa de saída para
+`celularOutro`. Cole em `codigoOutro` e rode 6c2. Conta já logada: `204`.
 
 **Erros para testar:**
 - Convite encaminhado: outra pessoa sem o código: `400`, sem concessão.
@@ -318,7 +340,24 @@ Profissional novo entra na fila do selo (3g).
 - 5 códigos errados: o convite trava, mesmo pedindo código novo.
 - Quem já tem acesso: `409 ja_tem_acesso`.
 """, {"codigo": "{{codigo}}", "nome": "Profissional Fictício", "email": "{{emailOutro}}", "celular": "{{celularOutro}}",
-      "deviceId": "{{aparelho}}"}, expect(204)),
+      "deviceId": "{{aparelho}}"}, ["pm.test('202 ou 204', () => pm.expect([202, 204]).to.include(pm.response.code));"]),
+        req("6c2. Aceitar convite: passo 3 (conta nova, com o código do outro contato)", "POST",
+            "{{base2}}/invites/{{conviteToken}}/accept", """
+**O que faz:** o corpo de 6c, sem trocar e-mail nem celular, mais o código que chegou no celular
+(`codigoDoOutroContato`). Com os dois códigos certos, cria a conta (do tipo do convite), a concessão e abre a sessão em
+`{{base2}}`. Profissional novo entra na fila do selo (3g).
+
+**Antes:** rode até 10 minutos depois de 6b (o código do convite vence) e de 6c (o código do celular).
+
+**Esperado:** `204`.
+
+**Erros para testar:**
+- `codigoOutro` errado: `400 codigo_invalido`; soma nas mesmas 5 tentativas do convite.
+- Celular diferente do usado em 6c: `400` (o código fica preso ao celular digitado).
+- Rodar 6c de novo manda outro código ao celular e não zera as tentativas.
+- Código do convite vencido: `400 convite_invalido`; volte a 6b.
+""", {"codigo": "{{codigo}}", "nome": "Profissional Fictício", "email": "{{emailOutro}}", "celular": "{{celularOutro}}",
+      "deviceId": "{{aparelho}}", "codigoDoOutroContato": "{{codigoOutro}}"}, expect(204)),
         req("6d. Código pessoal (profissional)", "GET", "{{base2}}/me/personal-code", """
 **O que faz:** gera o código pessoal de 8 letras que o profissional passa à família (cada pedido gera um novo e invalida o
 anterior). **Esperado:** `200`. Responsável: `404`. Salva em `codigoPessoal`.
@@ -367,7 +406,7 @@ primeiro uso. **Erros:** abrir de novo com outro `deviceId`: `404`.
     ]))
 
     items.append(folder("7. Alertas e escola", """
-Para a escola: convide com `tipoUsuario: escola` (6a a 6c com outro `emailOutro`).
+Para a escola: convide com `tipoUsuario: escola` (6a a 6c2 com outro `emailOutro`).
 """, [
         req("7a. Escrever alerta", "POST", "{{base2}}/children/{{childId}}/alerts", """
 **Quem:** profissional (ou família em `{{base}}`). **O que faz:** só texto, de 1 a 1000 caracteres, sem link. `destinatarios`:
@@ -423,7 +462,7 @@ def main():
         "base": "http://localhost:8080/api/v1", "base2": "http://127.0.0.1:8080/api/v1", "origem": "http://localhost:8080",
         "email": "familia-arthur@exemplo.invalid", "celular": "+5534999990001",
         "emailOutro": "outra-pessoa-arthur@exemplo.invalid", "celularOutro": "+5534999990002",
-        "aparelho": "postman-arthur", "token": "", "codigo": "", "childId": "", "documentId": "", "readingId": "",
+        "aparelho": "postman-arthur", "token": "", "codigo": "", "codigoOutro": "", "childId": "", "documentId": "", "readingId": "",
         "itemId": "", "alertId": "", "grantId": "", "granteeId": "", "conviteToken": "", "visitaToken": "",
         "codigoPessoal": "", "exameId": "hemoglobina",
     }
@@ -437,7 +476,8 @@ def main():
                 "**Duas pessoas ao mesmo tempo:** a família em `{{base}}` (localhost) e a outra pessoa em `{{base2}}` (127.0.0.1). "
                 "O Postman guarda um cookie de sessão por endereço.\n\n"
                 "**Links e códigos:** caem em arquivos `.txt` em `backend/deploy/caixa-de-saida/` (simulador de e-mail e SMS).\n\n"
-                "**Limite:** 5 pedidos de login por minuto por computador (link, código, código do dia, aceitar convite). "
+                "**Limite:** 5 pedidos de login por minuto por computador (link, código, código do dia, trocar canal, "
+                "aceitar convite). "
                 "Recebeu `429`, espere 1 minuto."),
             "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
         },

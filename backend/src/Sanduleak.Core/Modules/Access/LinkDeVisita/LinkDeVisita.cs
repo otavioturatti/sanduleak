@@ -130,11 +130,13 @@ public static class LinkDeVisita
         var user = await sessions.FindOrCreateAsync($"visita-{id:N}@visita.invalid", "+5500000000000", UserKind.Visitante, null, ct)
             ?? throw new InvalidOperationException("conta de visita com tipo inesperado");
         await SetAsync(db, "app.user_id", user.Value.ToString(), ct);
+        // O link aberto grava antes o visitante e o id da concessão (a chave estrangeira é conferida no commit): a
+        // política do banco só aceita essa concessão, desse visitante, uma vez só (R3-4).
         var grant = GrantId.New();
         await using (var open = await db.CommandAsync("""
+            update access.visit_links set bound_device_id = @dev, visitor_id = @u, grant_id = @g, opened_at = @now where id = @id;
             insert into access.grants (id, child_id, grantee_id, level, kind, granted_by, granted_at, expires_at)
             values (@g, @c, @u, 'tudo', 'visita', @by, @now, @exp);
-            update access.visit_links set bound_device_id = @dev, visitor_id = @u, grant_id = @g, opened_at = @now where id = @id;
             """, ct))
         {
             open.Parameters.AddWithValue("g", grant.Value);
@@ -145,7 +147,15 @@ public static class LinkDeVisita
             open.Parameters.AddWithValue("exp", expires);
             open.Parameters.AddWithValue("dev", body.DeviceId);
             open.Parameters.AddWithValue("id", id);
-            await open.ExecuteNonQueryAsync(ct);
+            try
+            {
+                await open.ExecuteNonQueryAsync(ct);
+            }
+            catch (Npgsql.PostgresException e) when (e.SqlState == Npgsql.PostgresErrorCodes.InsufficientPrivilege)
+            {
+                // Vencido pelo relógio do banco no instante da abertura: o banco recusa e nada muda.
+                return Problems.NotFound();
+            }
         }
 
         await audit.RecordAsync(new AuditEntry(user, new ChildId(child), "visita.abrir", id.ToString(), AuditResult.Permitido), ct);

@@ -2,7 +2,7 @@
 ### Suba antes: o simulador do João (porta 8120, com o INGESTAO_CODIGO do deploy/.env) e
 ### "docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build".
 ### Links e códigos caem em deploy/caixa-de-saida/*.txt (simulador de e-mail e SMS).
-### Limite: 5 pedidos de login por minuto por computador (link, código, código do dia, aceitar convite).
+### Limite: 5 pedidos de login por minuto por computador (link, código, código do dia, trocar canal, aceitar convite).
 ### A família usa @base (localhost); a outra pessoa (revisor, profissional, escola, visitante) usa @base2 (127.0.0.1),
 ### assim cada uma tem o seu cookie de sessão.
 @base = http://localhost:8080/api/v1
@@ -37,7 +37,8 @@ Content-Type: application/json
 
 { "token": "COLE_O_TOKEN", "deviceId": "meu-aparelho", "codigo": "000000" }
 
-### 1d. Pedir o código do dia (para baixar arquivos). 1e confirma.
+### 1d. Pedir o código do dia (para baixar arquivos). 1e confirma. Pedir outro não zera os 5 erros: com os 5 gastos,
+### 202 sem SMS até o último código vencer (10 minutos).
 POST {{base}}/auth/step-up
 Origin: {{origem}}
 Content-Type: application/json
@@ -51,12 +52,21 @@ Content-Type: application/json
 
 { "codigo": "000000" }
 
-### 1g. Trocar canal (use conta descartável: trava downloads por 24 h).
+### 1g. Trocar canal, passo 1 (use conta descartável: trava downloads por 24 h). 202: o código de 6 dígitos vai ao
+### contato novo (caixa de saída) e nada muda ainda. 1h confirma.
 POST {{base}}/auth/channel
 Origin: {{origem}}
 Content-Type: application/json
 
 { "canal": "celular", "novoValor": "+5534988887777" }
+
+### 1h. Trocar canal, passo 2: o mesmo corpo com o código que chegou no contato novo. 204 e aviso ao contato antigo;
+### código errado ou vencido: 400 codigo_invalido.
+POST {{base}}/auth/channel
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "canal": "celular", "novoValor": "+5534988887777", "codigo": "000000" }
 
 ### ===== 2. Família: histórico =====
 ### 2a. Criar o histórico com as duas provas de vínculo (PDF, JPEG ou PNG fictícios).
@@ -228,13 +238,23 @@ Content-Type: application/json
 
 { "contato": "profissional-teste@exemplo.invalid" }
 
-### 6c. Aceitar, passo 2.
+### 6c. Aceitar, passo 2. Conta nova: 202 { "precisaCodigo": true, "canal": "sms" } e um código vai ao celular digitado
+### (o contato que não está preso ao convite); nada é criado ainda. Conta que já existe e está logada: 204.
 POST {{base2}}/invites/COLE_O_TOKEN_DO_CONVITE/accept
 Origin: {{origem}}
 Content-Type: application/json
 
 { "codigo": "000000", "nome": "Profissional Fictício", "email": "profissional-teste@exemplo.invalid",
   "celular": "+5534999990003", "deviceId": "aparelho-profissional" }
+
+### 6c2. Aceitar, passo 3 (conta nova): o corpo de 6c, sem trocar e-mail nem celular, mais o código que chegou no celular.
+### 204: conta, concessão e sessão criadas. Código errado: 400 codigo_invalido (soma nas 5 tentativas do convite).
+POST {{base2}}/invites/COLE_O_TOKEN_DO_CONVITE/accept
+Origin: {{origem}}
+Content-Type: application/json
+
+{ "codigo": "000000", "nome": "Profissional Fictício", "email": "profissional-teste@exemplo.invalid",
+  "celular": "+5534999990003", "deviceId": "aparelho-profissional", "codigoDoOutroContato": "000000" }
 
 ### 6d. Código pessoal do profissional.
 GET {{base2}}/me/personal-code

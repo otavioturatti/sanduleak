@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Npgsql;
 using Sanduleak.Core.Modules.Notifications.Contracts;
 using Sanduleak.TestKit;
 
@@ -21,26 +22,42 @@ public sealed class ConvitesTests(SanduleakApiFactory api)
         return new Invite(child, email, api.LastInviteToken(email));
     }
 
-    private static Task<HttpResponseMessage> AcceptAsync(HttpClient client, Invite invite, string? codigo, string? email = null) =>
+    private static Task<HttpResponseMessage> AcceptAsync(
+        HttpClient client, Invite invite, string? codigo, string? email = null, string? celular = null, string? codigoDoOutroContato = null) =>
         client.PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new
         {
             codigo,
             nome = "Pessoa Fictícia",
             email = email ?? invite.Email,
-            celular = UserFactory.NewPhone(),
+            celular = celular ?? UserFactory.NewPhone(),
             deviceId = "aparelho-convite",
+            codigoDoOutroContato,
         });
 
+    /// <summary>Aceite completo de conta nova: passo 1, código do convite e código do celular digitado.</summary>
+    private async Task AcceptedAsync(HttpClient client, Invite invite)
+    {
+        var phone = UserFactory.NewPhone();
+        Assert.Equal(HttpStatusCode.Accepted, (await client.PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email })).StatusCode);
+        var code = api.LastCode(invite.Email);
+        Assert.Equal(HttpStatusCode.Accepted, (await AcceptAsync(client, invite, code, celular: phone)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent,
+            (await AcceptAsync(client, invite, code, celular: phone, codigoDoOutroContato: api.LastCode(phone))).StatusCode);
+    }
+
     [Fact]
-    public async Task Given_invite_When_accepted_with_correct_code_Then_user_of_type_created_and_grant_active()
+    public async Task Given_invite_When_accepted_with_both_codes_Then_user_of_type_created_with_proven_phone_and_grant_active()
     {
         // Given
         var invite = await InviteAsync("escola", "essencial");
         var client = api.CreateApiClient();
+        var phone = UserFactory.NewPhone();
         Assert.Equal(HttpStatusCode.Accepted, (await client.PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email })).StatusCode);
+        var code = api.LastCode(invite.Email);
+        Assert.Equal(HttpStatusCode.Accepted, (await AcceptAsync(client, invite, code, celular: phone)).StatusCode);
 
         // When
-        var response = await AcceptAsync(client, invite, api.LastCode(invite.Email));
+        var response = await AcceptAsync(client, invite, code, celular: phone, codigoDoOutroContato: api.LastCode(phone));
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
@@ -48,6 +65,111 @@ public sealed class ConvitesTests(SanduleakApiFactory api)
         var seen = Assert.Single(mine.GetProperty("items").EnumerateArray());
         Assert.Equal(invite.Child.Id.Value, seen.GetProperty("childId").GetGuid());
         Assert.Equal("escola", seen.GetProperty("perfil").GetString());
+        Assert.Equal(phone, await PhoneOfAsync(invite.Email));
+    }
+
+    [Fact]
+    public async Task Given_email_bound_invite_When_accepting_with_unproven_phone_Then_202_code_goes_to_that_phone_and_no_account_yet()
+    {
+        // Given (achado R1-1: a conta nascia com o celular digitado, que nunca recebeu nada, e os códigos de entrada iam a ele)
+        var invite = await InviteAsync();
+        var client = api.CreateApiClient();
+        await client.PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email });
+        var phone = UserFactory.NewPhone();
+
+        // When
+        var response = await AcceptAsync(client, invite, api.LastCode(invite.Email), celular: phone);
+
+        // Then
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.True(body.GetProperty("precisaCodigo").GetBoolean());
+        Assert.Equal("sms", body.GetProperty("canal").GetString());
+        var sms = api.Notifications.LastTo(phone);
+        Assert.Equal(Channel.Sms, sms.Channel);
+        Assert.Matches(@"\b\d{6}\b", sms.Text);
+        Assert.False(response.Headers.Contains("Set-Cookie"));
+        Assert.Null(await PhoneOfAsync(invite.Email));
+        var grants = await invite.Child.Guardian.Client.GetFromJsonAsync<JsonElement>($"/api/v1/children/{invite.Child.Id}/grants");
+        Assert.Empty(grants.GetProperty("items").EnumerateArray());
+    }
+
+    [Fact]
+    public async Task Given_phone_bound_invite_When_accepting_with_unregistered_email_Then_202_code_goes_to_that_email_and_no_account_yet()
+    {
+        // Given (achado R1-1: quem tinha o celular do convite prendia um e-mail alheio sem conta)
+        var child = await ChildFactory.WithGuardian(api, await UserFactory.Responsavel(api));
+        var phone = UserFactory.NewPhone();
+        await child.Guardian.Client.PostAsJsonAsync($"/api/v1/children/{child.Id}/invites",
+            new { contato = phone, tipoContato = "celular", tipoUsuario = "profissional", nivel = "tudo" });
+        var token = api.LastInviteToken(phone);
+        var client = api.CreateApiClient();
+        await client.PostAsJsonAsync($"/api/v1/invites/{token}/accept", new { contato = phone });
+        var typedEmail = UserFactory.NewEmail();
+
+        // When
+        var response = await client.PostAsJsonAsync($"/api/v1/invites/{token}/accept", new
+        {
+            codigo = api.LastCode(phone),
+            nome = "Pessoa Fictícia",
+            email = typedEmail,
+            celular = phone,
+            deviceId = "aparelho-convite",
+        });
+
+        // Then
+        Assert.Equal(HttpStatusCode.Accepted, response.StatusCode);
+        Assert.Equal("email", (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("canal").GetString());
+        Assert.Equal(Channel.Email, api.Notifications.LastTo(typedEmail).Channel);
+        Assert.False(response.Headers.Contains("Set-Cookie"));
+        Assert.Null(await PhoneOfAsync(typedEmail));
+    }
+
+    [Fact]
+    public async Task Given_code_sent_to_one_phone_When_accepting_with_another_phone_Then_400_and_no_account()
+    {
+        // Given: o código do outro contato fica preso ao contato que o recebeu.
+        var invite = await InviteAsync();
+        var client = api.CreateApiClient();
+        await client.PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email });
+        var code = api.LastCode(invite.Email);
+        var phone = UserFactory.NewPhone();
+        await AcceptAsync(client, invite, code, celular: phone);
+
+        // When
+        var response = await AcceptAsync(client, invite, code, celular: UserFactory.NewPhone(), codigoDoOutroContato: api.LastCode(phone));
+
+        // Then
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.False(response.Headers.Contains("Set-Cookie"));
+        Assert.Null(await PhoneOfAsync(invite.Email));
+    }
+
+    [Fact]
+    public async Task Given_five_wrong_codes_for_the_other_contact_When_sending_the_right_one_Then_400_and_no_account()
+    {
+        // Given: os erros do segundo código somam nos mesmos 5 do convite (um IP por pedido, como no teste de 5 erros).
+        var invite = await InviteAsync();
+        var ip = 0;
+        HttpClient Fresh() => api.CreateApiClient(ip: $"10.8.{Random.Shared.Next(255)}.{++ip}");
+        await Fresh().PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email });
+        var code = api.LastCode(invite.Email);
+        var phone = UserFactory.NewPhone();
+        await AcceptAsync(Fresh(), invite, code, celular: phone);
+        var right = api.LastCode(phone);
+        var wrong = right == "000000" ? "111111" : "000000";
+        for (var i = 0; i < 5; i++)
+        {
+            Assert.Equal(HttpStatusCode.BadRequest,
+                (await AcceptAsync(Fresh(), invite, code, celular: phone, codigoDoOutroContato: wrong)).StatusCode);
+        }
+
+        // When
+        var response = await AcceptAsync(Fresh(), invite, code, celular: phone, codigoDoOutroContato: right);
+
+        // Then
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Null(await PhoneOfAsync(invite.Email));
     }
 
     [Fact]
@@ -173,9 +295,7 @@ public sealed class ConvitesTests(SanduleakApiFactory api)
     {
         // Given
         var invite = await InviteAsync();
-        var client = api.CreateApiClient();
-        await client.PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email });
-        await AcceptAsync(client, invite, api.LastCode(invite.Email));
+        await AcceptedAsync(api.CreateApiClient(), invite);
 
         // When
         var again = await api.CreateApiClient().PostAsJsonAsync($"/api/v1/invites/{invite.Token}/accept", new { contato = invite.Email });
@@ -227,5 +347,15 @@ public sealed class ConvitesTests(SanduleakApiFactory api)
 
         // Then
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    /// <summary>O celular da conta do e-mail, ou nulo quando a conta não existe.</summary>
+    private async Task<string?> PhoneOfAsync(string email)
+    {
+        await using var conn = new NpgsqlConnection(api.Database.AdminConnection);
+        await conn.OpenAsync();
+        await using var cmd = new NpgsqlCommand("select phone from identity.users where email = @e", conn);
+        cmd.Parameters.AddWithValue("e", email);
+        return (string?)await cmd.ExecuteScalarAsync();
     }
 }

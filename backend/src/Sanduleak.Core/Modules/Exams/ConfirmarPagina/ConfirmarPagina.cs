@@ -5,6 +5,7 @@ using Sanduleak.Core.Data;
 using Sanduleak.Core.Modules.Documents.Contracts;
 using Microsoft.Extensions.Configuration;
 using Sanduleak.Core.Modules.Exams.Decidir;
+using Sanduleak.Core.Modules.Exams.Leituras;
 using Sanduleak.Core.Modules.Identity.Contracts;
 using Sanduleak.Core.Modules.Ingestion.Contracts;
 using Sanduleak.Core.Modules.Timeline.Contracts;
@@ -39,11 +40,12 @@ public static class ConfirmarPagina
         string? pageState;
         bool confirmed;
         string status;
+        string? catalogVersion;
         await using (var cmd = await db.CommandAsync($"""
             select d.child_id, d.uploaded_by, d.versions::text, h.lab_name,
                    case when h.collected_situation = 'aceitar' then h.collected_at end,
                    p.module_state, p.confirmed_at is not null, d.status,
-                   {FamilyValidation.ValidatedByUserSql}, {FamilyValidation.NotValidatedSql}
+                   {FamilyValidation.ValidatedByUserSql}, {FamilyValidation.NotValidatedSql}, d.versions->>'catalogo'
             from documents.documents d
             left join documents.headers h on h.document_id = d.id
             left join documents.pages p on p.document_id = d.id and p.number = @n
@@ -68,6 +70,7 @@ public static class ConfirmarPagina
             pageState = r.IsDBNull(5) ? null : r.GetString(5);
             confirmed = !r.IsDBNull(6) && r.GetBoolean(6);
             status = r.GetString(7);
+            catalogVersion = r.IsDBNull(10) ? null : r.GetString(10);
         }
 
         if (pageState != "pronta")
@@ -126,7 +129,8 @@ public static class ConfirmarPagina
             }
         }
 
-        var units = (await catalog.GetAsync(null, ct)).Exames.ToDictionary(e => e.Id, e => e.UnidadePadrao);
+        // O catálogo da versão do documento, o mesmo da rota de leituras: a unidade gravada é a que a tela mostrou.
+        var exams = (await catalog.GetAsync(catalogVersion, ct)).Exames.ToDictionary(e => e.Id);
         var toInsert = new List<(Guid Reading, string Code, decimal Value, string? Unit, string? Ref)>();
         await using (var items = await db.CommandAsync("""
             select r.id, r.exam_code, r.std_value, r.std_unit, r.printed->>'referencia', x.decision, x.corrected_value
@@ -150,7 +154,7 @@ public static class ConfirmarPagina
 
                 var code = r.GetString(1);
                 toInsert.Add((r.GetGuid(0), code, value.Value,
-                    units.GetValueOrDefault(code) ?? (r.IsDBNull(3) ? null : r.GetString(3)), r.IsDBNull(4) ? null : r.GetString(4)));
+                    LeiturasDoDocumento.SavedUnit(code, r.IsDBNull(3) ? null : r.GetString(3), exams), r.IsDBNull(4) ? null : r.GetString(4)));
             }
         }
 

@@ -15,6 +15,7 @@ public sealed class PermissionMatrixTests
         [ChildAction.CopiaLimpa] = ["Sim", "ProprioOuLiberado", "SoProprios", "Nao", "SoProprios", "SoProprios"],
         [ChildAction.EnviarDocumento] = ["Sim", "Sim", "Sim", "Nao", "Sim", "Nao"],
         [ChildAction.ConfirmarLeitura] = ["SoProprios", "SoProprios", "SoProprios", "Nao", "SoProprios", "SoProprios"],
+        [ChildAction.LeiturasDoDocumento] = ["Sim", "Sim", "SoProprios", "Nao", "Sim", "SoProprios"],
         [ChildAction.EscreverAlerta] = ["Sim", "Sim", "Sim", "Sim", "Nao", "Nao"],
         [ChildAction.LerAlertas] = ["Sim", "SoProprios", "SoProprios", "SoProprios", "Sim", "Nao"],
         [ChildAction.ConcederERevogar] = ["Sim", "Nao", "Nao", "Nao", "Nao", "Nao"],

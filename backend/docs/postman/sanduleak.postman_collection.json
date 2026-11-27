@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "1e815fbd-7abb-5837-9910-93f4a6641f1a",
     "name": "Sanduleak back-end (Planos 1, 2 e 3)",
-    "description": "Todas as rotas do back-end, cada uma com guia de teste. **Só dado fictício.**\n\n**Preparação:** veja o guia em backend/docs/relatorio-backend.html e o README do back.\n\n**Duas pessoas ao mesmo tempo:** a família em `{{base}}` (localhost) e a outra pessoa em `{{base2}}` (127.0.0.1). O Postman guarda um cookie de sessão por endereço.\n\n**Links e códigos:** caem em arquivos `.txt` em `backend/deploy/caixa-de-saida/` (simulador de e-mail e SMS).\n\n**Limite:** 5 pedidos de login por minuto por computador (link, código, código do dia, aceitar convite). Recebeu `429`, espere 1 minuto.",
+    "description": "Todas as rotas do back-end, cada uma com guia de teste. **Só dado fictício.**\n\n**Preparação:** veja o guia em backend/docs/relatorio-backend.html e o README do back.\n\n**Duas pessoas ao mesmo tempo:** a família em `{{base}}` (localhost) e a outra pessoa em `{{base2}}` (127.0.0.1). O Postman guarda um cookie de sessão por endereço.\n\n**Links e códigos:** caem em arquivos `.txt` em `backend/deploy/caixa-de-saida/` (simulador de e-mail e SMS).\n\n**Limite:** 5 pedidos de login por minuto por computador (link, código, código do dia, trocar canal, aceitar convite). Recebeu `429`, espere 1 minuto.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -30,7 +30,7 @@
                 "link"
               ]
             },
-            "description": "**O que faz:** pede o link mágico (sem senha, D66). A resposta é sempre 202, exista ou não a conta.\n\n**Antes:** confira as variáveis `email` e `celular` (fictícias; e-mail termina em `.invalid`).\n\n**Esperado:** `202`. O link cai num arquivo `.txt` novo em `backend/deploy/caixa-de-saida/` (linha `para:` com o e-mail).\nCopie o que vem depois de `#t=` e cole na variável `token`.\n\n**Erros para testar:**\n- Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).\n- `celular` com letras: `400 dados_invalidos`.\n- Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar\n  link, código do aparelho, código do dia e aceitar convite: é o mesmo limite.)",
+            "description": "**O que faz:** pede o link mágico (sem senha, D66). A resposta é sempre 202, exista ou não a conta.\n\n**Antes:** confira as variáveis `email` e `celular` (fictícias; e-mail termina em `.invalid`).\n\n**Esperado:** `202`. O link cai num arquivo `.txt` novo em `backend/deploy/caixa-de-saida/` (linha `para:` com o e-mail).\nCopie o que vem depois de `#t=` e cole na variável `token`.\n\n**Erros para testar:**\n- Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).\n- `celular` com letras: `400 dados_invalidos`.\n- Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar\n  link, código do aparelho, código do dia, trocar canal e aceitar convite: é o mesmo limite.)",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"{{email}}\",\n  \"celular\": \"{{celular}}\"\n}",
@@ -204,7 +204,7 @@
                 "step-up"
               ]
             },
-            "description": "**Esperado:** `204`. A partir daqui os downloads (pasta 8) passam.\n\n**Erros para testar:** código errado: `400`; 5 erros invalidam o código.",
+            "description": "**Esperado:** `204`. A partir daqui os downloads (pasta 8) passam.\n\n**Erros para testar:** código errado: `400`; 5 erros invalidam o código. Pedir outro (1d) não zera as tentativas: com\nos 5 gastos, 1d responde `202` e nenhum SMS sai até o último código vencer (10 minutos).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"codigo\": \"{{codigo}}\"\n}",
@@ -262,7 +262,7 @@
           ]
         },
         {
-          "name": "1g. Trocar canal perdido (use uma conta descartável)",
+          "name": "1g. Trocar canal perdido: passo 1 (código ao contato novo; use uma conta descartável)",
           "request": {
             "method": "POST",
             "header": [
@@ -281,10 +281,53 @@
                 "channel"
               ]
             },
-            "description": "**O que faz:** troca o e-mail ou o celular da conta (D66). O contato antigo recebe o aviso \"Um contato da sua conta foi\ntrocado\". Downloads travam por 24 horas, e o outro canal não pode ser trocado nesse período.\n\n**Cuidado:** trava os downloads desta conta por 24 h. Teste com uma conta separada (troque `email` e entre de novo).\n\n**Esperado:** `204`; aviso ao contato antigo na caixa de saída.\n\n**Erros para testar:**\n- Trocar o outro canal logo depois: `409 troca_recente`.\n- Contato que já é de outra conta: `409 contato_em_uso`.\n- Download logo depois (8b): `423 downloads_travados`.",
+            "description": "**O que faz:** começa a troca do e-mail ou do celular da conta (D66). Manda um código de 6 dígitos ao contato novo e\nnão grava nada: o contato só muda em 1h, com esse código.\n\n**Cuidado:** 1h trava os downloads desta conta por 24 h. Teste com uma conta separada (troque `email` e entre de novo).\n\n**Esperado:** `202`; o código cai na caixa de saída para o contato novo (aqui, SMS para `+5534988887777`). Cole em\n`codigo` e rode 1h.\n\n**Erros para testar:**\n- Trocar o outro canal até 24 h depois de 1h: `409 troca_recente`.\n- Contato que já é de outra conta: `409 contato_em_uso`.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"canal\": \"celular\",\n  \"novoValor\": \"+5534988887777\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 202', () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1h. Trocar canal perdido: passo 2 (com o código)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/auth/channel",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "auth",
+                "channel"
+              ]
+            },
+            "description": "**O que faz:** confere o código que chegou no contato novo e troca o contato. O contato antigo recebe o aviso \"Um contato\nda sua conta foi trocado\". Downloads travam por 24 horas, e o outro canal não pode ser trocado nesse período.\n\n**Esperado:** `204`; aviso ao contato antigo na caixa de saída.\n\n**Erros para testar:**\n- Código errado, vencido (10 minutos) ou pedido para outro contato: `400 codigo_invalido`, nada muda. Na quinta\n  tentativa errada o código deixa de valer, e pedir outro (1g) não zera as tentativas.\n- Download logo depois (8b): `423 downloads_travados`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"canal\": \"celular\",\n  \"novoValor\": \"+5534988887777\",\n  \"codigo\": \"{{codigo}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -568,7 +611,7 @@
                 "link"
               ]
             },
-            "description": "**O que faz:** pede o link mágico (sem senha, D66). A resposta é sempre 202, exista ou não a conta.\n\n**Antes:** confira as variáveis `emailOutro` e `celularOutro` (fictícias; e-mail termina em `.invalid`).\n\n**Esperado:** `202`. O link cai num arquivo `.txt` novo em `backend/deploy/caixa-de-saida/` (linha `para:` com o e-mail).\nCopie o que vem depois de `#t=` e cole na variável `token`.\n\n**Erros para testar:**\n- Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).\n- `celular` com letras: `400 dados_invalidos`.\n- Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar\n  link, código do aparelho, código do dia e aceitar convite: é o mesmo limite.)",
+            "description": "**O que faz:** pede o link mágico (sem senha, D66). A resposta é sempre 202, exista ou não a conta.\n\n**Antes:** confira as variáveis `emailOutro` e `celularOutro` (fictícias; e-mail termina em `.invalid`).\n\n**Esperado:** `202`. O link cai num arquivo `.txt` novo em `backend/deploy/caixa-de-saida/` (linha `para:` com o e-mail).\nCopie o que vem depois de `#t=` e cole na variável `token`.\n\n**Erros para testar:**\n- Sem o cabeçalho `Origin`: `403 origem_invalida` (proteção contra CSRF).\n- `celular` com letras: `400 dados_invalidos`.\n- Mais de 5 pedidos de login por minuto do mesmo computador: `429`. Espere 1 minuto. (Vale também para confirmar\n  link, código do aparelho, código do dia, trocar canal e aceitar convite: é o mesmo limite.)",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"{{emailOutro}}\",\n  \"celular\": \"{{celularOutro}}\"\n}",
@@ -962,7 +1005,7 @@
                 "{{documentId}}"
               ]
             },
-            "description": "**Esperado:** `200`. Repita até `status` virar `aguardando_conferencia` (o Worker consulta o motor a cada 2 s).\nOutros finais: `sem_leitura_automatica` (nenhuma página lida, use 4h), `recusado`, `indisponivel_no_motor`."
+            "description": "**Esperado:** `200`. Repita até `status` virar `aguardando_conferencia` (o Worker consulta o motor a cada 2 s).\nOutros finais: `sem_leitura_automatica` (nenhuma página lida, use 4h), `recusado` (também depois de a leitura começar:\n`tempo_esgotado`, `memoria_esgotada`, `pagina_grande_demais`), `indisponivel_no_motor`."
           },
           "event": [
             {
@@ -1033,7 +1076,7 @@
                 "readings"
               ]
             },
-            "description": "**O que faz:** itens lidos com texto impresso, situação (`aceitar` ou `confirmar`) e motivos. Nada de \"alto\" ou \"baixo\".\nO primeiro item marcado para conferir é salvo em `readingId`.\n\n**Esperado:** `200`. Com o interruptor `Documentos__ExigirValidacaoDocumentoFamilia=true`, documento da família sem\nvalidação dá `404` (D17)."
+            "description": "**O que faz:** itens lidos com texto impresso, situação (`aceitar` ou `confirmar`) e motivos. Nada de \"alto\" ou \"baixo\".\nO primeiro item marcado para conferir é salvo em `readingId`. `unidadePadrao` é a unidade em que o valor entra na curva\nao confirmar, também no item sem conversão (o `valorCorrigido` de 4e é gravado nela).\n\n**Esperado:** `200`. Com o interruptor `Documentos__ExigirValidacaoDocumentoFamilia=true`, documento da família sem\nvalidação dá `404` (D17).\n\n**Erros para testar:** escola: `404`. Profissional essencial e revogado: `200` só no documento que podem confirmar (o que\nenviaram ou validaram), `404` nos outros; para o autor revogado, `nomeConfere` vem nulo."
           },
           "event": [
             {
@@ -1070,7 +1113,7 @@
                 "decision"
               ]
             },
-            "description": "**O que faz:** decide o item: `certo` (só se houver conversão segura), `corrigido` (com `valorCorrigido`) ou `nao_e_exame`.\n\n**Esperado:** `204`. **Erros:** `corrigido` sem valor: `400`; `certo` em item sem conversão: `400`; página já confirmada: `409`;\npessoa que não enviou nem validou: `404`.",
+            "description": "**O que faz:** decide o item: `certo` (só se houver conversão segura), `corrigido` (com `valorCorrigido`, na\n`unidadePadrao` do item em 4d) ou `nao_e_exame`.\n\n**Esperado:** `204`. **Erros:** `corrigido` sem valor: `400`; `certo` em item sem conversão: `400`; página já confirmada: `409`;\npessoa que não enviou nem validou: `404`.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"decisao\": \"corrigido\",\n  \"valorCorrigido\": 31\n}",
@@ -1436,7 +1479,7 @@
           ]
         },
         {
-          "name": "6c. Aceitar convite: passo 2",
+          "name": "6c. Aceitar convite: passo 2 (conta nova pede o código do outro contato)",
           "request": {
             "method": "POST",
             "header": [
@@ -1456,10 +1499,54 @@
                 "accept"
               ]
             },
-            "description": "**O que faz:** com o código certo, cria a conta (do tipo do convite), a concessão e abre a sessão em `{{base2}}`.\nProfissional novo entra na fila do selo (3g).\n\n**Esperado:** `204`.\n\n**Erros para testar:**\n- Convite encaminhado: outra pessoa sem o código: `400`, sem concessão.\n- E-mail de uma conta que já existe e não está logada: `409 entre_na_conta` (ninguém entra na conta de outro só pelo convite).\n- 5 códigos errados: o convite trava, mesmo pedindo código novo.\n- Quem já tem acesso: `409 ja_tem_acesso`.",
+            "description": "**O que faz:** confere o código de 6b e o contato. Conta nova: o contato que não está preso ao convite (aqui o celular,\nporque o convite foi por e-mail) recebe um segundo código e nada é criado ainda; a conta nasce em 6c2. Conta que já\nexiste e está logada em `{{base2}}`: o acesso é somado a ela aqui mesmo.\n\n**Esperado:** conta nova: `202 { \"precisaCodigo\": true, \"canal\": \"sms\" }`; o código cai na caixa de saída para\n`celularOutro`. Cole em `codigoOutro` e rode 6c2. Conta já logada: `204`.\n\n**Erros para testar:**\n- Convite encaminhado: outra pessoa sem o código: `400`, sem concessão.\n- E-mail de uma conta que já existe e não está logada: `409 entre_na_conta` (ninguém entra na conta de outro só pelo convite).\n- 5 códigos errados: o convite trava, mesmo pedindo código novo.\n- Quem já tem acesso: `409 ja_tem_acesso`.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"codigo\": \"{{codigo}}\",\n  \"nome\": \"Profissional Fictício\",\n  \"email\": \"{{emailOutro}}\",\n  \"celular\": \"{{celularOutro}}\",\n  \"deviceId\": \"{{aparelho}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('202 ou 204', () => pm.expect([202, 204]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6c2. Aceitar convite: passo 3 (conta nova, com o código do outro contato)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Origin",
+                "value": "{{origem}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base2}}/invites/{{conviteToken}}/accept",
+              "host": [
+                "{{base2}}"
+              ],
+              "path": [
+                "invites",
+                "{{conviteToken}}",
+                "accept"
+              ]
+            },
+            "description": "**O que faz:** o corpo de 6c, sem trocar e-mail nem celular, mais o código que chegou no celular\n(`codigoDoOutroContato`). Com os dois códigos certos, cria a conta (do tipo do convite), a concessão e abre a sessão em\n`{{base2}}`. Profissional novo entra na fila do selo (3g).\n\n**Antes:** rode até 10 minutos depois de 6b (o código do convite vence) e de 6c (o código do celular).\n\n**Esperado:** `204`.\n\n**Erros para testar:**\n- `codigoOutro` errado: `400 codigo_invalido`; soma nas mesmas 5 tentativas do convite.\n- Celular diferente do usado em 6c: `400` (o código fica preso ao celular digitado).\n- Rodar 6c de novo manda outro código ao celular e não zera as tentativas.\n- Código do convite vencido: `400 convite_invalido`; volte a 6b.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"{{codigo}}\",\n  \"nome\": \"Profissional Fictício\",\n  \"email\": \"{{emailOutro}}\",\n  \"celular\": \"{{celularOutro}}\",\n  \"deviceId\": \"{{aparelho}}\",\n  \"codigoDoOutroContato\": \"{{codigoOutro}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1874,7 +1961,7 @@
     },
     {
       "name": "7. Alertas e escola",
-      "description": "Para a escola: convide com `tipoUsuario: escola` (6a a 6c com outro `emailOutro`).",
+      "description": "Para a escola: convide com `tipoUsuario: escola` (6a a 6c2 com outro `emailOutro`).",
       "item": [
         {
           "name": "7a. Escrever alerta",
@@ -2259,6 +2346,10 @@
     },
     {
       "key": "codigo",
+      "value": ""
+    },
+    {
+      "key": "codigoOutro",
       "value": ""
     },
     {

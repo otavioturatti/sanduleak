@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Http;
 using Sanduleak.Core.Data;
 using Sanduleak.Core.Modules.Documents.Contracts;
 using Microsoft.Extensions.Configuration;
+using Sanduleak.Core.Modules.Exams.Decidir;
+using Sanduleak.Core.Modules.Identity.Contracts;
 using Sanduleak.Core.Modules.Ingestion.Contracts;
 using Sanduleak.Core.Shared;
 
@@ -13,8 +15,8 @@ namespace Sanduleak.Core.Modules.Exams.Leituras;
 /// <summary>Confere o nome impresso no laudo com o da criança (Pipeline da ingestão, passo 5): só avisa, não decide.</summary>
 public static class PatientName
 {
-    public static bool? Matches(string? printed, string childName) =>
-        printed is null ? null : Normalize(printed) == Normalize(childName);
+    public static bool? Matches(string? printed, string? childName) =>
+        printed is null || childName is null ? null : Normalize(printed) == Normalize(childName);
 
     private static string Normalize(string text)
     {
@@ -44,36 +46,43 @@ public sealed record LeiturasResponse(bool? NomeConfere, DataColetaDto? DataCole
 /// <summary>
 /// GET /documents/{documentId}/readings: os itens lidos, com o texto impresso, a situação e os motivos (contrato 8.3).
 /// Nada de "alterado", "alto" ou "baixo" (D78, D96): a referência sai como texto impresso.
+/// Quem tem "só os próprios" (essencial e revogado) vê as leituras do documento que pode confirmar.
 /// </summary>
 public static class LeiturasDoDocumento
 {
     private static readonly JsonSerializerOptions PrintedJson = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     public static async Task<IResult> Handle(
-        Guid documentId, AppDbContext db, ICatalogCache catalog, IConfiguration config, CancellationToken ct)
+        Guid documentId, HttpContext http, AppDbContext db, ICatalogCache catalog, IConfiguration config, CancellationToken ct)
     {
-        string childName;
+        ArgumentNullException.ThrowIfNull(http);
+        var user = http.User.GetUserId() ?? throw new InvalidOperationException("sem sessão");
+        string? childName;
         string? printedPatient;
         DataColetaDto? dataColeta;
         string? catalogVersion;
+        // A criança vem por left join: o autor revogado (D69) não a vê mais, e sem o nome nomeConfere sai nulo.
         await using (var head = await db.CommandAsync($"""
             select c.name, h.printed_patient, h.collected_at, h.collected_situation, h.collected_reasons, d.versions->>'catalogo',
-                   {FamilyValidation.NotValidatedSql}
+                   {FamilyValidation.NotValidatedSql}, d.uploaded_by, {FamilyValidation.ValidatedByUserSql}
             from documents.documents d
-            join children.children c on c.id = d.child_id
+            left join children.children c on c.id = d.child_id
             left join documents.headers h on h.document_id = d.id
             where d.id = @d
             """, ct))
         {
             head.Parameters.AddWithValue("d", documentId);
+            head.Parameters.AddWithValue("u", user.Value);
             await using var r = await head.ExecuteReaderAsync(ct);
             // Interruptor ligado (D17): documento da família sem validação não mostra leituras.
-            if (!await r.ReadAsync(ct) || (FamilyValidation.Required(config) && r.GetBoolean(6)))
+            // "Só os próprios": quem pode confirmar o documento, a mesma regra da decisão e da confirmação.
+            if (!await r.ReadAsync(ct) || (FamilyValidation.Required(config) && r.GetBoolean(6))
+                || !DecidirLeitura.CanConfirm(http, r.GetGuid(7), user, r.GetBoolean(8)))
             {
                 return Problems.NotFound();
             }
 
-            childName = r.GetString(0);
+            childName = r.IsDBNull(0) ? null : r.GetString(0);
             printedPatient = r.IsDBNull(1) ? null : r.GetString(1);
             dataColeta = r.IsDBNull(3) ? null
                 : new DataColetaDto(r.IsDBNull(2) ? null : DateOnly.FromDateTime(r.GetDateTime(2)), r.GetString(3), (string[])r[4]);
@@ -110,7 +119,7 @@ public static class LeiturasDoDocumento
                     r.GetGuid(0), r.GetInt32(2), JsonSerializer.Deserialize<ImpressoDto>(r.GetString(3), PrintedJson)!,
                     code, code is not null && exams.TryGetValue(code, out var exam) ? exam.Nome : null,
                     r.IsDBNull(5) ? null : r.GetDecimal(5), r.IsDBNull(6) ? null : r.GetString(6),
-                    r.IsDBNull(7) ? null : r.GetDecimal(7), r.IsDBNull(8) ? null : r.GetString(8),
+                    r.IsDBNull(7) ? null : r.GetDecimal(7), SavedUnit(code, r.IsDBNull(8) ? null : r.GetString(8), exams),
                     r.GetString(9), (string[])r[10],
                     r.IsDBNull(11) ? null : r.GetString(11), r.IsDBNull(12) ? null : r.GetDecimal(12));
                 if (pages.TryGetValue(r.GetInt32(1), out var page))
@@ -124,4 +133,12 @@ public static class LeiturasDoDocumento
             PatientName.Matches(printedPatient, childName), dataColeta,
             [.. pages.Select(p => new PaginaDeLeiturasDto(p.Key, p.Value.Estado, p.Value.Confirmada, p.Value.Itens))]));
     }
+
+    /// <summary>
+    /// A unidade em que o valor do item entra na curva ao confirmar, a mesma conta do ConfirmarPagina: a padrão do
+    /// catálogo da versão do documento; exame fora do catálogo fica com a do motor. Sai na resposta como unidadePadrao,
+    /// também no item que o motor não converteu, porque o valor corrigido é gravado nela (achado R4-1).
+    /// </summary>
+    internal static string? SavedUnit(string? code, string? stdUnit, IReadOnlyDictionary<string, CatalogExam> exams) =>
+        (code is not null && exams.TryGetValue(code, out var exam) ? exam.UnidadePadrao : null) ?? stdUnit;
 }

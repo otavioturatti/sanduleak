@@ -5,6 +5,8 @@ namespace Sanduleak.Core.Modules.Access.Policy;
 /// <summary>
 /// A matriz da v3 (seção 8), com as regras do desenho: escola nunca vê exame (D79), visitante só os próprios
 /// registros na linha do tempo (mapa de navegação, Fluxo 4), quem confirma é quem enviou (P26 em aberto).
+/// LeiturasDoDocumento não está na v3: é CurvasDeExame mais "só os próprios" para quem confirma sem ver as curvas
+/// (essencial e revogado), porque quem confirma precisa ver o que confirma.
 /// Conferida célula a célula por teste (D68, regra 5).
 /// </summary>
 public static class PermissionMatrix
@@ -23,6 +25,7 @@ public static class PermissionMatrix
         [ChildAction.CopiaLimpa] = [S, L, P, N, P, P],
         [ChildAction.EnviarDocumento] = [S, S, S, N, S, N],
         [ChildAction.ConfirmarLeitura] = [P, P, P, N, P, P],
+        [ChildAction.LeiturasDoDocumento] = [S, S, P, N, S, P],
         [ChildAction.EscreverAlerta] = [S, S, S, S, N, N],
         [ChildAction.LerAlertas] = [S, P, P, P, S, N],
         [ChildAction.ConcederERevogar] = [S, N, N, N, N, N],

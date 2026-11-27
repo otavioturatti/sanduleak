@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
+using Sanduleak.IntegrationTests.Identity;
 using Sanduleak.TestKit;
 using Q = Sanduleak.TestKit.IngestionQueryFactory;
 
@@ -121,7 +122,7 @@ public sealed class DownloadsTests(SanduleakApiFactory api)
         var doc = await ReadDocumentAsync();
         var guardian = doc.Child.Guardian;
         await api.StepUpAsync(guardian);
-        await guardian.Client.PostAsJsonAsync("/api/v1/auth/channel", new { canal = "email", novoValor = UserFactory.NewEmail() });
+        await api.ChangeChannelAsync(guardian, "email", UserFactory.NewEmail());
         var before = api.Ingestion.CleanCopyCount;
 
         // When

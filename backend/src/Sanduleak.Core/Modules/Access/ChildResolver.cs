@@ -11,11 +11,12 @@ namespace Sanduleak.Core.Modules.Access;
 /// </summary>
 public sealed class ChildResolver(AppDbContext db) : IChildResolver
 {
-    private static readonly (string Key, string? Sql)[] Routes =
+    // Por cima da RLS (funções estreitas): a criança dona é achada mesmo para quem não pode ver o recurso, para a
+    // política negar e a negação ficar registrada na cadeia dela. Só o id sai; a resposta continua 404. Id que não leva
+    // a uma criança existente, inclusive o childId, resolve como nulo: 404 sem registro e sem cadeia nova (R2-3).
+    private static readonly (string Key, string Sql)[] Routes =
     [
-        ("childId", null),
-        // Por cima da RLS (função estreita): a criança dona é achada mesmo para quem não pode ver o recurso, para a
-        // política negar e a negação ficar registrada na cadeia dela. Só o id sai; a resposta continua 404.
+        ("childId", "select access.existing_child(@id)"),
         ("documentId", "select access.owner_child('documento', @id)"),
         ("readingId", "select access.owner_child('leitura', @id)"),
         ("alertId", "select access.owner_child('alerta', @id)"),
@@ -29,11 +30,6 @@ public sealed class ChildResolver(AppDbContext db) : IChildResolver
             if (!route.TryGetValue(key, out var raw) || !Guid.TryParse(raw?.ToString(), out var id))
             {
                 continue;
-            }
-
-            if (sql is null)
-            {
-                return new ChildId(id);
             }
 
             await using var cmd = await db.CommandAsync(sql, ct);

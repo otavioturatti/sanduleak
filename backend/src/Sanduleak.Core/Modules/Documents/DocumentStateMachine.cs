@@ -45,7 +45,10 @@ public static class DocumentStateMachine
 
         return to switch
         {
-            DocumentStatus.Recusado => from is DocumentStatus.Recebido or DocumentStatus.Limpando,
+            // Recusa do motor vale de qualquer estado em andamento: tempo_esgotado, memoria_esgotada e
+            // pagina_grande_demais chegam depois de aberto (contrato, 8.4).
+            DocumentStatus.Recusado => from is DocumentStatus.Recebido or DocumentStatus.Limpando
+                or DocumentStatus.AguardandoLeitura or DocumentStatus.Lendo,
             DocumentStatus.IndisponivelNoMotor => true,
             _ => Order(to) > Order(from),
         };

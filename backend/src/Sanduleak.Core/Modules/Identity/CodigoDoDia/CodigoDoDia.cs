@@ -11,6 +11,7 @@ public sealed record CodigoDoDiaRequest(string? Codigo);
 /// <summary>
 /// POST /auth/step-up (v3, seção 7): sem código, manda o código do dia por SMS; com código, confere e grava
 /// a confirmação forte na sessão, que vale até o fim do dia em Brasília (downloads pedem, Plano 3).
+/// No máximo 5 erros por janela de 10 minutos: pedir outro código não zera as tentativas (achado R1-6).
 /// </summary>
 public static class CodigoDoDia
 {
@@ -30,17 +31,26 @@ public static class CodigoDoDia
 
         if (string.IsNullOrEmpty(body.Codigo))
         {
+            // Código anterior ainda valendo: o novo herda as tentativas. Com as 5 gastas, nada muda e nenhum SMS sai até
+            // a janela vencer; vencida, o pedido começa do zero. A resposta é a mesma passando do limite, como no link.
             var code = Secrets.NewCode();
             await using (var upsert = await db.CommandAsync("""
                 insert into identity.step_up_codes (session_hash, code_hash, expires_at, attempts)
                 values (@s, @c, @exp, 0)
-                on conflict (session_hash) do update set code_hash = excluded.code_hash, expires_at = excluded.expires_at, attempts = 0
+                on conflict (session_hash) do update set code_hash = excluded.code_hash, expires_at = excluded.expires_at,
+                    attempts = case when identity.step_up_codes.expires_at > @now then identity.step_up_codes.attempts else 0 end
+                where identity.step_up_codes.expires_at <= @now or identity.step_up_codes.attempts < @max
                 """, ct))
             {
                 upsert.Parameters.AddWithValue("s", sessionHash);
                 upsert.Parameters.AddWithValue("c", Secrets.CodeHash(session, code));
                 upsert.Parameters.AddWithValue("exp", now + Validade);
-                await upsert.ExecuteNonQueryAsync(ct);
+                upsert.Parameters.AddWithValue("now", now);
+                upsert.Parameters.AddWithValue("max", MaxTentativas);
+                if (await upsert.ExecuteNonQueryAsync(ct) == 0)
+                {
+                    return Results.Accepted();
+                }
             }
 
             string phone;

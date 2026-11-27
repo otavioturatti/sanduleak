@@ -29,7 +29,13 @@ public sealed class SanduleakApiFactory : WebApplicationFactory<Program>, IAsync
     private readonly string _s3Secret = Guid.NewGuid().ToString("N");
     private IContainer? _s3;
 
-    public FakeTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 11, 25, 12, 0, 0, TimeSpan.Zero));
+    /// <summary>
+    /// Relógio falso que começa na hora real. A API calcula prazos com ele, mas a RLS usa o now() do banco: parado numa
+    /// data fixa, concessão com prazo (o link de visita de 24 horas) nascia vencida para o banco depois dessa data.
+    /// Os testes só avançam o relógio, então ele nunca fica atrás do banco mais que a duração da suíte. Sem fração de
+    /// segundo, porque o banco guarda microssegundos e há teste que compara a data gravada com a do relógio.
+    /// </summary>
+    public FakeTimeProvider Clock { get; } = new(StartOfRun());
 
     public InMemoryNotificationSender Notifications { get; } = new();
 
@@ -117,6 +123,12 @@ public sealed class SanduleakApiFactory : WebApplicationFactory<Program>, IAsync
             services.AddSingleton<IIngestionClient>(Ingestion);
             services.AddSingleton<IStartupFilter, TestIpStartupFilter>();
         });
+    }
+
+    private static DateTimeOffset StartOfRun()
+    {
+        var now = TimeProvider.System.GetUtcNow();
+        return new DateTimeOffset(now.Ticks - (now.Ticks % TimeSpan.TicksPerSecond), TimeSpan.Zero);
     }
 
     private static string RandomIp() =>

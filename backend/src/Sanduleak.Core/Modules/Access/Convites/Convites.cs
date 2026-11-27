@@ -12,12 +12,14 @@ namespace Sanduleak.Core.Modules.Access.Convites;
 
 public sealed record ConvidarRequest(string? Contato, string? TipoContato, string? TipoUsuario, string? Nivel);
 
-public sealed record AceitarRequest(string? Contato, string? Codigo, string? Nome, string? Email, string? Celular, string? DeviceId);
+public sealed record AceitarRequest(
+    string? Contato, string? Codigo, string? Nome, string? Email, string? Celular, string? DeviceId, string? CodigoDoOutroContato);
 
 /// <summary>
 /// Convites (D07, v3 seção 7, proposta adotada): o link vai ao contato que a família informou e fica preso a ele.
 /// Na aceitação, a pessoa repete o contato, o código de 6 dígitos vai a esse contato e só com ele a conta e a
 /// concessão nascem. Convite encaminhado não recebe o código. Vale 7 dias, uso único, só com vínculo aprovado.
+/// Conta nova: o outro contato digitado também recebe um código, e a conta só nasce com ele confirmado (achado R1-1).
 /// </summary>
 public static class Convites
 {
@@ -90,8 +92,10 @@ public static class Convites
         Guid createdBy;
         byte[]? codeHash;
         int attempts;
+        byte[]? otherCodeHash;
         await using (var find = await db.CommandAsync("""
-            select id, child_id, level, user_kind, contact_channel, bound_contact_index, created_by, code_hash, code_attempts
+            select id, child_id, level, user_kind, contact_channel, bound_contact_index, created_by, code_hash, code_attempts,
+                   case when other_code_expires_at > @now then other_code_hash end
             from access.invites
             where token_hash = access.invite_token() and accepted_at is null and expires_at > @now
               and (code_expires_at is null or code_expires_at > @now or @step1)
@@ -110,6 +114,7 @@ public static class Convites
                 (r.GetGuid(0), r.GetGuid(1), r.GetString(2), r.GetString(3), r.GetString(4), (byte[])r[5], r.GetGuid(6));
             codeHash = r.IsDBNull(7) ? null : (byte[])r[7];
             attempts = r.GetInt32(8);
+            otherCodeHash = r.IsDBNull(9) ? null : (byte[])r[9];
         }
 
         var key = IndexKey(config);
@@ -156,12 +161,7 @@ public static class Convites
             || body.DeviceId is null || !System.Text.RegularExpressions.Regex.IsMatch(body.DeviceId, "^[A-Za-z0-9_-]{1,64}$")
             || !System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(Secrets.ContactIndex(key, bound), index))
         {
-            await using var fail = await db.CommandAsync(
-                "update access.invites set code_attempts = least(code_attempts + 1, 5) where id = @id", ct);
-            fail.Parameters.AddWithValue("id", id);
-            await fail.ExecuteNonQueryAsync(ct);
-            await tx.CommitAsync(ct);
-            return Problems.Of(StatusCodes.Status400BadRequest, "codigo_invalido", "Código ou contato não conferem com o convite.");
+            return await FailAsync(db, tx, id, ct);
         }
 
         // Conta que já existe: o convite prova só o contato preso a ele, não o outro canal da conta. Ela aceita com a
@@ -173,15 +173,46 @@ public static class Convites
                 "Esse e-mail já tem conta no Sanduleak. Entre nela e abra o convite de novo.");
         }
 
+        // Conta nova (achado R1-1): o contato que não está preso ao convite entraria na conta como foi digitado. Ele recebe
+        // o próprio código, preso a ele pelo hash (token e contato), e a conta só nasce com os dois códigos. Pedir de novo
+        // manda outro código e não zera as tentativas: os erros somam nos mesmos 5 do convite.
+        if (existing is null)
+        {
+            var (other, otherChannel) = channel == "email" ? (phone, "celular") : (email, "email");
+            if (body.CodigoDoOutroContato is null)
+            {
+                var otherCode = Secrets.NewCode();
+                await using (var save = await db.CommandAsync(
+                    "update access.invites set other_code_hash = @c, other_code_expires_at = @exp where id = @id", ct))
+                {
+                    save.Parameters.AddWithValue("c", Secrets.CodeHash(token + ":" + other, otherCode));
+                    save.Parameters.AddWithValue("exp", now + ValidadeDoCodigo);
+                    save.Parameters.AddWithValue("id", id);
+                    await save.ExecuteNonQueryAsync(ct);
+                }
+
+                await tx.CommitAsync(ct);
+                await sender.SendAsync(Channel(otherChannel), other,
+                    Templates.Render(NotificationTemplate.CodigoDeAparelho, new Dictionary<string, string> { ["codigo"] = otherCode }), ct);
+                return Results.Accepted(value: new { precisaCodigo = true, canal = otherChannel == "email" ? "email" : "sms" });
+            }
+
+            if (otherCodeHash is null || !Secrets.CodeMatches(token + ":" + other, body.CodigoDoOutroContato, otherCodeHash))
+            {
+                return await FailAsync(db, tx, id, ct);
+            }
+        }
+
         var user = await sessions.FindOrCreateAsync(email, phone, UserKinds.Parse(kind), name, ct);
         if (user is null)
         {
             return Problems.Of(StatusCodes.Status409Conflict, "conta_de_outro_tipo", "Esse e-mail já é de uma conta de outro tipo.");
         }
 
+        // O convite grava o id da concessão que gera: a política do banco só aceita essa, uma vez só (R3-4).
         await SetAsync(db, "app.user_id", user.Value.Value.ToString(), ct);
         await using (var accept = await db.CommandAsync("""
-            update access.invites set accepted_by = @u, accepted_at = @now where id = @id;
+            update access.invites set accepted_by = @u, accepted_at = @now, grant_id = @g where id = @id;
             insert into access.grants (id, child_id, grantee_id, level, kind, granted_by, granted_at, expires_at)
             values (@g, @c, @u, @l, 'convite', @by, @now, @exp);
             """, ct))
@@ -203,6 +234,11 @@ public static class Convites
                 // Já tem concessão aberta nesta criança (ux_grants_open): o convite fica sem uso e nada muda.
                 return Problems.Of(StatusCodes.Status409Conflict, "ja_tem_acesso", "Você já tem acesso a este histórico.");
             }
+            catch (Npgsql.PostgresException e) when (e.SqlState == Npgsql.PostgresErrorCodes.InsufficientPrivilege)
+            {
+                // Vencido pelo relógio do banco no instante da aceitação: o banco recusa e nada muda.
+                return Invalido();
+            }
         }
 
         await audit.RecordAsync(new AuditEntry(user.Value, new ChildId(child), "convite.aceitar", id.ToString(), AuditResult.Permitido), ct);
@@ -219,6 +255,21 @@ public static class Convites
 
         await tx.CommitAsync(ct);
         return Results.NoContent();
+    }
+
+    /// <summary>Código ou contato errado: soma uma tentativa no convite (no máximo 5) e grava mesmo devolvendo erro.</summary>
+    private static async Task<IResult> FailAsync(
+        AppDbContext db, Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction tx, Guid id, CancellationToken ct)
+    {
+        await using (var fail = await db.CommandAsync(
+            "update access.invites set code_attempts = least(code_attempts + 1, 5) where id = @id", ct))
+        {
+            fail.Parameters.AddWithValue("id", id);
+            await fail.ExecuteNonQueryAsync(ct);
+        }
+
+        await tx.CommitAsync(ct);
+        return Problems.Of(StatusCodes.Status400BadRequest, "codigo_invalido", "Código ou contato não conferem com o convite.");
     }
 
     private static async Task SetAsync(AppDbContext db, string name, string value, CancellationToken ct)

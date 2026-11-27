@@ -11,7 +11,7 @@ public static class ExamsEndpoints
     {
         ArgumentNullException.ThrowIfNull(api);
         api.MapGet("/documents/{documentId:guid}/readings", Leituras.LeiturasDoDocumento.Handle)
-            .RequireChild(ChildAction.CurvasDeExame).WithTags("Exames");
+            .RequireChild(ChildAction.LeiturasDoDocumento).WithTags("Exames");
         api.MapPost("/readings/{readingId:guid}/decision", Decidir.DecidirLeitura.Handle)
             .RequireChild(ChildAction.ConfirmarLeitura).WithTags("Exames");
         api.MapPost("/documents/{documentId:guid}/pages/{n:int:range(1,100)}/confirm", ConfirmarPagina.ConfirmarPagina.Handle)

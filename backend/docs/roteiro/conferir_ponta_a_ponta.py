@@ -119,9 +119,16 @@ def accept_invite(guardian, child, invited, kind, level):
     step(f"{invited.label}: aceitar convite, passo 1 (pede o código)",
          invited.call("POST", f"/invites/{token}/accept", {"contato": invited.email})[0], 202)
     code = code_in(last_message(invited.email, t1))
-    step(f"{invited.label}: aceitar convite, passo 2", invited.call("POST", f"/invites/{token}/accept", {
-        "codigo": code, "nome": f"{invited.label.capitalize()} Fictício", "email": invited.email,
-        "celular": invited.phone, "deviceId": "aparelho-teste"})[0], 204)
+    body = {"codigo": code, "nome": f"{invited.label.capitalize()} Fictício", "email": invited.email,
+            "celular": invited.phone, "deviceId": "aparelho-teste"}
+    t2 = time.time() - 1
+    status, answer = invited.call("POST", f"/invites/{token}/accept", body)
+    asked = isinstance(answer, dict) and answer.get("precisaCodigo") is True and answer.get("canal") == "sms"
+    step(f"{invited.label}: aceitar convite, passo 2 (conta nova pede o código do celular)", status if asked else 0, 202)
+    if status == 202:
+        other = code_in(last_message(invited.phone, t2))
+        step(f"{invited.label}: aceitar convite, passo 3 (com o código do celular)", invited.call(
+            "POST", f"/invites/{token}/accept", {**body, "codigoDoOutroContato": other})[0], 204)
 
 
 def main():
