@@ -1,0 +1,417 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca02_laudo04",
+    "crianca_id": "crianca02",
+    "coleta_indice": 4,
+    "perfil": "c",
+    "laboratorio_id": "quelvara",
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "modelo": "tabela_classica",
+    "numero_pedido": "QV 145.227-1",
+    "paciente": {
+      "nome": "Theo Quintanel Brandimar",
+      "data_nascimento": "2017-11-06",
+      "data_nascimento_impressa": "06/11/2017",
+      "sexo": "M",
+      "sexo_impresso": "Masculino",
+      "idade_impressa": "7 anos e 2 meses"
+    },
+    "medico_solicitante": {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Centro (fictícia)",
+    "data_coleta": "2025-01-24",
+    "data_coleta_impressa": "24/01/2025",
+    "hora_coleta": "07:15",
+    "data_liberacao": "2025-01-29",
+    "data_liberacao_impressa": "29/01/2025",
+    "hora_liberacao": "17:26",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_leve",
+        "parametros": {
+          "condicao": "foto_leve",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 2026,
+          "semente_derivada": "2026:crianca02_laudo04:foto_leve",
+          "semente_ruido": 3575372646026808048,
+          "origem": {
+            "arquivo": "crianca02_laudo04.pdf",
+            "sha256": "def4bb492822d5611a14f0caf1c4b92ece05a45bcec16cdaf78687f9855fd4d3",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca02_laudo04.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1533,
+              2044
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "cinza_fosco",
+            "papel_tom": 0.94,
+            "ganho_rgb": [
+              0.996,
+              1.0,
+              0.95
+            ],
+            "ruido_sigma": 2.16,
+            "jpeg_qualidade": 87,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1533,
+                2044
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -0.99,
+              "fracao_altura_papel_sorteada": 0.841,
+              "fracao_altura_papel": 0.841,
+              "trapezio_vertical": 0.021,
+              "trapezio_horizontal": 0.001,
+              "centro_fracao": [
+                0.5003,
+                0.503
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.002,
+                  -0.0038
+                ],
+                [
+                  -0.0025,
+                  -0.0036
+                ],
+                [
+                  -0.0016,
+                  -0.002
+                ],
+                [
+                  -0.0012,
+                  0.0004
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  184.69,
+                  151.03
+                ],
+                [
+                  1377.91,
+                  171.36
+                ],
+                [
+                  1362.79,
+                  1894.46
+                ],
+                [
+                  135.7,
+                  1877.28
+                ]
+              ],
+              "folga_minima_folha_px": 135.7,
+              "dpi_efetivo_folha": 147.4,
+              "dpi_rasterizacao_origem": 310,
+              "exposicao": 0.99,
+              "gradiente_luz": {
+                "intensidade": 0.048,
+                "direcao_graus": 289.1
+              },
+              "vinheta": 0.043,
+              "sombra": null,
+              "desfoque_sigma_px": 0.565
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "ferritina",
+      "nome_impresso": "FERRITINA",
+      "valor_impresso": "45,7",
+      "valor_numerico_impresso": 45.7,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 45.7,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "7,0 a 140,0 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-25",
+      "hora_liberacao": "18:10"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "ferro_serico",
+      "nome_impresso": "FERRO SÉRICO",
+      "valor_impresso": "75",
+      "valor_numerico_impresso": 75.0,
+      "unidade_impressa": "ug/dL",
+      "valor_canonico": 75.0,
+      "unidade_canonica": "µg/dL",
+      "faixa_referencia_impressa": "50 a 120 ug/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (ferrozina)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "16:28"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D (25-HIDROXI)",
+      "valor_impresso": "23,4",
+      "valor_numerico_impresso": 23.4,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 23.4,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-27",
+      "hora_liberacao": "18:12"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "vitamina_b12",
+      "nome_impresso": "VITAMINA B12",
+      "valor_impresso": "342",
+      "valor_numerico_impresso": 342.0,
+      "unidade_impressa": "pg/mL",
+      "valor_canonico": 342.0,
+      "unidade_canonica": "pg/mL",
+      "faixa_referencia_impressa": "211 a 911 pg/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-27",
+      "hora_liberacao": "13:05"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "acido_folico",
+      "nome_impresso": "ÁCIDO FÓLICO",
+      "valor_impresso": "12,4",
+      "valor_numerico_impresso": 12.4,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 12.4,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Superior a 3,9 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-27",
+      "hora_liberacao": "16:50"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "zinco",
+      "nome_impresso": "ZINCO",
+      "valor_impresso": "71",
+      "valor_numerico_impresso": 71.0,
+      "unidade_impressa": "ug/dL",
+      "valor_canonico": 71.0,
+      "unidade_canonica": "µg/dL",
+      "faixa_referencia_impressa": "70 a 120 ug/dL",
+      "material_impresso": "Soro (tubo livre de metais)",
+      "metodo_impresso": "Colorimétrico (nitro-PAPS)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-29",
+      "hora_liberacao": "17:26"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "calcio",
+      "nome_impresso": "CÁLCIO TOTAL - SORO",
+      "valor_impresso": "9,1",
+      "valor_numerico_impresso": 9.1,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 9.1,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "8,8 a 10,8 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (arsenazo III)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "15:59"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,51",
+      "valor_numerico_impresso": 4.51,
+      "unidade_impressa": "milhões/mm3",
+      "valor_canonico": 4.51,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "4,00 a 5,20 milhões/mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "11,7",
+      "valor_numerico_impresso": 11.7,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 11.7,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5 g/dL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "35,3",
+      "valor_numerico_impresso": 35.3,
+      "unidade_impressa": "%",
+      "valor_canonico": 35.3,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "35,0 a 45,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "vcm",
+      "nome_impresso": "V.C.M.",
+      "valor_impresso": "78,3",
+      "valor_numerico_impresso": 78.3,
+      "unidade_impressa": "fl",
+      "valor_canonico": 78.3,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "77,0 a 95,0 fl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "5.630",
+      "valor_numerico_impresso": 5630.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 5630.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "2.920",
+      "valor_numerico_impresso": 2920.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 2920.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "1.500 a 8.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "253.000",
+      "valor_numerico_impresso": 253000.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 253000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150.000 a 450.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-01-24",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-01-24",
+      "hora_liberacao": "10:01"
+    }
+  ]
+}

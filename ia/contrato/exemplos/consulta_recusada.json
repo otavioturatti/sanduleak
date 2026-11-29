@@ -1,0 +1,10 @@
+{
+  "protocolo": "5a1d0c3e-2b9f-4e77-8c10-6d4f2a9b7e30",
+  "estado": "recusado",
+  "recusa": "tempo_esgotado",
+  "versoes": {
+    "modulo": "0.1.0",
+    "imagem_da_caixa": "0.1.0",
+    "isolamento": "microvm"
+  }
+}

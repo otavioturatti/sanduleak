@@ -1,0 +1,85 @@
+# Perfil AppArmor "caixa-jailer", do contêiner do hospedeiro da caixa.
+# Tarefa 1 do plano da caixa (23/11/2026).
+#
+# Parte das regras do perfil docker-default do Docker 29.1.3 (módulo
+# github.com/moby/profiles/apparmor v0.1.0) e muda só isto:
+#   - a rede ampla ("network,") vira TCP em IPv4 e IPv6 e soquetes unix;
+#   - todas as capacidades ("capability,") viram as nove que o serviço e o jailer usam;
+#   - a negação de toda montagem ("deny mount,") sai, e entram só a remontagem de
+#     /sys/fs/cgroup com escrita, a mudança de propagação em / e a ligação da jaula
+#     sobre ela mesma, mais pivot_root e umount. Nenhuma outra montagem é permitida.
+# As negações de escrita em /proc e em /sys ficam como no docker-default. Ele não traz
+# negação de escrita em /sys/fs/cgroup: a sequência de negações em /sys/fs/ deixa
+# livre só o que começa por /sys/fs/cgr, e por isso não há regra a tirar ali.
+# O dockerd roda sem confinamento, e a regra de sinal que o docker-default gera para
+# ele é a mesma "peer=unconfined" que já está abaixo.
+#
+# Carregar: apparmor_parser -r apparmor-caixa
+# Usar:     docker run --security-opt apparmor=caixa-jailer ...
+
+#include <tunables/global>
+
+profile caixa-jailer flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  network inet stream,
+  network inet6 stream,
+  network unix,
+
+  capability sys_admin,
+  capability mknod,
+  capability chown,
+  capability setuid,
+  capability setgid,
+  capability sys_chroot,
+  capability dac_override,
+  capability fowner,
+  capability kill,
+
+  file,
+  umount,
+
+  # Remontagem do cgroup com escrita, feita pelo serviço na partida com
+  # "mount -o remount,rw cgroup2 /sys/fs/cgroup" (origem e destino na linha, para a
+  # chamada levar só MS_REMOUNT).
+  mount options=(rw,remount) -> /sys/fs/cgroup/,
+
+  # As duas montagens do jailer do Firecracker 1.18.0, em src/jailer/src/chroot.rs
+  # (etiqueta v1.18.0). No AppArmor, options=(...) exige os bits exatos da chamada.
+  #
+  # Propagação de / para escrava, recursiva (erro JailerError::MountPropagationSlave):
+  #   libc::mount(null(), ROOT_DIR.as_ptr(), null(), libc::MS_SLAVE | libc::MS_REC, null())
+  mount options=(rw,rslave) -> /,
+  #
+  # A raiz da jaula ligada sobre ela mesma, recursiva, para o pivot_root aceitar
+  # (erro JailerError::MountBind):
+  #   libc::mount(chroot_dir.as_ptr(), chroot_dir.as_ptr(), null(), libc::MS_BIND | libc::MS_REC, null())
+  mount options=(rw,rbind) /run/caixa/jaulas/** -> /run/caixa/jaulas/**,
+
+  # Depois: libc::syscall(libc::SYS_pivot_root, ...) e
+  # libc::umount2(OLD_ROOT_DIR.as_ptr(), libc::MNT_DETACH), cobertos por pivot_root e umount.
+  pivot_root,
+
+  signal (receive) peer=unconfined,
+  signal (receive) peer=runc,
+  signal (receive) peer=crun,
+  signal (send,receive) peer=caixa-jailer,
+
+  deny @{PROC}/* w,
+  deny @{PROC}/{[^1-9],[^1-9][^0-9],[^1-9s][^0-9y][^0-9s],[^1-9][^0-9][^0-9][^0-9/]*}/** w,
+  deny @{PROC}/sys/[^k]** w,
+  deny @{PROC}/sys/kernel/{?,??,[^s][^h][^m]**} w,
+  deny @{PROC}/sysrq-trigger rwklx,
+  deny @{PROC}/kcore rwklx,
+
+  deny /sys/[^f]*/** wklx,
+  deny /sys/f[^s]*/** wklx,
+  deny /sys/fs/[^c]*/** wklx,
+  deny /sys/fs/c[^g]*/** wklx,
+  deny /sys/fs/cg[^r]*/** wklx,
+  deny /sys/firmware/** rwklx,
+  deny /sys/devices/virtual/powercap/** rwklx,
+  deny /sys/kernel/security/** rwklx,
+
+  ptrace (trace,read,tracedby,readby) peer=caixa-jailer,
+}

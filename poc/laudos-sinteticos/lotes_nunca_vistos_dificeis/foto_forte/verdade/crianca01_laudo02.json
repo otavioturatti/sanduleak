@@ -1,0 +1,590 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca01_laudo02",
+    "crianca_id": "crianca01",
+    "coleta_indice": 2,
+    "perfil": "a",
+    "laboratorio_id": "orvalim",
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "modelo": "listagem_pontilhada",
+    "numero_pedido": "OV 251.504-6",
+    "paciente": {
+      "nome": "Helena Arandela Velasquim",
+      "data_nascimento": "2015-06-24",
+      "data_nascimento_impressa": "24/06/2015",
+      "sexo": "F",
+      "sexo_impresso": "FEM",
+      "idade_impressa": "9a 1m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Renata Olmedilha Castrel",
+      "registro": "CRM-ZZ 00011",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Matriz (fictícia)",
+    "data_coleta": "2024-07-26",
+    "data_coleta_impressa": "26/07/2024",
+    "hora_coleta": "08:14",
+    "data_liberacao": "2024-07-29",
+    "data_liberacao_impressa": "29/07/2024",
+    "hora_liberacao": "10:42",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261121,
+          "semente_derivada": "20261121:crianca01_laudo02:foto_forte",
+          "semente_ruido": 8991226449884414012,
+          "origem": {
+            "arquivo": "crianca01_laudo02.pdf",
+            "sha256": "ea4a6550dd112f5d884b34145e3522d26fded0896598662af252253d725ad1b6",
+            "paginas": 2,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca01_laudo02.pdf",
+            "paginas": 2,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1371,
+              1828
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_escura",
+            "papel_tom": 0.91,
+            "ganho_rgb": [
+              1.027,
+              0.913,
+              0.745
+            ],
+            "ruido_sigma": 4.24,
+            "jpeg_qualidade": 77,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1371,
+                1828
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -5.628,
+              "fracao_altura_papel_sorteada": 0.798,
+              "fracao_altura_papel": 0.783,
+              "trapezio_vertical": 0.131,
+              "trapezio_horizontal": 0.054,
+              "centro_fracao": [
+                0.4714,
+                0.5359
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0072,
+                  -0.0007
+                ],
+                [
+                  0.0077,
+                  0.0052
+                ],
+                [
+                  0.0066,
+                  -0.0043
+                ],
+                [
+                  -0.007,
+                  0.0009
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  230.86,
+                  238.99
+                ],
+                [
+                  1203.0,
+                  304.06
+                ],
+                [
+                  1122.79,
+                  1756.08
+                ],
+                [
+                  28.68,
+                  1621.38
+                ]
+              ],
+              "folga_minima_folha_px": 28.7,
+              "dpi_efetivo_folha": 121.8,
+              "dpi_rasterizacao_origem": 256,
+              "exposicao": 0.958,
+              "gradiente_luz": {
+                "intensidade": 0.25,
+                "direcao_graus": 290.3
+              },
+              "vinheta": 0.17,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.38,
+                  0.68
+                ],
+                "angulo_graus": 49.4,
+                "largura_fracao_da_folha": 0.238,
+                "borda_fracao_da_foto": 0.026,
+                "multiplicador": 0.638,
+                "ponto_px": [
+                  488.3,
+                  1182.1
+                ],
+                "largura_px": 339.3,
+                "borda_px": 47.5
+              },
+              "desfoque_sigma_px": 0.551
+            },
+            {
+              "pagina": 2,
+              "imagem_px": [
+                1371,
+                1828
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 7.219,
+              "fracao_altura_papel_sorteada": 0.843,
+              "fracao_altura_papel": 0.833,
+              "trapezio_vertical": 0.082,
+              "trapezio_horizontal": -0.052,
+              "centro_fracao": [
+                0.4755,
+                0.4727
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0077,
+                  -0.0036
+                ],
+                [
+                  -0.0018,
+                  0.006
+                ],
+                [
+                  0.0052,
+                  -0.0027
+                ],
+                [
+                  0.0011,
+                  -0.0021
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  27.55,
+                  147.42
+                ],
+                [
+                  1067.56,
+                  74.51
+                ],
+                [
+                  1310.52,
+                  1524.43
+                ],
+                [
+                  196.17,
+                  1705.64
+                ]
+              ],
+              "folga_minima_folha_px": 27.6,
+              "dpi_efetivo_folha": 129.7,
+              "dpi_rasterizacao_origem": 273,
+              "exposicao": 0.974,
+              "gradiente_luz": {
+                "intensidade": 0.161,
+                "direcao_graus": 275.4
+              },
+              "vinheta": 0.142,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.712,
+                  0.564
+                ],
+                "angulo_graus": 137.3,
+                "largura_fracao_da_folha": 0.211,
+                "borda_fracao_da_foto": 0.03,
+                "multiplicador": 0.614,
+                "ponto_px": [
+                  902.9,
+                  899.7
+                ],
+                "largura_px": 320.5,
+                "borda_px": 54.8
+              },
+              "desfoque_sigma_px": 0.529
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,56",
+      "valor_numerico_impresso": 4.56,
+      "unidade_impressa": "milhões/mm3",
+      "valor_canonico": 4.56,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "12,4",
+      "valor_numerico_impresso": 12.4,
+      "unidade_impressa": "g/dl",
+      "valor_canonico": 12.4,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "36,9",
+      "valor_numerico_impresso": 36.9,
+      "unidade_impressa": "%",
+      "valor_canonico": 36.9,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "vcm",
+      "nome_impresso": "V.C.M.",
+      "valor_impresso": "81,0",
+      "valor_numerico_impresso": 81.0,
+      "unidade_impressa": "fl",
+      "valor_canonico": 81.0,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "8.860",
+      "valor_numerico_impresso": 8860.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 8860.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "4.440",
+      "valor_numerico_impresso": 4440.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 4440.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "284.000",
+      "valor_numerico_impresso": 284000.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 284000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150.000 a 450.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:16"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "glicose_jejum",
+      "nome_impresso": "GLICEMIA DE JEJUM",
+      "valor_impresso": "89",
+      "valor_numerico_impresso": 89.0,
+      "unidade_impressa": "mg/dl",
+      "valor_canonico": 89.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "70 a 99 mg/dl",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicose oxidase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "15:18"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "hemoglobina_glicada",
+      "nome_impresso": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+      "valor_impresso": "5,0",
+      "valor_numerico_impresso": 5.0,
+      "unidade_impressa": "%",
+      "valor_canonico": 5.0,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "4,0 a 5,6 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Imunoturbidimetria",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-29",
+      "hora_liberacao": "10:42"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "COLESTEROL TOTAL",
+      "valor_impresso": "132",
+      "valor_numerico_impresso": 132.0,
+      "unidade_impressa": "mg/dl",
+      "valor_canonico": 132.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 170 mg/dl",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "17:31"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "HDL COLESTEROL",
+      "valor_impresso": "52",
+      "valor_numerico_impresso": 52.0,
+      "unidade_impressa": "mg/dl",
+      "valor_canonico": 52.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Maior que 45 mg/dl",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico homogêneo",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "17:31"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "LDL COLESTEROL",
+      "valor_impresso": "67",
+      "valor_numerico_impresso": 67.0,
+      "unidade_impressa": "mg/dl",
+      "valor_canonico": 67.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 110 mg/dl",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "17:31"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "triglicerides",
+      "nome_impresso": "TRIGLICÉRIDES",
+      "valor_impresso": "67",
+      "valor_numerico_impresso": 67.0,
+      "unidade_impressa": "mg/dl",
+      "valor_canonico": 67.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável (0 a 9 anos): Menor que 75 mg/dl\nDesejável (10 a 19 anos): Menor que 90 mg/dl",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "17:31"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor_impresso": "34",
+      "valor_numerico_impresso": 34.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 34.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "13:35"
+    },
+    {
+      "ordem": 15,
+      "exame_id": "tgp",
+      "nome_impresso": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor_impresso": "19",
+      "valor_numerico_impresso": 19.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 19.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "12:46"
+    },
+    {
+      "ordem": 16,
+      "exame_id": "ggt",
+      "nome_impresso": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor_impresso": "7",
+      "valor_numerico_impresso": 7.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 7.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "5 a 25 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (Szasz)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-26",
+      "hora_liberacao": "12:13"
+    },
+    {
+      "ordem": 17,
+      "exame_id": "insulina",
+      "nome_impresso": "INSULINA BASAL",
+      "valor_impresso": "11,8",
+      "valor_numerico_impresso": 11.8,
+      "unidade_impressa": "uUI/mL",
+      "valor_canonico": 11.8,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "2,6 a 24,9 uUI/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-29",
+      "hora_liberacao": "09:39"
+    },
+    {
+      "ordem": 18,
+      "exame_id": "prolactina",
+      "nome_impresso": "PROLACTINA",
+      "valor_impresso": "19,5",
+      "valor_numerico_impresso": 19.5,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 19.5,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-07-26",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-07-29",
+      "hora_liberacao": "09:35"
+    }
+  ]
+}

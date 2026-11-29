@@ -1,0 +1,88 @@
+{
+ "url": "http://127.0.0.1:8001",
+ "modelo": "Qwen/Qwen3.5-4B",
+ "rajadas": {
+  "5": {
+   "laudos_s": [
+    22.7,
+    22.82,
+    22.94,
+    23.05,
+    23.1
+   ],
+   "mais_lento_s": 23.1,
+   "mediana_s": 22.94,
+   "paginas_com_erro_ou_nao_aproveitaveis": 0,
+   "reaproveitamento_de_prefixo": 0
+  },
+  "10": {
+   "laudos_s": [
+    37.84,
+    37.89,
+    38.0,
+    38.02,
+    38.27,
+    38.31,
+    38.45,
+    38.52,
+    38.76,
+    38.78
+   ],
+   "mais_lento_s": 38.78,
+   "mediana_s": 38.31,
+   "paginas_com_erro_ou_nao_aproveitaveis": 0,
+   "reaproveitamento_de_prefixo": 0
+  },
+  "15": {
+   "laudos_s": [
+    51.03,
+    51.11,
+    51.21,
+    51.33,
+    51.97,
+    51.98,
+    52.12,
+    52.36,
+    52.61,
+    56.82,
+    57.95,
+    58.74,
+    61.82,
+    61.96,
+    62.02
+   ],
+   "mais_lento_s": 62.02,
+   "mediana_s": 52.36,
+   "paginas_com_erro_ou_nao_aproveitaveis": 0,
+   "reaproveitamento_de_prefixo": 0
+  },
+  "20": {
+   "laudos_s": [
+    57.63,
+    59.24,
+    61.33,
+    62.44,
+    62.44,
+    62.67,
+    62.68,
+    63.05,
+    63.19,
+    73.58,
+    74.46,
+    78.24,
+    78.71,
+    78.79,
+    79.15,
+    79.2,
+    79.45,
+    79.6,
+    81.59,
+    81.71
+   ],
+   "mais_lento_s": 81.71,
+   "mediana_s": 74.46,
+   "paginas_com_erro_ou_nao_aproveitaveis": 0,
+   "reaproveitamento_de_prefixo": 0
+  }
+ }
+}

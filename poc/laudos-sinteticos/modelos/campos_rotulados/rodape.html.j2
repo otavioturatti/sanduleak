@@ -1,0 +1,14 @@
+<div style="width:100%; box-sizing:border-box; padding:0 14mm; font-family:Tahoma, Verdana, Arial, sans-serif; font-size:7px; color:{{ lab.cores.texto_suave }}; -webkit-print-color-adjust:exact;">
+  <div style="border-top:1.5px solid {{ lab.cores.destaque }}; padding-top:3px; display:flex; justify-content:space-between; align-items:flex-start; gap:14px; line-height:1.45;">
+    <div>
+      <span style="color:#17161c; font-weight:bold;">{{ lab.nome }}</span> | CNPJ {{ lab.cnpj }} | Telefone {{ lab.telefone }}<br>
+      {{ lab.endereco | join(", ") }}<br>
+      {{ lab.responsavel_tecnico.titulo }}: {{ lab.responsavel_tecnico.nome }}, {{ lab.responsavel_tecnico.registro }}
+    </div>
+    <div style="text-align:right; white-space:nowrap;">
+      Paciente: <span style="color:#17161c;">{{ doc.paciente.nome }}</span> | Atendimento {{ doc.numero_pedido }}<br>
+      Página <span class="pageNumber"></span> de <span class="totalPages"></span><br>
+      <span style="color:#17161c; font-weight:bold;">{{ frase_rodape }}</span>
+    </div>
+  </div>
+</div>

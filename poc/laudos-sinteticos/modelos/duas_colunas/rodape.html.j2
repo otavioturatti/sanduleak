@@ -1,0 +1,8 @@
+<div style="width:100%; box-sizing:border-box; padding:0 10mm; font-family:Tahoma, Verdana, Geneva, sans-serif; font-size:7px; color:#000; -webkit-print-color-adjust:exact;">
+  <div style="border-top:1px solid #000; padding-top:2px; display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
+    <span>Paciente: {{ doc.paciente.nome }} | Pedido {{ doc.numero_pedido }}</span>
+    <span style="font-weight:bold;">{{ frase_rodape }}</span>
+    <span>Folha <span class="pageNumber"></span> de <span class="totalPages"></span></span>
+  </div>
+  <div style="margin-top:1px; color:#333; text-align:center;">{{ lab.nome }} | Unidades de coleta (fictícias): Centro, Jardim Modelo, Vila Exemplo, Parque Imaginário e Bairro Novo</div>
+</div>

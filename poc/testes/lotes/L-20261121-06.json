@@ -1,0 +1,194 @@
+{
+ "lote": "L-20261121-06",
+ "registrado_em_utc": "2026-11-22T02:09:14Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 20261122,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "9894b6dedc8fd3a925454d3593021b52a9022a3615ca2829e84dcf85057c339a",
+ "pasta": "lotes_nunca_vistos_dificeis_2/foto_forte_endireitada",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "dalvorim",
+   "itens": 24,
+   "pdf_sha256": "6de9bee7b0d3eced6d9ede22e682e892553e0a26da47357539171f3400e025ca",
+   "verdade_sha256": "6516c84bf016ec7dcc82ec0741ce7d923360aacec9778d72b26b1a7b337c33ca"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "ganduva",
+   "itens": 18,
+   "pdf_sha256": "f1e4fc1bb853ddaccad0971e98b5221c2c3fbabadd4715dee6398f4d5a635219",
+   "verdade_sha256": "8767c9049e515e23baacd667da002800f440f9ced494ba870130541302d015d7"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "dalvorim",
+   "itens": 24,
+   "pdf_sha256": "cc25a87cbe6f2b412bce5758aec5f6f8bc790a7f4ae32bdcfe50ad6ad04c738e",
+   "verdade_sha256": "65aa0be04c2c65f15ee07e5524004c55f1091c4473ee37b2142d2ecf66fbd773"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "ganduva",
+   "itens": 18,
+   "pdf_sha256": "6c7c5657476319950d7fe8c66ae86109a98fd9dab024b4fe2a5db3dde386df6f",
+   "verdade_sha256": "03913186b78e9659af7e18f280372d8971e00093139bc1214f14606f71e7fb9d"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "dalvorim",
+   "itens": 24,
+   "pdf_sha256": "121dd68f980ae181a94d7f889a39711fc6e4c366cc52d7778eb0604e3a698680",
+   "verdade_sha256": "b6df5675c74153151fe3248b4a9fd157559eca45c2dbae38f1236d9de5e728ce"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "ganduva",
+   "itens": 18,
+   "pdf_sha256": "b9da28ee5a48c0648ec0daae964384367ee9273ce0fedec4586b83b48ee21e2d",
+   "verdade_sha256": "6979206c979e0b206cc35ba05251bd87abbdc1792017c8819dc58f3fd045d3d9"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "ganduva",
+   "itens": 15,
+   "pdf_sha256": "5c6d363b89622696143fafd39c6f1d4788b76637ffc85b614c9df7bb89e8592c",
+   "verdade_sha256": "8b4ffbf8f2ffd082361fd9656f1cd9658040e907aedf5f68dd0cec679eb07b01"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "dalvorim",
+   "itens": 15,
+   "pdf_sha256": "f6b125d29871de59eaf77050a0ea877917c5f98d649be052a06a23332f5bcb22",
+   "verdade_sha256": "cde6e73e5af301a2504df8d8d9b4af7fafd09256580602aa64b3b8761395da8a"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "ganduva",
+   "itens": 16,
+   "pdf_sha256": "b0f7f1d839d6c9d11e1af8fba3b8ffe7c37cbf96d467272d97c4d8b1e0879065",
+   "verdade_sha256": "ad60a3785269d31df166aa643a8c88cad1907f1bcef234c1ceb245b52588cf65"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "dalvorim",
+   "itens": 16,
+   "pdf_sha256": "ea276e89c0b63fe12f9da02438fb3e4e7aff5bc98bba22029287a8f5248779a0",
+   "verdade_sha256": "b25d39e2b11dfff9bca74cd782abc035222efbc4f3839f2caf034ea1d0b59b83"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "ganduva",
+   "itens": 16,
+   "pdf_sha256": "76ab86690c51c93b3a774382fd9ce78e1ba3370f651d8830541cd63dd019da78",
+   "verdade_sha256": "81c96a266e297e93057b469f85830d1df21743fd3cd00197a4164375276282e2"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "dalvorim",
+   "itens": 16,
+   "pdf_sha256": "c2e1a99cdfa0b3389f92b9fb4c51d851da7829bf73f63b11b9a09b87deb9754b",
+   "verdade_sha256": "5081962f30170ad3aa8e43a00c115e2523054894344a1462f67c8a0b7fddfe2a"
+  },
+  {
+   "id": "crianca03_laudo01",
+   "laboratorio": "dalvorim",
+   "itens": 14,
+   "pdf_sha256": "d78afdf30e479d228f71fe96362c316598832bc74cc0e78deaee2496b57967e4",
+   "verdade_sha256": "bf6545aee038fcc73f28f45724374c5e36c982b131b0011b664bc24bbe91d691"
+  },
+  {
+   "id": "crianca03_laudo02",
+   "laboratorio": "ganduva",
+   "itens": 14,
+   "pdf_sha256": "40d719777e78b769556c984f0b252bee0b3d9fa6bf17a68cd5b0e0836d0666ef",
+   "verdade_sha256": "c36ef92cf0fc329b68f19d0321ddd525154e4b50076f2631c12d003c1612ee7d"
+  },
+  {
+   "id": "crianca03_laudo03",
+   "laboratorio": "dalvorim",
+   "itens": 14,
+   "pdf_sha256": "d53cb06fe62426b86ff50a2576ab675a87f92d7d528d08c1dbc1bfdfff85a50f",
+   "verdade_sha256": "213cdf3d6e15a5e72458a4d5cce0d11a74b1761abe88cd9492f14eb0a97abcee"
+  },
+  {
+   "id": "crianca03_laudo04",
+   "laboratorio": "ganduva",
+   "itens": 14,
+   "pdf_sha256": "5670eeefac894f66ae4f7351353cd76ebec29b6989efd2480608f23b42c67327",
+   "verdade_sha256": "bf293f08e5b7cc39d53c43f33e8057e20a536325b77a7446681b400b7b5cd959"
+  },
+  {
+   "id": "crianca03_laudo05",
+   "laboratorio": "dalvorim",
+   "itens": 14,
+   "pdf_sha256": "b6be4ef9e812717f714f57a40b8008ba2a1a0f20fe2fadd7fc6289be0c4ae73e",
+   "verdade_sha256": "41914a240b5bbda06a183d8eabcf9f6aafe0f39c1a0bd7938673f787f6ebb0b8"
+  },
+  {
+   "id": "crianca03_laudo06",
+   "laboratorio": "ganduva",
+   "itens": 14,
+   "pdf_sha256": "bf6b2a6456f71d388ff041f6a72d26853a8ab7f39219b83bb00a42fe24be2d69",
+   "verdade_sha256": "4a82d5ccbe86f2ee7785c2957dfcda364b2e562451cc1c9ece8ff9c101f33e23"
+  },
+  {
+   "id": "crianca04_laudo01",
+   "laboratorio": "ganduva",
+   "itens": 9,
+   "pdf_sha256": "b72b5b6fb7f6dc01ff38f6e2278d0f863a68b2a17a4981318b7b3563fd22cddd",
+   "verdade_sha256": "73dd38434efd83dddd0072637b97571ed522531c80ad6ae2134c219393b9bfd1"
+  },
+  {
+   "id": "crianca04_laudo02",
+   "laboratorio": "dalvorim",
+   "itens": 8,
+   "pdf_sha256": "5cb0a3dbf0c10ab450e60af4d87b7edf0d13efaada19f011c4f51729c345b5ba",
+   "verdade_sha256": "12f6e64aecc194f9ac80242b91091f90d3e433c37b8cebb0141ff6aff861cdb6"
+  },
+  {
+   "id": "crianca04_laudo03",
+   "laboratorio": "dalvorim",
+   "itens": 10,
+   "pdf_sha256": "a17f7236d5ec79d59738821aa24dda741a4d8897176736d9e8c2e88399366338",
+   "verdade_sha256": "2d0ddd46d15dfcc001022766b0b620c55a7a56451721e85588bd9c58292e84ec"
+  },
+  {
+   "id": "crianca04_laudo04",
+   "laboratorio": "dalvorim",
+   "itens": 8,
+   "pdf_sha256": "3131387dc2695f925244e140d8ffccbdb76378203d4472fc38df9e0bb2baf355",
+   "verdade_sha256": "a8289b856153d9c218f21ab20ab2898fba73fa02a3cc751fe89032e4218a89c1"
+  },
+  {
+   "id": "crianca04_laudo05",
+   "laboratorio": "ganduva",
+   "itens": 10,
+   "pdf_sha256": "04671b200a850108e4dd92f099ccf31e954a785b55ec8e5736cb12e5b3428f4a",
+   "verdade_sha256": "300424221a888200ade11ae183aaafa2872e62e1de7be6819d1ed6137dc73388"
+  },
+  {
+   "id": "crianca04_laudo06",
+   "laboratorio": "ganduva",
+   "itens": 7,
+   "pdf_sha256": "f8801db288a9a85c08baa7e6d42ea30244778f385bb1ac231875621f652dbc58",
+   "verdade_sha256": "26f729f5b73b1395c7fe19742e24fd2a61ed684e9956e094b7d4c38e59c48025"
+  }
+ ],
+ "total_documentos": 24,
+ "total_itens": 356,
+ "variacao": {
+  "condicao": "foto_forte_endireitada",
+  "tipo": "imagem",
+  "semente": 20261122,
+  "descricao": "As mesmas fotos de foto_forte, endireitadas por código antes da leitura: a folha achada na foto é projetada num retângulo em pé, na proporção A4. Só geometria.",
+  "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem.",
+  "origem": {
+   "pasta": "lotes_nunca_vistos_dificeis_2/foto_forte",
+   "condicao": "foto_forte",
+   "lote_registrado": "L-20261121-05",
+   "documentos": 24
+  }
+ }
+}

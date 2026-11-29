@@ -1,0 +1,307 @@
+{
+ "rodada": "R-20261124-5090-m1",
+ "protocolo": "2026-11-19",
+ "leitor": "v4",
+ "conjunto": "d10",
+ "lote": "L-20261121-04",
+ "paginas_por_rodada": 10,
+ "modelo": "Qwen/Qwen3.5-4B",
+ "url": "http://127.0.0.1:8000",
+ "paralelo": 10,
+ "prioridade": null,
+ "pedido": "v1",
+ "repeticoes": 10,
+ "pausa_s": 30.0,
+ "observacao": "",
+ "aquecimento": {
+  "paginas": 10,
+  "tempo_do_lote_s": 14.64,
+  "laudo_s": 14.62,
+  "erros": 0,
+  "primeiro_erro": null
+ },
+ "rodadas": [
+  {
+   "arquivo": "R-20261124-5090-m1-1.json",
+   "rodada": "R-20261124-5090-m1-1",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.29,
+   "laudo_parede_s": 13.3,
+   "paginas_por_minuto": 45.11,
+   "tempo_por_pagina_s": {
+    "media": 11.25,
+    "mediana": 10.74,
+    "p95": 13.29,
+    "minimo": 10.08,
+    "maximo": 13.29
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-2.json",
+   "rodada": "R-20261124-5090-m1-2",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.31,
+   "laudo_parede_s": 13.31,
+   "paginas_por_minuto": 45.04,
+   "tempo_por_pagina_s": {
+    "media": 11.28,
+    "mediana": 10.78,
+    "p95": 13.31,
+    "minimo": 10.1,
+    "maximo": 13.31
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-3.json",
+   "rodada": "R-20261124-5090-m1-3",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.18,
+   "laudo_parede_s": 13.18,
+   "paginas_por_minuto": 45.52,
+   "tempo_por_pagina_s": {
+    "media": 11.12,
+    "mediana": 10.61,
+    "p95": 13.18,
+    "minimo": 9.97,
+    "maximo": 13.18
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-4.json",
+   "rodada": "R-20261124-5090-m1-4",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.38,
+   "laudo_parede_s": 13.38,
+   "paginas_por_minuto": 44.85,
+   "tempo_por_pagina_s": {
+    "media": 11.33,
+    "mediana": 10.79,
+    "p95": 13.38,
+    "minimo": 10.07,
+    "maximo": 13.38
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-5.json",
+   "rodada": "R-20261124-5090-m1-5",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.12,
+   "laudo_parede_s": 13.13,
+   "paginas_por_minuto": 45.69,
+   "tempo_por_pagina_s": {
+    "media": 11.08,
+    "mediana": 10.55,
+    "p95": 13.12,
+    "minimo": 9.91,
+    "maximo": 13.12
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-6.json",
+   "rodada": "R-20261124-5090-m1-6",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.18,
+   "laudo_parede_s": 13.18,
+   "paginas_por_minuto": 45.49,
+   "tempo_por_pagina_s": {
+    "media": 11.16,
+    "mediana": 10.67,
+    "p95": 13.18,
+    "minimo": 9.97,
+    "maximo": 13.18
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-7.json",
+   "rodada": "R-20261124-5090-m1-7",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.21,
+   "laudo_parede_s": 13.21,
+   "paginas_por_minuto": 45.41,
+   "tempo_por_pagina_s": {
+    "media": 11.16,
+    "mediana": 10.63,
+    "p95": 13.21,
+    "minimo": 9.98,
+    "maximo": 13.21
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-8.json",
+   "rodada": "R-20261124-5090-m1-8",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.29,
+   "laudo_parede_s": 13.3,
+   "paginas_por_minuto": 45.09,
+   "tempo_por_pagina_s": {
+    "media": 11.22,
+    "mediana": 10.71,
+    "p95": 13.29,
+    "minimo": 10.03,
+    "maximo": 13.29
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-9.json",
+   "rodada": "R-20261124-5090-m1-9",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.25,
+   "laudo_parede_s": 13.26,
+   "paginas_por_minuto": 45.24,
+   "tempo_por_pagina_s": {
+    "media": 11.18,
+    "mediana": 10.66,
+    "p95": 13.25,
+    "minimo": 9.95,
+    "maximo": 13.25
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-m1-10.json",
+   "rodada": "R-20261124-5090-m1-10",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 13.19,
+   "laudo_parede_s": 13.18,
+   "paginas_por_minuto": 45.49,
+   "tempo_por_pagina_s": {
+    "media": 11.1,
+    "mediana": 10.58,
+    "p95": 13.19,
+    "minimo": 9.92,
+    "maximo": 13.19
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 23150.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  }
+ ],
+ "laudo_s_por_rodada": [
+  13.29,
+  13.31,
+  13.18,
+  13.38,
+  13.12,
+  13.18,
+  13.21,
+  13.29,
+  13.25,
+  13.19
+ ],
+ "rodadas_validas": 10,
+ "rodadas_invalidas": 0,
+ "laudo_s_maximo_validas": 13.38,
+ "paginas_por_minuto_validas": [
+  45.11,
+  45.04,
+  45.52,
+  44.85,
+  45.69,
+  45.49,
+  45.41,
+  45.09,
+  45.24,
+  45.49
+ ],
+ "maquina": {
+  "placa": "name, driver_version, power.limit [W], clocks.max.sm [MHz], memory.total [MiB]\nNVIDIA GeForce RTX 5090, 595.112.07, 575.00 W, 3090 MHz, 32607 MiB\nNVIDIA GeForce RTX 5090, 595.112.07, 575.00 W, 3090 MHz, 32607 MiB",
+  "processador": "AMD EPYC 9554 64-Core Processor",
+  "nucleos": 256,
+  "sistema": "Ubuntu 24.04.3 LTS",
+  "runpod_pod_id": null,
+  "runpod_gpu_count": null
+ },
+ "servidor": {
+  "programa": "vllm",
+  "url": "http://127.0.0.1:8000",
+  "versao": "0.34.0",
+  "versao_pela_api": "0.34.0",
+  "processos": "2543 /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --host 127.0.0.1 --port 8000 --trust-remote-code --reasoning-parser qwen3 --max-model-len 16384 --gpu-memory-utilization 0.90 --default-chat-template-kwargs {\"enable_thinking\": false}\n   2871 VLLM::EngineCore\n   2872 /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs frontend --listen-fd 20 --input-listener-fd 30 --output-listener-fd 31 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {\"default_chat_template_kwargs\": {\"enable_thinking\": false}, \"engine_ready_timeout_secs\": 600, \"eplb_config\": {\"communicator\": null, \"enable_migration_batching\": false, \"log_balancedness\": false, \"log_balancedness_interval\": 1, \"num_redundant_experts\": 0, \"policy\": \"default\", \"step_interval\": 3000, \"use_async\": true, \"window_size\": 1000}, \"gpu_memory_utilization\": 0.9, \"host\": \"127.0.0.1\", \"http_timeout_keep_alive\": 5, \"max_model_len\": 16384, \"model\": \"Qwen/Qwen3.5-4B\", \"model_tag\": \"Qwen/Qwen3.5-4B\", \"reasoning_parser\": \"qwen3\", \"revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\", \"structured_outputs_config\": {\"backend\": \"auto\", \"disable_additional_properties\": false, \"disable_any_whitespace\": false, \"enable_in_reasoning\": false, \"reasoning_parser\": \"qwen3\", \"reasoning_parser_plugin\": \"\"}, \"trust_remote_code\": true}\n   3314 /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --host 127.0.0.1 --port 8001 --trust-remote-code --reasoning-parser qwen3 --max-model-len 16384 --gpu-memory-utilization 0.90 --default-chat-template-kwargs {\"enable_thinking\": false}\n   3627 VLLM::EngineCore\n   3628 /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs frontend --listen-fd 20 --input-listener-fd 27 --output-listener-fd 28 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {\"default_chat_template_kwargs\": {\"enable_thinking\": false}, \"engine_ready_timeout_secs\": 600, \"eplb_config\": {\"communicator\": null, \"enable_migration_batching\": false, \"log_balancedness\": false, \"log_balancedness_interval\": 1, \"num_redundant_experts\": 0, \"policy\": \"default\", \"step_interval\": 3000, \"use_async\": true, \"window_size\": 1000}, \"gpu_memory_utilization\": 0.9, \"host\": \"127.0.0.1\", \"http_timeout_keep_alive\": 5, \"max_model_len\": 16384, \"model\": \"Qwen/Qwen3.5-4B\", \"model_tag\": \"Qwen/Qwen3.5-4B\", \"port\": 8001, \"reasoning_parser\": \"qwen3\", \"revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\", \"structured_outputs_config\": {\"backend\": \"auto\", \"disable_additional_properties\": false, \"disable_any_whitespace\": false, \"enable_in_reasoning\": false, \"reasoning_parser\": \"qwen3\", \"reasoning_parser_plugin\": \"\"}, \"trust_remote_code\": true}"
+ }
+}

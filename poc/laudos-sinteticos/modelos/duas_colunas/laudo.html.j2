@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Laudo {{ doc.numero_pedido }}</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Tahoma, Verdana, Geneva, sans-serif; font-size: 7.6pt; color: #000; line-height: 1.22;
+    font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.moldura { width: 100%; border-collapse: collapse; }
+  table.moldura > thead > tr > td, table.moldura > tbody > tr > td { padding: 0; }
+
+  /* Cabeçalho da rede: uma faixa só, repetida em toda folha. */
+  .topo { display: flex; align-items: stretch; gap: 9px; }
+  .marca { background: #000; color: #fff; padding: 4px 10px 5px; display: flex; flex-direction: column; justify-content: center; }
+  .marca .w { font-size: 15pt; font-weight: bold; letter-spacing: 0.4px; line-height: 1; }
+  .marca .s { font-size: 5.6pt; letter-spacing: 0.2px; margin-top: 3px; white-space: nowrap; }
+  .rede { flex: 1; align-self: center; font-size: 6.2pt; line-height: 1.38; color: #222; }
+  .rede b { font-size: 7.6pt; color: #000; }
+  .tipo { align-self: center; text-align: right; font-size: 6.8pt; line-height: 1.35; white-space: nowrap; }
+  .tipo .t { font-size: 9.4pt; font-weight: bold; letter-spacing: 0.7px; }
+
+  /* Dados do atendimento em três linhas corridas. */
+  table.pac { width: 100%; border-collapse: collapse; margin-top: 4px; border-top: 1.2pt solid #000; border-bottom: 1.2pt solid #000; }
+  table.pac td { padding: 1.6px 4px 1.6px 0; vertical-align: baseline; white-space: nowrap; font-size: 7.6pt; }
+  table.pac tr:first-child td { padding-top: 3px; }
+  table.pac tr:last-child td { padding-bottom: 3px; }
+  table.pac .r { font-size: 6.3pt; color: #333; }
+  table.pac .n { font-size: 9pt; font-weight: bold; }
+  table.pac td.a { width: 46%; white-space: normal; padding-right: 8px; }
+  td.b { width: 20%; } td.c { width: 12%; } td.d { width: 22%; }
+
+  /* Corpo em duas colunas corridas, como folha de jornal. */
+  /* O fio entre as colunas é um fundo de 0,6pt no meio da caixa (column-rule deixava um resto de traço na folha seguinte). */
+  .colunas {
+    column-count: 2; column-gap: 7mm; margin-top: 6px;
+    background: linear-gradient(#000, #000) no-repeat center top / 0.6pt 100%;
+  }
+  .setor {
+    font-size: 7.4pt; font-weight: bold; letter-spacing: 1.3px; background: #e4e4e4;
+    border-top: 1.2pt solid #000; border-bottom: 0.6pt solid #000; padding: 1.6px 4px; margin: 7px 0 1px;
+    break-after: avoid; page-break-after: avoid;
+  }
+  .colunas > .setor:first-child { margin-top: 0; }
+
+  .ex { padding: 2.6px 2px 2.8px 4px; border-bottom: 0.5pt solid #b0b0b0; break-inside: avoid; page-break-inside: avoid; }
+  .l1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .nome { font-weight: bold; font-size: 7.8pt; }
+  .res { font-weight: bold; font-size: 9.2pt; white-space: nowrap; }
+  .un { font-weight: normal; font-size: 7.4pt; }
+  .l2 { display: flex; gap: 4px; font-size: 7pt; margin-top: 0.5px; }
+  .rot { white-space: nowrap; color: #333; }
+  .mm { font-size: 5.9pt; color: #444; margin-top: 1px; }
+
+  .painel { padding: 2.6px 2px 2.8px 4px; border-bottom: 0.5pt solid #b0b0b0; break-inside: avoid; page-break-inside: avoid; }
+  table.pa { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 2px; }
+  table.pa th { font-size: 5.9pt; font-weight: normal; color: #333; text-align: left; padding: 0 3px 1px 0; border-bottom: 0.5pt solid #000; }
+  table.pa col.c1 { width: 23%; } table.pa col.c2 { width: 13%; }
+  table.pa col.c3 { width: 20%; } table.pa col.c4 { width: 44%; }
+  table.pa th.res-cab { text-align: center; padding-right: 14px; }
+  table.pa td { padding: 1.8px 3px 1.2px 0; vertical-align: baseline; font-size: 7.4pt; }
+  table.pa td.pv { text-align: right; font-weight: bold; font-size: 8.4pt; white-space: nowrap; }
+  table.pa td.pu { white-space: nowrap; }
+  table.pa td.pr { font-size: 7pt; padding-right: 0; }
+  table.pa tr.pm td { font-size: 5.9pt; color: #444; padding-top: 0; padding-bottom: 2.4px; }
+
+  .fecho {
+    margin-top: 9px; padding-top: 4px; border-top: 1.2pt solid #000;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .notas { font-size: 6.4pt; color: #222; line-height: 1.4; }
+  .ass { text-align: center; }
+  .rubrica { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 11pt; line-height: 1.1; }
+  .ass .d { border-top: 0.6pt solid #000; margin-top: 1px; padding-top: 2px; font-size: 6.4pt; white-space: nowrap; }
+</style>
+</head>
+<body>
+<table class="moldura">
+<thead><tr><td>
+  <div class="topo">
+    <div class="marca">
+      <div class="w">{{ lab.nome_curto | lower }}</div>
+      <div class="s">{{ lab.slogan }}</div>
+    </div>
+    <div class="rede">
+      <b>{{ lab.nome }}</b><br>
+      {{ lab.endereco | join(", ") }}<br>
+      CNPJ {{ lab.cnpj }} | Telefone {{ lab.telefone }} | RT: {{ lab.responsavel_tecnico.nome }}, {{ lab.responsavel_tecnico.registro }}
+    </div>
+    <div class="tipo">
+      <div class="t">LAUDO DE EXAMES</div>
+      <div>Pedido {{ doc.numero_pedido }}</div>
+    </div>
+  </div>
+  <table class="pac">
+    <tr>
+      <td class="a"><span class="r">Paciente:</span> <span class="n">{{ doc.paciente.nome }}</span></td>
+      <td class="b"><span class="r">Nasc.:</span> {{ doc.paciente.data_nascimento_impressa }}</td>
+      <td class="c"><span class="r">Idade:</span> {{ doc.paciente.idade_impressa }}</td>
+      <td class="d"><span class="r">Sexo:</span> {{ doc.paciente.sexo_impresso }}</td>
+    </tr>
+    <tr>
+      <td class="a"><span class="r">Solicitante:</span> {{ doc.medico_solicitante.nome }}, {{ doc.medico_solicitante.registro }}</td>
+      <td colspan="3"><span class="r">Convênio:</span> {{ doc.convenio }}</td>
+    </tr>
+    <tr>
+      <td class="a"><span class="r">Unidade:</span> {{ doc.unidade_atendimento }}</td>
+      <td colspan="2">{% if doc.data_coleta_impressa %}<span class="r">Coleta:</span> {{ doc.data_coleta_impressa }} {{ doc.hora_coleta }}{% endif %}</td>
+      <td class="d"><span class="r">Liberação:</span> {{ doc.data_liberacao_impressa }} {{ doc.hora_liberacao }}</td>
+    </tr>
+  </table>
+</td></tr></thead>
+<tbody><tr><td>
+  <div class="colunas">
+  {% set ns = namespace(grupo=none) %}
+  {% for b in blocos %}
+    {% set grupo = b.itens[0].grupo %}
+    {% if grupo != ns.grupo %}
+      {% set ns.grupo = grupo %}
+      {% for s in secoes if s.grupo == grupo %}
+        {% if loop.first %}
+    <div class="setor">{{ s.titulo }}</div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if b.painel %}
+    <div class="painel">
+      <div class="nome">{{ b.titulo }}</div>
+      <div class="mm">Material: {{ b.material_comum or b.itens[0].material_impresso }}.{% if b.metodo_comum %} Método: {{ b.metodo_comum }}.{% endif %}</div>
+      <table class="pa">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+        <thead>
+          <tr><th></th><th class="res-cab" colspan="2">Resultado</th><th>Valor de referência</th></tr>
+        </thead>
+        <tbody>
+        {% for it in b.itens %}
+          <tr>
+            <td class="pn">{{ it.nome_impresso }}</td>
+            <td class="pv">{{ it.valor_impresso }}</td>
+            <td class="pu">{{ it.unidade_impressa }}</td>
+            <td class="pr">{{ it.faixa_referencia_impressa | quebras }}</td>
+          </tr>
+          {% if not b.metodo_comum %}
+          <tr class="pm"><td colspan="4">Método: {{ it.metodo_impresso }}.</td></tr>
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    {% set it = b.itens[0] %}
+    <div class="ex">
+      <div class="l1">
+        <span class="nome">{{ it.nome_impresso }}</span>
+        <span class="res">{{ it.valor_impresso }} <span class="un">{{ it.unidade_impressa }}</span></span>
+      </div>
+      <div class="l2"><span class="rot">Valor de referência:</span><span>{{ it.faixa_referencia_impressa | quebras }}</span></div>
+      <div class="mm">Material: {{ it.material_impresso }}. Método: {{ it.metodo_impresso }}.</div>
+    </div>
+    {% endif %}
+  {% endfor %}
+  </div>
+  <div class="fecho">
+    <div class="notas">
+      Coleta na {{ doc.unidade_atendimento }}. Exames processados na central técnica da rede.<br>
+      Laudo liberado eletronicamente em {{ doc.data_liberacao_impressa }} às {{ doc.hora_liberacao }}.
+    </div>
+    <div class="ass">
+      <div class="rubrica">{{ lab.responsavel_tecnico.assinatura }}</div>
+      <div class="d">{{ lab.responsavel_tecnico.nome }} | {{ lab.responsavel_tecnico.titulo }} | {{ lab.responsavel_tecnico.registro }}</div>
+    </div>
+  </div>
+</td></tr></tbody>
+</table>
+</body>
+</html>

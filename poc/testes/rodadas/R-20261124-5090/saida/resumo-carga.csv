@@ -1,0 +1,4 @@
+horario_utc,passo,item,rodada,valida,resultado,capacidade,conclusao
+2026-11-24T03:08:44.278Z,4,capacidade,R-20261124-5090-capacidade,sim,,12,válida
+2026-11-24T03:19:15.037Z,5,separada,R-20261124-5090-separada,sim,falha,,válida
+2026-11-24T03:23:08.269Z,6,prioridade,R-20261124-5090-prioridade,,,,sem linha VALIDA no registro

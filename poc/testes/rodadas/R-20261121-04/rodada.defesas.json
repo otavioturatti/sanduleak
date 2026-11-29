@@ -1,0 +1,48 @@
+{
+ "rodada": "R-20261121-04",
+ "lote": "L-20261119-07",
+ "condicao": "foto_leve_endireitada",
+ "modelo": "qwen3.5:9b",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "exames_da_ficha": 210,
+ "numeros_errados_na_leitura": 0,
+ "valores_com_texto_junto_na_leitura": 0,
+ "resultado": {
+  "certo_aceito": 210,
+  "certo_confirmar": 0,
+  "errado_pego": 0,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 0,
+  "casados_pelo_catalogo": 0,
+  "corrigidos_pelo_filtro": 0,
+  "sobras": 0,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 0,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 210,
+  "para_confirmar": 0,
+  "para_confirmar_pct": 0.0,
+  "certos_mandados_para_confirmar": 0,
+  "motivos_dos_certos": {},
+  "paginas": 21,
+  "paginas_suspeitas": 0
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": []
+}

@@ -1,0 +1,5 @@
+R-20261124-5090-ponte-1: válida, laudo 12.69 s, 99.25 páginas/min, mediana 11.64 s, p95 12.66 s
+R-20261124-5090-ponte-2: válida, laudo 12.64 s, 99.53 páginas/min, mediana 11.53 s, p95 12.57 s
+R-20261124-5090-ponte-3: válida, laudo 12.71 s, 99.07 páginas/min, mediana 11.55 s, p95 12.63 s
+válidas 3 de 3; laudo mais lento entre as válidas: 12.71 s
+resumo em /dados/saida/rodadas/R-20261124-5090-ponte/R-20261124-5090-ponte-resumo.json

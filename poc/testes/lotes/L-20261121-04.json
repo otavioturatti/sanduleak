@@ -1,0 +1,181 @@
+{
+ "lote": "L-20261121-04",
+ "registrado_em_utc": "2026-11-22T02:08:13Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 20261122,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "9894b6dedc8fd3a925454d3593021b52a9022a3615ca2829e84dcf85057c339a",
+ "pasta": "lote_nunca_visto_2",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "dalvorim",
+   "itens": 24,
+   "pdf_sha256": "6b1f7cdf7fa8c04e639cacbac6d882be7a5e732898a9dab8591f8be0a14e5771",
+   "verdade_sha256": "79fa2689f06abd08e9a3d80f1070f60b886fc462c387f8547a01059b6b15af04"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "ganduva",
+   "itens": 18,
+   "pdf_sha256": "a7ef4c5bcaed733729249770231b170bce3b3a84cc0190d7f05eaac88b1a4d3d",
+   "verdade_sha256": "0538c9d40b592641c1fb5635bc5eec02953911c327bd00c50b17410f5a8e8b80"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "dalvorim",
+   "itens": 24,
+   "pdf_sha256": "3f6c1572ebd29204b06e9648bc0ed0c4bcd4325207f3be33c33b86867a1ac163",
+   "verdade_sha256": "81ada5a21bd90b5aaec55507a90f19692dfb057272b12fa3f2837d82a69fe0c2"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "ganduva",
+   "itens": 18,
+   "pdf_sha256": "07bb419736934b96afd343a9901f2495b21d6df930ef1ce0dd01246f702564b2",
+   "verdade_sha256": "bcf587977a6dc2fd260464bf4833878f0638870187f54b183811bbb634f20ca8"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "dalvorim",
+   "itens": 24,
+   "pdf_sha256": "94e378c32628001d0ee68d88c789c250e29b06374f61c3898c251d6f36f995d5",
+   "verdade_sha256": "78e8db0b9bb9ff1a38d9f127a3a2a2a5b272adc5ce198da77632546b3a1ac96a"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "ganduva",
+   "itens": 18,
+   "pdf_sha256": "e71296e85983625b5695a415167c59c2ccdefa831c65484bb22338389c391c8e",
+   "verdade_sha256": "6b21f9bf6a9d9dec11f2aa3612d44f99e82439e772890030871256c7173b9a98"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "ganduva",
+   "itens": 15,
+   "pdf_sha256": "ee5dcc0e0c65515d1778e23cbb8895848d21b4386cd5e6568e73d190b29bbc61",
+   "verdade_sha256": "6370a7cb27c596fe9eaf88a56ef4505d36aece0d16b98dedcb87ac6279298a9b"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "dalvorim",
+   "itens": 15,
+   "pdf_sha256": "ed9da4cf24bd8c85edf7532c8768113549aa0dc1fc3dde7c6a069b725adbc88e",
+   "verdade_sha256": "3cd159f5b485fc2e82d82285675d4757e778cded7aa9f6dd689e1495bbbdb457"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "ganduva",
+   "itens": 16,
+   "pdf_sha256": "53583bbd895c2f6d9c7027d425e0f16b61927218afa7e8b16b5aa8b464db575e",
+   "verdade_sha256": "780a98deaf0d2828573abf4fcac6d5281452f7a360164ef78a8f1ad77f8e7532"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "dalvorim",
+   "itens": 16,
+   "pdf_sha256": "00e1a84fa9c2d6356ceb47b13ede889eeacade9414ff6d4e2164ee1a26a87bea",
+   "verdade_sha256": "ec0617f813d45ddb135d69e8eb992b6b9a34860ef5ea9a1d94d211fc7374f600"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "ganduva",
+   "itens": 16,
+   "pdf_sha256": "5815e2973e3606f8e443c162573512cb2d43e10be0604f49456245db9ce5963c",
+   "verdade_sha256": "d225adc04b1027d9e7a5a0f9dfd39e9def3d8b8dc0321dc6a79e7722ad4b35c8"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "dalvorim",
+   "itens": 16,
+   "pdf_sha256": "4d613621ea878e626bc3bd96fcb97ae9e6689af6ad8306a7853c012aeb5e94c1",
+   "verdade_sha256": "4d2eecf317eb2cfc7348f07d666406114423e1b6b09d74443edd49fc49ce230e"
+  },
+  {
+   "id": "crianca03_laudo01",
+   "laboratorio": "dalvorim",
+   "itens": 14,
+   "pdf_sha256": "34fd408f929eec98a41d6555c7eddb5a5df180c7e4f1d351e09eb843eda1f767",
+   "verdade_sha256": "f82924f681557dcd2b42c12774198279ebcd770213a148204a74b5bb647b4014"
+  },
+  {
+   "id": "crianca03_laudo02",
+   "laboratorio": "ganduva",
+   "itens": 14,
+   "pdf_sha256": "dd5591a92ee01b2a1e92f49dfeb3c85b0dcdd85d607caa8f1bc9b349e8f0b517",
+   "verdade_sha256": "aad82fb8f6abcc94e8049291602a00b8e749446f371789ed2812ee749b90f49d"
+  },
+  {
+   "id": "crianca03_laudo03",
+   "laboratorio": "dalvorim",
+   "itens": 14,
+   "pdf_sha256": "356720632eca2f50f06e7e283574f1d0d2d40e43a7ac0f583cb21d012fc69975",
+   "verdade_sha256": "f8a691b1cece52d36db1e843ae4b032882d222cceb81808fdc72192cc1467575"
+  },
+  {
+   "id": "crianca03_laudo04",
+   "laboratorio": "ganduva",
+   "itens": 14,
+   "pdf_sha256": "264a68c3907fa825749e47a111a8f822c15dbc9c665e8dfc289a85f8c7124b33",
+   "verdade_sha256": "c6d2e97c32d0990e7c6b483c9cfd8a6c76ec509a260e61b303c927274fc9a8a2"
+  },
+  {
+   "id": "crianca03_laudo05",
+   "laboratorio": "dalvorim",
+   "itens": 14,
+   "pdf_sha256": "727acf5b032c20df2048f9e16bae2f6c59f438e245cbb24482d38bc7e1968743",
+   "verdade_sha256": "b7df8c9511af3fd0dddbf855d74f58e2b664b345a4cb2e6916ae1a4a29c8bcff"
+  },
+  {
+   "id": "crianca03_laudo06",
+   "laboratorio": "ganduva",
+   "itens": 14,
+   "pdf_sha256": "534fd7e4189c4e05513442a09f0a94458495ba2ee42b5c9ad164c198b79d7719",
+   "verdade_sha256": "47baee1f851b1e5aa9c3d43aa9a14781a4f829d86fb96a4d115111db9fc5cb14"
+  },
+  {
+   "id": "crianca04_laudo01",
+   "laboratorio": "ganduva",
+   "itens": 9,
+   "pdf_sha256": "4eb82ddef4d13cd3f212cfdc3da253a726756d2ea8a7a9fcaace147d63db50cb",
+   "verdade_sha256": "c06f58ba87a254232f3d99614d82e40de6eecdd71f8b0e92b5992fb2403d8432"
+  },
+  {
+   "id": "crianca04_laudo02",
+   "laboratorio": "dalvorim",
+   "itens": 8,
+   "pdf_sha256": "9a87ddacfde8c177d71954d0a6141598a9ea0d4f2b8675025211efeb23367ed4",
+   "verdade_sha256": "b3751be7f59007182b3162e25dcaa3c346131d20d483d98c6cd7162c0d2da2c4"
+  },
+  {
+   "id": "crianca04_laudo03",
+   "laboratorio": "dalvorim",
+   "itens": 10,
+   "pdf_sha256": "89466d8846ade0f4e1bff9e3ff1b0a28b898624370de43c1f0bd7339e1e11b7c",
+   "verdade_sha256": "df745cbe0951c598151bc1f5651fb20bdcd2d3a398feec334a99286278cf985f"
+  },
+  {
+   "id": "crianca04_laudo04",
+   "laboratorio": "dalvorim",
+   "itens": 8,
+   "pdf_sha256": "6923808bce9466a1c09992be0a619a985381f4ef4b65dc92b0854d679079268e",
+   "verdade_sha256": "7f423252ba14e725c455bee9814a7410b77903f222dab5f98474623e62a7dac8"
+  },
+  {
+   "id": "crianca04_laudo05",
+   "laboratorio": "ganduva",
+   "itens": 10,
+   "pdf_sha256": "6fa6db3f976a40cb9ba15ecc82a8ae4bdf54bffbe33478154bc2d2b14d69364f",
+   "verdade_sha256": "dc8aaa3b87c598e91b1c8bee433b5df0f5812365f3403002819fe5db553333db"
+  },
+  {
+   "id": "crianca04_laudo06",
+   "laboratorio": "ganduva",
+   "itens": 7,
+   "pdf_sha256": "86890c1fc96f915b4315a2eecc6972c991b3c87e249aaeca134768aa3ecad97c",
+   "verdade_sha256": "e5d4ad998043d944426d49d0b317c17be0d6c203c4b12bb9cc2437971b2a1d1e"
+  }
+ ],
+ "total_documentos": 24,
+ "total_itens": 356
+}

@@ -1,0 +1,14 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "Qwen/Qwen3.5-4B",
+      "object": "model",
+      "created": 1795490437,
+      "owned_by": "vllm-frontend-rs",
+      "root": "Qwen/Qwen3.5-4B",
+      "parent": null,
+      "max_model_len": 16384
+    }
+  ]
+}

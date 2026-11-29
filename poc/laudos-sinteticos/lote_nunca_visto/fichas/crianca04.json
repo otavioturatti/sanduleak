@@ -1,0 +1,464 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "id": "crianca04",
+  "semente": "20261121:crianca04:d",
+  "nome": "Joaquim Velasquim Pedrassi",
+  "data_nascimento": "2018-09-07",
+  "sexo": "M",
+  "perfil": "d",
+  "perfil_nome": "Perfil bagunçado",
+  "perfil_descricao": "Criança com TEA, em uso de antipsicótico e com seletividade alimentar, acompanhada por vários profissionais. Coletas em laboratórios diferentes, intervalos irregulares, pedidos parciais e laudos sem data de coleta.",
+  "condicoes": [
+    "Transtorno do espectro autista (TEA)",
+    "Seletividade alimentar"
+  ],
+  "medicacoes": [
+    {
+      "nome": "risperidona",
+      "desde_a_coleta": 2
+    },
+    {
+      "nome": "colecalciferol",
+      "desde_a_coleta": 3
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    {
+      "nome": "Dra. Lúcia Vandrel Amaranto",
+      "registro": "CRM-ZZ 00022",
+      "especialidade": "Pediatria"
+    },
+    {
+      "nome": "Dra. Noêmia Fervedal Quist",
+      "registro": "CRM-ZZ 00032",
+      "especialidade": "Neurologia pediátrica"
+    }
+  ],
+  "coletas": [
+    {
+      "indice": 1,
+      "data": "2024-01-15",
+      "hora": "07:33",
+      "laboratorio_id": "orvalim",
+      "documento_id": "crianca04_laudo01",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 76.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 4.7,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 7.9,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 54.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 28.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 35.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7570.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 277000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 3.17,
+          "unidade": "µUI/mL"
+        }
+      ]
+    },
+    {
+      "indice": 2,
+      "data": "2024-03-13",
+      "hora": "08:49",
+      "laboratorio_id": "ibirune",
+      "documento_id": "crianca04_laudo02",
+      "medico_solicitante": {
+        "nome": "Dra. Lúcia Vandrel Amaranto",
+        "registro": "CRM-ZZ 00022",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 81.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 130.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 49.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 72.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 44.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 44.8,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 11.2,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7350.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 296000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 2.14,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 186.0,
+          "unidade": "pg/mL"
+        }
+      ]
+    },
+    {
+      "indice": 3,
+      "data": "2024-07-08",
+      "hora": "09:20",
+      "laboratorio_id": "ibirune",
+      "documento_id": "crianca04_laudo03",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": false,
+      "resultados": [
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.2,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 142.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 49.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 79.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 24.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.5,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 37.7,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 9510.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 282000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 2.36,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 22.3,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 57.0,
+          "unidade": "µg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 4,
+      "data": "2025-01-11",
+      "hora": "08:24",
+      "laboratorio_id": "orvalim",
+      "documento_id": "crianca04_laudo04",
+      "medico_solicitante": {
+        "nome": "Dra. Lúcia Vandrel Amaranto",
+        "registro": "CRM-ZZ 00022",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 91.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 44.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 89.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.4,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 37.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7060.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 285000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 2.41,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 31.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 346.0,
+          "unidade": "pg/mL"
+        }
+      ]
+    },
+    {
+      "indice": 5,
+      "data": "2025-02-21",
+      "hora": "08:00",
+      "laboratorio_id": "orvalim",
+      "documento_id": "crianca04_laudo05",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": false,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 90.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 10.0,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 145.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 90.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 62.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 35.6,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 227000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 40.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 34.6,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 70.0,
+          "unidade": "µg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 6,
+      "data": "2025-08-27",
+      "hora": "08:13",
+      "laboratorio_id": "ibirune",
+      "documento_id": "crianca04_laudo06",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 92.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 146.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 41.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 91.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 55.5,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 26.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 26.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.1,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 39.0,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 6100.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 28.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 489.0,
+          "unidade": "pg/mL"
+        }
+      ]
+    }
+  ]
+}

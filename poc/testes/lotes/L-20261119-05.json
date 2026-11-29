@@ -1,0 +1,108 @@
+{
+ "lote": "L-20261119-05",
+ "registrado_em_utc": "2026-11-19T16:26:32Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 2026,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "61d2a14375d59bd7a0631b1e34d83ceedf2cd59d3d0247228ed536746e3e5345",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "c89f91e7dcd44eedb58082d867d7e49e9f56910a2bd301266d8f3bf9c64d9a7d",
+   "verdade_sha256": "b9cbea4c42c27fce05ce0c7b178069c30c84d0fb91f48bb76284eb89e41a5012"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "2686670abc183865f34ab64ecda4dc7dc8ea5ca121bfd4381c5075f4e30b67b1",
+   "verdade_sha256": "4d97af8610b8dcd78a09b5b857b4254cb3f3537786b92321e3a98730b8606424"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "d7d20c89ff93730f774a541644e744325ebce5e3e673d77e03d03c01d6ceb2d7",
+   "verdade_sha256": "05b79e9e5d0be124be5926132b29256e7e97275a52a27c0e4cd36e3f8aeb74cb"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "bdbf671576890a9ca37fc4660c3ff7fd59ef4e9ae9d8725f8ef16b204cc88200",
+   "verdade_sha256": "2331100fc559207c346a3914b7bca028f2a60877d260aeaf9fea60e5ffada5ce"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "84f4f2faebed3b4746abf8fe19fe18200105488da2c574f2279ff40e19d00835",
+   "verdade_sha256": "d0b22ddc56cdcbd50d0727c23190c91c53530983d707e2f3e2827899c909ebc8"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "0f917d1153a0d891235a757bb17b4dd211fba13c2446f12702740ba775cdec71",
+   "verdade_sha256": "62ff42bd5b7d2bc85d75ebaf39614425341b513ef4c80f57a6e9ecc182dd6752"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "ea18ef9069a121d4d2792f852c8f2d91c499d62713e440eb78142c8b6bfef87b",
+   "verdade_sha256": "d4eb36b89f0ce30fd9195c95fa1611f8beffe2b1fc6231dcc465ff44d5739e06"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "8b3828fb1e3653b8cc759d75d1938b71465e397838e8faf4e488eb5bfc60ff7a",
+   "verdade_sha256": "df4ce4f3bc9de0490939f82b41db3508036277055fa69595018f7982ba52ae7d"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "7bcb247099ad72c325409c2e19ca3904755a53c8d6c7917bf800c4879bf1c352",
+   "verdade_sha256": "e8a93c393c50e815b537ca3c634ff94e7b54d325150c606c89a72315f8cbeb9d"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "80146adff48b0fcf9753dd506f31f3db12cb08ac75cc15bfeacb5b46b116cfc5",
+   "verdade_sha256": "f54ef70749f724968e38c7d81b9f6acab033ef2bb51827696a122844de9daa99"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "852a06e899c6d00724cbb3dd7dfe6faa211d8c528ebd098f48f2f02b0003e7d9",
+   "verdade_sha256": "b58c926ed01a36a07de14f3069acf8197187a8baee759bf1cc11a3c0d62f655f"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "fe90e1a2cfb5312169e9dc9035374c59d5d2fc9230a5acbeec81a9fb79371ed5",
+   "verdade_sha256": "0919a5f6b603bd8d878aa4bcb2cad6be55176ec2084bb7b8094065a60c432683"
+  }
+ ],
+ "total_documentos": 12,
+ "total_itens": 210,
+ "variacao": {
+  "condicao": "foto_forte",
+  "tipo": "imagem",
+  "semente": 2026,
+  "descricao": "Foto de celular ruim: folha girada vários graus, perspectiva forte, sombra atravessando a página, desfoque leve, luz amarelada, mesa visível, resolução mais baixa.",
+  "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm.",
+  "origem": {
+   "pasta": "lote_amostra",
+   "lote_registrado": "L-20261119-01",
+   "documentos": 12
+  }
+ }
+}

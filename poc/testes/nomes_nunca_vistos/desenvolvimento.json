@@ -1,0 +1,1197 @@
+[
+ {
+  "nome_impresso": "1,25-di-hidroxivitamina D",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Calcitriol, a forma ativa; não é a 25-hidroxi."
+ },
+ {
+  "nome_impresso": "25-OH vitamin D",
+  "resposta": "vitamina_d",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "25-hidroxivitamina D - soro",
+  "resposta": "vitamina_d",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "ALT",
+  "resposta": "tgp",
+  "estilo": "sigla",
+  "comentario": "Sigla atual da enzima."
+ },
+ {
+  "nome_impresso": "ALT (IFCC sem piridoxal-fosfato)",
+  "resposta": "tgp",
+  "estilo": "com_metodo",
+  "comentario": "Detalhe do método que alguns laudos imprimem."
+ },
+ {
+  "nome_impresso": "AMONIA",
+  "resposta": "amonia",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Sem o acento circunflexo."
+ },
+ {
+  "nome_impresso": "AST",
+  "resposta": "tgo",
+  "estilo": "sigla",
+  "comentario": "Sigla atual da enzima."
+ },
+ {
+  "nome_impresso": "Alanina aminotransferase",
+  "resposta": "tgp",
+  "estilo": "nome_completo",
+  "comentario": "Nome oficial da enzima."
+ },
+ {
+  "nome_impresso": "Alanina aminotrasferase",
+  "resposta": "tgp",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "Letra n perdida na digitação."
+ },
+ {
+  "nome_impresso": "Alanine aminotransferase",
+  "resposta": "tgp",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Alkaline phosphatase",
+  "resposta": "fosfatase_alcalina",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Amonemia",
+  "resposta": "amonia",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Termo clínico para a amônia no sangue."
+ },
+ {
+  "nome_impresso": "Amônia plasmática",
+  "resposta": "amonia",
+  "estilo": "nome_completo",
+  "comentario": "Nome com o adjetivo do material."
+ },
+ {
+  "nome_impresso": "Anticonvulsivantes - nível sérico",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "acido_valproico",
+   "carbamazepina",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título de bloco de dosagem de remédios."
+ },
+ {
+  "nome_impresso": "Aspartato aminotransferase",
+  "resposta": "tgo",
+  "estilo": "nome_completo",
+  "comentario": "Nome oficial da enzima."
+ },
+ {
+  "nome_impresso": "B12",
+  "resposta": "vitamina_b12",
+  "estilo": "sigla",
+  "comentario": "Forma curta usual."
+ },
+ {
+  "nome_impresso": "BILIRRUBINA TOT.",
+  "resposta": "bilirrubina_total",
+  "estilo": "abreviado_truncado",
+  "comentario": "Nome cortado pela largura da coluna."
+ },
+ {
+  "nome_impresso": "Bilirrubina",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "bilirrubina_total",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Sem dizer se é total, direta ou indireta."
+ },
+ {
+  "nome_impresso": "Bilirrubina total (método diazo)",
+  "resposta": "bilirrubina_total",
+  "estilo": "com_metodo",
+  "comentario": "Método citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Bilirrubina total - soro",
+  "resposta": "bilirrubina_total",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "Bilirrubinas totais",
+  "resposta": "bilirrubina_total",
+  "estilo": "nome_completo",
+  "comentario": "Plural comum nos laudos brasileiros."
+ },
+ {
+  "nome_impresso": "Bioquímica - ureia",
+  "resposta": "ureia",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do bloco de bioquímica com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "CARBAMAZEPINA - SORO",
+  "resposta": "carbamazepina",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "CHOL",
+  "resposta": "colesterol_total",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Código de analisador em inglês."
+ },
+ {
+  "nome_impresso": "COLEST. TOTAL",
+  "resposta": "colesterol_total",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "COLESTEROL, TOTAL",
+  "resposta": "colesterol_total",
+  "estilo": "ordem_invertida",
+  "comentario": "Qualificador depois da vírgula, como em listas ordenadas."
+ },
+ {
+  "nome_impresso": "CONTAGEM DE HEMACIAS",
+  "resposta": "hemacias",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Hemácias sem acento."
+ },
+ {
+  "nome_impresso": "CREAT.",
+  "resposta": "creatinina",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "CREATININA SANGUINEA",
+  "resposta": "creatinina",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Sanguínea sem acento."
+ },
+ {
+  "nome_impresso": "Ca total",
+  "resposta": "calcio",
+  "estilo": "sigla",
+  "comentario": "Símbolo químico com o qualificador."
+ },
+ {
+  "nome_impresso": "Ca++",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "calcio",
+   "FORA"
+  ],
+  "estilo": "sigla",
+  "comentario": "Notação que uns laboratórios usam para o cálcio total e outros para o iônico."
+ },
+ {
+  "nome_impresso": "Calcemia",
+  "resposta": "calcio",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Termo clínico para o cálcio no sangue; não confundir com calemia."
+ },
+ {
+  "nome_impresso": "Calcidiol",
+  "resposta": "vitamina_d",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Nome químico da 25-hidroxivitamina D; não confundir com calcitriol."
+ },
+ {
+  "nome_impresso": "Calclo total",
+  "resposta": "calcio",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O i lido como l."
+ },
+ {
+  "nome_impresso": "Capacidade total de ligação do ferro",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Tem ferro no nome, mas é outro exame."
+ },
+ {
+  "nome_impresso": "Carbamazepina total",
+  "resposta": "carbamazepina",
+  "estilo": "nome_completo",
+  "comentario": "Total separa da fração livre."
+ },
+ {
+  "nome_impresso": "Carbamazepina, nível sérico",
+  "resposta": "carbamazepina",
+  "estilo": "nome_completo",
+  "comentario": "Forma usual da dosagem do remédio."
+ },
+ {
+  "nome_impresso": "Cianocobalamina",
+  "resposta": "vitamina_b12",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Nome da forma de suplemento, às vezes impresso no laudo."
+ },
+ {
+  "nome_impresso": "Cinética do ferro",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "ferro_serico",
+   "ferritina",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título do bloco, que também tem transferrina e saturação."
+ },
+ {
+  "nome_impresso": "Cinética do ferro - ferritina",
+  "resposta": "ferritina",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do perfil de ferro com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "Colest. LDL",
+  "resposta": "colesterol_ldl",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "Colesterl HDL",
+  "resposta": "colesterol_hdl",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "Letra o perdida na digitação."
+ },
+ {
+  "nome_impresso": "Colesterol HDL (método direto homogêneo)",
+  "resposta": "colesterol_hdl",
+  "estilo": "com_metodo",
+  "comentario": "HDL dosado direto, sem precipitação."
+ },
+ {
+  "nome_impresso": "Colesterol LDL calculado (Friedewald)",
+  "resposta": "colesterol_ldl",
+  "estilo": "com_metodo",
+  "comentario": "LDL obtido pela fórmula, como muitos laudos informam."
+ },
+ {
+  "nome_impresso": "Colesterol VLDL",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Fração VLDL do lipidograma, que não está no catálogo."
+ },
+ {
+  "nome_impresso": "Colesterol e frações",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "colesterol_total",
+   "colesterol_hdl",
+   "colesterol_ldl",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título do painel; o valor ao lado pode ser de qualquer fração, inclusive VLDL."
+ },
+ {
+  "nome_impresso": "Colesterol total (enzimático colorimétrico)",
+  "resposta": "colesterol_total",
+  "estilo": "com_metodo",
+  "comentario": "Método citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Contagem absoluta de neutrófilos",
+  "resposta": "neutrofilos",
+  "estilo": "nome_completo",
+  "comentario": "Nome por extenso usado em hematologia pediátrica."
+ },
+ {
+  "nome_impresso": "Contagem global de leucócitos",
+  "resposta": "leucocitos",
+  "estilo": "nome_completo",
+  "comentario": "Nome por extenso da contagem total."
+ },
+ {
+  "nome_impresso": "Creatinina (Jaffé cinético)",
+  "resposta": "creatinina",
+  "estilo": "com_metodo",
+  "comentario": "Método mais comum citado no nome."
+ },
+ {
+  "nome_impresso": "Creatinofosfoquinase (CPK)",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Enzima muscular cujo nome começa como creatinina."
+ },
+ {
+  "nome_impresso": "Curva glicêmica - jejum (0 min)",
+  "resposta": "glicose_jejum",
+  "estilo": "dentro_de_painel",
+  "comentario": "Ponto basal da curva glicêmica, que é a glicose de jejum."
+ },
+ {
+  "nome_impresso": "Cálcio iônico",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Fração livre do cálcio, medida por eletrodo."
+ },
+ {
+  "nome_impresso": "Cálcio total (arsenazo III)",
+  "resposta": "calcio",
+  "estilo": "com_metodo",
+  "comentario": "Método colorimétrico citado no nome."
+ },
+ {
+  "nome_impresso": "Dosagem de carbamazepina",
+  "resposta": "carbamazepina",
+  "estilo": "nome_completo",
+  "comentario": "Título de pedido repetido no laudo."
+ },
+ {
+  "nome_impresso": "Dosagem de insulina",
+  "resposta": "insulina",
+  "estilo": "nome_completo",
+  "comentario": "Título de pedido repetido no laudo."
+ },
+ {
+  "nome_impresso": "Eletrólitos",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "sodio",
+   "potassio",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título do bloco, que pode incluir cloreto."
+ },
+ {
+  "nome_impresso": "Eletrólitos - potássio",
+  "resposta": "potassio",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do bloco de eletrólitos com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "Eletrólitos - sódio",
+  "resposta": "sodio",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do bloco de eletrólitos com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "Eritrograma",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "hemacias",
+   "hemoglobina",
+   "hematocrito",
+   "vcm",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título da série vermelha, que também tem HCM, CHCM e RDW."
+ },
+ {
+  "nome_impresso": "Eritrócitos (impedância)",
+  "resposta": "hemacias",
+  "estilo": "com_metodo",
+  "comentario": "Princípio de contagem do analisador citado no nome."
+ },
+ {
+  "nome_impresso": "FERRITINA - SORO",
+  "resposta": "ferritina",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "FOLICO, ACIDO",
+  "resposta": "acido_folico",
+  "estilo": "ordem_invertida",
+  "comentario": "Ordem de índice alfabético, sem acento."
+ },
+ {
+  "nome_impresso": "FOSFATASE ALCALINA TOTAL",
+  "resposta": "fosfatase_alcalina",
+  "estilo": "nome_completo",
+  "comentario": "Total separa da isoenzima óssea."
+ },
+ {
+  "nome_impresso": "FT4",
+  "resposta": "t4_livre",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Sigla em inglês, de free T4."
+ },
+ {
+  "nome_impresso": "Fe",
+  "resposta": "ferro_serico",
+  "estilo": "sigla",
+  "comentario": "Símbolo químico."
+ },
+ {
+  "nome_impresso": "Ferrit.",
+  "resposta": "ferritina",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "Ferritin",
+  "resposta": "ferritina",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Ferro",
+  "resposta": "ferro_serico",
+  "estilo": "nome_completo",
+  "comentario": "Sem adjetivo; no laudo de sangue é o ferro sérico."
+ },
+ {
+  "nome_impresso": "Folato",
+  "resposta": "acido_folico",
+  "estilo": "nome_completo",
+  "comentario": "Sem material; no laudo de rotina é o folato sérico."
+ },
+ {
+  "nome_impresso": "Folato eritrocitário",
+  "resposta": "FORA",
+  "estilo": "com_material",
+  "comentario": "Folato dentro da hemácia, não o sérico."
+ },
+ {
+  "nome_impresso": "Folic acid",
+  "resposta": "acido_folico",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Fosfatase alcalina (IFCC, tampão AMP)",
+  "resposta": "fosfatase_alcalina",
+  "estilo": "com_metodo",
+  "comentario": "Método citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Fosfatase alcalina - soro",
+  "resposta": "fosfatase_alcalina",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "Fração HDL",
+  "resposta": "colesterol_hdl",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha de colesterol e frações só com a fração."
+ },
+ {
+  "nome_impresso": "Fração LDL",
+  "resposta": "colesterol_ldl",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha de colesterol e frações só com a fração."
+ },
+ {
+  "nome_impresso": "Função renal - creatinina",
+  "resposta": "creatinina",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do bloco de função renal com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "GAMA GLUTAMIL TRANSF",
+  "resposta": "ggt",
+  "estilo": "abreviado_truncado",
+  "comentario": "Nome cortado pela largura da coluna."
+ },
+ {
+  "nome_impresso": "GLICOSE",
+  "resposta": "glicose_jejum",
+  "estilo": "nome_completo",
+  "comentario": "Sem citar jejum; na rotina, a glicose avulsa do laudo é a de jejum."
+ },
+ {
+  "nome_impresso": "Gama GT",
+  "resposta": "ggt",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Forma falada que muitos laudos imprimem."
+ },
+ {
+  "nome_impresso": "Gama glutamil transferase (Szasz)",
+  "resposta": "ggt",
+  "estilo": "com_metodo",
+  "comentario": "Método de Szasz citado no nome."
+ },
+ {
+  "nome_impresso": "Gamaglobulinas",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Fração da eletroforese de proteínas que começa como gama GT."
+ },
+ {
+  "nome_impresso": "Gamma-glutamyl transferase",
+  "resposta": "ggt",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Glic. jejum",
+  "resposta": "glicose_jejum",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação para caber na coluna."
+ },
+ {
+  "nome_impresso": "Glicose (método da hexoquinase)",
+  "resposta": "glicose_jejum",
+  "estilo": "com_metodo",
+  "comentario": "Método enzimático citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Glicose média estimada",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Calculada da HbA1c e impressa logo abaixo dela."
+ },
+ {
+  "nome_impresso": "Glicose pós-prandial",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Glicose fora do jejum."
+ },
+ {
+  "nome_impresso": "Glóbulos vermelhos",
+  "resposta": "hemacias",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Nome popular ainda impresso em alguns laudos."
+ },
+ {
+  "nome_impresso": "Granulócitos",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "neutrofilos",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Analisador de três partes soma neutrófilos, eosinófilos e basófilos nessa linha."
+ },
+ {
+  "nome_impresso": "HDL cholesterol",
+  "resposta": "colesterol_hdl",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Ordem e grafia do inglês."
+ },
+ {
+  "nome_impresso": "HDL-C",
+  "resposta": "colesterol_hdl",
+  "estilo": "sigla",
+  "comentario": "Sigla com o C de colesterol."
+ },
+ {
+  "nome_impresso": "HEMATOCRITO",
+  "resposta": "hematocrito",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Sem o acento agudo."
+ },
+ {
+  "nome_impresso": "HEMOGLOBINA GLICADA (A1C) - SANGUE TOTAL EDTA",
+  "resposta": "hemoglobina_glicada",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do tubo de coleta."
+ },
+ {
+  "nome_impresso": "HEMOGLOBINA GLICADA FRACAO A1C",
+  "resposta": "hemoglobina_glicada",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Fração sem acento, como em sistemas antigos."
+ },
+ {
+  "nome_impresso": "HGB",
+  "resposta": "hemoglobina",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Sigla em inglês do analisador hematológico."
+ },
+ {
+  "nome_impresso": "HbA1c",
+  "resposta": "hemoglobina_glicada",
+  "estilo": "sigla",
+  "comentario": "Sigla internacional, a forma mais comum."
+ },
+ {
+  "nome_impresso": "HbAlc",
+  "resposta": "hemoglobina_glicada",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O dígito 1 lido como l minúsculo."
+ },
+ {
+  "nome_impresso": "Hemat0crito",
+  "resposta": "hematocrito",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "A letra o lida como zero."
+ },
+ {
+  "nome_impresso": "Hemogl.",
+  "resposta": "hemoglobina",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "Hemoglobina (método SLS, sem cianeto)",
+  "resposta": "hemoglobina",
+  "estilo": "com_metodo",
+  "comentario": "Método do analisador citado no nome."
+ },
+ {
+  "nome_impresso": "Hemoglobina - sangue total",
+  "resposta": "hemoglobina",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "Hemoglobina A1",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "hemoglobina_glicada",
+   "FORA"
+  ],
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Métodos antigos mediam a HbA1 inteira, não só a A1c."
+ },
+ {
+  "nome_impresso": "Hemoglobina A2",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Fração da eletroforese que lembra HbA1c e hemoglobina."
+ },
+ {
+  "nome_impresso": "Hemácias - sedimento urinário",
+  "resposta": "FORA",
+  "estilo": "com_material",
+  "comentario": "Linha do sedimento urinário, não do hemograma."
+ },
+ {
+  "nome_impresso": "Hemácias em milhões/mm³",
+  "resposta": "hemacias",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do eritrograma com a unidade junto do nome."
+ },
+ {
+  "nome_impresso": "Hepatograma",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "tgo",
+   "tgp",
+   "ggt",
+   "fosfatase_alcalina",
+   "bilirrubina_total",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título do bloco de função hepática."
+ },
+ {
+  "nome_impresso": "Hormônio estimulante da tireoide",
+  "resposta": "tsh",
+  "estilo": "nome_completo",
+  "comentario": "Outra forma por extenso."
+ },
+ {
+  "nome_impresso": "Hormônio luteinizante (LH)",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Outro hormônio da hipófise."
+ },
+ {
+  "nome_impresso": "Ht",
+  "resposta": "hematocrito",
+  "estilo": "sigla",
+  "comentario": "Sigla usual no eritrograma."
+ },
+ {
+  "nome_impresso": "Insul. jejum",
+  "resposta": "insulina",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "Insulina - soro",
+  "resposta": "insulina",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "Insulinemia de jejum",
+  "resposta": "insulina",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Termo clínico para a insulina no sangue."
+ },
+ {
+  "nome_impresso": "LDL-C",
+  "resposta": "colesterol_ldl",
+  "estilo": "sigla",
+  "comentario": "Sigla com o C de colesterol."
+ },
+ {
+  "nome_impresso": "LEUCOCITOS",
+  "resposta": "leucocitos",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Sem o acento agudo."
+ },
+ {
+  "nome_impresso": "Lencócitos",
+  "resposta": "leucocitos",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O u lido como n."
+ },
+ {
+  "nome_impresso": "Leucograma - leucócitos totais",
+  "resposta": "leucocitos",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do leucograma com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "Leucócitos (urina tipo I)",
+  "resposta": "FORA",
+  "estilo": "com_material",
+  "comentario": "Linha do exame de urina, não do hemograma."
+ },
+ {
+  "nome_impresso": "Leucócitos - sangue total (EDTA)",
+  "resposta": "leucocitos",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do tubo de coleta."
+ },
+ {
+  "nome_impresso": "Linfócitos",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Outra linha do leucograma."
+ },
+ {
+  "nome_impresso": "Lipidograma",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "colesterol_total",
+   "colesterol_hdl",
+   "colesterol_ldl",
+   "triglicerides",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Título do painel lipídico, não de um exame só."
+ },
+ {
+  "nome_impresso": "Macroprolactina",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Pesquisa derivada da prolactina, com resultado próprio."
+ },
+ {
+  "nome_impresso": "NEUT#",
+  "resposta": "neutrofilos",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Código de analisador; o # indica valor absoluto."
+ },
+ {
+  "nome_impresso": "NEUTROFILOS",
+  "resposta": "neutrofilos",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Sem o acento agudo."
+ },
+ {
+  "nome_impresso": "NH3",
+  "resposta": "amonia",
+  "estilo": "sigla",
+  "comentario": "Fórmula química usada como sigla."
+ },
+ {
+  "nome_impresso": "Neutrofi1os",
+  "resposta": "neutrofilos",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O l minúsculo lido como dígito 1."
+ },
+ {
+  "nome_impresso": "Neutrófilos relativos (%)",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Percentual de neutrófilos; o catálogo tem a contagem absoluta."
+ },
+ {
+  "nome_impresso": "Nitrogênio ureico (BUN)",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "ureia",
+   "FORA"
+  ],
+  "estilo": "nome_completo",
+  "comentario": "Mesmo analito em outra forma de expressão; só vira ureia com conversão do valor."
+ },
+ {
+  "nome_impresso": "PLAQUETAS - SANGUE TOTAL EDTA",
+  "resposta": "plaquetas",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do tubo de coleta."
+ },
+ {
+  "nome_impresso": "PLT",
+  "resposta": "plaquetas",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Sigla em inglês do analisador hematológico."
+ },
+ {
+  "nome_impresso": "POTASSIO - SORO",
+  "resposta": "potassio",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material, sem acento."
+ },
+ {
+  "nome_impresso": "PRL",
+  "resposta": "prolactina",
+  "estilo": "sigla",
+  "comentario": "Sigla usual da prolactina."
+ },
+ {
+  "nome_impresso": "PROLACTINA BASAL",
+  "resposta": "prolactina",
+  "estilo": "nome_completo",
+  "comentario": "Basal separa da prolactina após estímulo."
+ },
+ {
+  "nome_impresso": "Perfil de ferro - ferro sérico",
+  "resposta": "ferro_serico",
+  "estilo": "dentro_de_painel",
+  "comentario": "Linha do perfil de ferro com o cabeçalho na frente."
+ },
+ {
+  "nome_impresso": "Plaquetas (contagem óptica)",
+  "resposta": "plaquetas",
+  "estilo": "com_metodo",
+  "comentario": "Princípio de contagem citado no nome."
+ },
+ {
+  "nome_impresso": "Polimorfonucleares",
+  "resposta": "AMBIGUO",
+  "candidatos": [
+   "neutrofilos",
+   "FORA"
+  ],
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Inclui eosinófilos e basófilos, mas há laudos que usam o termo para neutrófilos."
+ },
+ {
+  "nome_impresso": "Potassemia",
+  "resposta": "potassio",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Termo clínico para o potássio no sangue."
+ },
+ {
+  "nome_impresso": "Potássio (ISE indireto)",
+  "resposta": "potassio",
+  "estilo": "com_metodo",
+  "comentario": "Eletrodo íon-seletivo indireto citado pela sigla."
+ },
+ {
+  "nome_impresso": "Prolactin",
+  "resposta": "prolactina",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Prolactina (eletroquimioluminescência)",
+  "resposta": "prolactina",
+  "estilo": "com_metodo",
+  "comentario": "Imunoensaio citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "RDW",
+  "resposta": "FORA",
+  "estilo": "sigla",
+  "comentario": "Índice de variação do tamanho das hemácias."
+ },
+ {
+  "nome_impresso": "Serum iron",
+  "resposta": "ferro_serico",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Sodlo",
+  "resposta": "sodio",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O i lido como l."
+ },
+ {
+  "nome_impresso": "Sódio (eletrodo íon-seletivo)",
+  "resposta": "sodio",
+  "estilo": "com_metodo",
+  "comentario": "Método citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Sódio sérico",
+  "resposta": "sodio",
+  "estilo": "nome_completo",
+  "comentario": "Nome com o adjetivo do material."
+ },
+ {
+  "nome_impresso": "T3 livre",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Outro hormônio da tireoide, também na forma livre."
+ },
+ {
+  "nome_impresso": "T4 Iivre",
+  "resposta": "t4_livre",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O l minúsculo lido como I maiúsculo."
+ },
+ {
+  "nome_impresso": "T4 livre (quimioluminescência)",
+  "resposta": "t4_livre",
+  "estilo": "com_metodo",
+  "comentario": "Imunoensaio citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "T4 total",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Tiroxina total, não a livre."
+ },
+ {
+  "nome_impresso": "T4L",
+  "resposta": "t4_livre",
+  "estilo": "sigla",
+  "comentario": "Sigla curta comum."
+ },
+ {
+  "nome_impresso": "TG",
+  "resposta": "triglicerides",
+  "estilo": "sigla",
+  "comentario": "Sigla usada em lipidogramas."
+ },
+ {
+  "nome_impresso": "TGO",
+  "resposta": "tgo",
+  "estilo": "sigla",
+  "comentario": "Sigla antiga, a mais usada no Brasil."
+ },
+ {
+  "nome_impresso": "TRANSAMINASE GLUTAMICO OXALACETICA",
+  "resposta": "tgo",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Nome antigo completo, sem acentos."
+ },
+ {
+  "nome_impresso": "TSH",
+  "resposta": "tsh",
+  "estilo": "sigla",
+  "comentario": "Sigla universal."
+ },
+ {
+  "nome_impresso": "TSH de 3ª geração",
+  "resposta": "tsh",
+  "estilo": "com_metodo",
+  "comentario": "Geração do ensaio citada no nome."
+ },
+ {
+  "nome_impresso": "TSH ultrassensível",
+  "resposta": "tsh",
+  "estilo": "nome_completo",
+  "comentario": "Forma comum nos laudos brasileiros."
+ },
+ {
+  "nome_impresso": "Tetraiodotironina livre",
+  "resposta": "t4_livre",
+  "estilo": "nome_completo",
+  "comentario": "Nome químico da tiroxina."
+ },
+ {
+  "nome_impresso": "Transaminase oxalacética",
+  "resposta": "tgo",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Forma curta do nome antigo."
+ },
+ {
+  "nome_impresso": "Transferrina",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Proteína do perfil de ferro."
+ },
+ {
+  "nome_impresso": "Triacilgliceróis",
+  "resposta": "triglicerides",
+  "estilo": "nome_completo",
+  "comentario": "Nome químico, usado por alguns laboratórios."
+ },
+ {
+  "nome_impresso": "Triglicerídeos (GPO-PAP)",
+  "resposta": "triglicerides",
+  "estilo": "com_metodo",
+  "comentario": "Método enzimático citado pela sigla."
+ },
+ {
+  "nome_impresso": "Triglicérides",
+  "resposta": "triglicerides",
+  "estilo": "nome_completo",
+  "comentario": "Forma brasileira tão comum quanto triglicerídeos."
+ },
+ {
+  "nome_impresso": "Triglycerides",
+  "resposta": "triglicerides",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Trombócitos",
+  "resposta": "plaquetas",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Sinônimo técnico pouco usado."
+ },
+ {
+  "nome_impresso": "Ure1a",
+  "resposta": "ureia",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O i lido como dígito 1."
+ },
+ {
+  "nome_impresso": "Urea",
+  "resposta": "ureia",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Grafia em inglês e espanhol."
+ },
+ {
+  "nome_impresso": "Ureia, soro",
+  "resposta": "ureia",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "VGM",
+  "resposta": "vcm",
+  "estilo": "sigla",
+  "comentario": "Volume globular médio, sigla antiga do VCM."
+ },
+ {
+  "nome_impresso": "VOL. CORP. MÉDIO",
+  "resposta": "vcm",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "VOLUME CORPUSCULAR MEDIO",
+  "resposta": "vcm",
+  "estilo": "maiusculas_sem_acento",
+  "comentario": "Médio sem acento."
+ },
+ {
+  "nome_impresso": "VPM (volume plaquetário médio)",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Parece VCM, mas é índice das plaquetas."
+ },
+ {
+  "nome_impresso": "Valproato de sódio, nível sérico",
+  "resposta": "acido_valproico",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Nome do sal do remédio; tem sódio no nome, mas é o valproato."
+ },
+ {
+  "nome_impresso": "Vit. B-12",
+  "resposta": "vitamina_b12",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação com hífen."
+ },
+ {
+  "nome_impresso": "Vit. D 25 OH",
+  "resposta": "vitamina_d",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de coluna estreita."
+ },
+ {
+  "nome_impresso": "Vitamina 812",
+  "resposta": "vitamina_b12",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O B lido como dígito 8."
+ },
+ {
+  "nome_impresso": "Vitamina D 25-OH (LC-MS/MS)",
+  "resposta": "vitamina_d",
+  "estilo": "com_metodo",
+  "comentario": "Espectrometria de massas citada no nome."
+ },
+ {
+  "nome_impresso": "Volume corpuscular rnédio",
+  "resposta": "vcm",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "O m lido como r seguido de n."
+ },
+ {
+  "nome_impresso": "Volume globular",
+  "resposta": "hematocrito",
+  "estilo": "nome_antigo_ou_popular",
+  "comentario": "Nome antigo do hematócrito."
+ },
+ {
+  "nome_impresso": "Zinc",
+  "resposta": "zinco",
+  "estilo": "em_ingles_ou_misto",
+  "comentario": "Nome em inglês."
+ },
+ {
+  "nome_impresso": "Zinco (espectrometria de absorção atômica)",
+  "resposta": "zinco",
+  "estilo": "com_metodo",
+  "comentario": "Método citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Zinco - soro (tubo livre de metais)",
+  "resposta": "zinco",
+  "estilo": "com_material",
+  "comentario": "Nome com o tubo próprio para elementos traço."
+ },
+ {
+  "nome_impresso": "Zn",
+  "resposta": "zinco",
+  "estilo": "sigla",
+  "comentario": "Símbolo químico."
+ },
+ {
+  "nome_impresso": "y-GT",
+  "resposta": "ggt",
+  "estilo": "erro_de_digitacao_ou_de_leitura",
+  "comentario": "A letra grega gama lida como y."
+ },
+ {
+  "nome_impresso": "Ác. valproico",
+  "resposta": "acido_valproico",
+  "estilo": "abreviado_truncado",
+  "comentario": "Abreviação de ácido."
+ },
+ {
+  "nome_impresso": "Ácido fólico (quimioluminescência)",
+  "resposta": "acido_folico",
+  "estilo": "com_metodo",
+  "comentario": "Imunoensaio citado ao lado do nome."
+ },
+ {
+  "nome_impresso": "Ácido valproico - soro",
+  "resposta": "acido_valproico",
+  "estilo": "com_material",
+  "comentario": "Nome seguido do material."
+ },
+ {
+  "nome_impresso": "Ácido valpróico (imunoensaio enzimático)",
+  "resposta": "acido_valproico",
+  "estilo": "com_metodo",
+  "comentario": "Grafia antiga com acento e método citado."
+ },
+ {
+  "nome_impresso": "Ácido úrico",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Começa com ácido, como dois exames do catálogo."
+ },
+ {
+  "nome_impresso": "Índice HOMA-IR",
+  "resposta": "FORA",
+  "estilo": "nome_completo",
+  "comentario": "Índice calculado de glicose e insulina."
+ }
+]

@@ -1,0 +1,319 @@
+{
+ "simulacao": "S-20261121-03",
+ "o_que_e": "Confirmação que ensina: nome de exame confirmado uma vez por laboratório.",
+ "conferencias": {
+  "versao": "2",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio",
+   "unidade_parecida",
+   "linha_resultado",
+   "nome_parecido"
+  ],
+  "codigo_sha256": "a648145067f68ecac72fa72185f9d6346f825a44a38a6d272ac790ad2dcebe26"
+ },
+ "limite": "A pessoa da simulação nunca erra, e cada laboratório tem 12 laudos.",
+ "resultados": [
+  {
+   "rodada": "R-20261121-10",
+   "lote": "L-20261121-01",
+   "modelo": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 31,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 5,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 5
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 1
+    },
+    "laudos 2 a 6": {
+     "lidos": 150,
+     "confirmar": 4
+    },
+    "laudos 7 a 12": {
+     "lidos": 196,
+     "confirmar": 0
+    }
+   }
+  },
+  {
+   "rodada": "R-20261121-11",
+   "lote": "L-20261121-02",
+   "modelo": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 87,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 61,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 7
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 10
+    },
+    "laudos 2 a 6": {
+     "lidos": 150,
+     "confirmar": 14
+    },
+    "laudos 7 a 12": {
+     "lidos": 196,
+     "confirmar": 37
+    }
+   }
+  },
+  {
+   "rodada": "R-20261121-12",
+   "lote": "L-20261121-03",
+   "modelo": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 31,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 5,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 5
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 1
+    },
+    "laudos 2 a 6": {
+     "lidos": 150,
+     "confirmar": 4
+    },
+    "laudos 7 a 12": {
+     "lidos": 196,
+     "confirmar": 0
+    }
+   }
+  },
+  {
+   "rodada": "R-20261121-13",
+   "lote": "L-20261121-01",
+   "modelo": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 72,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 75,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 5
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 10
+    },
+    "laudos 2 a 6": {
+     "lidos": 150,
+     "confirmar": 28
+    },
+    "laudos 7 a 12": {
+     "lidos": 196,
+     "confirmar": 37
+    }
+   }
+  },
+  {
+   "rodada": "R-20261121-15",
+   "lote": "L-20261121-03",
+   "modelo": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 50,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 24,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 5
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 1
+    },
+    "laudos 2 a 6": {
+     "lidos": 150,
+     "confirmar": 14
+    },
+    "laudos 7 a 12": {
+     "lidos": 196,
+     "confirmar": 9
+    }
+   }
+  },
+  {
+   "rodada": "R-20261121-16",
+   "lote": "L-20261121-01",
+   "modelo": {
+    "nome": "qwen3.5:4b",
+    "identificador": "d8b0f5e9760c",
+    "arquitetura": "qwen35",
+    "parametros": "4.2B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 31,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 370,
+    "confirmar": 6,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 5
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 1
+    },
+    "laudos 2 a 6": {
+     "lidos": 150,
+     "confirmar": 5
+    },
+    "laudos 7 a 12": {
+     "lidos": 196,
+     "confirmar": 0
+    }
+   }
+  },
+  {
+   "rodada": "R-20261121-18",
+   "lote": "L-20261121-03",
+   "modelo": {
+    "nome": "qwen3.5:4b",
+    "identificador": "d8b0f5e9760c",
+    "arquitetura": "qwen35",
+    "parametros": "4.2B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "sem_aprendizado": {
+    "itens": 370,
+    "lidos": 384,
+    "confirmar": 31,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 0
+   },
+   "com_aprendizado": {
+    "itens": 370,
+    "lidos": 384,
+    "confirmar": 5,
+    "errado_passa": 0,
+    "curva_errada": 0,
+    "nomes_confirmados": 5
+   },
+   "com_aprendizado_por_posicao": {
+    "primeiro laudo do laboratório": {
+     "lidos": 24,
+     "confirmar": 1
+    },
+    "laudos 2 a 6": {
+     "lidos": 154,
+     "confirmar": 4
+    },
+    "laudos 7 a 12": {
+     "lidos": 206,
+     "confirmar": 0
+    }
+   }
+  }
+ ]
+}

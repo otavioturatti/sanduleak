@@ -1,0 +1,228 @@
+{
+  "totais": {
+    "documentos": 24,
+    "paginas": 49,
+    "itens": 370,
+    "itens_ok": 370
+  },
+  "verificacoes": 9886,
+  "falhas": [],
+  "nomes_fora_do_catalogo": [
+    "ibirune: glicose_jejum = 'GLICEMIA DE JEJUM'",
+    "ibirune: hemoglobina_glicada = 'HEMOGLOBINA GLICADA - HbA1c'",
+    "ibirune: insulina = 'INSULINA BASAL'",
+    "ibirune: colesterol_hdl = 'HDL-Colesterol'",
+    "ibirune: colesterol_ldl = 'LDL-Colesterol'",
+    "ibirune: tgo = 'TRANSAMINASE OXALACÉTICA - TGO (AST)'",
+    "ibirune: tgp = 'TRANSAMINASE PIRÚVICA - TGP (ALT)'",
+    "ibirune: ggt = 'GAMA GLUTAMIL TRANSFERASE - GAMA GT'",
+    "ibirune: amonia = 'AMÔNIA PLASMÁTICA'",
+    "ibirune: vitamina_d = 'VITAMINA D - 25 HIDROXI'",
+    "ibirune: zinco = 'ZINCO SÉRICO'",
+    "ibirune: calcio = 'CÁLCIO'",
+    "orvalim: glicose_jejum = 'GLICEMIA DE JEJUM'",
+    "orvalim: hemoglobina_glicada = 'HEMOGLOBINA GLICOSILADA (HbA1c)'",
+    "orvalim: insulina = 'INSULINA BASAL'",
+    "orvalim: colesterol_hdl = 'HDL COLESTEROL'",
+    "orvalim: colesterol_ldl = 'LDL COLESTEROL'",
+    "orvalim: triglicerides = 'TRIGLICÉRIDES'",
+    "orvalim: ggt = 'GAMA GLUTAMIL TRANSFERASE (GAMA GT)'",
+    "orvalim: vitamina_d = 'VITAMINA D - 25 HIDROXI'",
+    "orvalim: zinco = 'ZINCO SÉRICO'",
+    "orvalim: calcio = 'CÁLCIO'"
+  ],
+  "documentos": [
+    {
+      "documento": "crianca01_laudo01",
+      "paginas": 3,
+      "itens": 24,
+      "itens_ok": 24,
+      "verificacoes": 398,
+      "erros": []
+    },
+    {
+      "documento": "crianca01_laudo02",
+      "paginas": 2,
+      "itens": 18,
+      "itens_ok": 18,
+      "verificacoes": 345,
+      "erros": []
+    },
+    {
+      "documento": "crianca01_laudo03",
+      "paginas": 3,
+      "itens": 24,
+      "itens_ok": 24,
+      "verificacoes": 398,
+      "erros": []
+    },
+    {
+      "documento": "crianca01_laudo04",
+      "paginas": 2,
+      "itens": 18,
+      "itens_ok": 18,
+      "verificacoes": 345,
+      "erros": []
+    },
+    {
+      "documento": "crianca01_laudo05",
+      "paginas": 3,
+      "itens": 24,
+      "itens_ok": 24,
+      "verificacoes": 398,
+      "erros": []
+    },
+    {
+      "documento": "crianca01_laudo06",
+      "paginas": 2,
+      "itens": 18,
+      "itens_ok": 18,
+      "verificacoes": 345,
+      "erros": []
+    },
+    {
+      "documento": "crianca02_laudo01",
+      "paginas": 2,
+      "itens": 15,
+      "itens_ok": 15,
+      "verificacoes": 330,
+      "erros": []
+    },
+    {
+      "documento": "crianca02_laudo02",
+      "paginas": 2,
+      "itens": 15,
+      "itens_ok": 15,
+      "verificacoes": 330,
+      "erros": []
+    },
+    {
+      "documento": "crianca02_laudo03",
+      "paginas": 2,
+      "itens": 16,
+      "itens_ok": 16,
+      "verificacoes": 337,
+      "erros": []
+    },
+    {
+      "documento": "crianca02_laudo04",
+      "paginas": 2,
+      "itens": 16,
+      "itens_ok": 16,
+      "verificacoes": 337,
+      "erros": []
+    },
+    {
+      "documento": "crianca02_laudo05",
+      "paginas": 2,
+      "itens": 16,
+      "itens_ok": 16,
+      "verificacoes": 337,
+      "erros": []
+    },
+    {
+      "documento": "crianca02_laudo06",
+      "paginas": 2,
+      "itens": 16,
+      "itens_ok": 16,
+      "verificacoes": 337,
+      "erros": []
+    },
+    {
+      "documento": "crianca03_laudo01",
+      "paginas": 2,
+      "itens": 14,
+      "itens_ok": 14,
+      "verificacoes": 320,
+      "erros": []
+    },
+    {
+      "documento": "crianca03_laudo02",
+      "paginas": 2,
+      "itens": 14,
+      "itens_ok": 14,
+      "verificacoes": 320,
+      "erros": []
+    },
+    {
+      "documento": "crianca03_laudo03",
+      "paginas": 2,
+      "itens": 14,
+      "itens_ok": 14,
+      "verificacoes": 320,
+      "erros": []
+    },
+    {
+      "documento": "crianca03_laudo04",
+      "paginas": 2,
+      "itens": 14,
+      "itens_ok": 14,
+      "verificacoes": 320,
+      "erros": []
+    },
+    {
+      "documento": "crianca03_laudo05",
+      "paginas": 2,
+      "itens": 14,
+      "itens_ok": 14,
+      "verificacoes": 320,
+      "erros": []
+    },
+    {
+      "documento": "crianca03_laudo06",
+      "paginas": 2,
+      "itens": 14,
+      "itens_ok": 14,
+      "verificacoes": 320,
+      "erros": []
+    },
+    {
+      "documento": "crianca04_laudo01",
+      "paginas": 1,
+      "itens": 10,
+      "itens_ok": 10,
+      "verificacoes": 281,
+      "erros": []
+    },
+    {
+      "documento": "crianca04_laudo02",
+      "paginas": 2,
+      "itens": 12,
+      "itens_ok": 12,
+      "verificacoes": 299,
+      "erros": []
+    },
+    {
+      "documento": "crianca04_laudo03",
+      "paginas": 2,
+      "itens": 12,
+      "itens_ok": 12,
+      "verificacoes": 300,
+      "erros": []
+    },
+    {
+      "documento": "crianca04_laudo04",
+      "paginas": 1,
+      "itens": 10,
+      "itens_ok": 10,
+      "verificacoes": 280,
+      "erros": []
+    },
+    {
+      "documento": "crianca04_laudo05",
+      "paginas": 2,
+      "itens": 10,
+      "itens_ok": 10,
+      "verificacoes": 283,
+      "erros": []
+    },
+    {
+      "documento": "crianca04_laudo06",
+      "paginas": 2,
+      "itens": 12,
+      "itens_ok": 12,
+      "verificacoes": 299,
+      "erros": []
+    }
+  ]
+}

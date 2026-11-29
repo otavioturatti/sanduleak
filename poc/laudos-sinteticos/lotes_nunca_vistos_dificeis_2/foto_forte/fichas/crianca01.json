@@ -1,0 +1,749 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "id": "crianca01",
+  "semente": "20261122:crianca01:a",
+  "nome": "Aurora Fontarel Ourivel",
+  "data_nascimento": "2015-03-25",
+  "sexo": "F",
+  "perfil": "a",
+  "perfil_nome": "Antipsicótico com exames de controle",
+  "perfil_descricao": "Criança com TEA que inicia antipsicótico atípico (por exemplo, risperidona) depois da primeira coleta, com controle metabólico, hormonal, hepático, renal e hematológico.",
+  "condicoes": [
+    "Transtorno do espectro autista (TEA)"
+  ],
+  "medicacoes": [
+    {
+      "nome": "risperidona",
+      "desde_a_coleta": 2
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    }
+  ],
+  "coletas": [
+    {
+      "indice": 1,
+      "data": "2024-02-24",
+      "hora": "08:58",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca01_laudo01",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 79.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.4,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 4.9,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 139.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 51.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 79.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 43.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 12.1,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 37.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 16.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 13.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.61,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 39.1,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 84.9,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7710.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4630.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 197000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 2.32,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "t4_livre",
+          "valor": 0.99,
+          "unidade": "ng/dL"
+        },
+        {
+          "exame_id": "creatinina",
+          "valor": 0.39,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "ureia",
+          "valor": 23.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 140.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "potassio",
+          "valor": 4.4,
+          "unidade": "mEq/L"
+        }
+      ]
+    },
+    {
+      "indice": 2,
+      "data": "2024-07-08",
+      "hora": "07:40",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca01_laudo02",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 87.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.5,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 3.1,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 156.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 55.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 93.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 42.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 37.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 34.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 21.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 15.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.45,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.9,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.0,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 85.4,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5220.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2610.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 269000.0,
+          "unidade": "/mm³"
+        }
+      ]
+    },
+    {
+      "indice": 3,
+      "data": "2024-11-16",
+      "hora": "07:57",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca01_laudo03",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 86.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.5,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 4.4,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 143.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 49.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 76.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 88.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 43.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 29.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 22.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 12.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.34,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.5,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 36.6,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 84.3,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7370.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4250.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 266000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 1.92,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "t4_livre",
+          "valor": 1.09,
+          "unidade": "ng/dL"
+        },
+        {
+          "exame_id": "creatinina",
+          "valor": 0.39,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "ureia",
+          "valor": 32.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 136.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "potassio",
+          "valor": 4.2,
+          "unidade": "mEq/L"
+        }
+      ]
+    },
+    {
+      "indice": 4,
+      "data": "2025-04-04",
+      "hora": "07:47",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca01_laudo04",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 91.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 5.2,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 138.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 54.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 65.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 97.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 48.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 33.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 26.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 15.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.35,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.5,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 36.7,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 84.3,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5880.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3540.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 300000.0,
+          "unidade": "/mm³"
+        }
+      ]
+    },
+    {
+      "indice": 5,
+      "data": "2025-08-29",
+      "hora": "07:35",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca01_laudo05",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 83.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.6,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 5.9,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 145.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 58.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 68.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 94.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 61.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 35.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 21.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 17.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.42,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 86.7,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7850.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3490.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 252000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "tsh",
+          "valor": 1.8,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "t4_livre",
+          "valor": 1.03,
+          "unidade": "ng/dL"
+        },
+        {
+          "exame_id": "creatinina",
+          "valor": 0.4,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "ureia",
+          "valor": 21.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 137.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "potassio",
+          "valor": 4.8,
+          "unidade": "mEq/L"
+        }
+      ]
+    },
+    {
+      "indice": 6,
+      "data": "2026-01-06",
+      "hora": "08:52",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca01_laudo06",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "glicose_jejum",
+          "valor": 89.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemoglobina_glicada",
+          "valor": 5.7,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "insulina",
+          "valor": 5.0,
+          "unidade": "µUI/mL"
+        },
+        {
+          "exame_id": "colesterol_total",
+          "valor": 143.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_hdl",
+          "valor": 48.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "colesterol_ldl",
+          "valor": 74.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "triglicerides",
+          "valor": 103.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "prolactina",
+          "valor": 51.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "tgo",
+          "valor": 37.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 33.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 16.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.52,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.4,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 84.9,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7050.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4330.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 242000.0,
+          "unidade": "/mm³"
+        }
+      ]
+    }
+  ]
+}

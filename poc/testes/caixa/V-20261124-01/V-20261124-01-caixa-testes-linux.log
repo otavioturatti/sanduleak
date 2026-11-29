@@ -1,0 +1,173 @@
+inicio 05:10:22 maquina=caixa-b fila=caixa
+== início 05:10:22
+== máquina (05:10:22)
+6.8.0-1073-gcp
+sistema: Ubuntu 22.04.5 LTS
+processadores: 4  memória: 15990 MB
+python3: 3.10.12
+pdftoppm: pdftoppm version 22.02.0
+/dev/kvm: existe
+opções do /tmp: rw,relatime,discard,errors=remount-ro
+== código (05:10:23)
+ia.tgz: 1904222 bytes, sha256 3c6011295dc65815552c9c8849f692f7c10d65a6a788e9d2d66a21705019d185
+laudos fictícios em poc/laudos-sinteticos/lote_nunca_visto_2/laudos: 24
+== rodas do Python 3.10 (05:10:24)
+roda cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl sha256 194cffa889098ced9976c3fc6340305e43f6303657d298da55366907c05c22d6
+roda colorama-0.4.6-py2.py3-none-any.whl sha256 4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
+roda cryptography-50.0.0-cp39-abi3-manylinux_2_28_x86_64.whl sha256 105110f43a471dbd0060b9c9516cb8a6a79233631a04cc2ba16f28323ac6e025
+roda exceptiongroup-1.3.2-py3-none-any.whl sha256 41c6a70dfec22050d3d8b43386b059a4dc0bca3f3d40a40971cb206fff1785af
+roda iniconfig-2.3.1-py3-none-any.whl sha256 9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
+roda packaging-26.4-py3-none-any.whl sha256 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+roda pillow-12.1.1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl sha256 9f51079765661884a486727f0729d29054242f74b46186026582b4e4769918e4
+roda pluggy-1.7.0-py3-none-any.whl sha256 7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
+roda pycparser-3.11-py3-none-any.whl sha256 51d5a8ba2be0bbe440b99d2112604c95bbbc3c2748a64260186c541e1729cd80
+roda pygments-2.21.0-py3-none-any.whl sha256 2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
+roda pymupdf-1.27.2-cp310-abi3-manylinux_2_28_x86_64.whl sha256 917f4dd52daea504d5c60e1430c17d637b5014a43e66d068b4b356effe087dba
+roda pypdf-6.11.0-py3-none-any.whl sha256 769394d5756d5b304c9b6bef88b54b1816b328e7e6fc9254e625529a15ed4ab8
+roda pytest-9.0.2-py3-none-any.whl sha256 711ffd45bf766d5264d487b917733b453d917afd2b0ad65223959f59089f875b
+roda tomli-2.5.0-py3-none-any.whl sha256 32a7b79ac57a2e83670ce329ccf675798bc5a2094783a63676866b70503f2e2b
+roda typing_extensions-4.16.0-py3-none-any.whl sha256 481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8
+pacote pytest 9.0.2
+pacote pypdf 6.11.0
+pacote cryptography 50.0.0
+pacote PIL 12.1.1
+pacote pymupdf 1.27.2
+partes binárias de cryptography, PIL e pymupdf carregam
+== amostra do pdfinfo (05:10:29)
+pdfinfo saiu com 0
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page    1 size:  595 x 842 pts (A4)
+Page    1 rot:   90
+Page    1 MediaBox:      0.00     0.00   595.00   842.00
+Page    1 CropBox:       0.00     0.00   595.00   842.00
+Page    1 BleedBox:      0.00     0.00   595.00   842.00
+Page    1 TrimBox:       0.00     0.00   595.00   842.00
+Page    1 ArtBox:        0.00     0.00   595.00   842.00
+File size:       613 bytes
+Optimized:       no
+PDF version:     1.7
+== pytest (05:10:29): ia/caixa ia/comum ia/contrato ia/modulo ia/simulador, como root, prazo de 3600 s
+== pytest.log (05:14:45), o pytest saiu com 0
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+................s....................................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+...............s........................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+............................................ssssssssssssssssssssssssssss [ 26%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss. [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+.....................................................ss................. [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+..........X............................................................. [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+................................                                         [100%]
+=========================== short test summary info ============================
+SKIPPED [1] ia/caixa/testes/test_gerar_manifesto.py:124: o registro da medida (poc/testes/caixa/V-20261123-03) não vem no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_maquina.py:270: caminho com letra de unidade só no Windows
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:122: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:131: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:139: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:144: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:153: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:166: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:189: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:203: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:211: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:230: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:242: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:250: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:276: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:284: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:290: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:305: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [20] ia/caixa/testes/test_roteiros_nuvem.py:325: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [4] ia/caixa/testes/test_roteiros_nuvem.py:382: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:404: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:409: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:434: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:451: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:468: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:479: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:494: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:502: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [5] ia/caixa/testes/test_roteiros_nuvem.py:514: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:534: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [6] ia/caixa/testes/test_roteiros_nuvem.py:547: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:569: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:580: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [4] ia/caixa/testes/test_roteiros_nuvem.py:596: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:613: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:620: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:636: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [5] ia/caixa/testes/test_roteiros_nuvem.py:644: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:687: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:723: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:742: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [7] ia/caixa/testes/test_roteiros_nuvem.py:793: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:830: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [3] ia/caixa/testes/test_roteiros_nuvem.py:836: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_sonda.py:785: como root, a permissão do arquivo não barra a escrita
+4032 passed, 103 skipped, 1 xpassed in 254.80s (0:04:14)
+== pulados
+PULADOS 1: caminho com letra de unidade só no Windows
+PULADOS 2: como root, a permissão do arquivo não barra a escrita
+PULADOS 1: o registro da medida (poc/testes/caixa/V-20261123-03) não vem no ia.tgz
+PULADOS 99: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+saídas guardadas em saidas/caixa/V-20261124-01-caixa-testes-linux/ (pytest.log e pdfinfo-amostra.txt)
+== fim 05:14:46
+RESULTADO TESTES LINUX: 4032 passed, 103 skipped, 1 xpassed in 254.80s (0:04:14)
+APROVADO: nenhuma falha, nenhum erro e nenhum teste de Linux, poppler ou root pulado
+fim 05:14:46 saida=0

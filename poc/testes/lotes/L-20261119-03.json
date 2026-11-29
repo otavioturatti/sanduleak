@@ -1,0 +1,108 @@
+{
+ "lote": "L-20261119-03",
+ "registrado_em_utc": "2026-11-19T16:26:32Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 2026,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "61d2a14375d59bd7a0631b1e34d83ceedf2cd59d3d0247228ed536746e3e5345",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "a4ee17a1a1d7c047a8f9bd2c951c16258bef1275e1f9437dd56440c0da777f5b",
+   "verdade_sha256": "c8bf82f4df05ad477afe99804e4e4d28e4088d21d253b9a5601c6dec96cd3e0a"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "136d28cd7184c1c9fc1bae32e2f93c28d14bdbd7aca7a0031f38cd9fef2bfcb1",
+   "verdade_sha256": "f44e783b1cb55c0744fe5807d14db5483e8cd53f354a53a736416e3dd6b07160"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "a7c06b362b0e0667f83f8705d3e38b1c9fd3181b270eb78bdac1a78c9b672ad1",
+   "verdade_sha256": "8e43413baf173ac0675cbec55763e474a97537103b1fcc0e217753fd6b63f999"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "9573ced56be7c41ebb657c6bbd58815e877b4e8c075629d4e55cb6d6bbb3e67f",
+   "verdade_sha256": "1473a92ef69fda16867df31ec3028169c005c9c14bce100f44de40f49e68e846"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "ee286c780bfd4959f5577db44fc91229e765853a9b1b1dd833882ebe423f2774",
+   "verdade_sha256": "d95f6e347d1ae37c4eb610c4aaad3020f88042b27bf302d4823dc91a62ffa4a4"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "f052819f1b9c0f22abba7acb2c0daca9c9b6a99db48a4f965cdc53db6a193649",
+   "verdade_sha256": "07f8da4f6b82b6131416677ff536e5a9bfdef666c597159f8947dd916a90781c"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "191538dcac4b1bb8008a0718818558765285da9dab8997ad0c200e0cf377ec2a",
+   "verdade_sha256": "904e9082cf3aca73475f50af57d6d2cfacbbf5c6b84b8bbfb743afb598ebf6de"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "4a498a060019bb733f9191ab2b996c92a6cc06908f6e6aea7417539607bbbe98",
+   "verdade_sha256": "5691620a4dc04c9d37b5f6242bbf2f47644a323c5fff641003ffe338c57118ff"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "40b4ea9cf76de59af6d488f479e32655ff6539fa7dcfd2c75cdcceaccd2f2f1e",
+   "verdade_sha256": "a24ba01cf79d9ee8ad534db1cb44a4395e749f37b8e86369b929918840f57fa1"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "032d9af2bb2223f3f919efc6b079f63ee5dc1089a7f90b8a2530d67d5047f2cf",
+   "verdade_sha256": "f32fea0e222e40855b52eb11a70e56ec215228a203870819031c44d177d45a95"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "1f76ead83ef1b9b2079ebfcc5069495f61f3aab4ecc70f5745b7cb84dd694d30",
+   "verdade_sha256": "3d80927ef248b8873d6453ff2fee9765b1272a748183fcf44dcfc5b297f87e5c"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "ad006e13edde7834f7d624d8b4e66ae432989bf5742e78a3cace06af6d0f1b20",
+   "verdade_sha256": "bbbeece23a822ceeeac5f41c6bf997d6380483dac8369e96baab6ad78c42e99e"
+  }
+ ],
+ "total_documentos": 12,
+ "total_itens": 210,
+ "variacao": {
+  "condicao": "escaneado_forte",
+  "tipo": "imagem",
+  "semente": 2026,
+  "descricao": "Escâner ruim ou cópia de cópia: 150 dpi, baixo contraste ou quase preto e branco, ruído, inclinação de até 3 graus, manchas ou riscos leves, JPEG agressivo.",
+  "embrulho": "PDF só de imagem: cada página vira um JPEG em tons de cinza no dpi do escâner, ocupando a página inteira, com o mesmo tamanho de página da origem (A4).",
+  "origem": {
+   "pasta": "lote_amostra",
+   "lote_registrado": "L-20261119-01",
+   "documentos": 12
+  }
+ }
+}

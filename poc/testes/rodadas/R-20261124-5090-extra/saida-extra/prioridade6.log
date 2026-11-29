@@ -1,0 +1,96 @@
+rodada R-20261124-5090-prioridade6, modo fila-prioridade, leitor /dados/codigo/ler_laudos_v4.py
+d10: 10 páginas; pasta150: 150 páginas
+
+fila com prioridade em http://127.0.0.1:8000: pasta inteira com prioridade 10; laudos com prioridade 0, 6 por minuto por 10 min
+  [pasta] volta 1: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 1, chegou em 14.1 s: 57.6 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [6/min] laudo 2, chegou em 36.8 s: 40.7 s (mais lenta: crianca01_laudo03-1.png), primeiro minuto
+  [pasta] volta 1 terminou em 77.9 s
+  [pasta] volta 2: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 3, chegou em 47.5 s: 48.7 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [6/min] laudo 4, chegou em 49.2 s: 48.0 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [6/min] laudo 5, chegou em 66.0 s: 60.5 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 6, chegou em 66.9 s: 60.6 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 7, chegou em 86.1 s: 77.3 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 8, chegou em 91.0 s: 74.7 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 9, chegou em 93.1 s: 74.2 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 10, chegou em 103.7 s: 71.0 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 11, chegou em 104.5 s: 71.5 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 12, chegou em 110.0 s: 70.1 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 13, chegou em 113.2 s: 71.9 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 14, chegou em 114.3 s: 72.4 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 15, chegou em 130.6 s: 70.5 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 16, chegou em 133.9 s: 68.3 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 17, chegou em 140.2 s: 62.9 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 18, chegou em 144.2 s: 59.3 s (mais lenta: crianca01_laudo05-1.png)
+  [pasta] volta 2 terminou em 133.1 s
+  [pasta] volta 3: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 19, chegou em 173.9 s: 50.4 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 20, chegou em 188.1 s: 55.2 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 21, chegou em 188.6 s: 55.8 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 22, chegou em 205.9 s: 67.2 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 23, chegou em 220.0 s: 57.6 s (mais lenta: crianca01_laudo03-1.png)
+  [pasta] volta 3 terminou em 71.7 s
+  [pasta] volta 4: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 24, chegou em 259.6 s: 47.5 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 25, chegou em 261.7 s: 50.5 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 26, chegou em 284.0 s: 84.0 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 27, chegou em 290.5 s: 81.5 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 28, chegou em 291.7 s: 80.5 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 29, chegou em 301.9 s: 71.6 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 30, chegou em 317.9 s: 64.8 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 31, chegou em 323.1 s: 60.8 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 32, chegou em 327.7 s: 57.1 s (mais lenta: crianca01_laudo03-1.png)
+  [pasta] volta 4 terminou em 108.7 s
+  [pasta] volta 5: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 33, chegou em 349.4 s: 42.6 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 34, chegou em 359.9 s: 49.9 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 35, chegou em 365.4 s: 52.7 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 36, chegou em 378.2 s: 56.3 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 37, chegou em 386.0 s: 67.7 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 38, chegou em 403.6 s: 73.9 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 39, chegou em 410.9 s: 73.8 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 40, chegou em 414.6 s: 70.9 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 41, chegou em 416.0 s: 69.9 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 42, chegou em 420.0 s: 67.5 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 43, chegou em 425.0 s: 68.1 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 44, chegou em 436.2 s: 60.6 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 45, chegou em 448.4 s: 52.8 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 46, chegou em 451.5 s: 50.0 s (mais lenta: crianca01_laudo01-1.png)
+  [pasta] volta 5 terminou em 112.1 s
+  [pasta] volta 6: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 47, chegou em 467.5 s: 44.0 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 48, chegou em 488.2 s: 50.5 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 49, chegou em 498.2 s: 62.0 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 50, chegou em 505.2 s: 75.1 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 51, chegou em 513.1 s: 71.9 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 52, chegou em 516.6 s: 68.8 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 53, chegou em 518.7 s: 67.1 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 54, chegou em 528.7 s: 62.2 s (mais lenta: crianca01_laudo05-1.png)
+  [pasta] volta 6 terminou em 99.0 s
+  [pasta] volta 7: 150 páginas mandadas de uma vez, prioridade 10
+  [6/min] laudo 55, chegou em 552.4 s: 50.7 s (mais lenta: crianca01_laudo03-1.png)
+  [6/min] laudo 56, chegou em 558.4 s: 54.3 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 57, chegou em 570.3 s: 53.6 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 58, chegou em 580.4 s: 58.3 s (mais lenta: crianca01_laudo05-1.png)
+  [6/min] laudo 59, chegou em 582.3 s: 57.4 s (mais lenta: crianca01_laudo01-1.png)
+  [6/min] laudo 60, chegou em 587.5 s: 57.1 s (mais lenta: crianca01_laudo01-1.png)
+  laudos terminaram; esperando a pasta acabar
+  [pasta] volta 7 terminou em 54.5 s
+  laudos que chegaram depois de 60 s (contam): 56; tempo do laudo mín 42.6, mediana 62.9, p95 77.3, máx 84.0 s; acima de 60 s: 34; com erro: 0; páginas não aproveitáveis: 0
+  laudos que chegaram antes de 60 s (à parte): 4; tempo do laudo mín 40.7, mediana 48.7, p95 57.6, máx 57.6 s; acima de 60 s: 0; com erro: 0; páginas não aproveitáveis: 0
+  FALHA: 34 laudo(s) acima de 60 s e 0 com erro, entre os que chegaram depois de 60 s
+  pasta, volta 1: 150 páginas em 77.9 s (115.49 páginas por minuto); página mín 22.5, mediana 57.6, p95 71.7, máx 77.5 s; erros 0
+  pasta, volta 2: 150 páginas em 133.1 s (67.64 páginas por minuto); página mín 20.1, mediana 99.9, p95 130.8, máx 132.4 s; erros 0
+  pasta, volta 3: 150 páginas em 71.7 s (125.61 páginas por minuto); página mín 20.3, mediana 59.5, p95 68.0, máx 71.2 s; erros 0
+  pasta, volta 4: 150 páginas em 108.7 s (82.79 páginas por minuto); página mín 22.4, mediana 71.4, p95 105.1, máx 108.2 s; erros 0
+  pasta, volta 5: 150 páginas em 112.1 s (80.26 páginas por minuto); página mín 19.0, mediana 78.7, p95 110.5, máx 111.5 s; erros 0
+  pasta, volta 6: 150 páginas em 99.0 s (90.87 páginas por minuto); página mín 21.4, mediana 69.1, p95 96.5, máx 98.4 s; erros 0
+  pasta, volta 7: 150 páginas em 54.5 s (165 páginas por minuto); página mín 20.2, mediana 47.9, p95 53.1, máx 54.0 s; erros 0
+  laudos contados que chegaram com a pasta em voo: 56; depois que ela acabou: 0
+  reaproveitamento de prefixo em http://127.0.0.1:8000: 0
+  rodada válida
+
+registro em /dados/saida-extra/rodadas/R-20261124-5090-prioridade6/R-20261124-5090-prioridade6.json
+VALIDA=sim
+RESULTADO=falha

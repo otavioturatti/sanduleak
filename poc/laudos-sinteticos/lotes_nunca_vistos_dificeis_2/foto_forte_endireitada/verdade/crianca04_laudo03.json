@@ -1,0 +1,484 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca04_laudo03",
+    "crianca_id": "crianca04",
+    "coleta_indice": 3,
+    "perfil": "d",
+    "laboratorio_id": "dalvorim",
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "modelo": "impressao_hospitalar",
+    "numero_pedido": "HUD 703.748-4",
+    "paciente": {
+      "nome": "Iara Pedrassi Caldenho",
+      "data_nascimento": "2018-11-16",
+      "data_nascimento_impressa": "16/11/2018",
+      "sexo": "F",
+      "sexo_impresso": "Fem.",
+      "idade_impressa": "5a 10m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Renata Olmedilha Castrel",
+      "registro": "CRM-ZZ 00011",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "SUS",
+    "unidade_atendimento": "Posto de coleta do Ambulatório Central (fictício)",
+    "data_coleta": "2024-09-21",
+    "data_coleta_impressa": "21/09/2024",
+    "hora_coleta": "08:26",
+    "data_liberacao": "2024-09-26",
+    "data_liberacao_impressa": "26/09/2024",
+    "hora_liberacao": "09:48",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261122,
+          "semente_derivada": "20261122:crianca04_laudo03:foto_forte",
+          "semente_ruido": 4806556259214195131,
+          "origem": {
+            "arquivo": "crianca04_laudo03.pdf",
+            "sha256": "89466d8846ade0f4e1bff9e3ff1b0a28b898624370de43c1f0bd7339e1e11b7c",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca04_laudo03.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1362,
+              1816
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_escura",
+            "papel_tom": 0.956,
+            "ganho_rgb": [
+              1.017,
+              0.904,
+              0.736
+            ],
+            "ruido_sigma": 3.84,
+            "jpeg_qualidade": 79,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1362,
+                1816
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -6.84,
+              "fracao_altura_papel_sorteada": 0.85,
+              "fracao_altura_papel": 0.82,
+              "trapezio_vertical": -0.086,
+              "trapezio_horizontal": -0.046,
+              "centro_fracao": [
+                0.4612,
+                0.4698
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0017,
+                  -0.0019
+                ],
+                [
+                  0.0065,
+                  0.0061
+                ],
+                [
+                  -0.001,
+                  -0.0074
+                ],
+                [
+                  -0.0027,
+                  -0.0022
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  176.82,
+                  28.05
+                ],
+                [
+                  1271.73,
+                  207.37
+                ],
+                [
+                  1039.89,
+                  1621.97
+                ],
+                [
+                  32.35,
+                  1545.43
+                ]
+              ],
+              "folga_minima_folha_px": 28.1,
+              "dpi_efetivo_folha": 126.3,
+              "dpi_rasterizacao_origem": 266,
+              "exposicao": 0.882,
+              "gradiente_luz": {
+                "intensidade": 0.183,
+                "direcao_graus": 43.7
+              },
+              "vinheta": 0.142,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.522,
+                  0.647
+                ],
+                "angulo_graus": 0.1,
+                "largura_fracao_da_folha": 0.334,
+                "borda_fracao_da_foto": 0.029,
+                "multiplicador": 0.64,
+                "ponto_px": [
+                  637.2,
+                  1101.4
+                ],
+                "largura_px": 493.9,
+                "borda_px": 52.7
+              },
+              "desfoque_sigma_px": 0.511
+            }
+          ]
+        }
+      },
+      {
+        "etapa": "endireitar",
+        "parametros": {
+          "condicao": "foto_forte_endireitada",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "sorteio": "nenhum: o endireitamento é determinístico e só usa os pixels da página",
+          "metodo": "Acha os quatro cantos da folha só pelos pixels (bordas nítidas com papel claro dentro e mesa escura fora, retas de Hough, escolha do quadrilátero com borda confirmada nos quatro lados, refino de cada lado na resolução original) e projeta a folha num retângulo em pé, na proporção A4 (210 x 297), por homografia com interpolação bicúbica. O tamanho de saída sai dos lados achados, sem aumentar a resolução. Sem confiança, a página fica como estava. Não corrige luz, sombra, cor nem nitidez.",
+          "limites": {
+            "contraste_minimo_log": 0.18,
+            "confianca_minima": 0.6,
+            "area_minima_fracao": 0.2,
+            "proporcao_minima": 0.55,
+            "proporcao_maxima": 0.9,
+            "angulo_canto_minimo_graus": 60.0,
+            "angulo_canto_maximo_graus": 120.0,
+            "razao_lados_opostos_minima": 0.7,
+            "residuo_maximo_px": 1.5,
+            "tolerancia_borda_foto_px": 2.0
+          },
+          "proporcao_saida": "A4, largura/altura = 210/297 = 0.70707",
+          "origem": {
+            "arquivo": "crianca04_laudo03.pdf",
+            "sha256": "c69dc4ba28c990bc0b4925d223e798f30732928de38b439154481c4f27448726",
+            "paginas": 1,
+            "pagina_pt": [
+              632.16,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca04_laudo03.pdf",
+            "paginas": 1,
+            "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem."
+          },
+          "paginas_endireitadas": 1,
+          "paginas": [
+            {
+              "pagina": 1,
+              "endireitou": true,
+              "motivo": "endireitei: quatro bordas confirmadas; o lado mais fraco (superior) tem borda em 100% do comprimento",
+              "confianca": 1.0,
+              "cantos_px": [
+                [
+                  176.83,
+                  27.99
+                ],
+                [
+                  1271.78,
+                  207.34
+                ],
+                [
+                  1039.95,
+                  1621.98
+                ],
+                [
+                  32.41,
+                  1545.42
+                ]
+              ],
+              "imagem_entrada_px": [
+                1362,
+                1816
+              ],
+              "imagem_saida_px": [
+                1046,
+                1479
+              ],
+              "pagina_pdf_pt": [
+                596.11,
+                842.88
+              ],
+              "jpeg": {
+                "recodificado": true,
+                "qualidade": 95,
+                "subamostragem": "4:4:4"
+              },
+              "altura_folha_na_leitura_150dpi_px": {
+                "antes": 1430.0,
+                "depois": 1756.0,
+                "ampliacao_do_leitor_sobre_a_imagem": 1.187
+              },
+              "medidas": {
+                "lados": {
+                  "superior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.106,
+                    "contraste_log": 0.995,
+                    "pontos": 277,
+                    "comprimento_px": 1109.5
+                  },
+                  "direito": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.107,
+                    "contraste_log": 1.086,
+                    "pontos": 358,
+                    "comprimento_px": 1433.5
+                  },
+                  "inferior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.097,
+                    "contraste_log": 1.1,
+                    "pontos": 252,
+                    "comprimento_px": 1010.4
+                  },
+                  "esquerdo": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.112,
+                    "contraste_log": 0.961,
+                    "pontos": 381,
+                    "comprimento_px": 1524.3
+                  }
+                },
+                "largura_media_px": 1060.0,
+                "altura_media_px": 1478.9,
+                "proporcao_medida": 0.7167,
+                "area_fracao": 0.6328,
+                "angulos_cantos_graus": [
+                  86.13,
+                  90.0,
+                  94.96,
+                  88.91
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "COLESTEROL TOTAL",
+      "valor_impresso": "153",
+      "valor_numerico_impresso": 153.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 153.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 170",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "12:22"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "triglicerides",
+      "nome_impresso": "TRIGLICÉRIDES",
+      "valor_impresso": "75",
+      "valor_numerico_impresso": 75.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 75.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 75",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "12:22"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+      "valor_impresso": "23",
+      "valor_numerico_impresso": 23.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 23.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "12:37"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "tgp",
+      "nome_impresso": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+      "valor_impresso": "17",
+      "valor_numerico_impresso": 17.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 17.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "15:34"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "12,9",
+      "valor_numerico_impresso": 12.9,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 12.9,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "11:18"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos totais",
+      "valor_impresso": "6.450",
+      "valor_numerico_impresso": 6450.0,
+      "unidade_impressa": "/mm³",
+      "valor_canonico": 6450.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "11:18"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "255",
+      "valor_numerico_impresso": 255.0,
+      "unidade_impressa": "mil/mm³",
+      "valor_canonico": 255000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150 a 450",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-21",
+      "hora_liberacao": "11:18"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "prolactina",
+      "nome_impresso": "PROLACTINA",
+      "valor_impresso": "28,3",
+      "valor_numerico_impresso": 28.3,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 28.3,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "4,8 a 23,3",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-23",
+      "hora_liberacao": "08:44"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "tsh",
+      "nome_impresso": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valor_impresso": "2,17",
+      "valor_numerico_impresso": 2.17,
+      "unidade_impressa": "mUI/L",
+      "valor_canonico": 2.17,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "0,64 a 6,27",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-23",
+      "hora_liberacao": "16:56"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D (25-HIDROXI)",
+      "valor_impresso": "29,0",
+      "valor_numerico_impresso": 29.0,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 29.0,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2024-09-21",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-09-26",
+      "hora_liberacao": "09:48"
+    }
+  ]
+}

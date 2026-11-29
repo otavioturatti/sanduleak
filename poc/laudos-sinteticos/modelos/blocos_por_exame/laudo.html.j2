@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Laudo {{ doc.numero_pedido }}</title>
+<style>
+  :root {
+    --destaque: {{ lab.cores.destaque }};
+    --superficie: {{ lab.cores.superficie }};
+    --suave: {{ lab.cores.texto_suave }};
+  }
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 8.8pt; color: #1d2433; line-height: 1.3;
+    font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.moldura { width: 100%; border-collapse: collapse; }
+  table.moldura > thead > tr > td, table.moldura > tbody > tr > td { padding: 0; }
+
+  .topo { display: flex; justify-content: space-between; align-items: center; padding-bottom: 7px; border-bottom: 1px solid #d3dcdf; }
+  .logo { display: flex; align-items: center; gap: 9px; }
+  .simbolo { width: 30px; height: 30px; border-radius: 8px; background: var(--destaque); position: relative; }
+  .simbolo::after { content: ""; position: absolute; left: 9px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+  .wordmark { font-size: 19pt; font-weight: 700; color: var(--destaque); letter-spacing: -0.5px; line-height: 1; }
+  .razao { font-size: 7pt; color: var(--suave); margin-top: 2px; }
+  .doc-tipo { text-align: right; }
+  .doc-tipo .t { font-size: 10pt; font-weight: 600; }
+  .doc-tipo .n { font-size: 7.4pt; color: var(--suave); margin-top: 1px; }
+
+  .cartao {
+    background: var(--superficie); border-radius: 6px; padding: 6px 10px; margin: 7px 0 4px;
+    display: grid; grid-template-columns: 2.1fr 1fr 0.8fr 0.5fr; gap: 5px 14px;
+  }
+  .campo .r { font-size: 6.2pt; color: var(--suave); letter-spacing: 0.4px; }
+  .campo .v { font-size: 8.5pt; font-weight: 600; }
+  .campo.largo { grid-column: span 2; }
+
+  .bloco {
+    margin-top: 8px; border: 1px solid #dde4e6; border-left: 4px solid var(--destaque); border-radius: 4px;
+    padding: 6px 10px 5px; break-inside: avoid; page-break-inside: avoid;
+  }
+  .bloco-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid #e6ecee; padding-bottom: 3px; }
+  .bloco-cab h3 { margin: 0; font-size: 9.6pt; color: var(--destaque); font-weight: 700; }
+  .bloco-cab .mm { font-size: 6.7pt; color: var(--suave); text-align: right; }
+  .linha { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; margin-top: 4px; }
+  .rot { font-size: 6.2pt; color: var(--suave); letter-spacing: 0.4px; }
+  .res { font-size: 13.5pt; font-weight: 700; white-space: nowrap; }
+  .res .u { font-size: 8.5pt; font-weight: 400; color: #333; }
+  .ref { font-size: 7.8pt; }
+  .datas { font-size: 6.6pt; color: var(--suave); margin-top: 4px; }
+
+  table.painel { width: 100%; border-collapse: collapse; margin-top: 3px; table-layout: fixed; }
+  table.painel th { font-size: 6.2pt; color: var(--suave); text-align: left; font-weight: 400; letter-spacing: 0.4px; padding: 2px 4px; border-bottom: 1px solid #e3e9eb; }
+  table.painel td { padding: 3px 4px; border-bottom: 1px solid #f0f3f4; vertical-align: top; }
+  table.painel th.c-nome { width: 36%; } table.painel th.c-val { width: 12%; text-align: right; }
+  table.painel th.c-un { width: 13%; } table.painel th.c-ref { width: 39%; }
+  table.painel td.vn { font-weight: 700; white-space: nowrap; text-align: right; font-size: 9.5pt; }
+  table.painel td.un { white-space: nowrap; }
+  table.painel .mm { font-size: 6.5pt; color: var(--suave); }
+
+  .fecho { margin-top: 14px; display: flex; justify-content: space-between; align-items: flex-end; break-inside: avoid; page-break-inside: avoid; }
+  .obs { font-size: 7pt; color: var(--suave); max-width: 95mm; line-height: 1.4; }
+  .ass { text-align: right; }
+  .rubrica { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 12.5pt; color: #22305f; }
+  .ass .d { font-size: 7pt; color: #333; line-height: 1.4; border-top: 1px solid #c9d2d5; padding-top: 2px; }
+</style>
+</head>
+<body>
+<table class="moldura">
+<thead><tr><td>
+  <div class="topo">
+    <div class="logo">
+      <div class="simbolo"></div>
+      <div>
+        <div class="wordmark">{{ lab.nome_curto }}</div>
+        <div class="razao">{{ lab.nome }}</div>
+      </div>
+    </div>
+    <div class="doc-tipo">
+      <div class="t">Laudo de exames laboratoriais</div>
+      <div class="n">Atendimento nº {{ doc.numero_pedido }}</div>
+    </div>
+  </div>
+  <div class="cartao">
+    <div class="campo"><div class="r">PACIENTE</div><div class="v">{{ doc.paciente.nome }}</div></div>
+    <div class="campo"><div class="r">NASCIMENTO</div><div class="v">{{ doc.paciente.data_nascimento_impressa }}</div></div>
+    <div class="campo"><div class="r">IDADE</div><div class="v">{{ doc.paciente.idade_impressa }}</div></div>
+    <div class="campo"><div class="r">SEXO</div><div class="v">{{ doc.paciente.sexo_impresso }}</div></div>
+    <div class="campo"><div class="r">SOLICITANTE</div><div class="v">{{ doc.medico_solicitante.nome }}, {{ doc.medico_solicitante.registro }}</div></div>
+    {% if doc.data_coleta_impressa %}
+    <div class="campo"><div class="r">COLETA</div><div class="v">{{ doc.data_coleta_impressa }} {{ doc.hora_coleta }}</div></div>
+    {% else %}
+    <div class="campo"><div class="r">UNIDADE</div><div class="v">{{ doc.unidade_atendimento }}</div></div>
+    {% endif %}
+    <div class="campo largo"><div class="r">EMISSÃO DO LAUDO</div><div class="v">{{ doc.data_liberacao_impressa }} {{ doc.hora_liberacao }}</div></div>
+  </div>
+</td></tr></thead>
+<tbody><tr><td>
+  {% for b in blocos %}
+  {% if b.painel %}
+  <div class="bloco">
+    <div class="bloco-cab">
+      <h3>{{ b.titulo }}</h3>
+      <div class="mm">Material: {{ b.material_comum or b.itens[0].material_impresso }}{% if b.metodo_comum %} | Método: {{ b.metodo_comum }}{% endif %}</div>
+    </div>
+    <table class="painel">
+      <thead>
+        <tr><th class="c-nome">EXAME</th><th class="c-val">RESULTADO</th><th class="c-un">UNIDADE</th><th class="c-ref">VALORES DE REFERÊNCIA</th></tr>
+      </thead>
+      <tbody>
+      {% for it in b.itens %}
+        <tr>
+          <td>{{ it.nome_impresso }}{% if not b.metodo_comum %}<div class="mm">Método: {{ it.metodo_impresso }}</div>{% endif %}</td>
+          <td class="vn">{{ it.valor_impresso }}</td>
+          <td class="un">{{ it.unidade_impressa }}</td>
+          <td class="ref">{{ it.faixa_referencia_impressa | quebras }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="datas">{% if doc.data_coleta_impressa %}Coleta: {{ doc.data_coleta_impressa }} {{ doc.hora_coleta }} | {% endif %}Liberação: {{ b.liberacao_impressa }}</div>
+  </div>
+  {% else %}
+  {% set it = b.itens[0] %}
+  <div class="bloco">
+    <div class="bloco-cab">
+      <h3>{{ it.nome_impresso }}</h3>
+      <div class="mm">Material: {{ it.material_impresso }} | Método: {{ it.metodo_impresso }}</div>
+    </div>
+    <div class="linha">
+      <div>
+        <div class="rot">RESULTADO</div>
+        <div class="res">{{ it.valor_impresso }} <span class="u">{{ it.unidade_impressa }}</span></div>
+      </div>
+      <div>
+        <div class="rot">VALORES DE REFERÊNCIA</div>
+        <div class="ref">{{ it.faixa_referencia_impressa | quebras }}</div>
+      </div>
+    </div>
+    <div class="datas">{% if doc.data_coleta_impressa %}Coleta: {{ doc.data_coleta_impressa }} {{ doc.hora_coleta }} | {% endif %}Liberação: {{ b.liberacao_impressa }}</div>
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  <div class="fecho">
+    <div class="obs">
+      Valores de referência na mesma unidade do resultado.<br>
+      {{ lab.unidade_atendimento }}.
+    </div>
+    <div class="ass">
+      <div class="rubrica">{{ lab.responsavel_tecnico.assinatura }}</div>
+      <div class="d">
+        Assinado eletronicamente por {{ lab.responsavel_tecnico.nome }}<br>
+        {{ lab.responsavel_tecnico.titulo }}, {{ lab.responsavel_tecnico.registro }}
+      </div>
+    </div>
+  </div>
+</td></tr></tbody>
+</table>
+</body>
+</html>

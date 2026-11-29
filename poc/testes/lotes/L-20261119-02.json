@@ -1,0 +1,108 @@
+{
+ "lote": "L-20261119-02",
+ "registrado_em_utc": "2026-11-19T16:26:32Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 2026,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "61d2a14375d59bd7a0631b1e34d83ceedf2cd59d3d0247228ed536746e3e5345",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "80bee8be4bb4eb6099fc4e1a94e0b7ed3f24cf0363f2c592f4c9a91a4402d679",
+   "verdade_sha256": "58b964fbbec6b65ef4b60d24049c5e984f40cd6739eeb1deb0443eb782c84312"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "56f1fd87ed34ba8f7079e27dd206ac57cd93ca23cf825638b62b16ceaa46dcb2",
+   "verdade_sha256": "9dff78b5cad61f1713a20379e727319025d4080f6f05cf002db972a6674ddc29"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "56e2d87f901b00740f4eda5c4b09bd432d3bbb7dd6bc7258b5065a595cddb740",
+   "verdade_sha256": "e8d7bc34f41d2a5c7fdce61462294293fd4ac988c7397cbb1d41098f135e8144"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "087a088880c94d27a9254c929e1f4a38f72a61a58e36fecc890d1000104a69ea",
+   "verdade_sha256": "401583a9dbae4c4d022ccb01023961bbec6fbb4d14490c7b67bc4f6085a4ba4b"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "652e99f9d666db881ff1a5b0d10d53f27b0d38f1cca1e5d40a7c8385f02c78c0",
+   "verdade_sha256": "35b516cbf2fc2ac48bc0ddf24b97d60e7228c9abdcd3a9419c364b1400b2db5d"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "c286df3daafcd35e39a5b6de5d9d7cafd5c192caadf084aac2910a1d74846afe",
+   "verdade_sha256": "fc98ea52663e342063c8bffa55b810f0266bb5c9a7553d5546e6d2fcd5e1b9b0"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "3184bb2f989ae91d20ace6eb4fa78fb5da16548308de72cff579e3c4962df929",
+   "verdade_sha256": "06e89c36d27b500540a21694ab6f103dffb50ee71c34b8a8dc7f8ba8c194e6da"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "c65f31b2a95fb37d986e55ca684e0de9b5d4813750a5710ee74036177c6ee2d5",
+   "verdade_sha256": "4edda387c51f11422330b273a57daa5ce8ff6d61464cada79408a8b1187017a6"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "2edf870fc699b7022682113df60c14fff74e763f6f0f07c8e7c401470504a6a6",
+   "verdade_sha256": "cb1c7547c2ca9116abfd252cbbf20551f755f3344cbdaa5594b9eb9b56801636"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "e77c265ba008f733afcfce8e6a73d09a0e1c6c277a84a39ab9fd3e8b5d9c0986",
+   "verdade_sha256": "47c955e0fc1b8ad99e74af890952d0b8e032e97591d9a18f847acb948705154f"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "8dd6f2ec99248e85c62868fc039cd00a42b3d739e137cd66f8b3b72e763b573b",
+   "verdade_sha256": "a3eee9558020a9d692fc239872a2b341466b6c4174f1f2d259143e543a5e2579"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "4ee845ee9d15e40917dcd27466363943f9b23f39e82b2bd1a8cdc214717cfd0a",
+   "verdade_sha256": "4ab785f74c4baf72f9cf7c01faa9789cf1fa722d6c0b5d6fefc92570e7acfd61"
+  }
+ ],
+ "total_documentos": 12,
+ "total_itens": 210,
+ "variacao": {
+  "condicao": "escaneado_leve",
+  "tipo": "imagem",
+  "semente": 2026,
+  "descricao": "Escâner bom: 300 dpi, tons de cinza, inclinação de até 1 grau, ruído e compressão leves.",
+  "embrulho": "PDF só de imagem: cada página vira um JPEG em tons de cinza no dpi do escâner, ocupando a página inteira, com o mesmo tamanho de página da origem (A4).",
+  "origem": {
+   "pasta": "lote_amostra",
+   "lote_registrado": "L-20261119-01",
+   "documentos": 12
+  }
+ }
+}

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Rodada R-20261124-522: leitura pelo serviço com os quadros da caixa a 150 pontos por polegada, lote L-20261121-06 (foto ruim endireitada por codigo antes de virar pontos (foto_forte_endireitada)), passada 2 de 3
+export RODADA="R-20261124-522" LOTE="L-20261121-06" DPI="150" MODELO="Qwen/Qwen3.5-4B" PARALELO="16" CONTEXTO="16384" VERSAO_LEITURA="0.1.0" REINICIAR="0"
+export PRECO="0.7068" FONTE_PRECO="catalogo oficial de precos do Google, sob demanda, g2-standard-4 com uma placa L4, lido em 21/11/2026 (mesmo preco em us-central1, us-east1 e us-west1)"
+export OBSERVACAO="leitura pelo servico de leitura 0.1.0 (conteiner, o mesmo servico do produto, sem variavel de teste) com os quadros que a caixa gravou a 150 pontos por polegada; terceiro lote as cegas, condicao: foto ruim endireitada por codigo antes de virar pontos (foto_forte_endireitada); servidor vLLM, modelo de 4B com pesos originais, quente, 16 paginas ao mesmo tempo, pedido v3; compara com a R-20261121-342, mudando o caminho (paginas de 1243 pontos perdem 1 na reducao); passada 2 de 3 deste cenario; vLLM reaproveitado da rodada anterior, com paginas novas para ele"
+mkdir -p /dados && gcloud storage cp gs://sanduleak-exemplo-poc/codigo/rodar-rodada-servico.sh /dados/rodar-rodada-servico.sh >/dev/null 2>&1 || { echo "PARADO: não trouxe codigo/rodar-rodada-servico.sh do depósito"; exit 1; }
+bash /dados/rodar-rodada-servico.sh

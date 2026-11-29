@@ -1,0 +1,23 @@
+{
+  "versao": "0.1.0",
+  "grupos": {
+    "hematologia": "Hematologia",
+    "bioquimica": "Bioquímica"
+  },
+  "exames": [
+    {
+      "id": "hemoglobina",
+      "nome": "Hemoglobina",
+      "grupo": "hematologia",
+      "unidade_padrao": "g/dL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "glicose_jejum",
+      "nome": "Glicose de jejum",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    }
+  ]
+}

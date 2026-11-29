@@ -1,0 +1,704 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca01_laudo01",
+    "crianca_id": "crianca01",
+    "coleta_indice": 1,
+    "perfil": "a",
+    "laboratorio_id": "quelvara",
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "modelo": "tabela_classica",
+    "numero_pedido": "QV 788.181-1",
+    "paciente": {
+      "nome": "Benício Pedrassi Ervedal",
+      "data_nascimento": "2017-08-31",
+      "data_nascimento_impressa": "31/08/2017",
+      "sexo": "M",
+      "sexo_impresso": "Masculino",
+      "idade_impressa": "6 anos e 6 meses"
+    },
+    "medico_solicitante": {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Centro (fictícia)",
+    "data_coleta": "2024-03-19",
+    "data_coleta_impressa": "19/03/2024",
+    "hora_coleta": "07:03",
+    "data_liberacao": "2024-03-20",
+    "data_liberacao_impressa": "20/03/2024",
+    "hora_liberacao": "17:44",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 2026,
+          "semente_derivada": "2026:crianca01_laudo01:foto_forte",
+          "semente_ruido": 7639429244213753677,
+          "origem": {
+            "arquivo": "crianca01_laudo01.pdf",
+            "sha256": "3082b42d62bb53cf5b469d8870bdc12109502f937dadcd3464ac92aa1e05f831",
+            "paginas": 2,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca01_laudo01.pdf",
+            "paginas": 2,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1323,
+              1764
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_escura",
+            "papel_tom": 0.901,
+            "ganho_rgb": [
+              1.015,
+              0.932,
+              0.772
+            ],
+            "ruido_sigma": 3.0,
+            "jpeg_qualidade": 78,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1323,
+                1764
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -6.423,
+              "fracao_altura_papel_sorteada": 0.83,
+              "fracao_altura_papel": 0.83,
+              "trapezio_vertical": -0.105,
+              "trapezio_horizontal": -0.043,
+              "centro_fracao": [
+                0.4886,
+                0.514
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0056,
+                  0.0037
+                ],
+                [
+                  -0.0046,
+                  -0.0034
+                ],
+                [
+                  -0.0013,
+                  -0.0001
+                ],
+                [
+                  0.0017,
+                  -0.003
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  178.87,
+                  109.18
+                ],
+                [
+                  1259.76,
+                  249.81
+                ],
+                [
+                  1051.31,
+                  1673.2
+                ],
+                [
+                  78.44,
+                  1589.65
+                ]
+              ],
+              "folga_minima_folha_px": 63.2,
+              "dpi_efetivo_folha": 124.8,
+              "dpi_rasterizacao_origem": 263,
+              "exposicao": 0.89,
+              "gradiente_luz": {
+                "intensidade": 0.267,
+                "direcao_graus": 0.8
+              },
+              "vinheta": 0.18,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.375,
+                  0.263
+                ],
+                "angulo_graus": 46.5,
+                "largura_fracao_da_folha": 0.292,
+                "borda_fracao_da_foto": 0.021,
+                "multiplicador": 0.615,
+                "ponto_px": [
+                  551.9,
+                  578.6
+                ],
+                "largura_px": 426.7,
+                "borda_px": 37.0
+              },
+              "desfoque_sigma_px": 0.468
+            },
+            {
+              "pagina": 2,
+              "imagem_px": [
+                1323,
+                1764
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -7.782,
+              "fracao_altura_papel_sorteada": 0.78,
+              "fracao_altura_papel": 0.78,
+              "trapezio_vertical": 0.119,
+              "trapezio_horizontal": 0.026,
+              "centro_fracao": [
+                0.5207,
+                0.5339
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0021,
+                  -0.0006
+                ],
+                [
+                  -0.0067,
+                  -0.0038
+                ],
+                [
+                  -0.0019,
+                  0.0041
+                ],
+                [
+                  -0.0052,
+                  0.004
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  323.89,
+                  206.04
+                ],
+                [
+                  1224.67,
+                  306.55
+                ],
+                [
+                  1101.76,
+                  1709.3
+                ],
+                [
+                  77.19,
+                  1551.84
+                ]
+              ],
+              "folga_minima_folha_px": 54.7,
+              "dpi_efetivo_folha": 118.6,
+              "dpi_rasterizacao_origem": 250,
+              "exposicao": 0.909,
+              "gradiente_luz": {
+                "intensidade": 0.224,
+                "direcao_graus": 112.0
+              },
+              "vinheta": 0.12,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.415,
+                  0.659
+                ],
+                "angulo_graus": 80.5,
+                "largura_fracao_da_folha": 0.289,
+                "borda_fracao_da_foto": 0.016,
+                "multiplicador": 0.603,
+                "ponto_px": [
+                  568.0,
+                  1107.2
+                ],
+                "largura_px": 401.2,
+                "borda_px": 28.2
+              },
+              "desfoque_sigma_px": 0.552
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "glicose_jejum",
+      "nome_impresso": "GLICOSE - SORO",
+      "valor_impresso": "82",
+      "valor_numerico_impresso": 82.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 82.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "70 a 99 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático (hexoquinase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "15:14"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hemoglobina_glicada",
+      "nome_impresso": "HEMOGLOBINA GLICADA (HbA1c)",
+      "valor_impresso": "5,1",
+      "valor_numerico_impresso": 5.1,
+      "unidade_impressa": "%",
+      "valor_canonico": 5.1,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "4,0 a 5,6 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Cromatografia líquida de alta eficiência (HPLC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-20",
+      "hora_liberacao": "17:44"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "COLESTEROL TOTAL",
+      "valor_impresso": "156",
+      "valor_numerico_impresso": 156.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 156.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Inferior a 170 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "14:11"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "COLESTEROL HDL",
+      "valor_impresso": "49",
+      "valor_numerico_impresso": 49.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 49.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Superior a 45 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico direto",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "14:11"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "COLESTEROL LDL (CALCULADO)",
+      "valor_impresso": "95",
+      "valor_numerico_impresso": 95.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 95.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Inferior a 110 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "14:11"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "triglicerides",
+      "nome_impresso": "TRIGLICERÍDEOS",
+      "valor_impresso": "61",
+      "valor_numerico_impresso": 61.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 61.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Inferior a 75 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "14:11"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor_impresso": "29",
+      "valor_numerico_impresso": 29.0,
+      "unidade_impressa": "UI/L",
+      "valor_canonico": 29.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40 UI/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "09:55"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "tgp",
+      "nome_impresso": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor_impresso": "16",
+      "valor_numerico_impresso": 16.0,
+      "unidade_impressa": "UI/L",
+      "valor_canonico": 16.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35 UI/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "17:22"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "ggt",
+      "nome_impresso": "GAMA GT",
+      "valor_impresso": "12",
+      "valor_numerico_impresso": 12.0,
+      "unidade_impressa": "UI/L",
+      "valor_canonico": 12.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "5 a 25 UI/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "13:59"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "creatinina",
+      "nome_impresso": "CREATININA - SORO",
+      "valor_impresso": "0,42",
+      "valor_numerico_impresso": 0.42,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 0.42,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "0,30 a 0,70 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (Jaffé)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "10:06"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "ureia",
+      "nome_impresso": "UREIA - SORO",
+      "valor_impresso": "22",
+      "valor_numerico_impresso": 22.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 22.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "11 a 36 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (urease)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "12:17"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "sodio",
+      "nome_impresso": "SÓDIO",
+      "valor_impresso": "141",
+      "valor_numerico_impresso": 141.0,
+      "unidade_impressa": "mEq/L",
+      "valor_canonico": 141.0,
+      "unidade_canonica": "mEq/L",
+      "faixa_referencia_impressa": "136 a 145 mEq/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletrodo íon-seletivo indireto",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "10:26"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "potassio",
+      "nome_impresso": "POTÁSSIO",
+      "valor_impresso": "4,2",
+      "valor_numerico_impresso": 4.2,
+      "unidade_impressa": "mEq/L",
+      "valor_canonico": 4.2,
+      "unidade_canonica": "mEq/L",
+      "faixa_referencia_impressa": "3,5 a 5,1 mEq/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletrodo íon-seletivo indireto",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:17"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "insulina",
+      "nome_impresso": "INSULINA - SORO",
+      "valor_impresso": "3,8",
+      "valor_numerico_impresso": 3.8,
+      "unidade_impressa": "uUI/mL",
+      "valor_canonico": 3.8,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "2,6 a 24,9 uUI/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-20",
+      "hora_liberacao": "15:13"
+    },
+    {
+      "ordem": 15,
+      "exame_id": "prolactina",
+      "nome_impresso": "PROLACTINA",
+      "valor_impresso": "5,4",
+      "valor_numerico_impresso": 5.4,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 5.4,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "4,0 a 15,2 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-20",
+      "hora_liberacao": "16:59"
+    },
+    {
+      "ordem": 16,
+      "exame_id": "tsh",
+      "nome_impresso": "TSH - HORMÔNIO TIREOESTIMULANTE",
+      "valor_impresso": "1,94",
+      "valor_numerico_impresso": 1.94,
+      "unidade_impressa": "uUI/mL",
+      "valor_canonico": 1.94,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "0,64 a 6,27 uUI/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-20",
+      "hora_liberacao": "17:25"
+    },
+    {
+      "ordem": 17,
+      "exame_id": "t4_livre",
+      "nome_impresso": "T4 LIVRE",
+      "valor_impresso": "1,18",
+      "valor_numerico_impresso": 1.18,
+      "unidade_impressa": "ng/dL",
+      "valor_canonico": 1.18,
+      "unidade_canonica": "ng/dL",
+      "faixa_referencia_impressa": "0,80 a 1,70 ng/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-20",
+      "hora_liberacao": "16:11"
+    },
+    {
+      "ordem": 18,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,43",
+      "valor_numerico_impresso": 4.43,
+      "unidade_impressa": "milhões/mm3",
+      "valor_canonico": 4.43,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "4,00 a 5,20 milhões/mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    },
+    {
+      "ordem": 19,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "12,5",
+      "valor_numerico_impresso": 12.5,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 12.5,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5 g/dL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    },
+    {
+      "ordem": 20,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "37,7",
+      "valor_numerico_impresso": 37.7,
+      "unidade_impressa": "%",
+      "valor_canonico": 37.7,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "35,0 a 45,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    },
+    {
+      "ordem": 21,
+      "exame_id": "vcm",
+      "nome_impresso": "V.C.M.",
+      "valor_impresso": "85,1",
+      "valor_numerico_impresso": 85.1,
+      "unidade_impressa": "fl",
+      "valor_canonico": 85.1,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "77,0 a 95,0 fl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    },
+    {
+      "ordem": 22,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "4.730",
+      "valor_numerico_impresso": 4730.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 4730.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    },
+    {
+      "ordem": 23,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "2.630",
+      "valor_numerico_impresso": 2630.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 2630.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "1.500 a 8.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    },
+    {
+      "ordem": 24,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "242.000",
+      "valor_numerico_impresso": 242000.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 242000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150.000 a 450.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-03-19",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2024-03-19",
+      "hora_liberacao": "11:50"
+    }
+  ]
+}

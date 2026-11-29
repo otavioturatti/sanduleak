@@ -1,0 +1,303 @@
+{
+ "teste": "J-20261119-01",
+ "data_utc": "2026-11-19T16:05:33Z",
+ "o_que_mede": "juntar o nome impresso de um exame ao exame do catálogo, em nomes escritos às cegas",
+ "caminho": "catálogo mais normalização, sem IA",
+ "entradas": {
+  "conjunto_sha256": "d89b58917f68f5e408c59272c3b6533e0a6ee4182729e1dcdcdc50b01c1e231b",
+  "desenvolvimento_sha256": "58f41596c7e47451a34f97743a56396ad659b94c31b5f77033c9317b8cd1aff9",
+  "prova_sha256": "51fc9e8a204e13c3ed4f6c5a1dc9681a575ce6ccb49e935dd02bc70cabc1afdd",
+  "catalogo_sha256": "5ed5a2f6aab3c5111bfa285f07b95ca3561c2b2ddccba2a88d55093bd732e36d",
+  "codigo_sha256": "e1f5055b6ce87fb881ffbe86cd26db696f2f04aa32c3e8368b797cb8b0ea5942",
+  "divisao": "random.Random(\"nomes_nunca_vistos:2026\"), metade de cada resposta"
+ },
+ "limites": [
+  "conjunto escrito por um modelo de IA a partir de conhecimento geral, sem laudos reais",
+  "não revisado por alguém de laboratório",
+  "a distribuição dos estilos não reflete a frequência real"
+ ],
+ "resultados": {
+  "nomes": {
+   "conjunto": "nomes_nunca_vistos",
+   "nomes": 364,
+   "versao_catalogo": "0.1.0",
+   "caminho": "catálogo mais normalização, sem IA",
+   "grupos": {
+    "do_catalogo": {
+     "total": 294,
+     "certo": 92,
+     "nao_reconheceu": 202,
+     "juntou_errado": 0
+    },
+    "fora": {
+     "total": 45,
+     "recusou": 45,
+     "juntou_errado": 0
+    },
+    "ambiguo": {
+     "total": 25,
+     "pediu_confirmacao": 24,
+     "decidiu_sozinho": 1
+    }
+   },
+   "cobertura_pct": 31.3,
+   "perigosos": 1,
+   "por_estilo": {
+    "nome_completo": {
+     "total": 43,
+     "certo": 32,
+     "nao_reconheceu": 11,
+     "juntou_errado": 0
+    },
+    "com_metodo": {
+     "total": 36,
+     "certo": 0,
+     "nao_reconheceu": 36,
+     "juntou_errado": 0
+    },
+    "em_ingles_ou_misto": {
+     "total": 36,
+     "certo": 7,
+     "nao_reconheceu": 29,
+     "juntou_errado": 0
+    },
+    "erro_de_digitacao_ou_de_leitura": {
+     "total": 36,
+     "certo": 1,
+     "nao_reconheceu": 35,
+     "juntou_errado": 0
+    },
+    "sigla": {
+     "total": 27,
+     "certo": 23,
+     "nao_reconheceu": 4,
+     "juntou_errado": 0
+    },
+    "nome_antigo_ou_popular": {
+     "total": 26,
+     "certo": 12,
+     "nao_reconheceu": 14,
+     "juntou_errado": 0
+    },
+    "com_material": {
+     "total": 26,
+     "certo": 6,
+     "nao_reconheceu": 20,
+     "juntou_errado": 0
+    },
+    "abreviado_truncado": {
+     "total": 24,
+     "certo": 0,
+     "nao_reconheceu": 24,
+     "juntou_errado": 0
+    },
+    "dentro_de_painel": {
+     "total": 19,
+     "certo": 0,
+     "nao_reconheceu": 19,
+     "juntou_errado": 0
+    },
+    "maiusculas_sem_acento": {
+     "total": 16,
+     "certo": 8,
+     "nao_reconheceu": 8,
+     "juntou_errado": 0
+    },
+    "ordem_invertida": {
+     "total": 5,
+     "certo": 3,
+     "nao_reconheceu": 2,
+     "juntou_errado": 0
+    }
+   }
+  },
+  "desenvolvimento": {
+   "conjunto": "nomes_nunca_vistos",
+   "nomes": 188,
+   "versao_catalogo": "0.1.0",
+   "caminho": "catálogo mais normalização, sem IA",
+   "grupos": {
+    "do_catalogo": {
+     "total": 152,
+     "certo": 46,
+     "nao_reconheceu": 106,
+     "juntou_errado": 0
+    },
+    "fora": {
+     "total": 23,
+     "recusou": 23,
+     "juntou_errado": 0
+    },
+    "ambiguo": {
+     "total": 13,
+     "pediu_confirmacao": 12,
+     "decidiu_sozinho": 1
+    }
+   },
+   "cobertura_pct": 30.3,
+   "perigosos": 1,
+   "por_estilo": {
+    "com_metodo": {
+     "total": 23,
+     "certo": 0,
+     "nao_reconheceu": 23,
+     "juntou_errado": 0
+    },
+    "nome_completo": {
+     "total": 21,
+     "certo": 14,
+     "nao_reconheceu": 7,
+     "juntou_errado": 0
+    },
+    "em_ingles_ou_misto": {
+     "total": 17,
+     "certo": 3,
+     "nao_reconheceu": 14,
+     "juntou_errado": 0
+    },
+    "sigla": {
+     "total": 17,
+     "certo": 15,
+     "nao_reconheceu": 2,
+     "juntou_errado": 0
+    },
+    "com_material": {
+     "total": 14,
+     "certo": 3,
+     "nao_reconheceu": 11,
+     "juntou_errado": 0
+    },
+    "erro_de_digitacao_ou_de_leitura": {
+     "total": 13,
+     "certo": 0,
+     "nao_reconheceu": 13,
+     "juntou_errado": 0
+    },
+    "abreviado_truncado": {
+     "total": 13,
+     "certo": 0,
+     "nao_reconheceu": 13,
+     "juntou_errado": 0
+    },
+    "nome_antigo_ou_popular": {
+     "total": 12,
+     "certo": 4,
+     "nao_reconheceu": 8,
+     "juntou_errado": 0
+    },
+    "dentro_de_painel": {
+     "total": 11,
+     "certo": 0,
+     "nao_reconheceu": 11,
+     "juntou_errado": 0
+    },
+    "maiusculas_sem_acento": {
+     "total": 9,
+     "certo": 6,
+     "nao_reconheceu": 3,
+     "juntou_errado": 0
+    },
+    "ordem_invertida": {
+     "total": 2,
+     "certo": 1,
+     "nao_reconheceu": 1,
+     "juntou_errado": 0
+    }
+   }
+  },
+  "prova": {
+   "conjunto": "nomes_nunca_vistos",
+   "nomes": 176,
+   "versao_catalogo": "0.1.0",
+   "caminho": "catálogo mais normalização, sem IA",
+   "grupos": {
+    "do_catalogo": {
+     "total": 142,
+     "certo": 46,
+     "nao_reconheceu": 96,
+     "juntou_errado": 0
+    },
+    "fora": {
+     "total": 22,
+     "recusou": 22,
+     "juntou_errado": 0
+    },
+    "ambiguo": {
+     "total": 12,
+     "pediu_confirmacao": 12,
+     "decidiu_sozinho": 0
+    }
+   },
+   "cobertura_pct": 32.4,
+   "perigosos": 0,
+   "por_estilo": {
+    "erro_de_digitacao_ou_de_leitura": {
+     "total": 23,
+     "certo": 1,
+     "nao_reconheceu": 22,
+     "juntou_errado": 0
+    },
+    "nome_completo": {
+     "total": 22,
+     "certo": 18,
+     "nao_reconheceu": 4,
+     "juntou_errado": 0
+    },
+    "em_ingles_ou_misto": {
+     "total": 19,
+     "certo": 4,
+     "nao_reconheceu": 15,
+     "juntou_errado": 0
+    },
+    "nome_antigo_ou_popular": {
+     "total": 14,
+     "certo": 8,
+     "nao_reconheceu": 6,
+     "juntou_errado": 0
+    },
+    "com_metodo": {
+     "total": 13,
+     "certo": 0,
+     "nao_reconheceu": 13,
+     "juntou_errado": 0
+    },
+    "com_material": {
+     "total": 12,
+     "certo": 3,
+     "nao_reconheceu": 9,
+     "juntou_errado": 0
+    },
+    "abreviado_truncado": {
+     "total": 11,
+     "certo": 0,
+     "nao_reconheceu": 11,
+     "juntou_errado": 0
+    },
+    "sigla": {
+     "total": 10,
+     "certo": 8,
+     "nao_reconheceu": 2,
+     "juntou_errado": 0
+    },
+    "dentro_de_painel": {
+     "total": 8,
+     "certo": 0,
+     "nao_reconheceu": 8,
+     "juntou_errado": 0
+    },
+    "maiusculas_sem_acento": {
+     "total": 7,
+     "certo": 2,
+     "nao_reconheceu": 5,
+     "juntou_errado": 0
+    },
+    "ordem_invertida": {
+     "total": 3,
+     "certo": 2,
+     "nao_reconheceu": 1,
+     "juntou_errado": 0
+    }
+   }
+  }
+ }
+}

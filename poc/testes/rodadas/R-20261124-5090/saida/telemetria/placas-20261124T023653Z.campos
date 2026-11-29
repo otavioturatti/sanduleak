@@ -1,0 +1,1 @@
+timestamp,index,pstate,clocks.gr,clocks.sm,clocks.mem,power.draw,power.limit,enforced.power.limit,temperature.gpu,utilization.gpu,utilization.memory,memory.used,memory.total,pcie.link.gen.current,pcie.link.width.current,clocks_event_reasons.active

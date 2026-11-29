@@ -1,0 +1,9 @@
+passo,item,porta,prefix_cache_hits,prefix_cache_queries
+2,m1,8000,0,254650
+3,ponte,8000,0,145845
+3,denso,8000,0,166680
+4,capacidade,8000,0,2361300
+5,separada,8000,0,3032650
+5,separada,8001,0,3734095
+6,controle,8000,0,46300
+6,prioridade,8000,0,643570

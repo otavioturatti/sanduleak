@@ -1,0 +1,599 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "id": "crianca02",
+  "semente": "20261122:crianca02:b",
+  "nome": "Benício Sarnelho Fontarel",
+  "data_nascimento": "2017-12-20",
+  "sexo": "M",
+  "perfil": "b",
+  "perfil_nome": "Epilepsia com TEA",
+  "perfil_descricao": "Criança com TEA e epilepsia em uso de ácido valproico desde antes da primeira coleta, com carbamazepina associada a partir da terceira coleta. Monitoramento de nível sérico, fígado, amônia e hemograma.",
+  "condicoes": [
+    "Transtorno do espectro autista (TEA)",
+    "Epilepsia"
+  ],
+  "medicacoes": [
+    {
+      "nome": "ácido valproico",
+      "desde_a_coleta": 1
+    },
+    {
+      "nome": "carbamazepina",
+      "desde_a_coleta": 3
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Dra. Noêmia Fervedal Quist",
+      "registro": "CRM-ZZ 00032",
+      "especialidade": "Neurologia pediátrica"
+    },
+    {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    }
+  ],
+  "coletas": [
+    {
+      "indice": 1,
+      "data": "2024-01-29",
+      "hora": "09:03",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca02_laudo01",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 27.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 16.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 12.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 185.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.5,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.19,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.3,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 36.0,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 85.9,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 8120.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4590.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 291000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 137.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 55.3,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 34.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 2,
+      "data": "2024-06-25",
+      "hora": "07:29",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca02_laudo02",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 27.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 21.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 13.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 211.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.49,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.35,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.3,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 37.0,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 85.0,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7990.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4630.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 288000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 136.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 53.0,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 52.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 3,
+      "data": "2024-11-22",
+      "hora": "08:45",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca02_laudo03",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 28.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 18.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 13.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 183.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.39,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.54,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.1,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.8,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 85.4,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 9610.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4030.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 296000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 134.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 79.3,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 6.8,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 47.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 4,
+      "data": "2025-04-09",
+      "hora": "08:42",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca02_laudo04",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 32.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 16.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 12.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 222.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.69,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.31,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 11.9,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 35.2,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 81.7,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 10120.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4830.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 258000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 135.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 88.8,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 6.7,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 37.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 5,
+      "data": "2025-08-04",
+      "hora": "06:50",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca02_laudo05",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 30.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 20.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 20.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 190.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.53,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.53,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.8,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.0,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 83.8,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 8480.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4860.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 300000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 135.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 82.7,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 8.8,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 56.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 6,
+      "data": "2025-12-23",
+      "hora": "09:30",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca02_laudo06",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 27.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 21.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 15.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 223.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.47,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.66,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.8,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 82.2,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 9710.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 5850.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 276000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 132.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 97.4,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 9.5,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 37.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    }
+  ]
+}

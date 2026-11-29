@@ -1,0 +1,184 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "semente": 20261122,
+  "perfis": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "coletas_por_crianca": 6,
+  "laboratorios": [
+    "dalvorim",
+    "ganduva"
+  ],
+  "versao_catalogo": "0.1.0",
+  "criancas": [
+    {
+      "id": "crianca01",
+      "perfil": "a",
+      "nome": "Aurora Fontarel Ourivel"
+    },
+    {
+      "id": "crianca02",
+      "perfil": "b",
+      "nome": "Benício Sarnelho Fontarel"
+    },
+    {
+      "id": "crianca03",
+      "perfil": "c",
+      "nome": "Joaquim Tamandi Arandela"
+    },
+    {
+      "id": "crianca04",
+      "perfil": "d",
+      "nome": "Iara Pedrassi Caldenho"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "crianca01_laudo01",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "dalvorim",
+      "itens": 24
+    },
+    {
+      "id": "crianca01_laudo02",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "ganduva",
+      "itens": 18
+    },
+    {
+      "id": "crianca01_laudo03",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "dalvorim",
+      "itens": 24
+    },
+    {
+      "id": "crianca01_laudo04",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "ganduva",
+      "itens": 18
+    },
+    {
+      "id": "crianca01_laudo05",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "dalvorim",
+      "itens": 24
+    },
+    {
+      "id": "crianca01_laudo06",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "ganduva",
+      "itens": 18
+    },
+    {
+      "id": "crianca02_laudo01",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "ganduva",
+      "itens": 15
+    },
+    {
+      "id": "crianca02_laudo02",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "dalvorim",
+      "itens": 15
+    },
+    {
+      "id": "crianca02_laudo03",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "ganduva",
+      "itens": 16
+    },
+    {
+      "id": "crianca02_laudo04",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "dalvorim",
+      "itens": 16
+    },
+    {
+      "id": "crianca02_laudo05",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "ganduva",
+      "itens": 16
+    },
+    {
+      "id": "crianca02_laudo06",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "dalvorim",
+      "itens": 16
+    },
+    {
+      "id": "crianca03_laudo01",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "dalvorim",
+      "itens": 14
+    },
+    {
+      "id": "crianca03_laudo02",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "ganduva",
+      "itens": 14
+    },
+    {
+      "id": "crianca03_laudo03",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "dalvorim",
+      "itens": 14
+    },
+    {
+      "id": "crianca03_laudo04",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "ganduva",
+      "itens": 14
+    },
+    {
+      "id": "crianca03_laudo05",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "dalvorim",
+      "itens": 14
+    },
+    {
+      "id": "crianca03_laudo06",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "ganduva",
+      "itens": 14
+    },
+    {
+      "id": "crianca04_laudo01",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "ganduva",
+      "itens": 9
+    },
+    {
+      "id": "crianca04_laudo02",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "dalvorim",
+      "itens": 8
+    },
+    {
+      "id": "crianca04_laudo03",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "dalvorim",
+      "itens": 10
+    },
+    {
+      "id": "crianca04_laudo04",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "dalvorim",
+      "itens": 8
+    },
+    {
+      "id": "crianca04_laudo05",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "ganduva",
+      "itens": 10
+    },
+    {
+      "id": "crianca04_laudo06",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "ganduva",
+      "itens": 7
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "ibirune",
+ "ordem_alternancia": 3,
+ "ficticio": true,
+ "nomes_livres": true,
+ "nome": "Ibirune Medicina Laboratorial",
+ "nome_curto": "Ibirune",
+ "slogan": "Análises clínicas com rastreabilidade em cada etapa",
+ "modelo": "campos_rotulados",
+ "endereco": [
+  "Avenida das Sibipirunas Imaginárias, 0000, 2º andar, Setor Central",
+  "Capital Exemplo (ZZ), CEP 00000-000"
+ ],
+ "telefone": "(00) 0000-0000",
+ "cnpj": "00.000.000/0000-00",
+ "unidade_atendimento": "Unidade Setor Central (fictícia)",
+ "responsavel_tecnico": {
+  "nome": "Dra. Valquíria Monterrique Abrantel",
+  "titulo": "Médica patologista clínica, responsável técnica",
+  "registro": "CRM-ZZ 00007",
+  "assinatura": "Valquíria M. Abrantel"
+ },
+ "prefixo_pedido": "IB",
+ "convenio": "Particular",
+ "formato_data": "%d/%m/%Y",
+ "formato_idade": "compacto",
+ "sexo_impresso": {
+  "M": "Masculino",
+  "F": "Feminino"
+ },
+ "cores": {
+  "destaque": "#463A8C",
+  "superficie": "#EFEEF6",
+  "texto_suave": "#5C596B"
+ },
+ "numeros": {
+  "separador_milhar": "."
+ },
+ "referencia": {
+  "modo": "todas_as_faixas",
+  "conector": " a ",
+  "menor_que": "Menor que",
+  "maior_que": "Maior que",
+  "ate": "Até",
+  "unidade_na_referencia": true
+ },
+ "indice_metodo": 0,
+ "ordem_grupos": [
+  "hematologia",
+  "bioquimica",
+  "vitaminas_minerais",
+  "endocrinologia",
+  "monitoramento_terapeutico"
+ ],
+ "titulos_grupos": {
+  "hematologia": "HEMATOLOGIA",
+  "bioquimica": "BIOQUÍMICA",
+  "vitaminas_minerais": "VITAMINAS, FERRO E MINERAIS",
+  "endocrinologia": "HORMÔNIOS",
+  "monitoramento_terapeutico": "MONITORAMENTO DE MEDICAMENTOS"
+ },
+ "agrupar_paineis": [
+  "hemograma",
+  "lipidograma"
+ ],
+ "titulos_paineis": {
+  "hemograma": "HEMOGRAMA",
+  "lipidograma": "PERFIL LIPÍDICO"
+ },
+ "pagina": {
+  "margens_mm": {
+   "top": 11,
+   "right": 14,
+   "bottom": 19,
+   "left": 14
+  }
+ },
+ "prazo_liberacao_dias": {
+  "padrao": 0,
+  "hemoglobina_glicada": 1,
+  "insulina": 1,
+  "prolactina": 1,
+  "tsh": 0,
+  "t4_livre": 0,
+  "ferritina": 1,
+  "vitamina_b12": 2,
+  "acido_folico": 2,
+  "vitamina_d": 3,
+  "zinco": 7,
+  "acido_valproico": 3,
+  "carbamazepina": 3,
+  "amonia": 0
+ },
+ "nomes": {
+  "glicose_jejum": "GLICEMIA DE JEJUM",
+  "hemoglobina_glicada": "HEMOGLOBINA GLICADA - HbA1c",
+  "insulina": "INSULINA BASAL",
+  "colesterol_total": "Colesterol total",
+  "colesterol_hdl": "HDL-Colesterol",
+  "colesterol_ldl": "LDL-Colesterol",
+  "triglicerides": "Triglicérides",
+  "prolactina": "PROLACTINA",
+  "tgo": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+  "tgp": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+  "ggt": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+  "fosfatase_alcalina": "FOSFATASE ALCALINA",
+  "bilirrubina_total": "BILIRRUBINA TOTAL",
+  "hemacias": "Eritrócitos",
+  "hemoglobina": "Hemoglobina",
+  "hematocrito": "Hematócrito",
+  "vcm": "VCM",
+  "leucocitos": "Leucócitos totais",
+  "neutrofilos": "Neutrófilos",
+  "plaquetas": "Plaquetas",
+  "tsh": "TSH ULTRASSENSÍVEL",
+  "t4_livre": "T4 LIVRE",
+  "creatinina": "CREATININA",
+  "ureia": "UREIA",
+  "sodio": "SÓDIO",
+  "potassio": "POTÁSSIO",
+  "acido_valproico": "ÁCIDO VALPROICO",
+  "carbamazepina": "CARBAMAZEPINA",
+  "amonia": "AMÔNIA PLASMÁTICA",
+  "ferritina": "FERRITINA",
+  "ferro_serico": "FERRO SÉRICO",
+  "vitamina_d": "VITAMINA D - 25 HIDROXI",
+  "vitamina_b12": "VITAMINA B12",
+  "acido_folico": "ÁCIDO FÓLICO",
+  "zinco": "ZINCO SÉRICO",
+  "calcio": "CÁLCIO"
+ },
+ "unidades": {
+  "insulina": "mUI/L",
+  "tsh": "mUI/L",
+  "plaquetas": "mil/mm³",
+  "sodio": "mmol/L",
+  "potassio": "mmol/L"
+ },
+ "metodos": {
+  "insulina": "Eletroquimioluminescência",
+  "prolactina": "Eletroquimioluminescência",
+  "tsh": "Eletroquimioluminescência",
+  "t4_livre": "Eletroquimioluminescência",
+  "ferritina": "Eletroquimioluminescência",
+  "vitamina_b12": "Eletroquimioluminescência",
+  "acido_folico": "Eletroquimioluminescência",
+  "creatinina": "Enzimático",
+  "zinco": "Espectrometria de absorção atômica"
+ }
+}

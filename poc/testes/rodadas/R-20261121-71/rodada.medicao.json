@@ -1,0 +1,476 @@
+{
+ "rodada": "R-20261121-71",
+ "lote": "L-20261119-02",
+ "exploratoria": false,
+ "modelo": "Qwen/Qwen3.5-4B",
+ "paginas": 21,
+ "paginas_sem_resposta_aproveitavel": 0,
+ "total": {
+  "itens": 210,
+  "achou_pct": 99.0,
+  "valor_pct": 95.7,
+  "unidade_pct": 86.2,
+  "referencia_pct": 99.0,
+  "erros_perigosos": 7,
+  "sobras": 2,
+  "numeros_errados": 0,
+  "valores_com_texto_junto": 7
+ },
+ "por_laboratorio": {
+  "lumeral": {
+   "itens": 96,
+   "achou_pct": 97.9,
+   "valor_pct": 97.9,
+   "unidade_pct": 77.1,
+   "referencia_pct": 97.9,
+   "erros_perigosos": 0,
+   "sobras": 2,
+   "numeros_errados": 0,
+   "valores_com_texto_junto": 0
+  },
+  "quelvara": {
+   "itens": 114,
+   "achou_pct": 100.0,
+   "valor_pct": 93.9,
+   "unidade_pct": 93.9,
+   "referencia_pct": 100.0,
+   "erros_perigosos": 7,
+   "sobras": 0,
+   "numeros_errados": 0,
+   "valores_com_texto_junto": 7
+  }
+ },
+ "campos_do_documento": {
+  "documentos": 12,
+  "paciente_pct": 100.0,
+  "data_coleta_pct": 100.0,
+  "laboratorio_pct": 100.0
+ },
+ "por_documento": [
+  {
+   "documento": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "achados": 24,
+   "valor": 24,
+   "unidade": 24,
+   "referencia": 24,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "achados": 18,
+   "valor": 18,
+   "unidade": 18,
+   "referencia": 18,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "achados": 24,
+   "valor": 24,
+   "unidade": 24,
+   "referencia": 24,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "achados": 18,
+   "valor": 18,
+   "unidade": 14,
+   "referencia": 18,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "achados": 24,
+   "valor": 17,
+   "unidade": 17,
+   "referencia": 24,
+   "perigosos": 7,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 7
+  },
+  {
+   "documento": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "achados": 18,
+   "valor": 18,
+   "unidade": 14,
+   "referencia": 18,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "achados": 13,
+   "valor": 13,
+   "unidade": 9,
+   "referencia": 13,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "achados": 13,
+   "valor": 13,
+   "unidade": 9,
+   "referencia": 13,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 10,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  }
+ ],
+ "erros": [
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": "x10^6/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Hemácias",
+   "impresso": "4,51",
+   "lido": "4,51 milhões/mm3"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "Hemácias",
+   "impresso": "milhões/mm3",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Hemoglobina",
+   "impresso": "13,2",
+   "lido": "13,2 g/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "Hemoglobina",
+   "impresso": "g/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Hematócrito",
+   "impresso": "39,0",
+   "lido": "39,0 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "Hematócrito",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "V.C.M.",
+   "impresso": "86,4",
+   "lido": "86,4 fl"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "V.C.M.",
+   "impresso": "fl",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Leucócitos",
+   "impresso": "4.930",
+   "lido": "4.930 /mm3"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "Leucócitos",
+   "impresso": "/mm3",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Neutrófilos",
+   "impresso": "2.930",
+   "lido": "2.930 /mm3"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "Neutrófilos",
+   "impresso": "/mm3",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Plaquetas",
+   "impresso": "322.000",
+   "lido": "322.000 /mm3"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo05",
+   "exame": "Plaquetas",
+   "impresso": "/mm3",
+   "lido": null
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": "x10^6/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": "x10^6/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca02_laudo01",
+   "exame": "25-hidroxivitamina D"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca02_laudo01",
+   "exame": "25-hidroxicvitamina D",
+   "lido": "12,5"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo03",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": "x10^6/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo03",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo03",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo03",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca02_laudo03",
+   "exame": "25-hidroxivitamina D"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca02_laudo03",
+   "exame": "25-hidroxicivitamina D",
+   "lido": "19,2"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": "x10^6/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": "x10^3/µL"
+  }
+ ]
+}

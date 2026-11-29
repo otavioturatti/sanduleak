@@ -1,0 +1,4013 @@
+{
+ "rodada": "R-20261121-18",
+ "protocolo": "2026-11-19",
+ "data_hora_utc": "2026-11-21T20:06:30Z",
+ "observacao": "laudos que as regras de conferencia nunca viram (2 laboratorios e 4 criancas novos, criados as cegas), condicao: foto ruim endireitada por codigo; servidor Ollama, modelo de 4B em 4 bits, quente, 16 paginas ao mesmo tempo, pedido v1; regras e catalogo congelados antes de o lote existir; servidor reaproveitado da rodada anterior da mesma serie, com paginas novas para ele",
+ "entradas": {
+  "lote": "L-20261121-03",
+  "arquivos": [
+   {
+    "nome": "crianca01_laudo01.pdf",
+    "sha256": "270dfcf65c4352bf965963cb96be3730141b6439772760f60d8232163e34848a"
+   },
+   {
+    "nome": "crianca01_laudo02.pdf",
+    "sha256": "5a61c2f0f300789d76ff2993b2dab7081eeecb534a2f178cb69f879981efb675"
+   },
+   {
+    "nome": "crianca01_laudo03.pdf",
+    "sha256": "592f13ebb441e139f0080e5c3aeab7271a04c83e9b82f77cc964757ee69e1a66"
+   },
+   {
+    "nome": "crianca01_laudo04.pdf",
+    "sha256": "3f780de160c25796a002eac73fa5d09fdeb357b376e4458801c02612c4f32a02"
+   },
+   {
+    "nome": "crianca01_laudo05.pdf",
+    "sha256": "a4567534788d51ac0f66274194a57b6e4b0d8d73d0566189d88531ae838449d9"
+   },
+   {
+    "nome": "crianca01_laudo06.pdf",
+    "sha256": "d70424e9e33adf4036210d1e6341874a622ff66e1b915bf4f6c584c85a0d8b5a"
+   },
+   {
+    "nome": "crianca02_laudo01.pdf",
+    "sha256": "ee0f0eb40d4476d7d0fe3b4de3808df072b5b7e85ef4e98f58fd1444ed71bf4c"
+   },
+   {
+    "nome": "crianca02_laudo02.pdf",
+    "sha256": "e37b331733a2c88793d98c6bfe4ff71341fba2e0fdbe1cfedbf77988abaa4e67"
+   },
+   {
+    "nome": "crianca02_laudo03.pdf",
+    "sha256": "80238c3778cb585da34f02e0ff86a9ff681a3165862b4810e217ba3b451a29c4"
+   },
+   {
+    "nome": "crianca02_laudo04.pdf",
+    "sha256": "2e5a4f40205210ad7a427a08f832901c5c5f80ee603f58d8a93ed06b718ee389"
+   },
+   {
+    "nome": "crianca02_laudo05.pdf",
+    "sha256": "fcf1ca7777452b1e618d9651995b55ec8be30da5f624bf71c1ddd9a55c5ab5ff"
+   },
+   {
+    "nome": "crianca02_laudo06.pdf",
+    "sha256": "df08ed6c98c838877f8ff99ce96cf282c9f26bc637e2ef86da827be5588c1de8"
+   },
+   {
+    "nome": "crianca03_laudo01.pdf",
+    "sha256": "451149094335f567f89e855a0ca2967a67a843e0fc5022d349f00460fe263ee8"
+   },
+   {
+    "nome": "crianca03_laudo02.pdf",
+    "sha256": "e58d4ecbadfaede8e7632ba18bfab2f6ead7d4c42394f48022ef39dea89652b2"
+   },
+   {
+    "nome": "crianca03_laudo03.pdf",
+    "sha256": "5344345f4871282d59cca97d2e568996cc038655a05a67b75b04b7d8ac2328e4"
+   },
+   {
+    "nome": "crianca03_laudo04.pdf",
+    "sha256": "a9a9b6bc7f61196ea8ff9491282732a148141ea10eeb887a611ef542be4ecec3"
+   },
+   {
+    "nome": "crianca03_laudo05.pdf",
+    "sha256": "3c690a568d57f737e95b6cf6f7897939341780b0f8343ccf1b7edd0d368ebe47"
+   },
+   {
+    "nome": "crianca03_laudo06.pdf",
+    "sha256": "037f69f9c232bcffbfa9d3f1895f8d7f213dc0fb4dcba4409c01435684413474"
+   },
+   {
+    "nome": "crianca04_laudo01.pdf",
+    "sha256": "42c77f4275e3a36711c2b607801abc9742c0a9d2cbb7264eba91350ab64610ca"
+   },
+   {
+    "nome": "crianca04_laudo02.pdf",
+    "sha256": "28cbe2e071f59430f670ff66639d50085ae87927c39c3fa4ba568c4b942ba88f"
+   },
+   {
+    "nome": "crianca04_laudo03.pdf",
+    "sha256": "40fa0e6fc34c26ce5bb372fccc6abb40dce75d487debd52fc3adfbead052447b"
+   },
+   {
+    "nome": "crianca04_laudo04.pdf",
+    "sha256": "1c043e94ef4e553596f5c963cc497211a57b74c0dda666bdd7575941374b9cc2"
+   },
+   {
+    "nome": "crianca04_laudo05.pdf",
+    "sha256": "b8c934a99a8244f3393860b32ee3cb10ca642edb14e501c31b86d0c5e4ec1b81"
+   },
+   {
+    "nome": "crianca04_laudo06.pdf",
+    "sha256": "23d9b175530637621ec4ad7434173eace93579adea112c40d8cd5f796445faff"
+   }
+  ],
+  "pedido": {
+   "versao": "v1",
+   "sha256": "6e74223bb33a762de0db4ce852b04aecaeee9a4588e942545233c325a0bd5547",
+   "texto": "A imagem é uma página de um laudo de exames laboratoriais em português. Extraia todas as linhas de resultado que aparecem na página. Responda somente com JSON neste formato: {\"laboratorio\": texto ou null, \"paciente\": texto ou null, \"data_coleta\": \"AAAA-MM-DD\" ou null, \"itens\": [{\"exame\": nome como impresso, \"valor\": valor como impresso, \"unidade\": unidade como impressa ou null, \"referencia\": faixa de referência como impressa ou null}]}. Copie os textos exatamente como estão impressos. Não invente nada, não interprete e não comente os resultados. Se a página não tiver resultados, devolva a lista de itens vazia."
+  },
+  "parametros": {
+   "temperature": 0,
+   "num_ctx": 16384,
+   "num_predict": 6000,
+   "raciocinio": false,
+   "formato": "json",
+   "paralelo": 16,
+   "partida_a_frio": false
+  },
+  "medida_dos_tempos": "informada pelo servidor",
+  "imagem": {
+   "dpi": 150,
+   "formato": "png"
+  },
+  "codigo_sha256": "6edd0554baa48f000ad61b4f85602ba85952c3ff88997ecaea43e63b59650d88",
+  "maquina": {
+   "tipo": "g2-standard-4",
+   "zona": "us-central1-b",
+   "nome": "gpu-a",
+   "placa": "NVIDIA L4, 23034 MiB, 580.178.04",
+   "nucleos": 4,
+   "sistema": "Ubuntu 22.04.5 LTS"
+  },
+  "servidor": {
+   "programa": "ollama",
+   "versao": "ollama version is 0.40.16",
+   "imagem_do_conteiner": "sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+   "configuracao": {
+    "OLLAMA_KEEP_ALIVE": "30m",
+    "OLLAMA_NUM_PARALLEL": "16",
+    "OLLAMA_HOST": "0.0.0.0:11434"
+   }
+  },
+  "modelo": {
+   "nome": "qwen3.5:4b",
+   "identificador": "d8b0f5e9760c",
+   "arquitetura": "qwen35",
+   "parametros": "4.2B",
+   "quantizacao": "Q4_K_M",
+   "contexto_maximo": "262144"
+  }
+ },
+ "modelos_carregados_antes": "NAME          ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:4b    d8b0f5e9760c    12 GB    100% GPU     16384      llamacpp    25 minutes from now",
+ "conversao": {
+  "crianca01_laudo01": {
+   "segundos": 15.974,
+   "paginas": 3
+  },
+  "crianca01_laudo02": {
+   "segundos": 10.632,
+   "paginas": 2
+  },
+  "crianca01_laudo03": {
+   "segundos": 17.253,
+   "paginas": 3
+  },
+  "crianca01_laudo04": {
+   "segundos": 9.554,
+   "paginas": 2
+  },
+  "crianca01_laudo05": {
+   "segundos": 12.822,
+   "paginas": 3
+  },
+  "crianca01_laudo06": {
+   "segundos": 9.961,
+   "paginas": 2
+  },
+  "crianca02_laudo01": {
+   "segundos": 10.742,
+   "paginas": 2
+  },
+  "crianca02_laudo02": {
+   "segundos": 10.31,
+   "paginas": 2
+  },
+  "crianca02_laudo03": {
+   "segundos": 11.007,
+   "paginas": 2
+  },
+  "crianca02_laudo04": {
+   "segundos": 9.731,
+   "paginas": 2
+  },
+  "crianca02_laudo05": {
+   "segundos": 11.001,
+   "paginas": 2
+  },
+  "crianca02_laudo06": {
+   "segundos": 10.297,
+   "paginas": 2
+  },
+  "crianca03_laudo01": {
+   "segundos": 10.254,
+   "paginas": 2
+  },
+  "crianca03_laudo02": {
+   "segundos": 8.156,
+   "paginas": 2
+  },
+  "crianca03_laudo03": {
+   "segundos": 11.485,
+   "paginas": 2
+  },
+  "crianca03_laudo04": {
+   "segundos": 10.963,
+   "paginas": 2
+  },
+  "crianca03_laudo05": {
+   "segundos": 10.37,
+   "paginas": 2
+  },
+  "crianca03_laudo06": {
+   "segundos": 10.979,
+   "paginas": 2
+  },
+  "crianca04_laudo01": {
+   "segundos": 3.942,
+   "paginas": 1
+  },
+  "crianca04_laudo02": {
+   "segundos": 11.582,
+   "paginas": 2
+  },
+  "crianca04_laudo03": {
+   "segundos": 10.819,
+   "paginas": 2
+  },
+  "crianca04_laudo04": {
+   "segundos": 5.053,
+   "paginas": 1
+  },
+  "crianca04_laudo05": {
+   "segundos": 9.02,
+   "paginas": 2
+  },
+  "crianca04_laudo06": {
+   "segundos": 11.239,
+   "paginas": 2
+  }
+ },
+ "resumo": {
+  "paginas": 49,
+  "respostas_aproveitaveis": 49,
+  "erros": 0,
+  "partida_a_frio": null,
+  "raciocinio_caracteres": 0,
+  "quente": {
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "paginas": 49,
+   "tempo_do_lote_s": 308.96,
+   "paginas_por_minuto": 9.52,
+   "tempo_por_pagina_s": {
+    "media": 90.39,
+    "mediana": 101.64,
+    "p95": 171.01,
+    "minimo": 16.44,
+    "maximo": 180.69
+   },
+   "tokens_por_s_media": 7.7,
+   "tokens_entrada_media": 2315,
+   "tokens_saida_media": 642
+  },
+  "placa": {
+   "memoria_pico_mib": 12874.0,
+   "uso_medio_pct": 49.1,
+   "amostras": 299
+  },
+  "conversao_pdf_em_imagem_s": 253.15,
+  "custo": {
+   "preco_hora_usd": 0.7068,
+   "fonte": "catalogo oficial de precos do Google, sob demanda, g2-standard-4 com uma placa L4, lido em 21/11/2026 (mesmo preco em us-central1, us-east1 e us-west1)",
+   "usd_por_mil_paginas": 1.237
+  }
+ },
+ "paginas": [
+  {
+   "pagina": "crianca01_laudo01-1.png",
+   "documento": "crianca01_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1789910,
+   "inicio_s": 1795291281.186,
+   "fim_s": 1795291438.777,
+   "tempo_total_s": 157.591,
+   "tempo_carga_s": 0.131,
+   "tempo_entrada_s": 2.58,
+   "tempo_saida_s": 154.197,
+   "tempo_servidor_s": 157.53,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1065,
+   "tokens_por_s": 6.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 13,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-03-06",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,10",
+      "unidade": "milhões/mm³",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,7",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "34,2",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "83,4",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "9.560",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "5.110",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "353",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "84",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA - HbA1c",
+      "valor": "5,4",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "128",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL-Colesterol",
+      "valor": "56",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL-Colesterol",
+      "valor": "61",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicerídes",
+      "valor": "54",
+      "unidade": "mg/dL",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dL\nDesejável (10 a 19 anos): Menor que 90 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo01-2.png",
+   "documento": "crianca01_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1676690,
+   "inicio_s": 1795291281.169,
+   "fim_s": 1795291382.845,
+   "tempo_total_s": 101.677,
+   "tempo_carga_s": 0.137,
+   "tempo_entrada_s": 8.997,
+   "tempo_saida_s": 90.595,
+   "tempo_servidor_s": 101.638,
+   "tokens_entrada": 2315,
+   "tokens_saida": 649,
+   "tokens_por_s": 7.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 9,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-03-06",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "35 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "17 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+      "valor": "10 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "CREATININA",
+      "valor": "0,44 mg/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,30 a 0,70 mg/dL\n12 a 17 anos: 0,50 a 1,00 mg/dL"
+     },
+     {
+      "exame": "UREIA",
+      "valor": "26 mg/dL",
+      "unidade": null,
+      "referencia": "11 a 36 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "141 mmol/L",
+      "unidade": null,
+      "referencia": "136 a 145 mmol/L"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "3,9 mmol/L",
+      "unidade": null,
+      "referencia": "3,5 a 5,1 mmol/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "7,2 mUI/L",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 mUI/L"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "6,8 ng/mL",
+      "unidade": null,
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo01-3.png",
+   "documento": "crianca01_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1318972,
+   "inicio_s": 1795291281.233,
+   "fim_s": 1795291326.79,
+   "tempo_total_s": 45.556,
+   "tempo_carga_s": 0.251,
+   "tempo_entrada_s": 16.653,
+   "tempo_saida_s": 25.711,
+   "tempo_servidor_s": 45.306,
+   "tokens_entrada": 2315,
+   "tokens_saida": 221,
+   "tokens_por_s": 8.6,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-03-06",
+    "itens": [
+     {
+      "exame": "TSH ULTRASSENSÍVEL",
+      "valor": "1,42",
+      "unidade": "mUI/L",
+      "referencia": "Até 11 anos: 0,64 a 6,27 mUI/L\n12 a 17 anos: 0,51 a 4,30 mUI/L"
+     },
+     {
+      "exame": "T4 LIVRE",
+      "valor": "1,32",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70 ng/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo02-1.png",
+   "documento": "crianca01_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1963911,
+   "inicio_s": 1795291281.257,
+   "fim_s": 1795291452.262,
+   "tempo_total_s": 171.006,
+   "tempo_carga_s": 0.132,
+   "tempo_entrada_s": 14.827,
+   "tempo_saida_s": 153.019,
+   "tempo_servidor_s": 170.968,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1136,
+   "tokens_por_s": 7.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-07-26",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,56",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,4",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,9",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "81,0",
+      "unidade": "fl",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "8.860",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.440",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "284.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "Glicemia de Jejum",
+      "valor": "89",
+      "unidade": "mg/dl",
+      "referencia": "70 a 99 mg/dl"
+     },
+     {
+      "exame": "Hemoglobina Glicosilada (HbA1c)",
+      "valor": "5,0",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol Total",
+      "valor": "132",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Menor que 170 mg/dl"
+     },
+     {
+      "exame": "HDL Colesterol",
+      "valor": "52",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Maior que 45 mg/dl"
+     },
+     {
+      "exame": "LDL Colesterol",
+      "valor": "67",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Menor que 110 mg/dl"
+     },
+     {
+      "exame": "Triglicerídeos",
+      "valor": "67",
+      "unidade": "mg/dl",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dl\nDesejável (10 a 19 anos): Menor que 90 mg/dl"
+     },
+     {
+      "exame": "Transaminase Oxalacética (TGO)",
+      "valor": "34",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo02-2.png",
+   "documento": "crianca01_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1691669,
+   "inicio_s": 1795291281.216,
+   "fim_s": 1795291340.818,
+   "tempo_total_s": 59.603,
+   "tempo_carga_s": 0.116,
+   "tempo_entrada_s": 14.775,
+   "tempo_saida_s": 41.601,
+   "tempo_servidor_s": 59.504,
+   "tokens_entrada": 2315,
+   "tokens_saida": 329,
+   "tokens_por_s": 7.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-07-26",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "19",
+      "unidade": "U/L",
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "7",
+      "unidade": "U/L",
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "11,8",
+      "unidade": "uUI/mL",
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "19,5",
+      "unidade": "ng/mL",
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo03-1.png",
+   "documento": "crianca01_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1828958,
+   "inicio_s": 1795291281.32,
+   "fim_s": 1795291439.527,
+   "tempo_total_s": 158.208,
+   "tempo_carga_s": 0.451,
+   "tempo_entrada_s": 14.879,
+   "tempo_saida_s": 140.231,
+   "tempo_servidor_s": 158.029,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1065,
+   "tokens_por_s": 7.6,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 13,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-12-14",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,26",
+      "unidade": "milhões/mm³",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,8",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,0",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "82,2",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "8.720",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.190",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "218",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "79",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA - HbA1c",
+      "valor": "5,4",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "137",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL-Colesterol",
+      "valor": "53",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL-Colesterol",
+      "valor": "70",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicerídes",
+      "valor": "70",
+      "unidade": "mg/dL",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dL\nDesejável (10 a 19 anos): Menor que 90 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo03-2.png",
+   "documento": "crianca01_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1750515,
+   "inicio_s": 1795291281.372,
+   "fim_s": 1795291383.008,
+   "tempo_total_s": 101.636,
+   "tempo_carga_s": 0.428,
+   "tempo_entrada_s": 16.353,
+   "tempo_saida_s": 82.229,
+   "tempo_servidor_s": 101.52,
+   "tokens_entrada": 2315,
+   "tokens_saida": 647,
+   "tokens_por_s": 7.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 9,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-12-14",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "29 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "19 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+      "valor": "10 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "CREATININA",
+      "valor": "0,45 mg/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,30 a 0,70 mg/dL\n12 a 17 anos: 0,50 a 1,00 mg/dL"
+     },
+     {
+      "exame": "UREIA",
+      "valor": "27 mg/dL",
+      "unidade": null,
+      "referencia": "11 a 36 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "141 mmol/L",
+      "unidade": null,
+      "referencia": "136 a 145 mmol/L"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,2 mmol/L",
+      "unidade": null,
+      "referencia": "3,5 a 5,1 mmol/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "9,9 mUI/L",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 mUI/L"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "25,2 ng/mL",
+      "unidade": null,
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo03-3.png",
+   "documento": "crianca01_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1403771,
+   "inicio_s": 1795291281.352,
+   "fim_s": 1795291326.633,
+   "tempo_total_s": 45.282,
+   "tempo_carga_s": 0.358,
+   "tempo_entrada_s": 16.252,
+   "tempo_saida_s": 25.964,
+   "tempo_servidor_s": 45.168,
+   "tokens_entrada": 2315,
+   "tokens_saida": 221,
+   "tokens_por_s": 8.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2024-12-14",
+    "itens": [
+     {
+      "exame": "TSH ULTRASSENSÍVEL",
+      "valor": "3,41 mUI/L",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,64 a 6,27 mUI/L\n12 a 17 anos: 0,51 a 4,30 mUI/L"
+     },
+     {
+      "exame": "T4 LIVRE",
+      "valor": "1,35 ng/dL",
+      "unidade": null,
+      "referencia": "0,80 a 1,70 ng/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo04-1.png",
+   "documento": "crianca01_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1243,
+   "altura": 1757,
+   "bytes": 1782157,
+   "inicio_s": 1795291281.395,
+   "fim_s": 1795291452.487,
+   "tempo_total_s": 171.093,
+   "tempo_carga_s": 0.505,
+   "tempo_entrada_s": 12.265,
+   "tempo_saida_s": 156.827,
+   "tempo_servidor_s": 171.003,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1139,
+   "tokens_por_s": 7.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2025-04-18",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,25",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,7",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,0",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "82,3",
+      "unidade": "f1",
+      "referencia": "Até 11 anos: 77,0 a 95,0 f1\n12 a 17 anos: 78,0 a 95,0 f1"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "6.730",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.920",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "335.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "Glicemia de Jejum",
+      "valor": "79",
+      "unidade": "mg/dl",
+      "referencia": "70 a 99 mg/dl"
+     },
+     {
+      "exame": "Hemoglobina Glicosilada (HbA1c)",
+      "valor": "5,4",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol Total",
+      "valor": "143",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Menor que 170 mg/dl"
+     },
+     {
+      "exame": "HDL Colesterol",
+      "valor": "51",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Maior que 45 mg/dl"
+     },
+     {
+      "exame": "LDL Colesterol",
+      "valor": "78",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Menor que 110 mg/dl"
+     },
+     {
+      "exame": "Triglicerídeos",
+      "valor": "68",
+      "unidade": "mg/dl",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dl\nDesejável (10 a 19 anos): Menor que 90 mg/dl"
+     },
+     {
+      "exame": "Transaminase Oxalacética (TGO)",
+      "valor": "29",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo04-2.png",
+   "documento": "crianca01_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1357431,
+   "inicio_s": 1795291281.436,
+   "fim_s": 1795291341.189,
+   "tempo_total_s": 59.753,
+   "tempo_carga_s": 0.382,
+   "tempo_entrada_s": 16.6,
+   "tempo_saida_s": 40.166,
+   "tempo_servidor_s": 59.558,
+   "tokens_entrada": 2315,
+   "tokens_saida": 330,
+   "tokens_por_s": 8.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2025-04-18",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "16 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "10 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "15,3 uUI/mL",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "24,1 ng/mL",
+      "unidade": null,
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo05-1.png",
+   "documento": "crianca01_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1243,
+   "altura": 1757,
+   "bytes": 1530074,
+   "inicio_s": 1795291281.537,
+   "fim_s": 1795291439.155,
+   "tempo_total_s": 157.618,
+   "tempo_carga_s": 0.431,
+   "tempo_entrada_s": 8.798,
+   "tempo_saida_s": 146.964,
+   "tempo_servidor_s": 157.451,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1066,
+   "tokens_por_s": 7.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 13,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2025-09-13",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,45",
+      "unidade": "milhões/mm³",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,3",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,1",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "81,1",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "10.360",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "6.150",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "271",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "95",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA - HbA1c",
+      "valor": "5,5",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "156",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL-Colesterol",
+      "valor": "50",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL-Colesterol",
+      "valor": "92",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicérides",
+      "valor": "69",
+      "unidade": "mg/dL",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dL\nDesejável (10 a 19 anos): Menor que 90 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo05-2.png",
+   "documento": "crianca01_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1488321,
+   "inicio_s": 1795291281.49,
+   "fim_s": 1795291386.381,
+   "tempo_total_s": 104.891,
+   "tempo_carga_s": 0.401,
+   "tempo_entrada_s": 16.303,
+   "tempo_saida_s": 85.659,
+   "tempo_servidor_s": 104.726,
+   "tokens_entrada": 2315,
+   "tokens_saida": 654,
+   "tokens_por_s": 7.6,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 9,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2025-09-13",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "33 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "19 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+      "valor": "10 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "CREATININA",
+      "valor": "0,40 mg/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,30 a 0,70 mg/dL\n12 a 17 anos: 0,50 a 1,00 mg/dL"
+     },
+     {
+      "exame": "UREIA",
+      "valor": "28 mg/dL",
+      "unidade": null,
+      "referencia": "11 a 36 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "140 mmol/L",
+      "unidade": null,
+      "referencia": "136 a 145 mmol/L"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,0 mmol/L",
+      "unidade": null,
+      "referencia": "3,5 a 5,1 mmol/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "9,9 mUI/L",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 mUI/L"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "24,2 ng/mL",
+      "unidade": null,
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo05-3.png",
+   "documento": "crianca01_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1216027,
+   "inicio_s": 1795291281.6,
+   "fim_s": 1795291324.713,
+   "tempo_total_s": 43.114,
+   "tempo_carga_s": 0.366,
+   "tempo_entrada_s": 12.318,
+   "tempo_saida_s": 29.0,
+   "tempo_servidor_s": 43.034,
+   "tokens_entrada": 2315,
+   "tokens_saida": 218,
+   "tokens_por_s": 7.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2025-09-13",
+    "itens": [
+     {
+      "exame": "TSH ULTRASSENSÍVEL",
+      "valor": "2,22 mUI/L",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,64 a 6,27 mUI/L\n12 a 17 anos: 0,51 a 4,30 mUI/L"
+     },
+     {
+      "exame": "T4 LIVRE",
+      "valor": "1,24 ng/dL",
+      "unidade": null,
+      "referencia": "0,80 a 1,70 ng/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo06-1.png",
+   "documento": "crianca01_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1991825,
+   "inicio_s": 1795291281.629,
+   "fim_s": 1795291452.474,
+   "tempo_total_s": 170.845,
+   "tempo_carga_s": 0.415,
+   "tempo_entrada_s": 8.794,
+   "tempo_saida_s": 160.288,
+   "tempo_servidor_s": 170.738,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1140,
+   "tokens_por_s": 7.1,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "20/01/2026",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,82",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,2",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,6",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "82,2",
+      "unidade": "f1",
+      "referencia": "Até 11 anos: 77,0 a 95,0 f1\n12 a 17 anos: 78,0 a 95,0 f1"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "10.500",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "5.070",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "315.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "Glicemia de Jejum",
+      "valor": "87",
+      "unidade": "mg/dl",
+      "referencia": "70 a 99 mg/dl"
+     },
+     {
+      "exame": "Hemoglobina Glicosilada (HbA1c)",
+      "valor": "5,2",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol Total",
+      "valor": "145",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Menor que 170 mg/dl"
+     },
+     {
+      "exame": "HDL Colesterol",
+      "valor": "47",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Maior que 45 mg/dl"
+     },
+     {
+      "exame": "LDL Colesterol",
+      "valor": "85",
+      "unidade": "mg/dl",
+      "referencia": "Desejável: Menor que 110 mg/dl"
+     },
+     {
+      "exame": "Triglicerídeos",
+      "valor": "64",
+      "unidade": "mg/dl",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dl\nDesejável (10 a 19 anos): Menor que 90 mg/dl"
+     },
+     {
+      "exame": "Transaminase Oxalacética (TGO)",
+      "valor": "33",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo06-2.png",
+   "documento": "crianca01_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1243,
+   "altura": 1757,
+   "bytes": 1547971,
+   "inicio_s": 1795291281.726,
+   "fim_s": 1795291340.787,
+   "tempo_total_s": 59.062,
+   "tempo_carga_s": 0.425,
+   "tempo_entrada_s": 11.362,
+   "tempo_saida_s": 45.011,
+   "tempo_servidor_s": 59.0,
+   "tokens_entrada": 2315,
+   "tokens_saida": 330,
+   "tokens_por_s": 7.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Helena Arandela Velasquim",
+    "data_coleta": "2026-01-20",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "21 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "10 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "14,9 uUI/mL",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "18,7 ng/mL",
+      "unidade": null,
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo01-1.png",
+   "documento": "crianca02_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 2003272,
+   "inicio_s": 1795291281.698,
+   "fim_s": 1795291449.555,
+   "tempo_total_s": 167.857,
+   "tempo_carga_s": 0.419,
+   "tempo_entrada_s": 8.741,
+   "tempo_saida_s": 157.423,
+   "tempo_servidor_s": 167.763,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1125,
+   "tokens_por_s": 7.1,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Quintanel Velasquin",
+    "data_coleta": "2024-03-01",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,62",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,9",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,5",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "83,3",
+      "unidade": "fl",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "6.340",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.400",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "278.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor": "24",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "13",
+      "unidade": "U/L",
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "9",
+      "unidade": "U/L",
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "169",
+      "unidade": "U/L",
+      "referencia": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,61",
+      "unidade": "mg/dL",
+      "referencia": "Até 1,20 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "140",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "AMÔNIA",
+      "valor": "40",
+      "unidade": "umol/L",
+      "referencia": "11 a 48 umol/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo01-2.png",
+   "documento": "crianca02_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1430195,
+   "inicio_s": 1795291324.72,
+   "fim_s": 1795291347.217,
+   "tempo_total_s": 22.498,
+   "tempo_carga_s": 0.052,
+   "tempo_entrada_s": 1.488,
+   "tempo_saida_s": 20.615,
+   "tempo_servidor_s": 22.481,
+   "tokens_entrada": 2315,
+   "tokens_saida": 132,
+   "tokens_por_s": 6.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 1,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Quintanel Velasquin",
+    "data_coleta": "2024-03-01",
+    "itens": [
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "64,8",
+      "unidade": "ug/mL",
+      "referencia": "50,0 a 100,0 ug/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo02-1.png",
+   "documento": "crianca02_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1656273,
+   "inicio_s": 1795291326.646,
+   "fim_s": 1795291469.408,
+   "tempo_total_s": 142.762,
+   "tempo_carga_s": 0.061,
+   "tempo_entrada_s": 2.58,
+   "tempo_saida_s": 139.65,
+   "tempo_servidor_s": 142.736,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1005,
+   "tokens_por_s": 7.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2024-07-12",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,54",
+      "unidade": "milhões/mm³",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,0",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,4",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "84,6",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.990",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.470",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "351",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "28",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "15",
+      "unidade": "U/L",
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+      "valor": "11",
+      "unidade": "U/L",
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "193",
+      "unidade": "U/L",
+      "referencia": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,44",
+      "unidade": "mg/dL",
+      "referencia": "Até 1,20 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo02-2.png",
+   "documento": "crianca02_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1419575,
+   "inicio_s": 1795291326.798,
+   "fim_s": 1795291361.874,
+   "tempo_total_s": 35.076,
+   "tempo_carga_s": 0.059,
+   "tempo_entrada_s": 1.668,
+   "tempo_saida_s": 31.901,
+   "tempo_servidor_s": 35.055,
+   "tokens_entrada": 2315,
+   "tokens_saida": 248,
+   "tokens_por_s": 7.8,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 3,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2024-07-12",
+    "itens": [
+     {
+      "exame": "SÓDIO",
+      "valor": "141",
+      "unidade": "mmol/L",
+      "referencia": "136 a 145 mmol/L"
+     },
+     {
+      "exame": "AMÔNIA PLASMÁTICA",
+      "valor": "43",
+      "unidade": "µmol/L",
+      "referencia": "11 a 48 µmol/L"
+     },
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "89,5",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 µg/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo03-1.png",
+   "documento": "crianca02_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 2215393,
+   "inicio_s": 1795291340.799,
+   "fim_s": 1795291521.49,
+   "tempo_total_s": 180.69,
+   "tempo_carga_s": 0.063,
+   "tempo_entrada_s": 3.71,
+   "tempo_saida_s": 176.191,
+   "tempo_servidor_s": 180.668,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1293,
+   "tokens_por_s": 7.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 18,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2024-11-27",
+    "itens": [
+     {
+      "exame": "HEMOGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "ERITROGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Hemácias",
+      "valor": "4,62",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,0",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,5",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "83,4",
+      "unidade": "fl",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl"
+     },
+     {
+      "exame": "LEUCOGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "7.910",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.390",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "PLAQUETOGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "233.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor": "29",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "14",
+      "unidade": "U/L",
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "11",
+      "unidade": "U/L",
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "192",
+      "unidade": "U/L",
+      "referencia": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,57",
+      "unidade": "mg/dL",
+      "referencia": "Até 1,20 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "138",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "AMÔNIA",
+      "valor": "40",
+      "unidade": "umol/L",
+      "referencia": "11 a 48 umol/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo03-2.png",
+   "documento": "crianca02_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1714153,
+   "inicio_s": 1795291340.83,
+   "fim_s": 1795291369.912,
+   "tempo_total_s": 29.082,
+   "tempo_carga_s": 0.063,
+   "tempo_entrada_s": 3.763,
+   "tempo_saida_s": 24.559,
+   "tempo_servidor_s": 29.063,
+   "tokens_entrada": 2315,
+   "tokens_saida": 205,
+   "tokens_por_s": 8.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Quintanel Velasquin",
+    "data_coleta": "2024-11-27",
+    "itens": [
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "66,9",
+      "unidade": "ug/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 ug/mL"
+     },
+     {
+      "exame": "CARBAMAZEPINA",
+      "valor": "5,8",
+      "unidade": "ug/mL",
+      "referencia": "Faixa terapêutica: 4,0 a 12,0 ug/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo04-1.png",
+   "documento": "crianca02_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1679810,
+   "inicio_s": 1795291341.201,
+   "fim_s": 1795291485.114,
+   "tempo_total_s": 143.913,
+   "tempo_carga_s": 0.067,
+   "tempo_entrada_s": 3.789,
+   "tempo_saida_s": 139.735,
+   "tempo_servidor_s": 143.891,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1005,
+   "tokens_por_s": 7.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2025-03-31",
+    "itens": [
+     {
+      "exame": "Eritrocitos",
+      "valor": "4,83 milhões/mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,3 g/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,4 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "81,6 fL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.260 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.590 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "230 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "30 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "17 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+      "valor": "15 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "191 U/L",
+      "unidade": null,
+      "referencia": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,54 mg/dL",
+      "unidade": null,
+      "referencia": "Até 1,20 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo04-2.png",
+   "documento": "crianca02_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1481407,
+   "inicio_s": 1795291347.227,
+   "fim_s": 1795291389.855,
+   "tempo_total_s": 42.628,
+   "tempo_carga_s": 0.051,
+   "tempo_entrada_s": 1.481,
+   "tempo_saida_s": 40.663,
+   "tempo_servidor_s": 42.61,
+   "tokens_entrada": 2315,
+   "tokens_saida": 317,
+   "tokens_por_s": 7.8,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2025-03-31",
+    "itens": [
+     {
+      "exame": "SÓDIO",
+      "valor": "138",
+      "unidade": "mmol/L",
+      "referencia": "136 a 145 mmol/L"
+     },
+     {
+      "exame": "AMÔNIA PLASMÁTICA",
+      "valor": "43",
+      "unidade": "µmol/L",
+      "referencia": "11 a 48 µmol/L"
+     },
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "56,7",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 µg/mL"
+     },
+     {
+      "exame": "CARBAMAZEPINA",
+      "valor": "7,2",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 4,0 a 12,0 µg/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo05-1.png",
+   "documento": "crianca02_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1996349,
+   "inicio_s": 1795291361.889,
+   "fim_s": 1795291519.662,
+   "tempo_total_s": 157.773,
+   "tempo_carga_s": 0.047,
+   "tempo_entrada_s": 1.425,
+   "tempo_saida_s": 155.858,
+   "tempo_servidor_s": 157.752,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1128,
+   "tokens_por_s": 7.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2025-08-11",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,68",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,0",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,2",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "83,7",
+      "unidade": "fl",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "8.650",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.900",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "276.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor": "27",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "17",
+      "unidade": "U/L",
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "17",
+      "unidade": "U/L",
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "178",
+      "unidade": "U/L",
+      "referencia": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "1,00",
+      "unidade": "mg/dL",
+      "referencia": "Até 1,20 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "137",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "AMÔNIA",
+      "valor": "42",
+      "unidade": "umol/L",
+      "referencia": "11 a 48 umol/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo05-2.png",
+   "documento": "crianca02_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1469609,
+   "inicio_s": 1795291369.921,
+   "fim_s": 1795291399.395,
+   "tempo_total_s": 29.475,
+   "tempo_carga_s": 0.053,
+   "tempo_entrada_s": 1.521,
+   "tempo_saida_s": 27.465,
+   "tempo_servidor_s": 29.452,
+   "tokens_entrada": 2315,
+   "tokens_saida": 205,
+   "tokens_por_s": 7.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Quintanel Velasquin",
+    "data_coleta": "2025-08-11",
+    "itens": [
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "98,1",
+      "unidade": "ug/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 ug/mL"
+     },
+     {
+      "exame": "CARBAMAZEPINA",
+      "valor": "8,7",
+      "unidade": "ug/mL",
+      "referencia": "Faixa terapêutica: 4,0 a 12,0 ug/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo06-1.png",
+   "documento": "crianca02_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1720340,
+   "inicio_s": 1795291382.856,
+   "fim_s": 1795291524.652,
+   "tempo_total_s": 141.796,
+   "tempo_carga_s": 0.065,
+   "tempo_entrada_s": 2.607,
+   "tempo_saida_s": 138.564,
+   "tempo_servidor_s": 141.776,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1005,
+   "tokens_por_s": 7.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2025-12-17",
+    "itens": [
+     {
+      "exame": "Eritrocitos",
+      "valor": "4,58 milhões/mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,1 g/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,3 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "83,7 fL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.140 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.050 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "228 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "27 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "16 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GLUTAMIL TRANSFERASE - GAMA GT",
+      "valor": "17 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "201 U/L",
+      "unidade": null,
+      "referencia": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,62 mg/dL",
+      "unidade": null,
+      "referencia": "Até 1,20 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo06-2.png",
+   "documento": "crianca02_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1409249,
+   "inicio_s": 1795291383.02,
+   "fim_s": 1795291426.182,
+   "tempo_total_s": 43.162,
+   "tempo_carga_s": 0.053,
+   "tempo_entrada_s": 2.684,
+   "tempo_saida_s": 40.016,
+   "tempo_servidor_s": 43.141,
+   "tokens_entrada": 2315,
+   "tokens_saida": 318,
+   "tokens_por_s": 7.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Quintanel Velasquim",
+    "data_coleta": "2025-12-17",
+    "itens": [
+     {
+      "exame": "SÓDIO",
+      "valor": "139",
+      "unidade": "mmol/L",
+      "referencia": "136 a 145 mmol/L"
+     },
+     {
+      "exame": "AMÔNIA PLASMÁTICA",
+      "valor": "37",
+      "unidade": "µmol/L",
+      "referencia": "11 a 48 µmol/L"
+     },
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "71,1",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 µg/mL"
+     },
+     {
+      "exame": "CARBAMAZEPINA",
+      "valor": "10,6",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 4,0 a 12,0 µg/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo01-1.png",
+   "documento": "crianca03_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1632469,
+   "inicio_s": 1795291386.389,
+   "fim_s": 1795291527.354,
+   "tempo_total_s": 140.965,
+   "tempo_carga_s": 0.037,
+   "tempo_entrada_s": 1.52,
+   "tempo_saida_s": 138.996,
+   "tempo_servidor_s": 140.948,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1023,
+   "tokens_por_s": 7.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2024-01-17",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,16",
+      "unidade": "milhões/mm³",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "10,1",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "30,5",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "73,4",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "4.760",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.640",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "270",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": "9,0",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "36",
+      "unidade": "µg/dL",
+      "referencia": "50 a 120 µg/dL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "13,0",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "258",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "6,8",
+      "unidade": "ng/mL",
+      "referencia": "Maior que 3,9 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo01-2.png",
+   "documento": "crianca03_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1243,
+   "altura": 1757,
+   "bytes": 1280218,
+   "inicio_s": 1795291389.86,
+   "fim_s": 1795291413.338,
+   "tempo_total_s": 23.479,
+   "tempo_carga_s": 0.03,
+   "tempo_entrada_s": 1.489,
+   "tempo_saida_s": 21.625,
+   "tempo_servidor_s": 23.466,
+   "tokens_entrada": 2315,
+   "tokens_saida": 186,
+   "tokens_por_s": 8.6,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2024-01-17",
+    "itens": [
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "57",
+      "unidade": "µg/dL",
+      "referencia": "70 a 120 µg/dL"
+     },
+     {
+      "exame": "CÁLCIO",
+      "valor": "8,9",
+      "unidade": "mg/dL",
+      "referencia": "8,8 a 10,8 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo02-1.png",
+   "documento": "crianca03_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1771957,
+   "inicio_s": 1795291399.405,
+   "fim_s": 1795291546.703,
+   "tempo_total_s": 147.298,
+   "tempo_carga_s": 0.043,
+   "tempo_entrada_s": 1.513,
+   "tempo_saida_s": 145.298,
+   "tempo_servidor_s": 147.271,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1095,
+   "tokens_por_s": 7.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 13,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2024-05-13",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,28",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "10,9",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "32,8",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "76,6",
+      "unidade": "f1",
+      "referencia": "Até 11 anos: 77,0 a 95,0 f1\n12 a 17 anos: 78,0 a 95,0 f1"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "5.600",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.420",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "282.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": "24,0",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "46",
+      "unidade": "ug/dL",
+      "referencia": "50 a 120 ug/dL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "20,6",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "297",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "7,9",
+      "unidade": "ng/mL",
+      "referencia": "Maior que 3,9 ng/mL"
+     },
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "77",
+      "unidade": "ug/dL",
+      "referencia": "70 a 120 ug/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo02-2.png",
+   "documento": "crianca03_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1060809,
+   "inicio_s": 1795291413.345,
+   "fim_s": 1795291430.42,
+   "tempo_total_s": 17.076,
+   "tempo_carga_s": 0.039,
+   "tempo_entrada_s": 1.483,
+   "tempo_saida_s": 15.229,
+   "tempo_servidor_s": 17.063,
+   "tokens_entrada": 2315,
+   "tokens_saida": 128,
+   "tokens_por_s": 8.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 1,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2024-05-13",
+    "itens": [
+     {
+      "exame": "CÁLCIO",
+      "valor": "8,7",
+      "unidade": "mg/dL",
+      "referencia": "8,8 a 10,8 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo03-1.png",
+   "documento": "crianca03_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1903706,
+   "inicio_s": 1795291426.189,
+   "fim_s": 1795291563.512,
+   "tempo_total_s": 137.323,
+   "tempo_carga_s": 0.047,
+   "tempo_entrada_s": 1.522,
+   "tempo_saida_s": 135.358,
+   "tempo_servidor_s": 137.304,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1023,
+   "tokens_por_s": 7.6,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2024-09-04",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,50 milhões/mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,8 g/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "34,8 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "77,3 fL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "5.350 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.900 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "296 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": "28,7 ng/mL",
+      "unidade": null,
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "51 µg/dL",
+      "unidade": null,
+      "referencia": "50 a 120 µg/dL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "24,3 ng/mL",
+      "unidade": null,
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "298 pg/mL",
+      "unidade": null,
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "8,7 ng/mL",
+      "unidade": null,
+      "referencia": "Maior que 3,9 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo03-2.png",
+   "documento": "crianca03_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1476727,
+   "inicio_s": 1795291430.429,
+   "fim_s": 1795291461.74,
+   "tempo_total_s": 31.311,
+   "tempo_carga_s": 0.046,
+   "tempo_entrada_s": 1.485,
+   "tempo_saida_s": 29.506,
+   "tempo_servidor_s": 31.289,
+   "tokens_entrada": 2315,
+   "tokens_saida": 185,
+   "tokens_por_s": 6.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2024-09-04",
+    "itens": [
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "64 µg/dL",
+      "unidade": null,
+      "referencia": "70 a 120 µg/dL"
+     },
+     {
+      "exame": "CÁLCIO",
+      "valor": "8,8 mg/dL",
+      "unidade": null,
+      "referencia": "8,8 a 10,8 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo04-1.png",
+   "documento": "crianca03_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1885596,
+   "inicio_s": 1795291438.786,
+   "fim_s": 1795291580.128,
+   "tempo_total_s": 141.342,
+   "tempo_carga_s": 0.046,
+   "tempo_entrada_s": 2.734,
+   "tempo_saida_s": 137.986,
+   "tempo_servidor_s": 141.323,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1089,
+   "tokens_por_s": 7.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 13,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análise Clínica",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2025-01-02",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,54",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,4",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,4",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "80,1",
+      "unidade": "f1",
+      "referencia": "Até 11 anos: 77,0 a 95,0 f1\n12 a 17 anos: 78,0 a 95,0 f1"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "6.070",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.640",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "249.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": "41,8",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "44",
+      "unidade": "ug/dL",
+      "referencia": "50 a 120 ug/dL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "40,5",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "286",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "11,8",
+      "unidade": "ng/mL",
+      "referencia": "Maior que 3,9 ng/mL"
+     },
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "63",
+      "unidade": "ug/dL",
+      "referencia": "70 a 120 ug/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo04-2.png",
+   "documento": "crianca03_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1369464,
+   "inicio_s": 1795291439.162,
+   "fim_s": 1795291463.994,
+   "tempo_total_s": 24.832,
+   "tempo_carga_s": 0.044,
+   "tempo_entrada_s": 3.742,
+   "tempo_saida_s": 20.587,
+   "tempo_servidor_s": 24.817,
+   "tokens_entrada": 2315,
+   "tokens_saida": 128,
+   "tokens_por_s": 6.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 1,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2025-02-01",
+    "itens": [
+     {
+      "exame": "CÁLCIO",
+      "valor": "9,2",
+      "unidade": "mg/dL",
+      "referencia": "8,8 a 10,8 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo05-1.png",
+   "documento": "crianca03_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1666306,
+   "inicio_s": 1795291439.534,
+   "fim_s": 1795291573.247,
+   "tempo_total_s": 133.713,
+   "tempo_carga_s": 0.04,
+   "tempo_entrada_s": 1.694,
+   "tempo_saida_s": 129.641,
+   "tempo_servidor_s": 133.696,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1020,
+   "tokens_por_s": 7.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2025-05-28",
+    "itens": [
+     {
+      "exame": "Eritrocitos",
+      "valor": "4,74",
+      "unidade": "milhões/mm³",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm³\n12 a 17 anos: 4,10 a 5,50 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,8",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "37,9",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "80,0",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fL\n12 a 17 anos: 78,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "5.310",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.140",
+      "unidade": "/mm³",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm³\n12 a 17 anos: 1.800 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "292",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": "45,7",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "90",
+      "unidade": "µg/dL",
+      "referencia": "50 a 120 µg/dL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "27,8",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "358",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "8,9",
+      "unidade": "ng/mL",
+      "referencia": "Maior que 3,9 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo05-2.png",
+   "documento": "crianca03_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1201368,
+   "inicio_s": 1795291449.563,
+   "fim_s": 1795291480.059,
+   "tempo_total_s": 30.497,
+   "tempo_carga_s": 0.052,
+   "tempo_entrada_s": 1.379,
+   "tempo_saida_s": 28.732,
+   "tempo_servidor_s": 30.484,
+   "tokens_entrada": 2315,
+   "tokens_saida": 179,
+   "tokens_por_s": 6.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2025-05-28",
+    "itens": [
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "87 µg/dL",
+      "unidade": null,
+      "referencia": "70 a 120 µg/dL"
+     },
+     {
+      "exame": "CÁLCIO",
+      "valor": "9,3 mg/dL",
+      "unidade": null,
+      "referencia": "8,8 a 10,8 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo06-1.png",
+   "documento": "crianca03_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 2091895,
+   "inicio_s": 1795291452.272,
+   "fim_s": 1795291585.222,
+   "tempo_total_s": 132.95,
+   "tempo_carga_s": 0.049,
+   "tempo_entrada_s": 3.89,
+   "tempo_saida_s": 128.303,
+   "tempo_servidor_s": 132.93,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1093,
+   "tokens_por_s": 8.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 13,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2025-10-06",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,54",
+      "unidade": "milhões/mm3",
+      "referencia": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,2",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,1",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "79,6",
+      "unidade": "fl",
+      "referencia": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "7.010",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.090",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "285.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": "43,5",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "54",
+      "unidade": "ug/dL",
+      "referencia": "50 a 120 ug/dL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "34,0",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "362",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "12,3",
+      "unidade": "ng/mL",
+      "referencia": "Maior que 3,9 ng/mL"
+     },
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "73",
+      "unidade": "ug/dL",
+      "referencia": "70 a 120 ug/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca03_laudo06-2.png",
+   "documento": "crianca03_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1434466,
+   "inicio_s": 1795291452.487,
+   "fim_s": 1795291474.79,
+   "tempo_total_s": 22.303,
+   "tempo_carga_s": 0.06,
+   "tempo_entrada_s": 3.815,
+   "tempo_saida_s": 17.947,
+   "tempo_servidor_s": 22.271,
+   "tokens_entrada": 2315,
+   "tokens_saida": 128,
+   "tokens_por_s": 7.1,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 1,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Heitor Pedrassi Moirão",
+    "data_coleta": "2025-10-06",
+    "itens": [
+     {
+      "exame": "CÁLCIO",
+      "valor": "9,1 mg/dL",
+      "unidade": null,
+      "referencia": "8,8 a 10,8 mg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo01-1.png",
+   "documento": "crianca04_laudo01",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1682209,
+   "inicio_s": 1795291452.522,
+   "fim_s": 1795291560.721,
+   "tempo_total_s": 108.199,
+   "tempo_carga_s": 0.064,
+   "tempo_entrada_s": 3.747,
+   "tempo_saida_s": 103.947,
+   "tempo_servidor_s": 108.169,
+   "tokens_entrada": 2315,
+   "tokens_saida": 833,
+   "tokens_por_s": 8.0,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 10,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2024-01-15",
+    "itens": [
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,0",
+      "unidade": "g/dl",
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,3",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "7.570",
+      "unidade": "/mm3",
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "277.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "76",
+      "unidade": "mg/dl",
+      "referencia": "70 a 99 mg/dl"
+     },
+     {
+      "exame": "Hemoglobina glicosilada (HbA1c)",
+      "valor": "4,7",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Triglicerídes",
+      "valor": "54",
+      "unidade": "mg/dl",
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dl\nDesejável (10 a 19 anos): Menor que 90 mg/dl"
+     },
+     {
+      "exame": "Transaminase oxalacética (TGO)",
+      "valor": "28",
+      "unidade": "U/L",
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "Insulina basal",
+      "valor": "7,9",
+      "unidade": "uUI/mL",
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "TSH ultrassensível",
+      "valor": "3,17",
+      "unidade": "uUI/mL",
+      "referencia": "Até 11 anos: 0,64 a 6,27 uUI/mL\n12 a 17 anos: 0,51 a 4,30 uUI/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo02-1.png",
+   "documento": "crianca04_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1243,
+   "altura": 1757,
+   "bytes": 1890686,
+   "inicio_s": 1795291461.749,
+   "fim_s": 1795291558.796,
+   "tempo_total_s": 97.047,
+   "tempo_carga_s": 0.048,
+   "tempo_entrada_s": 1.492,
+   "tempo_saida_s": 95.124,
+   "tempo_servidor_s": 97.029,
+   "tokens_entrada": 2315,
+   "tokens_saida": 765,
+   "tokens_por_s": 8.0,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 10,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2024-03-13",
+    "itens": [
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,2 g/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.350 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "296 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "81 mg/dL",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA - HbA1c",
+      "valor": "5,3 %",
+      "unidade": null,
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "130 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL-Colesterol",
+      "valor": "49 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL-Colesterol",
+      "valor": "72 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicérides",
+      "valor": "44 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dL\nDesejável (10 a 19 anos): Menor que 90 mg/dL"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "186 pg/mL",
+      "unidade": null,
+      "referencia": "211 a 911 pg/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo02-2.png",
+   "documento": "crianca04_laudo02",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1580834,
+   "inicio_s": 1795291464.003,
+   "fim_s": 1795291498.714,
+   "tempo_total_s": 34.71,
+   "tempo_carga_s": 0.049,
+   "tempo_entrada_s": 1.477,
+   "tempo_saida_s": 32.76,
+   "tempo_servidor_s": 34.686,
+   "tokens_entrada": 2315,
+   "tokens_saida": 242,
+   "tokens_por_s": 7.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2024-03-13",
+    "itens": [
+     {
+      "exame": "PROLACTINA",
+      "valor": "44,8",
+      "unidade": "ng/mL",
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     },
+     {
+      "exame": "TSH ULTRASSENSÍVEL",
+      "valor": "2,14",
+      "unidade": "mUI/L",
+      "referencia": "Até 11 anos: 0,64 a 6,27 mUI/L\n12 a 17 anos: 0,51 a 4,30 mUI/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo03-1.png",
+   "documento": "crianca04_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1806740,
+   "inicio_s": 1795291469.421,
+   "fim_s": 1795291575.901,
+   "tempo_total_s": 106.48,
+   "tempo_carga_s": 0.058,
+   "tempo_entrada_s": 1.538,
+   "tempo_saida_s": 104.473,
+   "tempo_servidor_s": 106.454,
+   "tokens_entrada": 2315,
+   "tokens_saida": 874,
+   "tokens_por_s": 8.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 11,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": null,
+    "itens": [
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,5 g/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "37,7 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "9.510 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "282 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA - HbA1c",
+      "valor": "5,2 %",
+      "unidade": null,
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "142 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL-Colesterol",
+      "valor": "49 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Maior que 45 mg/dL."
+     },
+     {
+      "exame": "LDL-Colesterol",
+      "valor": "79 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 110 mg/dL"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "24 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "22,3 ng/mL",
+      "unidade": null,
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": "57 µg/dL",
+      "unidade": null,
+      "referencia": "70 a 120 µg/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo03-2.png",
+   "documento": "crianca04_laudo03",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1337162,
+   "inicio_s": 1795291474.796,
+   "fim_s": 1795291495.354,
+   "tempo_total_s": 20.558,
+   "tempo_carga_s": 0.041,
+   "tempo_entrada_s": 1.431,
+   "tempo_saida_s": 18.648,
+   "tempo_servidor_s": 20.545,
+   "tokens_entrada": 2315,
+   "tokens_saida": 149,
+   "tokens_por_s": 8.0,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 1,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": null,
+    "itens": [
+     {
+      "exame": "TSH ULTRASSENSÍVEL",
+      "valor": "2,36 mUI/L",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,64 a 6,27 mUI/L\n12 a 17 anos: 0,51 a 4,30 mUI/L"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo04-1.png",
+   "documento": "crianca04_laudo04",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1991915,
+   "inicio_s": 1795291480.068,
+   "fim_s": 1795291582.271,
+   "tempo_total_s": 102.203,
+   "tempo_carga_s": 0.05,
+   "tempo_entrada_s": 1.418,
+   "tempo_saida_s": 100.271,
+   "tempo_servidor_s": 102.185,
+   "tokens_entrada": 2315,
+   "tokens_saida": 872,
+   "tokens_por_s": 8.7,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 10,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2025-01-11",
+    "itens": [
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,4 g/dl",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "37,3 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "7.060 /mm3",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "285.000 /mm3",
+      "unidade": null,
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "91 mg/dl",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dl"
+     },
+     {
+      "exame": "HDL COLESTEROL",
+      "valor": "44 mg/dl",
+      "unidade": null,
+      "referencia": "Desejável: Maior que 45 mg/dl"
+     },
+     {
+      "exame": "LDL COLESTEROL",
+      "valor": "89 mg/dl",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 110 mg/dl"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "31,2 ng/mL",
+      "unidade": null,
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "346 pg/mL",
+      "unidade": null,
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "TSH ULTRASSENSÍVEL",
+      "valor": "2,41 uUI/mL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 0,64 a 6,27 uUI/mL\n12 a 17 anos: 0,51 a 4,30 uUI/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo05-1.png",
+   "documento": "crianca04_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1806162,
+   "inicio_s": 1795291485.121,
+   "fim_s": 1795291590.101,
+   "tempo_total_s": 104.98,
+   "tempo_carga_s": 0.046,
+   "tempo_entrada_s": 1.483,
+   "tempo_saida_s": 103.088,
+   "tempo_servidor_s": 104.962,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1117,
+   "tokens_por_s": 10.8,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 19,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2025-02-21",
+    "itens": [
+     {
+      "exame": "HEMOGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "ERITROGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,6 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "PLAQUETOGRAMA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "227.000 /mm3",
+      "unidade": null,
+      "referencia": "150.000 a 450.000 /mm3"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "90 mg/dl",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dl"
+     },
+     {
+      "exame": "COLESTEROL TOTAL",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "145 mg/dl",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 170 mg/dl"
+     },
+     {
+      "exame": "LDL COLESTEROL",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "90 mg/dl",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 110 mg/dl"
+     },
+     {
+      "exame": "TRIGLICÉRIDES",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "62 mg/dl",
+      "unidade": null,
+      "referencia": "Desejável (0 a 9 anos): Menor que 75 mg/dl\nDesejável (10 a 19 anos): Menor que 90 mg/dl"
+     },
+     {
+      "exame": "FERRITINA",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "40,7 ng/mL",
+      "unidade": null,
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "34,6 ng/mL",
+      "unidade": null,
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "ZINCO SÉRICO",
+      "valor": null,
+      "unidade": null,
+      "referencia": null
+     },
+     {
+      "exame": "Resultado",
+      "valor": "70 ug/dL",
+      "unidade": null,
+      "referencia": "70 a 120 ug/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo05-2.png",
+   "documento": "crianca04_laudo05",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1256480,
+   "inicio_s": 1795291495.361,
+   "fim_s": 1795291511.801,
+   "tempo_total_s": 16.44,
+   "tempo_carga_s": 0.031,
+   "tempo_entrada_s": 1.46,
+   "tempo_saida_s": 14.617,
+   "tempo_servidor_s": 16.424,
+   "tokens_entrada": 2315,
+   "tokens_saida": 123,
+   "tokens_por_s": 8.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 1,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": null,
+    "itens": [
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "10,0",
+      "unidade": "uUI/mL",
+      "referencia": "2,6 a 24,9 uUI/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo06-1.png",
+   "documento": "crianca04_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1849420,
+   "inicio_s": 1795291498.72,
+   "fim_s": 1795291586.795,
+   "tempo_total_s": 88.075,
+   "tempo_carga_s": 0.045,
+   "tempo_entrada_s": 1.426,
+   "tempo_saida_s": 86.288,
+   "tempo_servidor_s": 88.056,
+   "tokens_entrada": 2315,
+   "tokens_saida": 828,
+   "tokens_por_s": 9.6,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 10,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2025-08-27",
+    "itens": [
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,1 g/dL",
+      "unidade": null,
+      "referencia": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,0 %",
+      "unidade": null,
+      "referencia": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "6.100 /mm³",
+      "unidade": null,
+      "referencia": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "92 mg/dL",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "146 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL-Colesterol",
+      "valor": "41 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL-Colesterol",
+      "valor": "91 mg/dL",
+      "unidade": null,
+      "referencia": "Desejável: Menor que 110 mg/dL"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor": "26 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor": "26 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "VITAMINA D - 25 HIDROXI",
+      "valor": "28,2 ng/mL",
+      "unidade": null,
+      "referencia": "Acima de 20,0 ng/mL: deseável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca04_laudo06-2.png",
+   "documento": "crianca04_laudo06",
+   "cenario": "C3 quente, 16 páginas ao mesmo tempo",
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 1476414,
+   "inicio_s": 1795291511.807,
+   "fim_s": 1795291535.456,
+   "tempo_total_s": 23.648,
+   "tempo_carga_s": 0.052,
+   "tempo_entrada_s": 1.428,
+   "tempo_saida_s": 21.844,
+   "tempo_servidor_s": 23.632,
+   "tokens_entrada": 2315,
+   "tokens_saida": 202,
+   "tokens_por_s": 9.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Ibirune",
+    "paciente": "Joaquim Velasquim Pedrassi",
+    "data_coleta": "2025-08-27",
+    "itens": [
+     {
+      "exame": "VITAMINA B12",
+      "valor": "489",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "55,5",
+      "unidade": "ng/mL",
+      "referencia": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  }
+ ]
+}

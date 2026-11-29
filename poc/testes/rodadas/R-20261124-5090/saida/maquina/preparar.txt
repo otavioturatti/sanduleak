@@ -1,0 +1,8 @@
+preparar.sh em 2026-11-24T02:32:27.895Z, placas esperadas: 2
+vLLM 0.34.0
+driver 595.112.07, 2 placa(s)
+nenhum PDF em /dados
+itens no manifesto: 205 conferidos: 205 
+pesos: Qwen/Qwen3.5-4B na revisão 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, em /dados/hf
+pesos: 14 arquivos, 8.8G; SHA-256 em /dados/saida/maquina/pesos-sha256.txt
+PRONTO: máquina preparada em 2026-11-24T02:32:39.331Z

@@ -1,0 +1,318 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca04_laudo04",
+    "crianca_id": "crianca04",
+    "coleta_indice": 4,
+    "perfil": "d",
+    "laboratorio_id": "dalvorim",
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "modelo": "impressao_hospitalar",
+    "numero_pedido": "HUD 992.162-2",
+    "paciente": {
+      "nome": "Iara Pedrassi Caldenho",
+      "data_nascimento": "2018-11-16",
+      "data_nascimento_impressa": "16/11/2018",
+      "sexo": "F",
+      "sexo_impresso": "Fem.",
+      "idade_impressa": "5a 11m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Renata Olmedilha Castrel",
+      "registro": "CRM-ZZ 00011",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "SUS",
+    "unidade_atendimento": "Posto de coleta do Ambulatório Central (fictício)",
+    "data_coleta": "2024-10-29",
+    "data_coleta_impressa": "29/10/2024",
+    "hora_coleta": "08:10",
+    "data_liberacao": "2024-11-04",
+    "data_liberacao_impressa": "04/11/2024",
+    "hora_liberacao": "09:28",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261122,
+          "semente_derivada": "20261122:crianca04_laudo04:foto_forte",
+          "semente_ruido": 1931514977950382357,
+          "origem": {
+            "arquivo": "crianca04_laudo04.pdf",
+            "sha256": "6923808bce9466a1c09992be0a619a985381f4ef4b65dc92b0854d679079268e",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca04_laudo04.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1323,
+              1764
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_clara",
+            "papel_tom": 0.928,
+            "ganho_rgb": [
+              1.004,
+              0.934,
+              0.715
+            ],
+            "ruido_sigma": 4.62,
+            "jpeg_qualidade": 79,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1323,
+                1764
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 5.857,
+              "fracao_altura_papel_sorteada": 0.842,
+              "fracao_altura_papel": 0.837,
+              "trapezio_vertical": 0.104,
+              "trapezio_horizontal": -0.044,
+              "centro_fracao": [
+                0.4614,
+                0.5291
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.005,
+                  0.0036
+                ],
+                [
+                  0.0057,
+                  -0.0011
+                ],
+                [
+                  -0.0016,
+                  -0.0061
+                ],
+                [
+                  -0.0003,
+                  -0.0028
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  50.05,
+                  239.64
+                ],
+                [
+                  1039.02,
+                  162.68
+                ],
+                [
+                  1227.5,
+                  1584.76
+                ],
+                [
+                  140.69,
+                  1734.96
+                ]
+              ],
+              "folga_minima_folha_px": 29.0,
+              "dpi_efetivo_folha": 125.3,
+              "dpi_rasterizacao_origem": 264,
+              "exposicao": 0.939,
+              "gradiente_luz": {
+                "intensidade": 0.222,
+                "direcao_graus": 105.5
+              },
+              "vinheta": 0.139,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.514,
+                  0.631
+                ],
+                "angulo_graus": 130.3,
+                "largura_fracao_da_folha": 0.244,
+                "borda_fracao_da_foto": 0.028,
+                "multiplicador": 0.667,
+                "ponto_px": [
+                  655.3,
+                  1084.2
+                ],
+                "largura_px": 357.8,
+                "borda_px": 49.4
+              },
+              "desfoque_sigma_px": 0.561
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "glicose_jejum",
+      "nome_impresso": "GLICEMIA DE JEJUM",
+      "valor_impresso": "81",
+      "valor_numerico_impresso": 81.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 81.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "70 a 99",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático (hexoquinase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "15:08"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "COLESTEROL TOTAL",
+      "valor_impresso": "164",
+      "valor_numerico_impresso": 164.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 164.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 170",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "16:54"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "COLESTEROL HDL",
+      "valor_impresso": "50",
+      "valor_numerico_impresso": 50.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 50.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Maior que 45",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico homogêneo",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "16:54"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "COLESTEROL LDL",
+      "valor_impresso": "103",
+      "valor_numerico_impresso": 103.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 103.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 110",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "16:54"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "triglicerides",
+      "nome_impresso": "TRIGLICÉRIDES",
+      "valor_impresso": "55",
+      "valor_numerico_impresso": 55.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 55.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 75",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "16:54"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+      "valor_impresso": "22",
+      "valor_numerico_impresso": 22.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 22.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "10:42"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos totais",
+      "valor_impresso": "7.150",
+      "valor_numerico_impresso": 7150.0,
+      "unidade_impressa": "/mm³",
+      "valor_canonico": 7150.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-10-29",
+      "hora_liberacao": "13:49"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D (25-HIDROXI)",
+      "valor_impresso": "32,5",
+      "valor_numerico_impresso": 32.5,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 32.5,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2024-10-29",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-11-04",
+      "hora_liberacao": "09:28"
+    }
+  ]
+}

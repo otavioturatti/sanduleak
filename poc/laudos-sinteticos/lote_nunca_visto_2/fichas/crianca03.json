@@ -1,0 +1,553 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "id": "crianca03",
+  "semente": "20261122:crianca03:c",
+  "nome": "Joaquim Tamandi Arandela",
+  "data_nascimento": "2018-06-02",
+  "sexo": "M",
+  "perfil": "c",
+  "perfil_nome": "Seletividade alimentar",
+  "perfil_descricao": "Criança com TEA e seletividade alimentar importante, com carências que melhoram depois de suplementação iniciada após a primeira coleta.",
+  "condicoes": [
+    "Transtorno do espectro autista (TEA)",
+    "Seletividade alimentar"
+  ],
+  "medicacoes": [
+    {
+      "nome": "colecalciferol",
+      "desde_a_coleta": 2
+    },
+    {
+      "nome": "sulfato ferroso",
+      "desde_a_coleta": 2
+    },
+    {
+      "nome": "sulfato de zinco",
+      "desde_a_coleta": 2
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Dra. Ivone Sarzedo Pelim",
+      "registro": "CRM-ZZ 00021",
+      "especialidade": "Pediatria"
+    },
+    {
+      "nome": "Dra. Renata Olmedilha Castrel",
+      "registro": "CRM-ZZ 00011",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    }
+  ],
+  "coletas": [
+    {
+      "indice": 1,
+      "data": "2024-04-01",
+      "hora": "07:42",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca03_laudo01",
+      "medico_solicitante": {
+        "nome": "Dra. Ivone Sarzedo Pelim",
+        "registro": "CRM-ZZ 00021",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.37,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 11.1,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 33.2,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 75.9,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5780.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2810.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 279000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 10.4,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 52.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 13.8,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 232.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 5.1,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 59.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 8.8,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 2,
+      "data": "2024-08-15",
+      "hora": "08:37",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca03_laudo02",
+      "medico_solicitante": {
+        "nome": "Dra. Renata Olmedilha Castrel",
+        "registro": "CRM-ZZ 00011",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.59,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 11.8,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 35.1,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 76.5,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5920.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2520.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 275000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 21.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 60.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 18.8,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 299.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 7.1,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 67.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 8.9,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 3,
+      "data": "2024-12-16",
+      "hora": "09:12",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca03_laudo03",
+      "medico_solicitante": {
+        "nome": "Dra. Ivone Sarzedo Pelim",
+        "registro": "CRM-ZZ 00021",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.74,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.5,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 36.6,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 77.2,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 6620.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3980.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 314000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 27.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 57.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 26.1,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 228.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 7.9,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 74.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.1,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 4,
+      "data": "2025-04-12",
+      "hora": "06:58",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca03_laudo04",
+      "medico_solicitante": {
+        "nome": "Dra. Renata Olmedilha Castrel",
+        "registro": "CRM-ZZ 00011",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 5.09,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.9,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.7,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 76.0,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 4440.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2150.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 294000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 24.9,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 111.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 29.4,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 450.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 8.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 82.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.3,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 5,
+      "data": "2025-08-21",
+      "hora": "09:24",
+      "laboratorio_id": "dalvorim",
+      "documento_id": "crianca03_laudo05",
+      "medico_solicitante": {
+        "nome": "Dra. Ivone Sarzedo Pelim",
+        "registro": "CRM-ZZ 00021",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.76,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.4,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 37.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 78.3,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7210.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3190.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 213000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 35.8,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 79.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 30.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 529.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 8.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 74.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.1,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 6,
+      "data": "2026-01-14",
+      "hora": "07:53",
+      "laboratorio_id": "ganduva",
+      "documento_id": "crianca03_laudo06",
+      "medico_solicitante": {
+        "nome": "Dra. Renata Olmedilha Castrel",
+        "registro": "CRM-ZZ 00011",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.94,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.6,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 78.1,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5610.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2680.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 279000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 31.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 110.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 32.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 420.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 9.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 72.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.8,
+          "unidade": "mg/dL"
+        }
+      ]
+    }
+  ]
+}

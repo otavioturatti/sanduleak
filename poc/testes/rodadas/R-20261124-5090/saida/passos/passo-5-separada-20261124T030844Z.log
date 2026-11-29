@@ -1,0 +1,147 @@
+rodada R-20261124-5090-separada, modo fila-separada, leitor /dados/codigo/ler_laudos_v4.py
+d10: 10 páginas; pasta150: 150 páginas
+
+fila separada: pasta em http://127.0.0.1:8001 com 32 páginas em voo; laudos em http://127.0.0.1:8000, 12 por minuto por 10 min
+  [12/min] laudo 1, chegou em 7.0 s: 14.8 s (mais lenta: crianca01_laudo01-1.png), primeiro minuto
+  [12/min] laudo 2, chegou em 18.4 s: 20.8 s (mais lenta: crianca01_laudo01-1.png), primeiro minuto
+  [12/min] laudo 3, chegou em 23.7 s: 21.5 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [12/min] laudo 4, chegou em 24.6 s: 20.7 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [12/min] laudo 5, chegou em 33.0 s: 32.5 s (mais lenta: crianca01_laudo03-1.png), primeiro minuto
+  [12/min] laudo 6, chegou em 33.5 s: 33.0 s (mais lenta: crianca01_laudo03-1.png), primeiro minuto
+  [12/min] laudo 7, chegou em 43.0 s: 46.0 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [12/min] laudo 8, chegou em 45.5 s: 45.4 s (mais lenta: crianca01_laudo03-1.png), primeiro minuto
+  [12/min] laudo 9, chegou em 46.5 s: 44.6 s (mais lenta: crianca01_laudo01-1.png), primeiro minuto
+  [12/min] laudo 10, chegou em 51.8 s: 47.1 s (mais lenta: crianca01_laudo01-1.png), primeiro minuto
+  [12/min] laudo 11, chegou em 52.2 s: 46.9 s (mais lenta: crianca01_laudo01-1.png), primeiro minuto
+  [12/min] laudo 12, chegou em 55.0 s: 44.3 s (mais lenta: crianca01_laudo01-1.png), primeiro minuto
+  [12/min] laudo 13, chegou em 56.6 s: 42.8 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [12/min] laudo 14, chegou em 57.2 s: 42.5 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [12/min] laudo 15, chegou em 65.3 s: 38.0 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 16, chegou em 67.0 s: 37.7 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 17, chegou em 70.1 s: 35.5 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 18, chegou em 72.1 s: 35.3 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 19, chegou em 87.0 s: 26.7 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 20, chegou em 94.0 s: 22.8 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 21, chegou em 94.3 s: 22.7 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 22, chegou em 102.9 s: 17.8 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 23, chegou em 110.0 s: 14.5 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 24, chegou em 129.8 s: 20.0 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 25, chegou em 130.9 s: 19.0 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 26, chegou em 142.0 s: 25.6 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 27, chegou em 145.3 s: 24.7 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 28, chegou em 145.9 s: 24.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 29, chegou em 150.9 s: 22.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 30, chegou em 159.0 s: 21.5 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 31, chegou em 161.6 s: 21.0 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 32, chegou em 163.9 s: 20.6 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 33, chegou em 174.7 s: 21.3 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 34, chegou em 180.0 s: 20.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 35, chegou em 182.7 s: 19.0 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 36, chegou em 189.1 s: 27.0 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 37, chegou em 193.0 s: 28.0 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 38, chegou em 201.8 s: 36.6 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 39, chegou em 205.5 s: 36.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 40, chegou em 207.3 s: 35.0 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 41, chegou em 208.0 s: 34.4 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 42, chegou em 210.0 s: 32.5 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 43, chegou em 212.5 s: 30.5 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 44, chegou em 218.1 s: 29.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 45, chegou em 224.2 s: 27.3 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 46, chegou em 225.7 s: 25.9 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 47, chegou em 233.8 s: 22.4 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 48, chegou em 244.1 s: 26.4 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 49, chegou em 249.1 s: 26.1 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 50, chegou em 252.6 s: 26.4 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 51, chegou em 256.5 s: 26.6 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 52, chegou em 258.3 s: 25.1 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 53, chegou em 259.3 s: 24.3 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 54, chegou em 264.3 s: 22.9 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 55, chegou em 276.2 s: 24.1 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 56, chegou em 279.2 s: 30.0 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 57, chegou em 285.2 s: 31.7 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 58, chegou em 290.2 s: 31.3 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 59, chegou em 291.1 s: 30.5 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 60, chegou em 293.8 s: 30.1 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 61, chegou em 300.2 s: 30.7 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 62, chegou em 300.9 s: 30.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 63, chegou em 302.4 s: 28.8 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 64, chegou em 303.0 s: 28.3 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 65, chegou em 321.6 s: 24.3 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 66, chegou em 325.4 s: 23.1 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 67, chegou em 327.4 s: 21.8 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 68, chegou em 333.7 s: 28.7 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 69, chegou em 338.8 s: 33.8 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 70, chegou em 340.2 s: 32.6 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 71, chegou em 350.6 s: 51.9 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 72, chegou em 352.6 s: 52.7 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 73, chegou em 353.7 s: 52.6 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 74, chegou em 357.6 s: 56.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 75, chegou em 359.4 s: 56.1 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 76, chegou em 360.6 s: 55.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 77, chegou em 365.4 s: 57.6 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 78, chegou em 368.0 s: 58.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 79, chegou em 368.2 s: 59.3 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 80, chegou em 377.1 s: 60.5 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 81, chegou em 377.4 s: 61.9 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 82, chegou em 377.9 s: 68.8 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 83, chegou em 379.9 s: 71.0 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 84, chegou em 382.4 s: 72.8 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 85, chegou em 383.8 s: 76.1 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 86, chegou em 384.9 s: 78.5 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 87, chegou em 386.0 s: 81.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 88, chegou em 387.5 s: 83.3 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 89, chegou em 390.0 s: 84.1 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 90, chegou em 391.5 s: 88.3 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 91, chegou em 396.2 s: 87.1 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 92, chegou em 397.8 s: 87.9 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 93, chegou em 406.9 s: 86.3 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 94, chegou em 409.0 s: 89.0 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 95, chegou em 411.1 s: 88.4 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 96, chegou em 419.1 s: 87.1 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 97, chegou em 422.2 s: 88.4 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 98, chegou em 426.7 s: 88.8 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 99, chegou em 430.8 s: 85.9 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 100, chegou em 433.2 s: 91.1 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 101, chegou em 437.5 s: 88.0 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 102, chegou em 441.7 s: 86.5 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 103, chegou em 442.2 s: 91.5 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 104, chegou em 444.8 s: 98.6 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 105, chegou em 448.3 s: 96.9 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 106, chegou em 448.8 s: 102.3 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 107, chegou em 450.6 s: 103.6 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 108, chegou em 451.3 s: 108.0 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 109, chegou em 453.3 s: 107.1 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 110, chegou em 455.3 s: 112.9 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 111, chegou em 459.8 s: 111.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 112, chegou em 464.0 s: 111.8 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 113, chegou em 465.9 s: 117.3 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 114, chegou em 466.4 s: 118.4 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 115, chegou em 488.0 s: 100.1 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 116, chegou em 488.1 s: 106.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 117, chegou em 493.7 s: 105.4 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 118, chegou em 497.5 s: 104.0 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 119, chegou em 503.1 s: 99.2 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 120, chegou em 503.6 s: 102.2 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 121, chegou em 518.2 s: 88.9 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 122, chegou em 521.1 s: 88.0 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 123, chegou em 528.3 s: 82.5 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 124, chegou em 536.0 s: 76.7 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 125, chegou em 549.3 s: 64.6 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 126, chegou em 549.9 s: 65.0 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 127, chegou em 555.4 s: 60.9 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 128, chegou em 557.9 s: 58.8 s (mais lenta: crianca01_laudo01-1.png)
+  [12/min] laudo 129, chegou em 566.4 s: 50.8 s (mais lenta: crianca01_laudo05-1.png)
+  [12/min] laudo 130, chegou em 579.8 s: 38.4 s (mais lenta: crianca01_laudo03-1.png)
+  [12/min] laudo 131, chegou em 592.2 s: 26.8 s (mais lenta: crianca01_laudo05-1.png)
+  laudos terminaram; parando a pasta e esperando as páginas em voo
+  laudos que chegaram depois de 60 s (contam): 117; tempo do laudo mín 14.5, mediana 50.8, p95 107.1, máx 118.4 s; acima de 60 s: 48; com erro: 0; páginas não aproveitáveis: 0
+  laudos que chegaram antes de 60 s (à parte): 14; tempo do laudo mín 14.8, mediana 42.5, p95 46.9, máx 47.1 s; acima de 60 s: 0; com erro: 0; páginas não aproveitáveis: 0
+  FALHA: 48 laudo(s) acima de 60 s e 0 com erro, entre os que chegaram depois de 60 s
+  pasta: 1613 páginas lidas, 153.24 páginas por minuto (155.59 na janela contada); página mín 1.9, mediana 13.9, p95 19.9, máx 24.8 s; erros 0
+  reaproveitamento de prefixo em http://127.0.0.1:8000: 0
+  reaproveitamento de prefixo em http://127.0.0.1:8001: 0
+  rodada válida
+
+registro em /dados/saida/rodadas/R-20261124-5090-separada/R-20261124-5090-separada.json
+VALIDA=sim
+RESULTADO=falha

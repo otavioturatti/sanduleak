@@ -1,0 +1,824 @@
+{
+ "aviso": "Lista dos 36 exames que o gerador conhece. O campo conceito diz só o que o exame é. O nome que o seu laboratório imprime é escolha sua.",
+ "grupos": [
+  "hematologia",
+  "bioquimica",
+  "endocrinologia",
+  "monitoramento_terapeutico",
+  "vitaminas_minerais"
+ ],
+ "paineis": [
+  "hemograma",
+  "lipidograma"
+ ],
+ "exames": [
+  {
+   "id": "glicose_jejum",
+   "conceito": "Glicose de jejum",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mg/dl",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Enzimático (hexoquinase)",
+    "Enzimático colorimétrico (glicose oxidase)"
+   ]
+  },
+  {
+   "id": "hemoglobina_glicada",
+   "conceito": "Hemoglobina glicada (HbA1c)",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "%",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mmol/mol",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Cromatografia líquida de alta eficiência (HPLC)",
+    "Imunoturbidimetria"
+   ]
+  },
+  {
+   "id": "insulina",
+   "conceito": "Insulina de jejum",
+   "grupo": "endocrinologia",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "µUI/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "uUI/mL",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "mUI/L",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "pmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "colesterol_total",
+   "conceito": "Colesterol total",
+   "grupo": "bioquimica",
+   "painel": "lipidograma",
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mg/dl",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Enzimático colorimétrico (colesterol oxidase)"
+   ]
+  },
+  {
+   "id": "colesterol_hdl",
+   "conceito": "Colesterol HDL",
+   "grupo": "bioquimica",
+   "painel": "lipidograma",
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mg/dl",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Enzimático colorimétrico direto",
+    "Colorimétrico homogêneo"
+   ]
+  },
+  {
+   "id": "colesterol_ldl",
+   "conceito": "Colesterol LDL",
+   "grupo": "bioquimica",
+   "painel": "lipidograma",
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mg/dl",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Calculado pela fórmula de Friedewald"
+   ]
+  },
+  {
+   "id": "triglicerides",
+   "conceito": "Triglicerídeos",
+   "grupo": "bioquimica",
+   "painel": "lipidograma",
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mg/dl",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Enzimático colorimétrico (glicerol fosfato oxidase)"
+   ]
+  },
+  {
+   "id": "prolactina",
+   "conceito": "Prolactina",
+   "grupo": "endocrinologia",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "ng/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "µUI/mL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mUI/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "tgo",
+   "conceito": "Aspartato aminotransferase (AST, TGO)",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "U/L",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "UI/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Cinético UV (IFCC)",
+    "Cinético UV otimizado"
+   ]
+  },
+  {
+   "id": "tgp",
+   "conceito": "Alanina aminotransferase (ALT, TGP)",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "U/L",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "UI/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Cinético UV (IFCC)",
+    "Cinético UV otimizado"
+   ]
+  },
+  {
+   "id": "ggt",
+   "conceito": "Gama-glutamiltransferase (GGT)",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "U/L",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "UI/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Cinético colorimétrico (IFCC)",
+    "Cinético colorimétrico (Szasz)"
+   ]
+  },
+  {
+   "id": "fosfatase_alcalina",
+   "conceito": "Fosfatase alcalina",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "U/L",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "UI/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Cinético colorimétrico (IFCC)",
+    "Cinético (p-nitrofenilfosfato)"
+   ]
+  },
+  {
+   "id": "bilirrubina_total",
+   "conceito": "Bilirrubina total",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 2,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "µmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Colorimétrico (diazo)",
+    "Colorimétrico (vanadato)"
+   ]
+  },
+  {
+   "id": "hemacias",
+   "conceito": "Hemácias (eritrócitos)",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "milhões/mm³",
+   "casas_decimais": 2,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "milhões/mm3",
+     "casas_decimais": 2
+    },
+    {
+     "unidade": "x10⁶/µL",
+     "casas_decimais": 2
+    },
+    {
+     "unidade": "x10¹²/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "hemoglobina",
+   "conceito": "Hemoglobina",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "g/dL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "g/dl",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "g/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "hematocrito",
+   "conceito": "Hematócrito",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "%",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "L/L",
+     "casas_decimais": 3
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "vcm",
+   "conceito": "Volume corpuscular médio (VCM)",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "fL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "fl",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "µm³",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "leucocitos",
+   "conceito": "Leucócitos",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "/mm³",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "/mm3",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "/µL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "x10³/µL",
+     "casas_decimais": 2
+    },
+    {
+     "unidade": "mil/mm³",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "x10⁹/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "neutrofilos",
+   "conceito": "Neutrófilos (contagem absoluta)",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "/mm³",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "/mm3",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "/µL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "x10³/µL",
+     "casas_decimais": 2
+    },
+    {
+     "unidade": "mil/mm³",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "x10⁹/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "plaquetas",
+   "conceito": "Plaquetas",
+   "grupo": "hematologia",
+   "painel": "hemograma",
+   "material": "Sangue total (EDTA)",
+   "unidade_canonica": "/mm³",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "/mm3",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "/µL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "x10³/µL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "mil/mm³",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "x10⁹/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Automatizado (impedância e citometria de fluxo)",
+    "Contagem automatizada com revisão microscópica"
+   ]
+  },
+  {
+   "id": "tsh",
+   "conceito": "Hormônio tireoestimulante (TSH)",
+   "grupo": "endocrinologia",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "µUI/mL",
+   "casas_decimais": 2,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "uUI/mL",
+     "casas_decimais": 2
+    },
+    {
+     "unidade": "mUI/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "t4_livre",
+   "conceito": "Tiroxina livre (T4 livre)",
+   "grupo": "endocrinologia",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "ng/dL",
+   "casas_decimais": 2,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "pmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "creatinina",
+   "conceito": "Creatinina",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 2,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "µmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Cinético colorimétrico (Jaffé)",
+    "Enzimático"
+   ]
+  },
+  {
+   "id": "ureia",
+   "conceito": "Ureia",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Cinético UV (urease)",
+    "Enzimático (urease e glutamato desidrogenase)"
+   ]
+  },
+  {
+   "id": "sodio",
+   "conceito": "Sódio",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mEq/L",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Eletrodo íon-seletivo indireto",
+    "Eletrodo íon-seletivo direto"
+   ]
+  },
+  {
+   "id": "potassio",
+   "conceito": "Potássio",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mEq/L",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Eletrodo íon-seletivo indireto",
+    "Eletrodo íon-seletivo direto"
+   ]
+  },
+  {
+   "id": "acido_valproico",
+   "conceito": "Ácido valproico (nível sérico)",
+   "grupo": "monitoramento_terapeutico",
+   "painel": null,
+   "material": "Soro (coleta antes da próxima dose)",
+   "unidade_canonica": "µg/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "ug/mL",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "mg/L",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "µmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Imunoensaio enzimático (EMIT)",
+    "Quimioluminescência"
+   ]
+  },
+  {
+   "id": "carbamazepina",
+   "conceito": "Carbamazepina (nível sérico)",
+   "grupo": "monitoramento_terapeutico",
+   "painel": null,
+   "material": "Soro (coleta antes da próxima dose)",
+   "unidade_canonica": "µg/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "ug/mL",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "mg/L",
+     "casas_decimais": 1
+    },
+    {
+     "unidade": "µmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Imunoensaio turbidimétrico (PETINIA)",
+    "Quimioluminescência"
+   ]
+  },
+  {
+   "id": "amonia",
+   "conceito": "Amônia",
+   "grupo": "bioquimica",
+   "painel": null,
+   "material": "Plasma (EDTA), transportado em gelo",
+   "unidade_canonica": "µmol/L",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "umol/L",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "µg/dL",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Enzimático (glutamato desidrogenase)"
+   ]
+  },
+  {
+   "id": "ferritina",
+   "conceito": "Ferritina",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "ng/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "µg/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "ferro_serico",
+   "conceito": "Ferro sérico",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "µg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "ug/dL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "µmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Colorimétrico (ferrozina)",
+    "Colorimétrico (ferene)"
+   ]
+  },
+  {
+   "id": "vitamina_d",
+   "conceito": "25-hidroxivitamina D",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "ng/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "nmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Cromatografia líquida acoplada à espectrometria de massas"
+   ]
+  },
+  {
+   "id": "vitamina_b12",
+   "conceito": "Vitamina B12",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "pg/mL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "pmol/L",
+     "casas_decimais": 0
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "acido_folico",
+   "conceito": "Ácido fólico (folato sérico)",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "ng/mL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "nmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Quimioluminescência",
+    "Eletroquimioluminescência"
+   ]
+  },
+  {
+   "id": "zinco",
+   "conceito": "Zinco",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro (tubo livre de metais)",
+   "unidade_canonica": "µg/dL",
+   "casas_decimais": 0,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "ug/dL",
+     "casas_decimais": 0
+    },
+    {
+     "unidade": "µmol/L",
+     "casas_decimais": 1
+    }
+   ],
+   "metodos": [
+    "Colorimétrico (nitro-PAPS)",
+    "Espectrometria de absorção atômica"
+   ]
+  },
+  {
+   "id": "calcio",
+   "conceito": "Cálcio total",
+   "grupo": "vitaminas_minerais",
+   "painel": null,
+   "material": "Soro",
+   "unidade_canonica": "mg/dL",
+   "casas_decimais": 1,
+   "outras_unidades_aceitas": [
+    {
+     "unidade": "mmol/L",
+     "casas_decimais": 2
+    }
+   ],
+   "metodos": [
+    "Colorimétrico (arsenazo III)",
+    "Colorimétrico (o-cresolftaleína)"
+   ]
+  }
+ ]
+}

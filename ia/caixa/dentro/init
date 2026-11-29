@@ -1,0 +1,17 @@
+#!/bin/dash
+# Primeiro programa da máquina virtual da caixa (vira /sbin/init na raiz só de leitura).
+#
+# Discos: /dev/vda a raiz, /dev/vdb a entrada (pedido e PDF), /dev/vdc a saída.
+# Sem rede, sem segredo. Quando o Python sai, o núcleo entra em pânico, reinicia
+# (panic=-1, reboot=k) e o Firecracker encerra.
+set -eu
+
+# O núcleo costuma montar /dev sozinho; se não montou, monta aqui.
+[ -b /dev/vdb ] || /bin/mount -t devtmpfs -o nosuid,noexec devtmpfs /dev
+
+/bin/mount -t proc -o nosuid,nodev,noexec proc /proc
+
+# Pasta de trabalho em memória: cabe o PDF (até 50 MiB, conferido por teste).
+/bin/mount -t tmpfs -o size=60m,mode=0700,noexec,nosuid,nodev tmpfs /trabalho
+
+exec /usr/bin/python3 -I -B -S /caixa/dentro.py --entrada /dev/vdb --saida /dev/vdc --trabalho /trabalho

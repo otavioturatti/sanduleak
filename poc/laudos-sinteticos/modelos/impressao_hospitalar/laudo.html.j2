@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Resultado de exames {{ doc.numero_pedido }}</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Consolas, "Lucida Console", "Courier New", monospace; font-size: 7.7pt; color: #000; line-height: 1.26;
+    font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.moldura { width: 100%; border-collapse: collapse; }
+  table.moldura > thead > tr > td, table.moldura > tbody > tr > td { padding: 0; }
+
+  /* Cabeçalho institucional, repetido em toda página */
+  .inst { display: flex; justify-content: space-between; align-items: stretch; gap: 10px; border: 1px solid #000; }
+  .inst-esq { display: flex; align-items: center; gap: 8px; padding: 5px 7px; flex: 1; min-width: 0; }
+  .sigla {
+    flex: none; width: 34px; height: 34px; background: #000; color: #fff; font-weight: bold; font-size: 13pt;
+    display: flex; align-items: center; justify-content: center; letter-spacing: 0.5px;
+  }
+  .inst-nome { font-size: 9.6pt; font-weight: bold; line-height: 1.2; }
+  .inst-sub { font-size: 7.2pt; margin-top: 1px; }
+  .inst-end { font-size: 6.6pt; color: #222; line-height: 1.35; white-space: nowrap; }
+  .inst-dir { flex: none; width: 57mm; border-left: 1px solid #000; padding: 5px 7px; display: flex; flex-direction: column; justify-content: center; }
+  .doc-titulo { font-size: 8pt; font-weight: bold; white-space: nowrap; margin-bottom: 3px; }
+  .inst-dir .par { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; font-size: 7.4pt; }
+
+  /* Identificação do paciente e da solicitação */
+  table.ident { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid #000; border-top: 0; }
+  table.ident td { padding: 2.5px 7px; vertical-align: top; border-bottom: 0.5px solid #9a9a9a; }
+  table.ident tr:last-child td { border-bottom: 0; }
+  table.ident td.esq { width: 57%; }
+  table.ident td.dir { width: 43%; border-left: 0.5px solid #9a9a9a; }
+  .r { font-size: 6.6pt; text-transform: uppercase; letter-spacing: 0.3px; }
+  .v { font-weight: bold; }
+  .sep { display: inline-block; width: 2ch; }
+
+  /* Grade de resultados: as mesmas cinco colunas no cabeçalho e em cada setor */
+  table.grade { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  col.c-exame { width: 26%; } col.c-mat { width: 14.5%; } col.c-res { width: 16%; } col.c-ref { width: 24%; } col.c-met { width: 19.5%; }
+  /* Cada palavra fica inteira: a linha só quebra em espaço, nunca em hífen. */
+  .pal { white-space: nowrap; }
+  table.colunas { margin-top: 6px; margin-bottom: 6px; }
+  table.colunas th {
+    text-align: left; font-size: 6.8pt; font-weight: bold; letter-spacing: 0.4px; padding: 3px 5px 3px 0;
+    border-top: 1px solid #000; border-bottom: 1px solid #000; background: #e9e9e9;
+  }
+  table.colunas th:first-child { padding-left: 4px; }
+
+  table.setor { margin-top: 7px; }
+  table.setor.primeiro { margin-top: 0; }
+  table.setor.curto { break-inside: avoid; page-break-inside: avoid; }
+  table.setor tr { break-inside: avoid; page-break-inside: avoid; }
+  table.setor td { padding: 2.2px 5px 2.2px 0; vertical-align: top; }
+  table.setor td:first-child { padding-left: 4px; }
+  tr.barra td {
+    font-weight: bold; font-size: 8pt; letter-spacing: 0.6px; padding-top: 2.5px; padding-bottom: 2.5px;
+    border-top: 1.5px solid #000; border-bottom: 0.75px solid #000;
+    break-after: avoid; page-break-after: avoid;
+  }
+  tr.barra .lado { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  tr.barra .lib { font-weight: normal; font-size: 6.8pt; letter-spacing: 0; white-space: nowrap; }
+  tr.ex td { border-bottom: 0.5px solid #b9b9b9; }
+  tbody.painel { break-inside: avoid; page-break-inside: avoid; }
+  tr.tit-painel td { border-bottom: 0.5px solid #b9b9b9; break-after: avoid; page-break-after: avoid; }
+  tr.serie td {
+    font-size: 6.9pt; text-decoration: underline; padding-left: 12px !important; padding-top: 3px; padding-bottom: 1px;
+    break-after: avoid; page-break-after: avoid;
+  }
+  td.nome { font-weight: bold; font-size: 7.4pt; padding-right: 10px !important; }
+  tr.comp td.nome { font-weight: normal; font-size: 7.7pt; padding-left: 20px !important; }
+  td.mat, td.met { font-size: 6.9pt; }
+  td.res { white-space: nowrap; }
+  td.res .val { display: inline-block; min-width: 6.5ch; text-align: right; font-weight: bold; font-size: 8.3pt; line-height: 1.1; }
+  td.res .un { font-size: 7.2pt; }
+  td.ref { font-size: 7.2pt; }
+
+  /* Fecho */
+  .fecho { margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }
+  .fim { text-align: center; font-size: 7pt; letter-spacing: 1px; border-top: 1.5px solid #000; padding-top: 4px; }
+  .fecho-corpo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 6px; font-size: 6.9pt; line-height: 1.45; }
+  .notas { max-width: 118mm; }
+  .rt { text-align: right; white-space: nowrap; }
+  .rt .n { font-weight: bold; font-size: 7.4pt; }
+</style>
+</head>
+{% macro colunas() %}
+<colgroup><col class="c-exame"><col class="c-mat"><col class="c-res"><col class="c-ref"><col class="c-met"></colgroup>
+{% endmacro %}
+{% macro palavras(texto) %}{% for p in (texto or "").split(" ") %}<span class="pal">{{ p }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% endmacro %}
+{% macro linhas(texto) %}{% for l in (texto or "").split("\n") %}{{ palavras(l) }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endmacro %}
+{% macro linha_resultado(it, com_material, com_metodo, classe) %}
+      <tr class="ex {{ classe }}">
+        <td class="nome">{{ palavras(it.nome_impresso) }}</td>
+        <td class="mat">{% if com_material %}{{ palavras(it.material_impresso) }}{% endif %}</td>
+        <td class="res"><span class="val">{{ it.valor_impresso }}</span> <span class="un">{{ it.unidade_impressa }}</span></td>
+        <td class="ref">{{ linhas(it.faixa_referencia_impressa) }}</td>
+        <td class="met">{% if com_metodo %}{{ palavras(it.metodo_impresso) }}{% endif %}</td>
+      </tr>
+{% endmacro %}
+{% set series = {
+  "hemacias": "Eritrograma", "hemoglobina": "Eritrograma", "hematocrito": "Eritrograma", "vcm": "Eritrograma",
+  "leucocitos": "Leucograma", "neutrofilos": "Leucograma",
+  "plaquetas": "Plaquetograma"
+} %}
+<body>
+<table class="moldura">
+<thead><tr><td>
+  <div class="inst">
+    <div class="inst-esq">
+      <div class="sigla">HU</div>
+      <div>
+        <div class="inst-nome">{{ lab.nome }}</div>
+        <div class="inst-sub">{{ lab.slogan }}</div>
+        <div class="inst-end">{{ lab.endereco[0] }}</div>
+        <div class="inst-end">{{ lab.endereco[1:] | join(", ") }} | Telefone {{ lab.telefone }} | CNPJ {{ lab.cnpj }}</div>
+      </div>
+    </div>
+    <div class="inst-dir">
+      <div class="doc-titulo">RESULTADO DE EXAMES LABORATORIAIS</div>
+      <div class="par"><span>Solicitação</span><span class="v">{{ doc.numero_pedido }}</span></div>
+      <div class="par"><span>Emissão</span><span>{{ doc.data_liberacao_impressa }} {{ doc.hora_liberacao }}</span></div>
+    </div>
+  </div>
+  <table class="ident">
+    <tr>
+      <td class="esq"><span class="r">Paciente:</span> <span class="v">{{ doc.paciente.nome }}</span></td>
+      <td class="dir"><span class="r">Nasc.:</span> {{ doc.paciente.data_nascimento_impressa }}<span class="sep"></span><span class="r">Idade:</span> {{ doc.paciente.idade_impressa }}<span class="sep"></span><span class="r">Sexo:</span> {{ doc.paciente.sexo_impresso }}</td>
+    </tr>
+    <tr>
+      <td class="esq"><span class="r">Solicitante:</span> {{ doc.medico_solicitante.nome }} ({{ doc.medico_solicitante.registro }})</td>
+      <td class="dir">{% if doc.medico_solicitante.especialidade is defined and doc.medico_solicitante.especialidade %}<span class="r">Clínica:</span> {{ doc.medico_solicitante.especialidade }}{% else %}<span class="r">Convênio:</span> {{ doc.convenio }}{% endif %}</td>
+    </tr>
+    <tr>
+      <td class="esq"><span class="r">Origem:</span> {{ doc.unidade_atendimento }}</td>
+      <td class="dir"><span class="r">Convênio:</span> {{ doc.convenio }}{% if doc.data_coleta_impressa %}<span class="sep"></span><span class="r">Coleta:</span> {{ doc.data_coleta_impressa }} {{ doc.hora_coleta }}{% endif %}</td>
+    </tr>
+  </table>
+  <table class="grade colunas">
+    {{ colunas() }}
+    <tr>
+      <th>EXAME</th>
+      <th>MATERIAL</th>
+      <th>RESULTADO</th>
+      <th>VALOR DE REFERÊNCIA</th>
+      <th>MÉTODO</th>
+    </tr>
+  </table>
+</td></tr></thead>
+<tbody><tr><td>
+  {% for secao in secoes %}
+  <table class="grade setor{% if loop.first %} primeiro{% endif %}{% if secao.itens | length <= 10 %} curto{% endif %}">
+    {{ colunas() }}
+    <tbody>
+      <tr class="barra">
+        <td colspan="5"><div class="lado"><span>{{ secao.titulo }}</span><span class="lib">Liberação: {{ secao.liberacao_impressa }}</span></div></td>
+      </tr>
+    </tbody>
+    {% for b in blocos if b.itens[0].grupo == secao.grupo %}
+    {% if b.painel %}
+    <tbody class="painel">
+      <tr class="tit-painel">
+        <td class="nome">{{ b.titulo }}</td>
+        <td class="mat">{{ palavras(b.material_comum) }}</td>
+        <td></td>
+        <td></td>
+        <td class="met">{{ palavras(b.metodo_comum) }}</td>
+      </tr>
+      {% set ns = namespace(serie="") %}
+      {% for it in b.itens %}
+      {% set serie = series.get(it.exame_id, "") %}
+      {% if serie and serie != ns.serie %}
+      <tr class="serie"><td colspan="5">{{ serie }}</td></tr>
+      {% set ns.serie = serie %}
+      {% endif %}
+{{ linha_resultado(it, not b.material_comum, not b.metodo_comum, "comp") }}
+      {% endfor %}
+    </tbody>
+    {% else %}
+    <tbody>
+{{ linha_resultado(b.itens[0], true, true, "") }}
+    </tbody>
+    {% endif %}
+    {% endfor %}
+  </table>
+  {% endfor %}
+
+  <div class="fecho">
+    <div class="fim">*** FIM DO RESULTADO ***</div>
+    <div class="fecho-corpo">
+      <div class="notas">
+        Resultados conferidos e liberados eletronicamente em {{ doc.data_liberacao_impressa }} às {{ doc.hora_liberacao }}.<br>
+        Valores de referência conforme idade e sexo, na mesma unidade do resultado.<br>
+        Exames realizados na área técnica do laboratório do hospital.
+      </div>
+      <div class="rt">
+        <div class="n">{{ lab.responsavel_tecnico.nome }}</div>
+        <div>{{ lab.responsavel_tecnico.titulo }}</div>
+        <div>{{ lab.responsavel_tecnico.registro }}</div>
+      </div>
+    </div>
+  </div>
+</td></tr></tbody>
+</table>
+</body>
+</html>

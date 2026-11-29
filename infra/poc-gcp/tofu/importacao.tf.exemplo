@@ -1,0 +1,103 @@
+# ROTEIRO DE IMPORTAÇÃO. AINDA NÃO EXECUTADO.
+#
+# Este arquivo é ignorado pelo OpenTofu enquanto tiver a extensão .exemplo.
+# Para usar (ver o README da pasta de cima, seção "Infraestrutura por código"):
+#   1. renomear para importacao.tf;
+#   2. rodar ./tofu-poc.sh plan -var-file=preparo-ligado.tfvars e ler o plano
+#      inteiro: ele deve mostrar importações e só pequenas alterações no lugar;
+#   3. só então aplicar, e depois apagar este arquivo.
+#
+# Os blocos da máquina e do NAT só valem se eles existirem na hora e o plano
+# for rodado com preparo-ligado.tfvars. Se não existirem, apagar esses blocos.
+#
+# As APIs não precisam de importação: ativar uma API que já está ativa não muda nada.
+
+locals {
+  imp_projeto = "sanduleak-exemplo"
+  imp_corte   = "poc-corte@sanduleak-exemplo.iam.gserviceaccount.com"
+  imp_maquina = "poc-maquina@sanduleak-exemplo.iam.gserviceaccount.com"
+}
+
+# Obrigatória: a preferência de cota não pode ser apagada nem criada de novo.
+import {
+  to = google_cloud_quotas_quota_preference.gpus_globais
+  id = "projects/${local.imp_projeto}/locations/global/quotaPreferences/gpus-globais-4"
+}
+
+import {
+  to = google_service_account.corte
+  id = "projects/${local.imp_projeto}/serviceAccounts/${local.imp_corte}"
+}
+
+import {
+  to = google_service_account.maquina
+  id = "projects/${local.imp_projeto}/serviceAccounts/${local.imp_maquina}"
+}
+
+import {
+  for_each = local.papeis_corte
+  to       = google_project_iam_member.corte[each.key]
+  id       = "${local.imp_projeto} ${each.key} serviceAccount:${local.imp_corte}"
+}
+
+import {
+  to = google_project_iam_member.maquina_registros
+  id = "${local.imp_projeto} roles/logging.logWriter serviceAccount:${local.imp_maquina}"
+}
+
+import {
+  to = google_storage_bucket.deposito
+  id = "${local.imp_projeto}-poc"
+}
+
+import {
+  to = google_storage_bucket_iam_member.maquina_objetos
+  id = "b/${local.imp_projeto}-poc roles/storage.objectAdmin serviceAccount:${local.imp_maquina}"
+}
+
+import {
+  to = google_cloudfunctions2_function.corte
+  id = "projects/${local.imp_projeto}/locations/us-central1/functions/corte-orcamento"
+}
+
+import {
+  to = google_cloud_run_v2_service_iam_member.corte_invoca
+  id = "projects/${local.imp_projeto}/locations/us-central1/services/corte-orcamento roles/run.invoker serviceAccount:${local.imp_corte}"
+}
+
+import {
+  to = google_cloud_scheduler_job.parada_noturna
+  id = "projects/${local.imp_projeto}/locations/us-central1/jobs/parada-noturna"
+}
+
+import {
+  to = google_compute_network.rede
+  id = "projects/${local.imp_projeto}/global/networks/rede-poc"
+}
+
+import {
+  to = google_compute_subnetwork.preparo
+  id = "projects/${local.imp_projeto}/regions/us-central1/subnetworks/sub-preparo"
+}
+
+import {
+  to = google_compute_subnetwork.modelo
+  id = "projects/${local.imp_projeto}/regions/us-central1/subnetworks/sub-modelo"
+}
+
+import {
+  to = google_compute_router.roteador
+  id = "projects/${local.imp_projeto}/regions/us-central1/routers/roteador-poc"
+}
+
+# Só se o NAT existir na hora.
+import {
+  to = google_compute_router_nat.preparo[0]
+  id = "projects/${local.imp_projeto}/regions/us-central1/routers/roteador-poc/nat-preparo"
+}
+
+# Só se a máquina existir na hora.
+import {
+  to = google_compute_instance.gpu[0]
+  id = "projects/${local.imp_projeto}/zones/us-central1-b/instances/preparo-l4"
+}

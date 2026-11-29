@@ -1,0 +1,177 @@
+inicio 13:11:07 maquina=caixa-a fila=caixa
+== máquina
+tipo: n2-standard-4  zona: us-central1-c
+Linux caixa-a 6.8.0-1073-gcp #81~22.04.1-Ubuntu SMP Thu Oct 29 21:10:55 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+sistema: Ubuntu 22.04.5 LTS
+processadores: 4  memória: 15990 MB
+model name	: Intel(R) Xeon(R) CPU @ 2.80GHz
+processadores com vmx: 8
+== kvm
+crw-rw---- 1 root kvm 10, 232 Nov 23 13:10 /dev/kvm
+kvm_intel             483328  0
+kvm                  1404928  1 kvm_intel
+== docker
+servidor 29.1.3
+runtime padrão: runc  armazenamento: overlayfs
+== poppler
+pdftoppm version 22.02.0
+Python 3.10.12
+== trazendo código, artefatos e lotes do depósito
+lote L-20261121-04: 24 laudos
+lote L-20261121-01: 24 laudos
+/opt/caixa/artefatos:
+total 51668
+drwxr-xr-x 2 root root     4096 Nov 23 13:11 .
+drwxr-xr-x 5 root root     4096 Nov 23 13:11 ..
+-rw-r--r-- 1 root root  7606252 Nov 23 13:11 firecracker-v1.18.0-x86_64.tgz
+-rw-r--r-- 1 root root       97 Nov 23 13:11 firecracker-v1.18.0-x86_64.tgz.sha256.txt
+-rw-r--r-- 1 root root 45188080 Nov 23 13:11 vmlinux-6.1.188
+-rw-r--r-- 1 root root    96266 Nov 23 13:11 vmlinux-6.1.188.config
+
+/opt/caixa/codigo:
+total 40
+drwxr-xr-x 2 root root  4096 Nov 23 13:11 .
+drwxr-xr-x 5 root root  4096 Nov 23 13:11 ..
+-rw-r--r-- 1 root root  1252 Nov 23 13:11 init-da-caixa.sh
+-rw-r--r-- 1 root root 21502 Nov 23 13:11 medir_partida.py
+-rw-r--r-- 1 root root  3201 Nov 23 13:11 montar_caixa.sh
+== somas dos artefatos
+1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd  firecracker-v1.18.0-x86_64.tgz
+742bd137d135e55498fb11b21d0b3cf625c5e9e6cb3a4f86f7a3bba5df6e6758  firecracker-v1.18.0-x86_64.tgz.sha256.txt
+c7f899cbd24b856bca2a6db1736a48f90b4fe1f75cd3f53e775f36d8e8b00a40  vmlinux-6.1.188
+4b573433ff9fbad2d0c944937404f357be6b3f64b1ed0aee7c8c4f2d979e2423  vmlinux-6.1.188.config
+== fontes dos PDFs (quantas não vêm embutidas)
+fontes citadas: 132, não embutidas: 0
+páginas: 24 no L-20261121-04, 49 no L-20261121-01
+== montagem
+fontes copiadas: 3 MB
+raiz: 34 MB, 370 arquivos
+== imagem de contêiner
+sha256:8e60d8eefb45967be27fff279f41b6fe0641ab6c8998e5ee414f5bb44d304a6f
+caixa-pdf:1 id=sha256:8e60d8eefb45967be27fff279f41b6fe0641ab6c8998e5ee414f5bb44d304a6f bytes=13774062
+== imagem de disco da máquina virtual leve
+-rw-r--r-- 1 root root 62914560 Nov 23 13:11 /opt/caixa/raiz.ext4
+66d8e85a7873af39d9658b878a402f1a6d17d0744e80ad9529e85aa7a0fe6515  /opt/caixa/raiz.ext4
+== Firecracker
+Firecracker v1.18.0
+
+montagem concluída
+== sonda
+SONDA L-20261121-04 crianca01_laudo01.pdf processo: ok=True páginas=1 de_pe=None primeira=78.46 última=78.46 encerrada=78.628 sha=a3450874707c erro=None
+SONDA L-20261121-04 crianca01_laudo01.pdf conteiner: ok=True páginas=1 de_pe=None primeira=1119.919 última=1119.919 encerrada=1301.765 sha=a3450874707c erro=None
+SONDA L-20261121-04 crianca01_laudo01.pdf microvm/falante: ok=True páginas=1 de_pe=1520.256 primeira=1806.583 última=1806.583 encerrada=1830.688 sha=a3450874707c erro=None
+  ---- console da caixa (final) ----
+/O 0x3f8 (irq = 29, base_baud = 115200) is a 16550A
+[    0.628927] loop: module loaded
+[    0.630980] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.635392] virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)
+2026-11-23T13:11:22.343459433 [anonymous-instance:fc_vcpu 0] [Block:raiz] notifying queues
+[    0.641033] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.645300] virtio_blk virtio1: [vdb] 81 512-byte logical blocks (41.5 kB/40.5 KiB)
+2026-11-23T13:11:22.353233766 [anonymous-instance:fc_vcpu 0] [Block:entrada] notifying queues
+[    0.650934] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    0.655073] virtio_blk virtio2: [vdc] 524288 512-byte logical blocks (268 MB/256 MiB)
+2026-11-23T13:11:22.363098736 [anonymous-instance:fc_vcpu 0] [Block:saida] notifying queues
+[    0.660477] Loading iSCSI transport class v2.0-870.
+[    0.663396] iscsi: registered transport (tcp)
+[    0.665921] tun: Universal TUN/TAP device driver, 1.6
+[    0.668768] i8042: PNP: PS/2 Controller [PNP0303:PS2] at 0x60,0x64 irq 30
+[    0.672134] i8042: PNP: PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp
+[    0.677899] serio: i8042 KBD port at 0x60,0x64 irq 30
+[    0.681133] vmclock AMZNC10C:00: vmclock0: registered miscdev
+[    0.684034] intel_pstate: CPU model not supported
+[    0.686490] hid: raw HID events driver (C) Jiri Kosina
+[    0.689663] Initializing XFRM netlink socket
+[    0.691982] NET: Registered PF_INET6 protocol family
+[    0.696459] Segment Routing with IPv6
+[    0.698360] In-situ OAM (IOAM) with IPv6
+[    0.706239] bpfilter: Loaded bpfilter_umh pid 193
+[    0.709519] NET: Registered PF_PACKET protocol family
+[    0.712140] Bridge firewalling registered
+[    0.714288] Key type dns_resolver registered
+[    0.716491] NET: Registered PF_VSOCK protocol family
+[    0.719101] IPI shorthand broadcast: enabled
+[    0.721223] sched_clock: Marking stable (441343248, 277619550)->(935985802, -217023004)
+[    0.725376] registered taskstats version 1
+[    0.728014] Loading compiled-in X.509 certificates
+[    0.730680] zswap: loaded using pool lzo/zbud
+[    0.733087] Key type .fscrypt registered
+[    0.735139] Key type fscrypt-provisioning registered
+[    0.738461] Key type encrypted registered
+[    0.847389] clk: Disabling unused clocks
+[    1.186615] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    1.190904] EXT4-fs (vda): mounted filesystem without journal. Quota mode: none.
+[    1.193030] VFS: Mounted root (ext4 filesystem) readonly on device 254:0.
+[    1.195248] devtmpfs: mounted
+[    1.198875] Freeing unused kernel image (initmem) memory: 2608K
+[    1.200556] Write protecting the kernel read-only data: 20480k
+[    1.210279] Freeing unused kernel image (text/rodata gap) memory: 2044K
+[    1.218181] Freeing unused kernel image (rodata/data gap) memory: 1320K
+[    1.220044] Run /sbin/init as init process
+
+  ---- fim do console ----
+SONDA L-20261121-04 crianca01_laudo01.pdf microvm/quieto: ok=True páginas=1 de_pe=384.097 primeira=672.915 última=672.915 encerrada=694.377 sha=a3450874707c erro=None
+SONDA L-20261121-04 crianca01_laudo01.pdf microvm/sem_serial: ok=True páginas=1 de_pe=387.193 primeira=674.532 última=674.532 encerrada=696.528 sha=a3450874707c erro=None
+SONDA L-20261121-04 crianca01_laudo01.pdf microvm/sem_serial: ok=True páginas=1 de_pe=382.505 primeira=659.674 última=659.674 encerrada=682.09 sha=a3450874707c erro=None
+SONDA L-20261121-04 crianca01_laudo01.pdf microvm/quieto: ok=True páginas=1 de_pe=406.657 primeira=696.016 última=696.016 encerrada=722.676 sha=a3450874707c erro=None
+SONDA L-20261121-01 crianca01_laudo01.pdf processo: ok=True páginas=3 de_pe=None primeira=116.952 última=181.083 encerrada=181.212 sha=66dda4bc03a8 erro=None
+SONDA L-20261121-01 crianca01_laudo01.pdf conteiner: ok=True páginas=3 de_pe=None primeira=347.775 última=560.741 encerrada=1177.375 sha=66dda4bc03a8 erro=None
+SONDA L-20261121-01 crianca01_laudo01.pdf microvm/falante: ok=True páginas=3 de_pe=1505.582 primeira=1847.275 última=2176.542 encerrada=2206.585 sha=66dda4bc03a8 erro=None
+  ---- console da caixa (final) ----
+O 0x3f8 (irq = 29, base_baud = 115200) is a 16550A
+[    0.630207] loop: module loaded
+[    0.632222] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.636712] virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)
+2026-11-23T13:11:28.402202860 [anonymous-instance:fc_vcpu 0] [Block:raiz] notifying queues
+[    0.642429] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.646811] virtio_blk virtio1: [vdb] 127 512-byte logical blocks (65.0 kB/63.5 KiB)
+2026-11-23T13:11:28.412356416 [anonymous-instance:fc_vcpu 0] [Block:entrada] notifying queues
+[    0.652687] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    0.657069] virtio_blk virtio2: [vdc] 524288 512-byte logical blocks (268 MB/256 MiB)
+2026-11-23T13:11:28.422664801 [anonymous-instance:fc_vcpu 0] [Block:saida] notifying queues
+[    0.662673] Loading iSCSI transport class v2.0-870.
+[    0.665811] iscsi: registered transport (tcp)
+[    0.668564] tun: Universal TUN/TAP device driver, 1.6
+[    0.671684] i8042: PNP: PS/2 Controller [PNP0303:PS2] at 0x60,0x64 irq 30
+[    0.675212] i8042: PNP: PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp
+[    0.681127] serio: i8042 KBD port at 0x60,0x64 irq 30
+[    0.684576] vmclock AMZNC10C:00: vmclock0: registered miscdev
+[    0.687564] intel_pstate: CPU model not supported
+[    0.690052] hid: raw HID events driver (C) Jiri Kosina
+[    0.693332] Initializing XFRM netlink socket
+[    0.695757] NET: Registered PF_INET6 protocol family
+[    0.700473] Segment Routing with IPv6
+[    0.702408] In-situ OAM (IOAM) with IPv6
+[    0.710943] bpfilter: Loaded bpfilter_umh pid 193
+[    0.714242] NET: Registered PF_PACKET protocol family
+[    0.716960] Bridge firewalling registered
+[    0.719150] Key type dns_resolver registered
+[    0.721427] NET: Registered PF_VSOCK protocol family
+[    0.724172] IPI shorthand broadcast: enabled
+[    0.726407] sched_clock: Marking stable (445214507, 278809751)->(937657990, -213633732)
+[    0.730732] registered taskstats version 1
+[    0.733512] Loading compiled-in X.509 certificates
+[    0.736274] zswap: loaded using pool lzo/zbud
+[    0.738763] Key type .fscrypt registered
+[    0.740846] Key type fscrypt-provisioning registered
+[    0.744192] Key type encrypted registered
+[    0.860348] clk: Disabling unused clocks
+[    1.191797] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    1.196133] EXT4-fs (vda): mounted filesystem without journal. Quota mode: none.
+[    1.198361] VFS: Mounted root (ext4 filesystem) readonly on device 254:0.
+[    1.200758] devtmpfs: mounted
+[    1.204595] Freeing unused kernel image (initmem) memory: 2608K
+[    1.206357] Write protecting the kernel read-only data: 20480k
+[    1.216638] Freeing unused kernel image (text/rodata gap) memory: 2044K
+[    1.224881] Freeing unused kernel image (rodata/data gap) memory: 1320K
+[    1.226903] Run /sbin/init as init process
+
+  ---- fim do console ----
+SONDA L-20261121-01 crianca01_laudo01.pdf microvm/quieto: ok=True páginas=3 de_pe=390.683 primeira=721.37 última=1024.386 encerrada=1049.291 sha=66dda4bc03a8 erro=None
+SONDA L-20261121-01 crianca01_laudo01.pdf microvm/sem_serial: ok=True páginas=3 de_pe=385.259 primeira=711.583 última=1013.189 encerrada=1037.066 sha=66dda4bc03a8 erro=None
+SONDA L-20261121-01 crianca01_laudo01.pdf microvm/sem_serial: ok=True páginas=3 de_pe=388.468 primeira=696.181 última=1025.763 encerrada=1045.948 sha=66dda4bc03a8 erro=None
+SONDA L-20261121-01 crianca01_laudo01.pdf microvm/quieto: ok=True páginas=3 de_pe=412.465 primeira=760.799 última=1091.432 encerrada=1121.707 sha=66dda4bc03a8 erro=None
+SONDA: 0 falha(s)
+sonda terminou com código 0
+== fim da sondagem 13:11:35
+fim 13:11:35 saida=0

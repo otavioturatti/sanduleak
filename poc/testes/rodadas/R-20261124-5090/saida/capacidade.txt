@@ -1,0 +1,5 @@
+CAPACIDADE=12
+situacao=passou
+valida=sim
+rodada=R-20261124-5090-capacidade
+horario_utc=2026-11-24T03:08:44.297Z

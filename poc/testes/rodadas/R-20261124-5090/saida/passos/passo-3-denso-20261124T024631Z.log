@@ -1,0 +1,5 @@
+R-20261124-5090-denso-1: válida, laudo 16.9 s, 72.05 páginas/min, mediana 11.13 s, p95 16.88 s
+R-20261124-5090-denso-2: válida, laudo 16.91 s, 72.68 páginas/min, mediana 11.46 s, p95 16.88 s
+R-20261124-5090-denso-3: válida, laudo 16.95 s, 72.48 páginas/min, mediana 11.64 s, p95 16.93 s
+válidas 3 de 3; laudo mais lento entre as válidas: 16.95 s
+resumo em /dados/saida/rodadas/R-20261124-5090-denso/R-20261124-5090-denso-resumo.json

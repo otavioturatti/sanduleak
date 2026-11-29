@@ -1,0 +1,806 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca01_laudo02",
+    "crianca_id": "crianca01",
+    "coleta_indice": 2,
+    "perfil": "a",
+    "laboratorio_id": "lumeral",
+    "laboratorio": "Lumeral Medicina Diagnóstica",
+    "modelo": "blocos_por_exame",
+    "numero_pedido": "LM 340.919-4",
+    "paciente": {
+      "nome": "Benício Pedrassi Ervedal",
+      "data_nascimento": "2017-08-31",
+      "data_nascimento_impressa": "31/08/2017",
+      "sexo": "M",
+      "sexo_impresso": "M",
+      "idade_impressa": "6 anos"
+    },
+    "medico_solicitante": {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Bairro Modelo (fictícia)",
+    "data_coleta": "2024-08-12",
+    "data_coleta_impressa": "12/08/2024",
+    "hora_coleta": "08:15",
+    "data_liberacao": "2024-08-13",
+    "data_liberacao_impressa": "13/08/2024",
+    "hora_liberacao": "15:00",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 2026,
+          "semente_derivada": "2026:crianca01_laudo02:foto_forte",
+          "semente_ruido": 690851956742413124,
+          "origem": {
+            "arquivo": "crianca01_laudo02.pdf",
+            "sha256": "33eb0936f8f7a44d07e07e46a9312c106682afe577777bb69cd2836188914015",
+            "paginas": 2,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca01_laudo02.pdf",
+            "paginas": 2,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1398,
+              1864
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "azul_acinzentado",
+            "papel_tom": 0.941,
+            "ganho_rgb": [
+              1.002,
+              0.918,
+              0.683
+            ],
+            "ruido_sigma": 4.59,
+            "jpeg_qualidade": 77,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1398,
+                1864
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -4.359,
+              "fracao_altura_papel_sorteada": 0.835,
+              "fracao_altura_papel": 0.835,
+              "trapezio_vertical": 0.145,
+              "trapezio_horizontal": 0.025,
+              "centro_fracao": [
+                0.493,
+                0.499
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0063,
+                  -0.0023
+                ],
+                [
+                  -0.004,
+                  0.0073
+                ],
+                [
+                  -0.0023,
+                  0.0037
+                ],
+                [
+                  -0.0016,
+                  0.0044
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  250.53,
+                  120.79
+                ],
+                [
+                  1250.49,
+                  196.86
+                ],
+                [
+                  1213.43,
+                  1767.55
+                ],
+                [
+                  39.43,
+                  1659.76
+                ]
+              ],
+              "folga_minima_folha_px": 39.4,
+              "dpi_efetivo_folha": 133.4,
+              "dpi_rasterizacao_origem": 281,
+              "exposicao": 0.961,
+              "gradiente_luz": {
+                "intensidade": 0.238,
+                "direcao_graus": 211.9
+              },
+              "vinheta": 0.155,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.517,
+                  0.613
+                ],
+                "angulo_graus": 136.1,
+                "largura_fracao_da_folha": 0.343,
+                "borda_fracao_da_foto": 0.026,
+                "multiplicador": 0.619,
+                "ponto_px": [
+                  694.9,
+                  1052.6
+                ],
+                "largura_px": 535.9,
+                "borda_px": 48.5
+              },
+              "desfoque_sigma_px": 0.58
+            },
+            {
+              "pagina": 2,
+              "imagem_px": [
+                1398,
+                1864
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 4.29,
+              "fracao_altura_papel_sorteada": 0.845,
+              "fracao_altura_papel": 0.845,
+              "trapezio_vertical": 0.091,
+              "trapezio_horizontal": 0.054,
+              "centro_fracao": [
+                0.5051,
+                0.4762
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0065,
+                  -0.0039
+                ],
+                [
+                  0.0049,
+                  0.0045
+                ],
+                [
+                  -0.0017,
+                  -0.0005
+                ],
+                [
+                  -0.006,
+                  0.0016
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  106.72,
+                  155.99
+                ],
+                [
+                  1184.73,
+                  49.73
+                ],
+                [
+                  1343.96,
+                  1649.7
+                ],
+                [
+                  171.77,
+                  1698.29
+                ]
+              ],
+              "folga_minima_folha_px": 49.7,
+              "dpi_efetivo_folha": 134.6,
+              "dpi_rasterizacao_origem": 283,
+              "exposicao": 0.918,
+              "gradiente_luz": {
+                "intensidade": 0.162,
+                "direcao_graus": 319.6
+              },
+              "vinheta": 0.187,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.472,
+                  0.477
+                ],
+                "angulo_graus": 71.2,
+                "largura_fracao_da_folha": 0.292,
+                "borda_fracao_da_foto": 0.029,
+                "multiplicador": 0.67,
+                "ponto_px": [
+                  654.3,
+                  824.2
+                ],
+                "largura_px": 460.1,
+                "borda_px": 54.1
+              },
+              "desfoque_sigma_px": 0.465
+            }
+          ]
+        }
+      },
+      {
+        "etapa": "endireitar",
+        "parametros": {
+          "condicao": "foto_forte_endireitada",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "sorteio": "nenhum: o endireitamento é determinístico e só usa os pixels da página",
+          "metodo": "Acha os quatro cantos da folha só pelos pixels (bordas nítidas com papel claro dentro e mesa escura fora, retas de Hough, escolha do quadrilátero com borda confirmada nos quatro lados, refino de cada lado na resolução original) e projeta a folha num retângulo em pé, na proporção A4 (210 x 297), por homografia com interpolação bicúbica. O tamanho de saída sai dos lados achados, sem aumentar a resolução. Sem confiança, a página fica como estava. Não corrige luz, sombra, cor nem nitidez.",
+          "limites": {
+            "contraste_minimo_log": 0.18,
+            "confianca_minima": 0.6,
+            "area_minima_fracao": 0.2,
+            "proporcao_minima": 0.55,
+            "proporcao_maxima": 0.9,
+            "angulo_canto_minimo_graus": 60.0,
+            "angulo_canto_maximo_graus": 120.0,
+            "razao_lados_opostos_minima": 0.7,
+            "residuo_maximo_px": 1.5,
+            "tolerancia_borda_foto_px": 2.0
+          },
+          "proporcao_saida": "A4, largura/altura = 210/297 = 0.70707",
+          "origem": {
+            "arquivo": "crianca01_laudo02.pdf",
+            "sha256": "2686670abc183865f34ab64ecda4dc7dc8ea5ca121bfd4381c5075f4e30b67b1",
+            "paginas": 2,
+            "pagina_pt": [
+              632.16,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca01_laudo02.pdf",
+            "paginas": 2,
+            "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem."
+          },
+          "paginas_endireitadas": 2,
+          "paginas": [
+            {
+              "pagina": 1,
+              "endireitou": true,
+              "motivo": "endireitei: quatro bordas confirmadas; o lado mais fraco (superior) tem borda em 100% do comprimento",
+              "confianca": 1.0,
+              "cantos_px": [
+                [
+                  250.62,
+                  120.83
+                ],
+                [
+                  1250.51,
+                  196.88
+                ],
+                [
+                  1213.42,
+                  1767.45
+                ],
+                [
+                  39.49,
+                  1659.68
+                ]
+              ],
+              "imagem_entrada_px": [
+                1398,
+                1864
+              ],
+              "imagem_saida_px": [
+                1091,
+                1543
+              ],
+              "pagina_pdf_pt": [
+                595.97,
+                842.88
+              ],
+              "jpeg": {
+                "recodificado": true,
+                "qualidade": 95,
+                "subamostragem": "4:4:4"
+              },
+              "altura_folha_na_leitura_150dpi_px": {
+                "antes": 1471.6,
+                "depois": 1756.0,
+                "ampliacao_do_leitor_sobre_a_imagem": 1.138
+              },
+              "medidas": {
+                "lados": {
+                  "superior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.1,
+                    "contraste_log": 0.852,
+                    "pontos": 250,
+                    "comprimento_px": 1002.8
+                  },
+                  "direito": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.105,
+                    "contraste_log": 0.936,
+                    "pontos": 392,
+                    "comprimento_px": 1571.0
+                  },
+                  "inferior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.107,
+                    "contraste_log": 0.938,
+                    "pontos": 294,
+                    "comprimento_px": 1178.9
+                  },
+                  "esquerdo": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.118,
+                    "contraste_log": 0.834,
+                    "pontos": 388,
+                    "comprimento_px": 1553.3
+                  }
+                },
+                "largura_media_px": 1090.8,
+                "altura_media_px": 1562.1,
+                "proporcao_medida": 0.6983,
+                "area_fracao": 0.6528,
+                "angulos_cantos_graus": [
+                  93.46,
+                  93.0,
+                  86.11,
+                  87.43
+                ]
+              }
+            },
+            {
+              "pagina": 2,
+              "endireitou": true,
+              "motivo": "endireitei: quatro bordas confirmadas; o lado mais fraco (superior) tem borda em 100% do comprimento",
+              "confianca": 1.0,
+              "cantos_px": [
+                [
+                  106.76,
+                  156.05
+                ],
+                [
+                  1184.71,
+                  49.79
+                ],
+                [
+                  1343.91,
+                  1649.7
+                ],
+                [
+                  171.78,
+                  1698.28
+                ]
+              ],
+              "imagem_entrada_px": [
+                1398,
+                1864
+              ],
+              "imagem_saida_px": [
+                1114,
+                1576
+              ],
+              "pagina_pdf_pt": [
+                595.79,
+                842.88
+              ],
+              "jpeg": {
+                "recodificado": true,
+                "qualidade": 95,
+                "subamostragem": "4:4:4"
+              },
+              "altura_folha_na_leitura_150dpi_px": {
+                "antes": 1484.4,
+                "depois": 1756.0,
+                "ampliacao_do_leitor_sobre_a_imagem": 1.114
+              },
+              "medidas": {
+                "lados": {
+                  "superior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.114,
+                    "contraste_log": 0.821,
+                    "pontos": 270,
+                    "comprimento_px": 1083.2
+                  },
+                  "direito": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.113,
+                    "contraste_log": 0.953,
+                    "pontos": 400,
+                    "comprimento_px": 1607.8
+                  },
+                  "inferior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.114,
+                    "contraste_log": 0.979,
+                    "pontos": 293,
+                    "comprimento_px": 1173.1
+                  },
+                  "esquerdo": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.101,
+                    "contraste_log": 0.877,
+                    "pontos": 385,
+                    "comprimento_px": 1543.6
+                  }
+                },
+                "largura_media_px": 1128.2,
+                "altura_media_px": 1575.7,
+                "proporcao_medida": 0.716,
+                "area_fracao": 0.6816,
+                "angulos_cantos_graus": [
+                  93.22,
+                  90.05,
+                  86.69,
+                  90.04
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "hemacias",
+      "nome_impresso": "Eritrócitos",
+      "valor_impresso": "4,62",
+      "valor_numerico_impresso": 4.62,
+      "unidade_impressa": "x10⁶/µL",
+      "valor_canonico": 4.62,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "13,2",
+      "valor_numerico_impresso": 13.2,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 13.2,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "39,2",
+      "valor_numerico_impresso": 39.2,
+      "unidade_impressa": "%",
+      "valor_canonico": 39.2,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "vcm",
+      "nome_impresso": "Volume corpuscular médio (VCM)",
+      "valor_impresso": "84,9",
+      "valor_numerico_impresso": 84.9,
+      "unidade_impressa": "fL",
+      "valor_canonico": 84.9,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos totais",
+      "valor_impresso": "5,21",
+      "valor_numerico_impresso": 5.21,
+      "unidade_impressa": "x10³/µL",
+      "valor_canonico": 5210.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos totais",
+      "valor_impresso": "2,69",
+      "valor_numerico_impresso": 2.69,
+      "unidade_impressa": "x10³/µL",
+      "valor_canonico": 2690.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Contagem de plaquetas",
+      "valor_impresso": "323",
+      "valor_numerico_impresso": 323.0,
+      "unidade_impressa": "x10³/µL",
+      "valor_canonico": 323000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150 - 450",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "11:02"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "glicose_jejum",
+      "nome_impresso": "Glicemia de jejum",
+      "valor_impresso": "89",
+      "valor_numerico_impresso": 89.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 89.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "70 - 99",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicose oxidase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "12:08"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "hemoglobina_glicada",
+      "nome_impresso": "Hemoglobina glicada (A1c)",
+      "valor_impresso": "5,4",
+      "valor_numerico_impresso": 5.4,
+      "unidade_impressa": "%",
+      "valor_canonico": 5.4,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "4,0 - 5,6",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Imunoturbidimetria",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-13",
+      "hora_liberacao": "09:21"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "Colesterol total",
+      "valor_impresso": "146",
+      "valor_numerico_impresso": 146.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 146.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: < 170",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "16:15"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "HDL colesterol",
+      "valor_impresso": "55",
+      "valor_numerico_impresso": 55.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 55.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: > 45",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico homogêneo",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "16:15"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "LDL colesterol",
+      "valor_impresso": "79",
+      "valor_numerico_impresso": 79.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 79.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: < 110",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "16:15"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "triglicerides",
+      "nome_impresso": "Triglicérides",
+      "valor_impresso": "60",
+      "valor_numerico_impresso": 60.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 60.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável (0 a 9 anos): < 75\nDesejável (10 a 19 anos): < 90",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "16:15"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "tgo",
+      "nome_impresso": "AST (TGO)",
+      "valor_impresso": "36",
+      "valor_numerico_impresso": 36.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 36.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "≤ 40",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "14:32"
+    },
+    {
+      "ordem": 15,
+      "exame_id": "tgp",
+      "nome_impresso": "ALT (TGP)",
+      "valor_impresso": "24",
+      "valor_numerico_impresso": 24.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 24.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "≤ 35",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "14:03"
+    },
+    {
+      "ordem": 16,
+      "exame_id": "ggt",
+      "nome_impresso": "Gama glutamil transferase (GGT)",
+      "valor_impresso": "12",
+      "valor_numerico_impresso": 12.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 12.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "5 - 25",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (Szasz)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-12",
+      "hora_liberacao": "15:02"
+    },
+    {
+      "ordem": 17,
+      "exame_id": "insulina",
+      "nome_impresso": "Insulina basal",
+      "valor_impresso": "4,0",
+      "valor_numerico_impresso": 4.0,
+      "unidade_impressa": "µUI/mL",
+      "valor_canonico": 4.0,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "2,6 - 24,9",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-13",
+      "hora_liberacao": "11:13"
+    },
+    {
+      "ordem": 18,
+      "exame_id": "prolactina",
+      "nome_impresso": "Prolactina sérica",
+      "valor_impresso": "500",
+      "valor_numerico_impresso": 500.0,
+      "unidade_impressa": "µUI/mL",
+      "valor_canonico": 23.585,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Masculino: 85 - 322\nFeminino: 102 - 494",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-08-12",
+      "laboratorio": "Lumeral Medicina Diagnóstica",
+      "data_liberacao": "2024-08-13",
+      "hora_liberacao": "15:00"
+    }
+  ]
+}

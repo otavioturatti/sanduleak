@@ -1,0 +1,385 @@
+{
+ "simulacao": "S-20261121-01",
+ "o_que_e": "Segunda leitura por outro modelo para os itens que iriam para confirmação, com rodadas já registradas.",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "limite": "O casamento entre os itens dos dois modelos usa a ficha de resposta como ponte. É o melhor caso para a segunda leitura.",
+ "resultados": [
+  {
+   "primeira": "R-20261121-10",
+   "segunda": "R-20261121-13",
+   "lote": "L-20261121-01",
+   "modelo_primeira": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "modelo_segunda": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "contas": {
+    "itens": 370,
+    "para_confirmar": 148,
+    "certos_para_confirmar": 148,
+    "errados_para_confirmar": 0,
+    "concorda": 146,
+    "concorda_certo": 146,
+    "concorda_errado": 0,
+    "concorda_limpo": 104,
+    "concorda_limpo_certo": 104,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": []
+  },
+  {
+   "primeira": "R-20261121-11",
+   "segunda": "R-20261121-14",
+   "lote": "L-20261121-02",
+   "modelo_primeira": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "modelo_segunda": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "contas": {
+    "itens": 370,
+    "para_confirmar": 89,
+    "certos_para_confirmar": 88,
+    "errados_para_confirmar": 1,
+    "concorda": 79,
+    "concorda_certo": 78,
+    "concorda_errado": 1,
+    "concorda_limpo": 32,
+    "concorda_limpo_certo": 32,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": [
+    {
+     "documento": "crianca04_laudo01",
+     "exame": "Hemoglobina",
+     "impresso": "12,0",
+     "lido_pelos_dois": "35,3",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "unidade_incompativel",
+      "fora_da_faixa_plausivel"
+     ]
+    }
+   ]
+  },
+  {
+   "primeira": "R-20261121-12",
+   "segunda": "R-20261121-15",
+   "lote": "L-20261121-03",
+   "modelo_primeira": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "modelo_segunda": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "contas": {
+    "itens": 370,
+    "para_confirmar": 57,
+    "certos_para_confirmar": 57,
+    "errados_para_confirmar": 0,
+    "concorda": 57,
+    "concorda_certo": 57,
+    "concorda_errado": 0,
+    "concorda_limpo": 26,
+    "concorda_limpo_certo": 26,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": []
+  },
+  {
+   "primeira": "R-20261121-13",
+   "segunda": "R-20261121-10",
+   "lote": "L-20261121-01",
+   "modelo_primeira": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "modelo_segunda": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "contas": {
+    "itens": 370,
+    "para_confirmar": 65,
+    "certos_para_confirmar": 64,
+    "errados_para_confirmar": 1,
+    "concorda": 64,
+    "concorda_certo": 64,
+    "concorda_errado": 0,
+    "concorda_limpo": 22,
+    "concorda_limpo_certo": 22,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": []
+  },
+  {
+   "primeira": "R-20261121-14",
+   "segunda": "R-20261121-11",
+   "lote": "L-20261121-02",
+   "modelo_primeira": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "modelo_segunda": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "contas": {
+    "itens": 370,
+    "para_confirmar": 79,
+    "certos_para_confirmar": 58,
+    "errados_para_confirmar": 21,
+    "concorda": 59,
+    "concorda_certo": 58,
+    "concorda_errado": 1,
+    "concorda_limpo": 12,
+    "concorda_limpo_certo": 12,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": [
+    {
+     "documento": "crianca04_laudo01",
+     "exame": "Hemoglobina",
+     "impresso": "12,0",
+     "lido_pelos_dois": "35,3",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "unidade_incompativel",
+      "fora_da_faixa_plausivel"
+     ]
+    }
+   ]
+  },
+  {
+   "primeira": "R-20261121-15",
+   "segunda": "R-20261121-12",
+   "lote": "L-20261121-03",
+   "modelo_primeira": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "modelo_segunda": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "contas": {
+    "itens": 370,
+    "para_confirmar": 46,
+    "certos_para_confirmar": 46,
+    "errados_para_confirmar": 0,
+    "concorda": 46,
+    "concorda_certo": 46,
+    "concorda_errado": 0,
+    "concorda_limpo": 15,
+    "concorda_limpo_certo": 15,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": []
+  },
+  {
+   "primeira": "R-20261119-16",
+   "segunda": "R-20261119-20",
+   "lote": "L-20261119-05",
+   "modelo_primeira": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "modelo_segunda": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "contas": {
+    "itens": 210,
+    "para_confirmar": 56,
+    "certos_para_confirmar": 45,
+    "errados_para_confirmar": 11,
+    "concorda": 47,
+    "concorda_certo": 44,
+    "concorda_errado": 3,
+    "concorda_limpo": 19,
+    "concorda_limpo_certo": 19,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": [
+    {
+     "documento": "crianca01_laudo03",
+     "exame": "INSULINA - SORO",
+     "impresso": "4,1",
+     "lido_pelos_dois": "22,2",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "unidade_incompativel"
+     ]
+    },
+    {
+     "documento": "crianca01_laudo03",
+     "exame": "PROLACTINA",
+     "impresso": "22,2",
+     "lido_pelos_dois": "2,07",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "fora_da_faixa_plausivel"
+     ]
+    },
+    {
+     "documento": "crianca01_laudo03",
+     "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+     "impresso": "2,07",
+     "lido_pelos_dois": "1,15",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "unidade_incompativel"
+     ]
+    }
+   ]
+  },
+  {
+   "primeira": "R-20261119-20",
+   "segunda": "R-20261119-16",
+   "lote": "L-20261119-05",
+   "modelo_primeira": {
+    "nome": "qwen3.5:9b",
+    "identificador": "56671c2ab938",
+    "arquitetura": "qwen35",
+    "parametros": "9.0B",
+    "quantizacao": "Q4_K_M",
+    "contexto_maximo": "262144"
+   },
+   "modelo_segunda": {
+    "nome": "Qwen/Qwen3.5-4B",
+    "identificador": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "arquitetura": "Qwen3_5ForConditionalGeneration",
+    "parametros": null,
+    "quantizacao": "pesos originais, None",
+    "contexto_maximo": 16384,
+    "tamanho_em_disco": "9.9M"
+   },
+   "contas": {
+    "itens": 210,
+    "para_confirmar": 29,
+    "certos_para_confirmar": 25,
+    "errados_para_confirmar": 4,
+    "concorda": 28,
+    "concorda_certo": 25,
+    "concorda_errado": 3,
+    "concorda_limpo": 0,
+    "concorda_limpo_certo": 0,
+    "concorda_limpo_errado": 0
+   },
+   "errados_em_que_os_dois_concordam": [
+    {
+     "documento": "crianca01_laudo03",
+     "exame": "INSULINA - SORO",
+     "impresso": "4,1",
+     "lido_pelos_dois": "22,2",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "unidade_incompativel"
+     ]
+    },
+    {
+     "documento": "crianca01_laudo03",
+     "exame": "PROLACTINA",
+     "impresso": "22,2",
+     "lido_pelos_dois": "2,07",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "fora_da_faixa_plausivel"
+     ]
+    },
+    {
+     "documento": "crianca01_laudo03",
+     "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+     "impresso": "2,07",
+     "lido_pelos_dois": "1,15",
+     "segunda_leitura_limpa": false,
+     "motivos_na_primeira": [
+      "unidade_incompativel"
+     ]
+    }
+   ]
+  }
+ ]
+}

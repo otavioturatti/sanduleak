@@ -1,0 +1,137 @@
+{
+ "rodada": "R-20261121-18",
+ "lote": "L-20261121-03",
+ "condicao": "foto_forte_endireitada",
+ "modelo": "qwen3.5:4b",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "exames_da_ficha": 370,
+ "numeros_errados_na_leitura": 7,
+ "valores_com_texto_junto_na_leitura": 124,
+ "resultado": {
+  "certo_aceito": 278,
+  "certo_confirmar": 85,
+  "errado_pego": 7,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 0,
+  "casados_pelo_catalogo": 3,
+  "corrigidos_pelo_filtro": 102,
+  "sobras": 14,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 7,
+  "sobra_descartada": 7
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 384,
+  "para_confirmar": 99,
+  "para_confirmar_pct": 25.8,
+  "certos_mandados_para_confirmar": 85,
+  "motivos_dos_certos": {
+   "pagina_suspeita": 50,
+   "nome_nao_reconhecido": 31,
+   "unidade_incompativel": 4
+  },
+  "paginas": 49,
+  "paginas_suspeitas": 5
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": [
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "GLICEMIA DE JEJUM",
+   "impresso": "90",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "COLESTEROL TOTAL",
+   "impresso": "145",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "LDL COLESTEROL",
+   "impresso": "90",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "TRIGLICÉRIDES",
+   "impresso": "62",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "FERRITINA",
+   "impresso": "40,7",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "VITAMINA D - 25 HIDROXI",
+   "impresso": "34,6",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo05",
+   "pagina": "crianca04_laudo05-1.png",
+   "exame": "ZINCO SÉRICO",
+   "impresso": "70",
+   "lido": null,
+   "unidade_lida": null,
+   "motivos": [
+    "exame_sem_valor"
+   ]
+  }
+ ]
+}

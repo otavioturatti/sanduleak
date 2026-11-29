@@ -1,0 +1,15 @@
+{
+ "o_que_e": "Impressão digital das regras de conferência e do catálogo, tirada antes de existir qualquer laudo do lote nunca visto. As regras e o catálogo não mudam até o resultado ser medido e registrado.",
+ "congelado_em_utc": "2026-11-21T17:36:52Z",
+ "regras_e_catalogo": {
+  "testes/conferir_leitura.py": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f",
+  "testes/juntar_nomes.py": "e1f5055b6ce87fb881ffbe86cd26db696f2f04aa32c3e8368b797cb8b0ea5942",
+  "laudos-sinteticos/catalogo_exames.json": "5ed5a2f6aab3c5111bfa285f07b95ca3561c2b2ddccba2a88d55093bd732e36d"
+ },
+ "medidores_antes_dos_ajustes": {
+  "testes/medir.py": "6e88ee4922ede90495ed64bdf81c1bd4962401053df59fc87f321ddfc44108b2",
+  "testes/medir_defesas.py": "2f227109cc63a0e7a67fb3e715a23de43614618c237c1e47379a8ba4136703a7",
+  "testes/teste_conferir_leitura.py": "920aadbb8f86599cf8dcb1afdee4f41250a3bd0fe91b79c5ca5c04984b0183c4",
+  "testes/simular_troca_de_linha.py": "a971ba7dd1ff3e2ee29a35b74908a137a78b9312b5752534d1f54d739d725567"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "uma_pagina": 1,
+ "tres_paginas": 3,
+ "girada": 1,
+ "senha_de_permissao": 2,
+ "senha_de_abertura": "senha_de_abertura",
+ "paginas_100": 100,
+ "paginas_101": "paginas_demais",
+ "pagina_no_limite": 1,
+ "pagina_gigante": "pagina_grande_demais",
+ "saida_demais": "grande_demais",
+ "corrompido": "nao_abriu",
+ "sem_paginas": "nao_abriu",
+ "demora": "tempo_esgotado",
+ "nao_e_pdf": "tipo_nao_aceito",
+ "entrada_grande_demais": "grande_demais"
+}

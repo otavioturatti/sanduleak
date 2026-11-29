@@ -1,0 +1,119 @@
+{
+ "rodada": "R-20261124-5090-ponte",
+ "protocolo": "2026-11-19",
+ "leitor": "v4",
+ "conjunto": "ponte",
+ "lote": "L-20261119-01",
+ "paginas_por_rodada": 21,
+ "modelo": "Qwen/Qwen3.5-4B",
+ "url": "http://127.0.0.1:8000",
+ "paralelo": 32,
+ "prioridade": null,
+ "pedido": "v1",
+ "repeticoes": 3,
+ "pausa_s": 30,
+ "observacao": "",
+ "aquecimento": null,
+ "rodadas": [
+  {
+   "arquivo": "R-20261124-5090-ponte-1.json",
+   "rodada": "R-20261124-5090-ponte-1",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 12.69,
+   "laudo_parede_s": 12.69,
+   "paginas_por_minuto": 99.25,
+   "tempo_por_pagina_s": {
+    "media": 9.54,
+    "mediana": 11.64,
+    "p95": 12.66,
+    "minimo": 4.73,
+    "maximo": 12.69
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 48615.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-ponte-2.json",
+   "rodada": "R-20261124-5090-ponte-2",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 12.64,
+   "laudo_parede_s": 12.65,
+   "paginas_por_minuto": 99.53,
+   "tempo_por_pagina_s": {
+    "media": 9.42,
+    "mediana": 11.53,
+    "p95": 12.57,
+    "minimo": 4.59,
+    "maximo": 12.64
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 48615.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  },
+  {
+   "arquivo": "R-20261124-5090-ponte-3.json",
+   "rodada": "R-20261124-5090-ponte-3",
+   "valida": true,
+   "motivos": [],
+   "laudo_s": 12.71,
+   "laudo_parede_s": 12.71,
+   "paginas_por_minuto": 99.07,
+   "tempo_por_pagina_s": {
+    "media": 9.54,
+    "mediana": 11.55,
+    "p95": 12.63,
+    "minimo": 4.68,
+    "maximo": 12.71
+   },
+   "reaproveitamento": {
+    "acertos_tokens": 0.0,
+    "consultas_tokens": 48615.0
+   },
+   "reaproveitamento_multimodal": {
+    "acertos_imagens": null,
+    "consultas_imagens": null
+   }
+  }
+ ],
+ "laudo_s_por_rodada": [
+  12.69,
+  12.64,
+  12.71
+ ],
+ "rodadas_validas": 3,
+ "rodadas_invalidas": 0,
+ "laudo_s_maximo_validas": 12.71,
+ "paginas_por_minuto_validas": [
+  99.25,
+  99.53,
+  99.07
+ ],
+ "maquina": {
+  "placa": "name, driver_version, power.limit [W], clocks.max.sm [MHz], memory.total [MiB]\nNVIDIA GeForce RTX 5090, 595.112.07, 575.00 W, 3090 MHz, 32607 MiB\nNVIDIA GeForce RTX 5090, 595.112.07, 575.00 W, 3090 MHz, 32607 MiB",
+  "processador": "AMD EPYC 9554 64-Core Processor",
+  "nucleos": 256,
+  "sistema": "Ubuntu 24.04.3 LTS",
+  "runpod_pod_id": null,
+  "runpod_gpu_count": null
+ },
+ "servidor": {
+  "programa": "vllm",
+  "url": "http://127.0.0.1:8000",
+  "versao": "0.34.0",
+  "versao_pela_api": "0.34.0",
+  "processos": "2543 /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --host 127.0.0.1 --port 8000 --trust-remote-code --reasoning-parser qwen3 --max-model-len 16384 --gpu-memory-utilization 0.90 --default-chat-template-kwargs {\"enable_thinking\": false}\n   2871 VLLM::EngineCore\n   2872 /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs frontend --listen-fd 20 --input-listener-fd 30 --output-listener-fd 31 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {\"default_chat_template_kwargs\": {\"enable_thinking\": false}, \"engine_ready_timeout_secs\": 600, \"eplb_config\": {\"communicator\": null, \"enable_migration_batching\": false, \"log_balancedness\": false, \"log_balancedness_interval\": 1, \"num_redundant_experts\": 0, \"policy\": \"default\", \"step_interval\": 3000, \"use_async\": true, \"window_size\": 1000}, \"gpu_memory_utilization\": 0.9, \"host\": \"127.0.0.1\", \"http_timeout_keep_alive\": 5, \"max_model_len\": 16384, \"model\": \"Qwen/Qwen3.5-4B\", \"model_tag\": \"Qwen/Qwen3.5-4B\", \"reasoning_parser\": \"qwen3\", \"revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\", \"structured_outputs_config\": {\"backend\": \"auto\", \"disable_additional_properties\": false, \"disable_any_whitespace\": false, \"enable_in_reasoning\": false, \"reasoning_parser\": \"qwen3\", \"reasoning_parser_plugin\": \"\"}, \"trust_remote_code\": true}\n   3314 /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --host 127.0.0.1 --port 8001 --trust-remote-code --reasoning-parser qwen3 --max-model-len 16384 --gpu-memory-utilization 0.90 --default-chat-template-kwargs {\"enable_thinking\": false}\n   3627 VLLM::EngineCore\n   3628 /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs frontend --listen-fd 20 --input-listener-fd 27 --output-listener-fd 28 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {\"default_chat_template_kwargs\": {\"enable_thinking\": false}, \"engine_ready_timeout_secs\": 600, \"eplb_config\": {\"communicator\": null, \"enable_migration_batching\": false, \"log_balancedness\": false, \"log_balancedness_interval\": 1, \"num_redundant_experts\": 0, \"policy\": \"default\", \"step_interval\": 3000, \"use_async\": true, \"window_size\": 1000}, \"gpu_memory_utilization\": 0.9, \"host\": \"127.0.0.1\", \"http_timeout_keep_alive\": 5, \"max_model_len\": 16384, \"model\": \"Qwen/Qwen3.5-4B\", \"model_tag\": \"Qwen/Qwen3.5-4B\", \"port\": 8001, \"reasoning_parser\": \"qwen3\", \"revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\", \"structured_outputs_config\": {\"backend\": \"auto\", \"disable_additional_properties\": false, \"disable_any_whitespace\": false, \"enable_in_reasoning\": false, \"reasoning_parser\": \"qwen3\", \"reasoning_parser_plugin\": \"\"}, \"trust_remote_code\": true}"
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "orvalim",
+ "ordem_alternancia": 4,
+ "ficticio": true,
+ "nomes_livres": true,
+ "nome": "Laboratório Orvalim de Análises Clínicas",
+ "nome_curto": "Lab. Orvalim",
+ "slogan": "Tradição e confiança em análises clínicas",
+ "modelo": "listagem_pontilhada",
+ "endereco": [
+  "Rua do Cafezal Inventado, 000, Centro",
+  "Cidade Exemplo do Interior (ZZ), CEP 00000-000"
+ ],
+ "telefone": "(00) 0000-0000",
+ "cnpj": "00.000.000/0000-00",
+ "unidade_atendimento": "Matriz (fictícia)",
+ "responsavel_tecnico": {
+  "nome": "Dr. Anselmo Torquilha Benevar",
+  "titulo": "Farmacêutico bioquímico, responsável técnico",
+  "registro": "CRF-ZZ 00007",
+  "assinatura": "Anselmo T. Benevar"
+ },
+ "prefixo_pedido": "OV",
+ "convenio": "Particular",
+ "formato_data": "%d/%m/%Y",
+ "formato_idade": "compacto",
+ "sexo_impresso": {
+  "M": "MASC",
+  "F": "FEM"
+ },
+ "numeros": {
+  "separador_milhar": "."
+ },
+ "referencia": {
+  "modo": "todas_as_faixas",
+  "conector": " a ",
+  "menor_que": "Menor que",
+  "maior_que": "Maior que",
+  "ate": "Até",
+  "unidade_na_referencia": true
+ },
+ "indice_metodo": 1,
+ "ordem_grupos": [
+  "hematologia",
+  "bioquimica",
+  "vitaminas_minerais",
+  "endocrinologia",
+  "monitoramento_terapeutico"
+ ],
+ "titulos_grupos": {
+  "hematologia": "HEMATOLOGIA",
+  "bioquimica": "BIOQUÍMICA",
+  "vitaminas_minerais": "VITAMINAS E MINERAIS",
+  "endocrinologia": "HORMÔNIOS",
+  "monitoramento_terapeutico": "DOSAGEM DE MEDICAMENTOS"
+ },
+ "agrupar_paineis": [
+  "hemograma"
+ ],
+ "titulos_paineis": {
+  "hemograma": "HEMOGRAMA"
+ },
+ "pagina": {
+  "margens_mm": {
+   "top": 9,
+   "right": 12,
+   "bottom": 17,
+   "left": 12
+  }
+ },
+ "prazo_liberacao_dias": {
+  "padrao": 0,
+  "hemoglobina_glicada": 2,
+  "insulina": 3,
+  "prolactina": 3,
+  "tsh": 3,
+  "t4_livre": 3,
+  "ferritina": 3,
+  "vitamina_b12": 4,
+  "acido_folico": 4,
+  "vitamina_d": 5,
+  "zinco": 8,
+  "acido_valproico": 5,
+  "carbamazepina": 5,
+  "amonia": 0
+ },
+ "nomes": {
+  "glicose_jejum": "GLICEMIA DE JEJUM",
+  "hemoglobina_glicada": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+  "insulina": "INSULINA BASAL",
+  "colesterol_total": "COLESTEROL TOTAL",
+  "colesterol_hdl": "HDL COLESTEROL",
+  "colesterol_ldl": "LDL COLESTEROL",
+  "triglicerides": "TRIGLICÉRIDES",
+  "prolactina": "PROLACTINA",
+  "tgo": "TRANSAMINASE OXALACÉTICA (TGO)",
+  "tgp": "TRANSAMINASE PIRÚVICA (TGP)",
+  "ggt": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+  "fosfatase_alcalina": "FOSFATASE ALCALINA",
+  "bilirrubina_total": "BILIRRUBINA TOTAL",
+  "hemacias": "Hemácias",
+  "hemoglobina": "Hemoglobina",
+  "hematocrito": "Hematócrito",
+  "vcm": "V.C.M.",
+  "leucocitos": "Leucócitos",
+  "neutrofilos": "Neutrófilos",
+  "plaquetas": "Plaquetas",
+  "tsh": "TSH ULTRASSENSÍVEL",
+  "t4_livre": "T4 LIVRE",
+  "creatinina": "CREATININA",
+  "ureia": "UREIA",
+  "sodio": "SÓDIO",
+  "potassio": "POTÁSSIO",
+  "acido_valproico": "ÁCIDO VALPROICO",
+  "carbamazepina": "CARBAMAZEPINA",
+  "amonia": "AMÔNIA",
+  "ferritina": "FERRITINA",
+  "ferro_serico": "FERRO SÉRICO",
+  "vitamina_d": "VITAMINA D - 25 HIDROXI",
+  "vitamina_b12": "VITAMINA B12",
+  "acido_folico": "ÁCIDO FÓLICO",
+  "zinco": "ZINCO SÉRICO",
+  "calcio": "CÁLCIO"
+ },
+ "unidades": {
+  "glicose_jejum": "mg/dl",
+  "colesterol_total": "mg/dl",
+  "colesterol_hdl": "mg/dl",
+  "colesterol_ldl": "mg/dl",
+  "triglicerides": "mg/dl",
+  "insulina": "uUI/mL",
+  "tsh": "uUI/mL",
+  "hemacias": "milhões/mm3",
+  "hemoglobina": "g/dl",
+  "vcm": "fl",
+  "leucocitos": "/mm3",
+  "neutrofilos": "/mm3",
+  "plaquetas": "/mm3",
+  "amonia": "umol/L",
+  "ferro_serico": "ug/dL",
+  "zinco": "ug/dL",
+  "acido_valproico": "ug/mL",
+  "carbamazepina": "ug/mL"
+ },
+ "metodos": {
+  "creatinina": "Cinético colorimétrico (Jaffé)",
+  "bilirrubina_total": "Colorimétrico (diazo)",
+  "ferro_serico": "Colorimétrico (ferrozina)",
+  "vitamina_d": "Quimioluminescência"
+ }
+}

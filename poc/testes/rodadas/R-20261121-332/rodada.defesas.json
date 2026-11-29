@@ -1,0 +1,76 @@
+{
+ "rodada": "R-20261121-332",
+ "lote": "L-20261121-06",
+ "condicao": "foto_forte_endireitada",
+ "modelo": "Qwen/Qwen3.5-4B",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "a648145067f68ecac72fa72185f9d6346f825a44a38a6d272ac790ad2dcebe26"
+ },
+ "exames_da_ficha": 356,
+ "numeros_errados_na_leitura": 2,
+ "valores_com_texto_junto_na_leitura": 182,
+ "resultado": {
+  "certo_aceito": 308,
+  "certo_confirmar": 39,
+  "errado_pego": 2,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 7,
+  "casados_pelo_catalogo": 0,
+  "corrigidos_pelo_filtro": 164,
+  "sobras": 0,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 0,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 349,
+  "para_confirmar": 41,
+  "para_confirmar_pct": 11.7,
+  "certos_mandados_para_confirmar": 39,
+  "motivos_dos_certos": {
+   "nome_nao_reconhecido": 25,
+   "pagina_suspeita": 14
+  },
+  "paginas": 24,
+  "paginas_suspeitas": 1
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": [
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo05",
+   "pagina": "crianca02_laudo05-1.png",
+   "exame": "Leucócitos",
+   "impresso": "8.480",
+   "lido": "8,480 /mm³",
+   "unidade_lida": null,
+   "motivos": [
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo05",
+   "pagina": "crianca02_laudo05-1.png",
+   "exame": "Neutrófilos",
+   "impresso": "4.860",
+   "lido": "4,860 /mm³",
+   "unidade_lida": null,
+   "motivos": [
+    "fora_da_faixa_plausivel"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+horario_utc,placa,porta,politica,subida_s,situacao
+2026-11-24T02:35:37.885Z,0,8000,fcfs,178.4,pronto
+2026-11-24T02:36:53.403Z,1,8001,fcfs,75.2,pronto
+2026-11-24T03:20:37.246Z,0,8000,priority,77.7,pronto
+2026-11-24T03:25:11.806Z,0,8000,priority,77.2,pronto
+2026-11-24T03:26:28.195Z,1,8001,fcfs,76.2,pronto
+2026-11-24T03:53:31.939Z,0,8000,fcfs,79.7,pronto

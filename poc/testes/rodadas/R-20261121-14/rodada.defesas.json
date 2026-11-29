@@ -1,0 +1,318 @@
+{
+ "rodada": "R-20261121-14",
+ "lote": "L-20261121-02",
+ "condicao": "foto_forte",
+ "modelo": "qwen3.5:9b",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "exames_da_ficha": 370,
+ "numeros_errados_na_leitura": 21,
+ "valores_com_texto_junto_na_leitura": 21,
+ "resultado": {
+  "certo_aceito": 277,
+  "certo_confirmar": 58,
+  "errado_pego": 21,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 14,
+  "casados_pelo_catalogo": 0,
+  "corrigidos_pelo_filtro": 6,
+  "sobras": 14,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 14,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 370,
+  "para_confirmar": 93,
+  "para_confirmar_pct": 25.1,
+  "certos_mandados_para_confirmar": 58,
+  "motivos_dos_certos": {
+   "nome_nao_reconhecido": 30,
+   "pagina_suspeita": 28
+  },
+  "paginas": 49,
+  "paginas_suspeitas": 5
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": [
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "Hemácias",
+   "impresso": "4,62",
+   "lido": "13,0",
+   "unidade_lida": "g/dl",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "Hemoglobina",
+   "impresso": "13,0",
+   "lido": "38,5",
+   "unidade_lida": "%",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "Hematócrito",
+   "impresso": "38,5",
+   "lido": "83,4",
+   "unidade_lida": "fl",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "V.C.M.",
+   "impresso": "83,4",
+   "lido": "7.910",
+   "unidade_lida": "/mm3",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "Leucócitos",
+   "impresso": "7.910",
+   "lido": "3.390",
+   "unidade_lida": "/mm3",
+   "motivos": [
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "Neutrófilos",
+   "impresso": "3.390",
+   "lido": "233.000",
+   "unidade_lida": "/mm3",
+   "motivos": [
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "Plaquetas",
+   "impresso": "233.000",
+   "lido": "29",
+   "unidade_lida": "U/L",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+   "impresso": "29",
+   "lido": "14",
+   "unidade_lida": "U/L",
+   "motivos": [
+    "pagina_suspeita"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+   "impresso": "14",
+   "lido": "11",
+   "unidade_lida": "U/L",
+   "motivos": [
+    "pagina_suspeita"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+   "impresso": "11",
+   "lido": "192",
+   "unidade_lida": "U/L",
+   "motivos": [
+    "nome_nao_reconhecido"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "FOSFATASE ALCALINA",
+   "impresso": "192",
+   "lido": "0,57",
+   "unidade_lida": "mg/dL",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "BILIRRUBINA TOTAL",
+   "impresso": "0,57",
+   "lido": "138",
+   "unidade_lida": "mEq/L",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca02_laudo03",
+   "pagina": "crianca02_laudo03-1.png",
+   "exame": "SÓDIO",
+   "impresso": "138",
+   "lido": "40",
+   "unidade_lida": "umol/L",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "Hemácias",
+   "impresso": "4,54",
+   "lido": "12,4",
+   "unidade_lida": "g/dl",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "Hemoglobina",
+   "impresso": "12,4",
+   "lido": "36,4",
+   "unidade_lida": "%",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "Hematócrito",
+   "impresso": "36,4",
+   "lido": "80,1",
+   "unidade_lida": "fl",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "V.C.M.",
+   "impresso": "80,1",
+   "lido": "6.070",
+   "unidade_lida": "/mm3",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "Leucócitos",
+   "impresso": "6.070",
+   "lido": "2.640",
+   "unidade_lida": "/mm3",
+   "motivos": [
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "Neutrófilos",
+   "impresso": "2.640",
+   "lido": "249.000",
+   "unidade_lida": "/mm3",
+   "motivos": [
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca03_laudo04",
+   "pagina": "crianca03_laudo04-1.png",
+   "exame": "Plaquetas",
+   "impresso": "249.000",
+   "lido": "41,8",
+   "unidade_lida": "ng/mL",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  },
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo01",
+   "pagina": "crianca04_laudo01-1.png",
+   "exame": "Hemoglobina",
+   "impresso": "12,0",
+   "lido": "35,3 %",
+   "unidade_lida": null,
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "semente": 2026,
+  "perfis": [
+    "a",
+    "c"
+  ],
+  "coletas_por_crianca": 6,
+  "laboratorios": [
+    "quelvara",
+    "lumeral"
+  ],
+  "versao_catalogo": "0.1.0",
+  "criancas": [
+    {
+      "id": "crianca01",
+      "perfil": "a",
+      "nome": "Benício Pedrassi Ervedal"
+    },
+    {
+      "id": "crianca02",
+      "perfil": "c",
+      "nome": "Theo Quintanel Brandimar"
+    }
+  ],
+  "variacao": {
+    "condicao": "foto_forte_endireitada",
+    "deriva_de": "foto_forte",
+    "descricao": "As mesmas fotos de foto_forte, endireitadas por código antes da leitura: a folha achada na foto é projetada num retângulo em pé, na proporção A4. Só geometria.",
+    "tipo": "imagem",
+    "semente": 2026,
+    "derivacao_da_semente": "A semente é a de foto_forte; o endireitamento não sorteia nada e não usa a semente.",
+    "unica_mudanca": "Endireitamento por código (poc/preparo/endireitar.py, versão 1). Fora isso, tudo igual a foto_forte: mesmas fotos, mesma luz, sombra, cor e nitidez, mesmos laudos. Ver efeito_na_leitura: a escala da folha na imagem do modelo muda junto.",
+    "conteudo": "Os mesmos laudos da origem: itens, paciente e datas iguais. Só muda a geometria da imagem; a verdade ganha a etapa \"endireitar\" em documento.etapas (contrato de base.py), com o relato de cada página.",
+    "metodo": "Acha os quatro cantos da folha só pelos pixels (bordas nítidas com papel claro dentro e mesa escura fora, retas de Hough, escolha do quadrilátero com borda confirmada nos quatro lados, refino de cada lado na resolução original) e projeta a folha num retângulo em pé, na proporção A4 (210 x 297), por homografia com interpolação bicúbica. O tamanho de saída sai dos lados achados, sem aumentar a resolução. Sem confiança, a página fica como estava. Não corrige luz, sombra, cor nem nitidez.",
+    "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem.",
+    "limites": {
+      "contraste_minimo_log": 0.18,
+      "confianca_minima": 0.6,
+      "area_minima_fracao": 0.2,
+      "proporcao_minima": 0.55,
+      "proporcao_maxima": 0.9,
+      "angulo_canto_minimo_graus": 60.0,
+      "angulo_canto_maximo_graus": 120.0,
+      "razao_lados_opostos_minima": 0.7,
+      "residuo_maximo_px": 1.5,
+      "tolerancia_borda_foto_px": 2.0
+    },
+    "resultado": {
+      "paginas": 21,
+      "endireitadas": 21,
+      "sem_mexer": 0,
+      "paginas_sem_mexer": []
+    },
+    "efeito_na_leitura": {
+      "descricao": "Efeito colateral do endireitamento, não é correção de imagem: a folha passa a ocupar a página inteira e a mesa sai do quadro. Lida a 150 dpi, a folha fica maior na imagem que o modelo recebe, sem detalhe novo (o leitor amplia a imagem endireitada). Quem comparar com a condição de origem precisa saber que mudaram juntas a geometria e a escala da folha na imagem do modelo.",
+      "altura_folha_px_antes": {
+        "media": 1414.1,
+        "minima": 1360.1,
+        "maxima": 1484.4
+      },
+      "altura_folha_px_depois": 1756.0,
+      "ampliacao_do_leitor_sobre_a_imagem": {
+        "minima": 1.114,
+        "maxima": 1.312
+      }
+    },
+    "origem": {
+      "pasta": "lotes_dificeis/foto_forte",
+      "condicao": "foto_forte",
+      "lote_registrado": "L-20261119-05",
+      "documentos": 12
+    },
+    "variacao_de_origem": {
+      "condicao": "foto_forte",
+      "descricao": "Foto de celular ruim: folha girada vários graus, perspectiva forte, sombra atravessando a página, desfoque leve, luz amarelada, mesa visível, resolução mais baixa.",
+      "tipo": "imagem",
+      "semente": 2026,
+      "derivacao_da_semente": "random.Random(\"<semente>:<documento>:<condição>\"), como em variacoes/base.py",
+      "conteudo": "Os mesmos laudos da origem: itens, paciente e datas iguais. Só muda a imagem; a verdade ganha a etapa em documento.etapas e documento.origem vira \"variacao\" (contrato de base.py).",
+      "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm.",
+      "faixas": {
+        "descricao": "Foto de celular ruim: folha girada vários graus, perspectiva forte, sombra atravessando a página, desfoque leve, luz amarelada, mesa visível, resolução mais baixa.",
+        "lado_maior_px": [
+          1700,
+          1900
+        ],
+        "fracao_altura_papel": [
+          0.78,
+          0.85
+        ],
+        "angulo_graus": [
+          4.0,
+          9.0
+        ],
+        "trapezio_vertical": [
+          0.08,
+          0.15
+        ],
+        "trapezio_horizontal": [
+          0.02,
+          0.06
+        ],
+        "deslocamento_centro_fracao": [
+          -0.04,
+          0.04
+        ],
+        "tremor_cantos_fracao": 0.008,
+        "mesas": [
+          "azul_acinzentado",
+          "cinza_fosco",
+          "madeira_clara",
+          "madeira_escura"
+        ],
+        "papel_tom": [
+          0.9,
+          0.96
+        ],
+        "exposicao": [
+          0.88,
+          0.98
+        ],
+        "gradiente_luz": [
+          0.15,
+          0.28
+        ],
+        "gradiente_direcao_graus": [
+          0.0,
+          360.0
+        ],
+        "vinheta": [
+          0.1,
+          0.2
+        ],
+        "ganho_rgb": {
+          "r": [
+            1.0,
+            1.04
+          ],
+          "g": [
+            0.9,
+            0.94
+          ],
+          "b": [
+            0.68,
+            0.78
+          ]
+        },
+        "sombra": {
+          "ponto_na_folha_fracao": [
+            0.25,
+            0.75
+          ],
+          "angulo_graus": [
+            0.0,
+            180.0
+          ],
+          "largura_fracao_da_folha": [
+            0.18,
+            0.35
+          ],
+          "borda_fracao_da_foto": [
+            0.01,
+            0.03
+          ],
+          "multiplicador": [
+            0.55,
+            0.7
+          ]
+        },
+        "desfoque_sigma_px": [
+          0.45,
+          0.65
+        ],
+        "ruido_sigma": [
+          3.0,
+          5.0
+        ],
+        "jpeg_qualidade": [
+          68,
+          80
+        ]
+      },
+      "origem": {
+        "pasta": "lote_amostra",
+        "lote_registrado": "L-20261119-01",
+        "documentos": 12
+      },
+      "ambiente": {
+        "python": "3.14.2",
+        "PyMuPDF": "1.27.2",
+        "opencv": "5.0.0",
+        "numpy": "2.4.2",
+        "Pillow": "12.1.1"
+      }
+    },
+    "ambiente": {
+      "python": "3.14.2",
+      "PyMuPDF": "1.27.2",
+      "opencv": "5.0.0",
+      "numpy": "2.4.2",
+      "Pillow": "12.1.1"
+    }
+  },
+  "documentos": [
+    {
+      "id": "crianca01_laudo01",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "quelvara",
+      "itens": 24,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "5995ab515190a07bdcbff30bf8586609ffd29daa8efa8c58d91b95d6fdf0ccf2",
+      "origem_pdf_sha256": "c89f91e7dcd44eedb58082d867d7e49e9f56910a2bd301266d8f3bf9c64d9a7d",
+      "lote_amostra_pdf_sha256": "3082b42d62bb53cf5b469d8870bdc12109502f937dadcd3464ac92aa1e05f831"
+    },
+    {
+      "id": "crianca01_laudo02",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "lumeral",
+      "itens": 18,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "0016f4058e89e2f997f426eccd4f426aee175e8783bb75645230af9a9404699b",
+      "origem_pdf_sha256": "2686670abc183865f34ab64ecda4dc7dc8ea5ca121bfd4381c5075f4e30b67b1",
+      "lote_amostra_pdf_sha256": "33eb0936f8f7a44d07e07e46a9312c106682afe577777bb69cd2836188914015"
+    },
+    {
+      "id": "crianca01_laudo03",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "quelvara",
+      "itens": 24,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "2f471e0fdcd8e287efeab7a6ad317b75a9fd5040a24caec051375689b21f2da2",
+      "origem_pdf_sha256": "d7d20c89ff93730f774a541644e744325ebce5e3e673d77e03d03c01d6ceb2d7",
+      "lote_amostra_pdf_sha256": "be61daf4b1b0c05610d9826b457797f8e067993023176ce57c3cd06e9eb73ea1"
+    },
+    {
+      "id": "crianca01_laudo04",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "lumeral",
+      "itens": 18,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "6e4347817bc9e526da15866866f4b67f1f61e6c49f0786bc11807367e16e15c9",
+      "origem_pdf_sha256": "bdbf671576890a9ca37fc4660c3ff7fd59ef4e9ae9d8725f8ef16b204cc88200",
+      "lote_amostra_pdf_sha256": "8ca7084290cac8d6c8f5a0520da046d3ab934bf778197976668614e1d79764dd"
+    },
+    {
+      "id": "crianca01_laudo05",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "quelvara",
+      "itens": 24,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "49133aa04fa288c393449e620602f3cef191b7058802bbc657fa8184ce0820e3",
+      "origem_pdf_sha256": "84f4f2faebed3b4746abf8fe19fe18200105488da2c574f2279ff40e19d00835",
+      "lote_amostra_pdf_sha256": "26bf3fc1dff95b0a4dbc3c895370f9861fdd8e70d521517216fe9afedc11c510"
+    },
+    {
+      "id": "crianca01_laudo06",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "lumeral",
+      "itens": 18,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "54cd7a194a6a3689344ba0913b9584ed6136c9e0a6f75c0b9009a947983f4e5d",
+      "origem_pdf_sha256": "0f917d1153a0d891235a757bb17b4dd211fba13c2446f12702740ba775cdec71",
+      "lote_amostra_pdf_sha256": "6c1ceacf14dcd42a76021c863e8c253d8a65c89726b4a40a6e2010679d2dd189"
+    },
+    {
+      "id": "crianca02_laudo01",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "lumeral",
+      "itens": 14,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "9b020ab4c1aaedc294302319ffbbc6f5f3ed43f9ef72243b326c6932672d5c45",
+      "origem_pdf_sha256": "ea18ef9069a121d4d2792f852c8f2d91c499d62713e440eb78142c8b6bfef87b",
+      "lote_amostra_pdf_sha256": "546ec10fee1a71135ce59fd125714b751cd429e782779c442f5ad276b5ae542d"
+    },
+    {
+      "id": "crianca02_laudo02",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "quelvara",
+      "itens": 14,
+      "paginas": 1,
+      "paginas_endireitadas": 1,
+      "pdf_sha256": "ee7f5ed0a19f7f74e3743ace78a279600dc48f82aab215515b9b71c135f0deae",
+      "origem_pdf_sha256": "8b3828fb1e3653b8cc759d75d1938b71465e397838e8faf4e488eb5bfc60ff7a",
+      "lote_amostra_pdf_sha256": "38c3d3367445c63d3e2601c90f2e8a42abd64178efc0cbf32b6276794bb65d3a"
+    },
+    {
+      "id": "crianca02_laudo03",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "lumeral",
+      "itens": 14,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "657ad8ff1a3dbdd808cbb97827b9dd706c1bc1eaaa3b7631500b90d8baf4502c",
+      "origem_pdf_sha256": "7bcb247099ad72c325409c2e19ca3904755a53c8d6c7917bf800c4879bf1c352",
+      "lote_amostra_pdf_sha256": "5b987c8b474538f7693c45c649a9ca7056296b3461a92279ee08fedc5c2d5d27"
+    },
+    {
+      "id": "crianca02_laudo04",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "quelvara",
+      "itens": 14,
+      "paginas": 1,
+      "paginas_endireitadas": 1,
+      "pdf_sha256": "2b776ada3b17c5756ea8f2f884f1734eb96c9cddd8426d87a1143d52a4e2dcc3",
+      "origem_pdf_sha256": "80146adff48b0fcf9753dd506f31f3db12cb08ac75cc15bfeacb5b46b116cfc5",
+      "lote_amostra_pdf_sha256": "def4bb492822d5611a14f0caf1c4b92ece05a45bcec16cdaf78687f9855fd4d3"
+    },
+    {
+      "id": "crianca02_laudo05",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "lumeral",
+      "itens": 14,
+      "paginas": 2,
+      "paginas_endireitadas": 2,
+      "pdf_sha256": "c38d345a5ae4fab923c995fdd68a8c3b87631dd63a6c0a296af55078e3de511d",
+      "origem_pdf_sha256": "852a06e899c6d00724cbb3dd7dfe6faa211d8c528ebd098f48f2f02b0003e7d9",
+      "lote_amostra_pdf_sha256": "fe83484a82ef3d4d3377a0591837b625a75e9f7ac8c8ba35e203f68d7e84d39e"
+    },
+    {
+      "id": "crianca02_laudo06",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "quelvara",
+      "itens": 14,
+      "paginas": 1,
+      "paginas_endireitadas": 1,
+      "pdf_sha256": "26cb88291c9cc4b239f3aec0be85e9c5f0777c572fac9892d200305cbb492887",
+      "origem_pdf_sha256": "fe90e1a2cfb5312169e9dc9035374c59d5d2fc9230a5acbeec81a9fb79371ed5",
+      "lote_amostra_pdf_sha256": "dbcd4c9980d5133fc7b7e9877db21add1dcb6ecf7add6c5937c34f5ef77ef21e"
+    }
+  ]
+}

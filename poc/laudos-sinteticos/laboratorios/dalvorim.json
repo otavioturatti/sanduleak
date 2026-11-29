@@ -1,0 +1,140 @@
+{
+ "id": "dalvorim",
+ "ordem_alternancia": 7,
+ "ficticio": true,
+ "nomes_livres": true,
+ "nome": "Laboratório Central do Hospital Universitário Dalvorim",
+ "nome_curto": "Laboratório Central HU Dalvorim",
+ "slogan": "Hospital público de ensino, pesquisa e assistência",
+ "modelo": "impressao_hospitalar",
+ "endereco": [
+  "Avenida das Sibipirunas Fictícias, 0000, Campus Modelo",
+  "Cidade Exemplo (ZZ), CEP 00000-000"
+ ],
+ "telefone": "(00) 0000-0007",
+ "cnpj": "00.000.000/0007-00",
+ "unidade_atendimento": "Posto de coleta do Ambulatório Central (fictício)",
+ "responsavel_tecnico": {
+  "nome": "Dr. Evandro Sapiel Lourenzato",
+  "titulo": "Médico patologista clínico, responsável técnico",
+  "registro": "CRM-ZZ 00047",
+  "assinatura": "Evandro S. Lourenzato"
+ },
+ "prefixo_pedido": "HUD",
+ "convenio": "SUS",
+ "formato_data": "%d/%m/%Y",
+ "formato_idade": "compacto",
+ "sexo_impresso": {
+  "M": "Masc.",
+  "F": "Fem."
+ },
+ "numeros": {
+  "separador_milhar": "."
+ },
+ "referencia": {
+  "modo": "faixa_do_paciente",
+  "conector": " a ",
+  "menor_que": "Menor que",
+  "maior_que": "Maior que",
+  "ate": "Até",
+  "unidade_na_referencia": false
+ },
+ "indice_metodo": 1,
+ "ordem_grupos": [
+  "bioquimica",
+  "hematologia",
+  "endocrinologia",
+  "vitaminas_minerais",
+  "monitoramento_terapeutico"
+ ],
+ "titulos_grupos": {
+  "bioquimica": "BIOQUÍMICA",
+  "hematologia": "HEMATOLOGIA",
+  "endocrinologia": "HORMÔNIOS",
+  "vitaminas_minerais": "VITAMINAS, FERRO E MINERAIS",
+  "monitoramento_terapeutico": "MONITORIZAÇÃO TERAPÊUTICA DE FÁRMACOS"
+ },
+ "agrupar_paineis": [
+  "hemograma"
+ ],
+ "titulos_paineis": {
+  "hemograma": "HEMOGRAMA"
+ },
+ "pagina": {
+  "margens_mm": {
+   "top": 10,
+   "right": 10,
+   "bottom": 17,
+   "left": 10
+  }
+ },
+ "prazo_liberacao_dias": {
+  "padrao": 0,
+  "hemoglobina_glicada": 1,
+  "insulina": 2,
+  "prolactina": 2,
+  "tsh": 1,
+  "t4_livre": 1,
+  "ferritina": 1,
+  "vitamina_b12": 3,
+  "acido_folico": 3,
+  "vitamina_d": 5,
+  "zinco": 7,
+  "acido_valproico": 1,
+  "carbamazepina": 1,
+  "amonia": 0
+ },
+ "nomes": {
+  "glicose_jejum": "GLICEMIA DE JEJUM",
+  "hemoglobina_glicada": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+  "insulina": "INSULINA BASAL",
+  "colesterol_total": "COLESTEROL TOTAL",
+  "colesterol_hdl": "COLESTEROL HDL",
+  "colesterol_ldl": "COLESTEROL LDL",
+  "triglicerides": "TRIGLICÉRIDES",
+  "prolactina": "PROLACTINA",
+  "tgo": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+  "tgp": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+  "ggt": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+  "fosfatase_alcalina": "FOSFATASE ALCALINA",
+  "bilirrubina_total": "BILIRRUBINA TOTAL",
+  "hemacias": "Eritrócitos",
+  "hemoglobina": "Hemoglobina",
+  "hematocrito": "Hematócrito",
+  "vcm": "VCM",
+  "leucocitos": "Leucócitos totais",
+  "neutrofilos": "Neutrófilos",
+  "plaquetas": "Plaquetas",
+  "tsh": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+  "t4_livre": "TIROXINA LIVRE (T4 LIVRE)",
+  "creatinina": "CREATININA",
+  "ureia": "UREIA",
+  "sodio": "SÓDIO",
+  "potassio": "POTÁSSIO",
+  "acido_valproico": "DOSAGEM DE ÁCIDO VALPROICO",
+  "carbamazepina": "DOSAGEM DE CARBAMAZEPINA",
+  "amonia": "AMÔNIA PLASMÁTICA",
+  "ferritina": "FERRITINA",
+  "ferro_serico": "FERRO SÉRICO",
+  "vitamina_d": "VITAMINA D (25-HIDROXI)",
+  "vitamina_b12": "VITAMINA B12",
+  "acido_folico": "FOLATO SÉRICO",
+  "zinco": "ZINCO SÉRICO",
+  "calcio": "CÁLCIO TOTAL"
+ },
+ "unidades": {
+  "insulina": "mUI/L",
+  "tsh": "mUI/L",
+  "plaquetas": "mil/mm³"
+ },
+ "metodos": {
+  "glicose_jejum": "Enzimático (hexoquinase)",
+  "hemoglobina_glicada": "Cromatografia líquida de alta eficiência (HPLC)",
+  "sodio": "Eletrodo íon-seletivo indireto",
+  "potassio": "Eletrodo íon-seletivo indireto",
+  "acido_valproico": "Imunoensaio enzimático (EMIT)",
+  "carbamazepina": "Imunoensaio turbidimétrico (PETINIA)",
+  "vitamina_d": "Quimioluminescência",
+  "calcio": "Colorimétrico (arsenazo III)"
+ }
+}

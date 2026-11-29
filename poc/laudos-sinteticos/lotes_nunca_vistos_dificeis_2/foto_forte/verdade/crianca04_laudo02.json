@@ -1,0 +1,318 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca04_laudo02",
+    "crianca_id": "crianca04",
+    "coleta_indice": 2,
+    "perfil": "d",
+    "laboratorio_id": "dalvorim",
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "modelo": "impressao_hospitalar",
+    "numero_pedido": "HUD 747.623-5",
+    "paciente": {
+      "nome": "Iara Pedrassi Caldenho",
+      "data_nascimento": "2018-11-16",
+      "data_nascimento_impressa": "16/11/2018",
+      "sexo": "F",
+      "sexo_impresso": "Fem.",
+      "idade_impressa": "5a 7m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Lúcia Vandrel Amaranto",
+      "registro": "CRM-ZZ 00022",
+      "especialidade": "Pediatria"
+    },
+    "convenio": "SUS",
+    "unidade_atendimento": "Posto de coleta do Ambulatório Central (fictício)",
+    "data_coleta": "2024-07-01",
+    "data_coleta_impressa": "01/07/2024",
+    "hora_coleta": "09:07",
+    "data_liberacao": "2024-07-03",
+    "data_liberacao_impressa": "03/07/2024",
+    "hora_liberacao": "17:10",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261122,
+          "semente_derivada": "20261122:crianca04_laudo02:foto_forte",
+          "semente_ruido": 5372130260140322027,
+          "origem": {
+            "arquivo": "crianca04_laudo02.pdf",
+            "sha256": "9a87ddacfde8c177d71954d0a6141598a9ea0d4f2b8675025211efeb23367ed4",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca04_laudo02.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1386,
+              1848
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_clara",
+            "papel_tom": 0.947,
+            "ganho_rgb": [
+              1.025,
+              0.932,
+              0.716
+            ],
+            "ruido_sigma": 3.11,
+            "jpeg_qualidade": 76,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1386,
+                1848
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 5.988,
+              "fracao_altura_papel_sorteada": 0.83,
+              "fracao_altura_papel": 0.83,
+              "trapezio_vertical": 0.122,
+              "trapezio_horizontal": 0.034,
+              "centro_fracao": [
+                0.4759,
+                0.4961
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0051,
+                  -0.0068
+                ],
+                [
+                  -0.001,
+                  0.0005
+                ],
+                [
+                  -0.0046,
+                  0.0059
+                ],
+                [
+                  -0.0032,
+                  0.0013
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  84.01,
+                  207.57
+                ],
+                [
+                  1082.75,
+                  88.9
+                ],
+                [
+                  1304.61,
+                  1643.38
+                ],
+                [
+                  160.18,
+                  1728.98
+                ]
+              ],
+              "folga_minima_folha_px": 81.4,
+              "dpi_efetivo_folha": 132.1,
+              "dpi_rasterizacao_origem": 278,
+              "exposicao": 0.907,
+              "gradiente_luz": {
+                "intensidade": 0.254,
+                "direcao_graus": 287.3
+              },
+              "vinheta": 0.141,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.388,
+                  0.422
+                ],
+                "angulo_graus": 57.6,
+                "largura_fracao_da_folha": 0.313,
+                "borda_fracao_da_foto": 0.02,
+                "multiplicador": 0.596,
+                "ponto_px": [
+                  515.8,
+                  761.1
+                ],
+                "largura_px": 484.1,
+                "borda_px": 37.0
+              },
+              "desfoque_sigma_px": 0.585
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "hemoglobina_glicada",
+      "nome_impresso": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+      "valor_impresso": "5,3",
+      "valor_numerico_impresso": 5.3,
+      "unidade_impressa": "%",
+      "valor_canonico": 5.3,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "4,0 a 5,6",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Cromatografia líquida de alta eficiência (HPLC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-02",
+      "hora_liberacao": "11:00"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "COLESTEROL HDL",
+      "valor_impresso": "50",
+      "valor_numerico_impresso": 50.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 50.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Maior que 45",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico homogêneo",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-01",
+      "hora_liberacao": "15:26"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "COLESTEROL LDL",
+      "valor_impresso": "97",
+      "valor_numerico_impresso": 97.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 97.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 110",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-01",
+      "hora_liberacao": "15:26"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "11,3",
+      "valor_numerico_impresso": 11.3,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 11.3,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-01",
+      "hora_liberacao": "17:02"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos totais",
+      "valor_impresso": "6.600",
+      "valor_numerico_impresso": 6600.0,
+      "unidade_impressa": "/mm³",
+      "valor_canonico": 6600.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-01",
+      "hora_liberacao": "17:02"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "insulina",
+      "nome_impresso": "INSULINA BASAL",
+      "valor_impresso": "6,5",
+      "valor_numerico_impresso": 6.5,
+      "unidade_impressa": "mUI/L",
+      "valor_canonico": 6.5,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "2,6 a 24,9",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-03",
+      "hora_liberacao": "17:10"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "tsh",
+      "nome_impresso": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valor_impresso": "2,39",
+      "valor_numerico_impresso": 2.39,
+      "unidade_impressa": "mUI/L",
+      "valor_canonico": 2.39,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "0,64 a 6,27",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-02",
+      "hora_liberacao": "10:13"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "ferritina",
+      "nome_impresso": "FERRITINA",
+      "valor_impresso": "24,6",
+      "valor_numerico_impresso": 24.6,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 24.6,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "7,0 a 140,0",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2024-07-01",
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "data_liberacao": "2024-07-02",
+      "hora_liberacao": "14:13"
+    }
+  ]
+}

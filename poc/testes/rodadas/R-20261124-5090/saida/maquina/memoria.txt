@@ -1,0 +1,8 @@
+# /proc/meminfo
+MemTotal:       1188550364 kB
+MemFree:        475308948 kB
+MemAvailable:   1093850964 kB
+Buffers:          124420 kB
+Cached:         620096380 kB
+# limite de memória do contêiner
+281999998976

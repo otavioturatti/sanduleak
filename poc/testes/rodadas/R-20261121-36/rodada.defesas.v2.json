@@ -1,0 +1,51 @@
+{
+ "rodada": "R-20261121-36",
+ "lote": "L-20261119-01",
+ "condicao": "pdf_limpo",
+ "modelo": "qwen3.5:4b",
+ "conferencias": {
+  "versao": "2",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio",
+   "unidade_parecida",
+   "linha_resultado",
+   "nome_parecido"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "a648145067f68ecac72fa72185f9d6346f825a44a38a6d272ac790ad2dcebe26"
+ },
+ "exames_da_ficha": 210,
+ "numeros_errados_na_leitura": 0,
+ "valores_com_texto_junto_na_leitura": 0,
+ "resultado": {
+  "certo_aceito": 210,
+  "certo_confirmar": 0,
+  "errado_pego": 0,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 0,
+  "casados_pelo_catalogo": 0,
+  "corrigidos_pelo_filtro": 0,
+  "sobras": 0,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 0,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 210,
+  "para_confirmar": 0,
+  "para_confirmar_pct": 0.0,
+  "certos_mandados_para_confirmar": 0,
+  "motivos_dos_certos": {},
+  "paginas": 21,
+  "paginas_suspeitas": 0
+ },
+ "limite": "Versão 2 das regras. Nos lotes L-20261121-01 a 03 ela foi escrita olhando os erros destas rodadas: não é teste às cegas.",
+ "casos": []
+}

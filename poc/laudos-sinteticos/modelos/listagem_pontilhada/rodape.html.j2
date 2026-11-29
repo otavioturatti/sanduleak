@@ -1,0 +1,12 @@
+<div style="width:100%; box-sizing:border-box; padding:0 12mm; font-family:'Courier New', Courier, monospace; font-size:7.5px; color:#000; line-height:1.4; -webkit-print-color-adjust:exact;">
+  <div style="border-top:1px dashed #000; padding-top:3px;">
+    <div style="display:flex; justify-content:space-between; gap:12px;">
+      <span>Paciente: {{ doc.paciente.nome }} | Protocolo: {{ doc.numero_pedido }}</span>
+      <span style="white-space:nowrap;">Folha <span class="pageNumber"></span> de <span class="totalPages"></span></span>
+    </div>
+    <div style="display:flex; justify-content:space-between; gap:12px;">
+      <span>{{ lab.nome_curto }} | Fone {{ lab.telefone }}</span>
+      <span style="font-weight:bold;">{{ frase_rodape }}</span>
+    </div>
+  </div>
+</div>

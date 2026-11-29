@@ -1,0 +1,7 @@
+horario_utc: 2026-11-24T02:32:29.587Z
+uname: Linux 2d56e6a37404 6.8.0-138-generic #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC  x86_64 x86_64 x86_64 GNU/Linux
+vllm: 0.34.0
+torch: 2.14.0+cu130 cuda 13.0
+huggingface_hub: 2.4.0
+python: Python 3.12.3
+# variáveis da imagem (só VLLM_, CUDA_ e NVIDIA_; nada com chave, token ou senha)

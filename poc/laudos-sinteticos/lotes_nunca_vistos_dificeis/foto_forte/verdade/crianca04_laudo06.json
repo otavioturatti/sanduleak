@@ -1,0 +1,476 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca04_laudo06",
+    "crianca_id": "crianca04",
+    "coleta_indice": 6,
+    "perfil": "d",
+    "laboratorio_id": "ibirune",
+    "laboratorio": "Ibirune Medicina Laboratorial",
+    "modelo": "campos_rotulados",
+    "numero_pedido": "IB 220.575-8",
+    "paciente": {
+      "nome": "Joaquim Velasquim Pedrassi",
+      "data_nascimento": "2018-09-07",
+      "data_nascimento_impressa": "07/09/2018",
+      "sexo": "M",
+      "sexo_impresso": "Masculino",
+      "idade_impressa": "6a 11m"
+    },
+    "medico_solicitante": {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Setor Central (fictícia)",
+    "data_coleta": "2025-08-27",
+    "data_coleta_impressa": "27/08/2025",
+    "hora_coleta": "08:13",
+    "data_liberacao": "2025-08-30",
+    "data_liberacao_impressa": "30/08/2025",
+    "hora_liberacao": "10:58",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261121,
+          "semente_derivada": "20261121:crianca04_laudo06:foto_forte",
+          "semente_ruido": 7556789600620597296,
+          "origem": {
+            "arquivo": "crianca04_laudo06.pdf",
+            "sha256": "09870c554515e9e4f759b9f795e7d75031923fe54a577ab6db570cc0cbccd36a",
+            "paginas": 2,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca04_laudo06.pdf",
+            "paginas": 2,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1425,
+              1900
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "azul_acinzentado",
+            "papel_tom": 0.923,
+            "ganho_rgb": [
+              1.031,
+              0.928,
+              0.772
+            ],
+            "ruido_sigma": 4.62,
+            "jpeg_qualidade": 73,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1425,
+                1900
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -5.059,
+              "fracao_altura_papel_sorteada": 0.814,
+              "fracao_altura_papel": 0.779,
+              "trapezio_vertical": 0.139,
+              "trapezio_horizontal": 0.042,
+              "centro_fracao": [
+                0.4661,
+                0.4917
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0052,
+                  0.005
+                ],
+                [
+                  -0.0004,
+                  -0.0079
+                ],
+                [
+                  0.0077,
+                  0.0038
+                ],
+                [
+                  -0.0069,
+                  0.0026
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  233.24,
+                  179.11
+                ],
+                [
+                  1215.02,
+                  209.5
+                ],
+                [
+                  1169.6,
+                  1743.44
+                ],
+                [
+                  29.79,
+                  1611.51
+                ]
+              ],
+              "folga_minima_folha_px": 29.8,
+              "dpi_efetivo_folha": 127.3,
+              "dpi_rasterizacao_origem": 268,
+              "exposicao": 0.956,
+              "gradiente_luz": {
+                "intensidade": 0.196,
+                "direcao_graus": 326.3
+              },
+              "vinheta": 0.104,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.601,
+                  0.415
+                ],
+                "angulo_graus": 64.2,
+                "largura_fracao_da_folha": 0.237,
+                "borda_fracao_da_foto": 0.017,
+                "multiplicador": 0.645,
+                "ponto_px": [
+                  767.4,
+                  760.0
+                ],
+                "largura_px": 353.3,
+                "borda_px": 32.3
+              },
+              "desfoque_sigma_px": 0.545
+            },
+            {
+              "pagina": 2,
+              "imagem_px": [
+                1425,
+                1900
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -7.543,
+              "fracao_altura_papel_sorteada": 0.792,
+              "fracao_altura_papel": 0.792,
+              "trapezio_vertical": 0.146,
+              "trapezio_horizontal": -0.027,
+              "centro_fracao": [
+                0.4931,
+                0.5321
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0002,
+                  -0.0037
+                ],
+                [
+                  -0.005,
+                  0.0067
+                ],
+                [
+                  -0.0051,
+                  -0.0012
+                ],
+                [
+                  -0.0028,
+                  -0.0056
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  313.54,
+                  183.27
+                ],
+                [
+                  1279.45,
+                  352.63
+                ],
+                [
+                  1161.39,
+                  1819.46
+                ],
+                [
+                  31.4,
+                  1681.38
+                ]
+              ],
+              "folga_minima_folha_px": 31.4,
+              "dpi_efetivo_folha": 128.0,
+              "dpi_rasterizacao_origem": 269,
+              "exposicao": 0.961,
+              "gradiente_luz": {
+                "intensidade": 0.252,
+                "direcao_graus": 322.6
+              },
+              "vinheta": 0.179,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.554,
+                  0.621
+                ],
+                "angulo_graus": 2.6,
+                "largura_fracao_da_folha": 0.197,
+                "borda_fracao_da_foto": 0.017,
+                "multiplicador": 0.7,
+                "ponto_px": [
+                  746.6,
+                  1145.1
+                ],
+                "largura_px": 295.1,
+                "borda_px": 32.3
+              },
+              "desfoque_sigma_px": 0.577
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "13,1",
+      "valor_numerico_impresso": 13.1,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 13.1,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "Até 11 anos: 11,5 a 15,5 g/dL\n12 a 17 anos: 12,0 a 16,0 g/dL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "11:43"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "39,0",
+      "valor_numerico_impresso": 39.0,
+      "unidade_impressa": "%",
+      "valor_canonico": 39.0,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "11:43"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos totais",
+      "valor_impresso": "6.100",
+      "valor_numerico_impresso": 6100.0,
+      "unidade_impressa": "/mm³",
+      "valor_canonico": 6100.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4.500 a 13.500 /mm³\n12 a 17 anos: 4.500 a 13.000 /mm³",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "11:43"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "glicose_jejum",
+      "nome_impresso": "GLICEMIA DE JEJUM",
+      "valor_impresso": "92",
+      "valor_numerico_impresso": 92.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 92.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "70 a 99 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático (hexoquinase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "15:19"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "Colesterol total",
+      "valor_impresso": "146",
+      "valor_numerico_impresso": 146.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 146.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 170 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "16:30"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "HDL-Colesterol",
+      "valor_impresso": "41",
+      "valor_numerico_impresso": 41.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 41.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Maior que 45 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico direto",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "16:30"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "LDL-Colesterol",
+      "valor_impresso": "91",
+      "valor_numerico_impresso": 91.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 91.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 110 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "16:30"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE OXALACÉTICA - TGO (AST)",
+      "valor_impresso": "26",
+      "valor_numerico_impresso": 26.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 26.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "12:35"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "tgp",
+      "nome_impresso": "TRANSAMINASE PIRÚVICA - TGP (ALT)",
+      "valor_impresso": "26",
+      "valor_numerico_impresso": 26.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 26.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-27",
+      "hora_liberacao": "16:37"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D - 25 HIDROXI",
+      "valor_impresso": "28,2",
+      "valor_numerico_impresso": 28.2,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 28.2,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-30",
+      "hora_liberacao": "10:58"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "vitamina_b12",
+      "nome_impresso": "VITAMINA B12",
+      "valor_impresso": "489",
+      "valor_numerico_impresso": 489.0,
+      "unidade_impressa": "pg/mL",
+      "valor_canonico": 489.0,
+      "unidade_canonica": "pg/mL",
+      "faixa_referencia_impressa": "211 a 911 pg/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-29",
+      "hora_liberacao": "16:35"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "prolactina",
+      "nome_impresso": "PROLACTINA",
+      "valor_impresso": "55,5",
+      "valor_numerico_impresso": 55.5,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 55.5,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Masculino: 4,0 a 15,2 ng/mL\nFeminino: 4,8 a 23,3 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2025-08-27",
+      "laboratorio": "Ibirune Medicina Laboratorial",
+      "data_liberacao": "2025-08-28",
+      "hora_liberacao": "09:49"
+    }
+  ]
+}

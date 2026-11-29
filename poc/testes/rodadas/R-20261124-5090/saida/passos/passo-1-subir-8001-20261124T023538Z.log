@@ -1,0 +1,3 @@
+vLLM subindo: placa 1, porta 8001, política fcfs, PID 3314, registro /dados/saida/vllm-8001.log
+vLLM pronto na porta 8001 em 75.2s
+modelos servidos: ['Qwen/Qwen3.5-4B']

@@ -1,0 +1,3 @@
+index, name, pci.bus_id, driver_version, compute_cap, memory.total [MiB], power.limit [W], power.default_limit [W], power.min_limit [W], power.max_limit [W], enforced.power.limit [W], pcie.link.gen.max, pcie.link.width.max, clocks.max.sm [MHz], clocks.max.memory [MHz]
+0, NVIDIA GeForce RTX 5090, 00000000:01:00.0, 595.112.07, 12.0, 32607 MiB, 575.00 W, 575.00 W, 400.00 W, 575.00 W, 575.00 W, 5, 16, 3090 MHz, 14001 MHz
+1, NVIDIA GeForce RTX 5090, 00000000:C1:00.0, 595.112.07, 12.0, 32607 MiB, 575.00 W, 575.00 W, 400.00 W, 575.00 W, 575.00 W, 5, 16, 3090 MHz, 14001 MHz

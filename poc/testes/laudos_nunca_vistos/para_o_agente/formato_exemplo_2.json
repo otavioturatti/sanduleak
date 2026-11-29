@@ -1,0 +1,139 @@
+{
+ "id": "lumeral",
+ "ordem_alternancia": 2,
+ "ficticio": true,
+ "nome": "(inventado)",
+ "nome_curto": "(inventado)",
+ "slogan": "(inventado)",
+ "modelo": "blocos_por_exame",
+ "endereco": [
+  "Avenida dos Ipês Imaginários, 0000, Bairro Modelo",
+  "Cidade Exemplo (ZZ), CEP 00000-000"
+ ],
+ "telefone": "(00) 0000-0001",
+ "cnpj": "00.000.000/0001-00",
+ "unidade_atendimento": "Unidade Bairro Modelo (fictícia)",
+ "responsavel_tecnico": {
+  "nome": "Dr. Teodoro Valmesquita Rangel",
+  "titulo": "Biomédico, responsável técnico",
+  "registro": "CRBM-ZZ 00004",
+  "assinatura": "Teodoro Valmesquita"
+ },
+ "prefixo_pedido": "LM",
+ "convenio": "Particular",
+ "formato_data": "%d/%m/%Y",
+ "formato_idade": "anos",
+ "sexo_impresso": {
+  "M": "M",
+  "F": "F"
+ },
+ "cores": {
+  "destaque": "#0E6B6B",
+  "superficie": "#EEF4F4",
+  "texto_suave": "#56606F"
+ },
+ "numeros": {
+  "separador_milhar": ""
+ },
+ "referencia": {
+  "modo": "todas_as_faixas",
+  "conector": " - ",
+  "menor_que": "<",
+  "maior_que": ">",
+  "ate": "≤",
+  "unidade_na_referencia": false
+ },
+ "indice_metodo": 1,
+ "ordem_grupos": [
+  "hematologia",
+  "bioquimica",
+  "endocrinologia",
+  "vitaminas_minerais",
+  "monitoramento_terapeutico"
+ ],
+ "titulos_grupos": {},
+ "agrupar_paineis": [
+  "hemograma",
+  "lipidograma"
+ ],
+ "titulos_paineis": {
+  "hemograma": "(título que este laboratório imprime)",
+  "lipidograma": "(título que este laboratório imprime)"
+ },
+ "pagina": {
+  "margens_mm": {
+   "top": 11,
+   "right": 13,
+   "bottom": 18,
+   "left": 13
+  }
+ },
+ "prazo_liberacao_dias": {
+  "padrao": 0,
+  "hemoglobina_glicada": 1,
+  "insulina": 1,
+  "prolactina": 1,
+  "tsh": 1,
+  "t4_livre": 1,
+  "ferritina": 1,
+  "vitamina_b12": 1,
+  "acido_folico": 1,
+  "vitamina_d": 2,
+  "zinco": 4,
+  "acido_valproico": 1,
+  "carbamazepina": 1,
+  "amonia": 0
+ },
+ "nomes": {
+  "glicose_jejum": "(nome que este laboratório imprime)",
+  "hemoglobina_glicada": "(nome que este laboratório imprime)",
+  "insulina": "(nome que este laboratório imprime)",
+  "colesterol_total": "(nome que este laboratório imprime)",
+  "colesterol_hdl": "(nome que este laboratório imprime)",
+  "colesterol_ldl": "(nome que este laboratório imprime)",
+  "triglicerides": "(nome que este laboratório imprime)",
+  "prolactina": "(nome que este laboratório imprime)",
+  "tgo": "(nome que este laboratório imprime)",
+  "tgp": "(nome que este laboratório imprime)",
+  "ggt": "(nome que este laboratório imprime)",
+  "fosfatase_alcalina": "(nome que este laboratório imprime)",
+  "bilirrubina_total": "(nome que este laboratório imprime)",
+  "hemacias": "(nome que este laboratório imprime)",
+  "hemoglobina": "(nome que este laboratório imprime)",
+  "hematocrito": "(nome que este laboratório imprime)",
+  "vcm": "(nome que este laboratório imprime)",
+  "leucocitos": "(nome que este laboratório imprime)",
+  "neutrofilos": "(nome que este laboratório imprime)",
+  "plaquetas": "(nome que este laboratório imprime)",
+  "tsh": "(nome que este laboratório imprime)",
+  "t4_livre": "(nome que este laboratório imprime)",
+  "creatinina": "(nome que este laboratório imprime)",
+  "ureia": "(nome que este laboratório imprime)",
+  "sodio": "(nome que este laboratório imprime)",
+  "potassio": "(nome que este laboratório imprime)",
+  "acido_valproico": "(nome que este laboratório imprime)",
+  "carbamazepina": "(nome que este laboratório imprime)",
+  "amonia": "(nome que este laboratório imprime)",
+  "ferritina": "(nome que este laboratório imprime)",
+  "ferro_serico": "(nome que este laboratório imprime)",
+  "vitamina_d": "(nome que este laboratório imprime)",
+  "vitamina_b12": "(nome que este laboratório imprime)",
+  "acido_folico": "(nome que este laboratório imprime)",
+  "zinco": "(nome que este laboratório imprime)",
+  "calcio": "(nome que este laboratório imprime)"
+ },
+ "unidades": {
+  "prolactina": "µUI/mL",
+  "hemacias": "x10⁶/µL",
+  "leucocitos": "x10³/µL",
+  "neutrofilos": "x10³/µL",
+  "plaquetas": "x10³/µL",
+  "t4_livre": "pmol/L",
+  "sodio": "mmol/L",
+  "potassio": "mmol/L",
+  "amonia": "µg/dL",
+  "zinco": "µmol/L",
+  "acido_valproico": "mg/L"
+ },
+ "metodos": {}
+}

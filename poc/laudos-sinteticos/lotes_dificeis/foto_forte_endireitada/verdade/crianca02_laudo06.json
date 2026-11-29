@@ -1,0 +1,560 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca02_laudo06",
+    "crianca_id": "crianca02",
+    "coleta_indice": 6,
+    "perfil": "c",
+    "laboratorio_id": "quelvara",
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "modelo": "tabela_classica",
+    "numero_pedido": "QV 412.641-7",
+    "paciente": {
+      "nome": "Theo Quintanel Brandimar",
+      "data_nascimento": "2017-11-06",
+      "data_nascimento_impressa": "06/11/2017",
+      "sexo": "M",
+      "sexo_impresso": "Masculino",
+      "idade_impressa": "7 anos e 11 meses"
+    },
+    "medico_solicitante": {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Centro (fictícia)",
+    "data_coleta": "2025-10-20",
+    "data_coleta_impressa": "20/10/2025",
+    "hora_coleta": "09:03",
+    "data_liberacao": "2025-10-25",
+    "data_liberacao_impressa": "25/10/2025",
+    "hora_liberacao": "13:51",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 2026,
+          "semente_derivada": "2026:crianca02_laudo06:foto_forte",
+          "semente_ruido": 6704382897276243699,
+          "origem": {
+            "arquivo": "crianca02_laudo06.pdf",
+            "sha256": "dbcd4c9980d5133fc7b7e9877db21add1dcb6ecf7add6c5937c34f5ef77ef21e",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca02_laudo06.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1419,
+              1892
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "azul_acinzentado",
+            "papel_tom": 0.932,
+            "ganho_rgb": [
+              1.031,
+              0.904,
+              0.709
+            ],
+            "ruido_sigma": 3.92,
+            "jpeg_qualidade": 71,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1419,
+                1892
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -6.244,
+              "fracao_altura_papel_sorteada": 0.823,
+              "fracao_altura_papel": 0.823,
+              "trapezio_vertical": 0.097,
+              "trapezio_horizontal": -0.045,
+              "centro_fracao": [
+                0.4962,
+                0.4958
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0069,
+                  -0.0015
+                ],
+                [
+                  -0.0052,
+                  0.0059
+                ],
+                [
+                  -0.0026,
+                  0.0004
+                ],
+                [
+                  -0.0061,
+                  -0.0028
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  283.11,
+                  86.9
+                ],
+                [
+                  1297.68,
+                  249.65
+                ],
+                [
+                  1190.13,
+                  1758.11
+                ],
+                [
+                  32.27,
+                  1661.34
+                ]
+              ],
+              "folga_minima_folha_px": 32.3,
+              "dpi_efetivo_folha": 132.7,
+              "dpi_rasterizacao_origem": 279,
+              "exposicao": 0.941,
+              "gradiente_luz": {
+                "intensidade": 0.207,
+                "direcao_graus": 87.1
+              },
+              "vinheta": 0.139,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.701,
+                  0.662
+                ],
+                "angulo_graus": 63.9,
+                "largura_fracao_da_folha": 0.273,
+                "borda_fracao_da_foto": 0.028,
+                "multiplicador": 0.552,
+                "ponto_px": [
+                  911.4,
+                  1171.5
+                ],
+                "largura_px": 424.0,
+                "borda_px": 53.0
+              },
+              "desfoque_sigma_px": 0.571
+            }
+          ]
+        }
+      },
+      {
+        "etapa": "endireitar",
+        "parametros": {
+          "condicao": "foto_forte_endireitada",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "sorteio": "nenhum: o endireitamento é determinístico e só usa os pixels da página",
+          "metodo": "Acha os quatro cantos da folha só pelos pixels (bordas nítidas com papel claro dentro e mesa escura fora, retas de Hough, escolha do quadrilátero com borda confirmada nos quatro lados, refino de cada lado na resolução original) e projeta a folha num retângulo em pé, na proporção A4 (210 x 297), por homografia com interpolação bicúbica. O tamanho de saída sai dos lados achados, sem aumentar a resolução. Sem confiança, a página fica como estava. Não corrige luz, sombra, cor nem nitidez.",
+          "limites": {
+            "contraste_minimo_log": 0.18,
+            "confianca_minima": 0.6,
+            "area_minima_fracao": 0.2,
+            "proporcao_minima": 0.55,
+            "proporcao_maxima": 0.9,
+            "angulo_canto_minimo_graus": 60.0,
+            "angulo_canto_maximo_graus": 120.0,
+            "razao_lados_opostos_minima": 0.7,
+            "residuo_maximo_px": 1.5,
+            "tolerancia_borda_foto_px": 2.0
+          },
+          "proporcao_saida": "A4, largura/altura = 210/297 = 0.70707",
+          "origem": {
+            "arquivo": "crianca02_laudo06.pdf",
+            "sha256": "fe90e1a2cfb5312169e9dc9035374c59d5d2fc9230a5acbeec81a9fb79371ed5",
+            "paginas": 1,
+            "pagina_pt": [
+              632.16,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca02_laudo06.pdf",
+            "paginas": 1,
+            "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem."
+          },
+          "paginas_endireitadas": 1,
+          "paginas": [
+            {
+              "pagina": 1,
+              "endireitou": true,
+              "motivo": "endireitei: quatro bordas confirmadas; o lado mais fraco (superior) tem borda em 100% do comprimento",
+              "confianca": 1.0,
+              "cantos_px": [
+                [
+                  283.18,
+                  86.9
+                ],
+                [
+                  1297.73,
+                  249.67
+                ],
+                [
+                  1190.16,
+                  1758.06
+                ],
+                [
+                  32.3,
+                  1661.29
+                ]
+              ],
+              "imagem_entrada_px": [
+                1419,
+                1892
+              ],
+              "imagem_saida_px": [
+                1095,
+                1548
+              ],
+              "pagina_pdf_pt": [
+                596.22,
+                842.88
+              ],
+              "jpeg": {
+                "recodificado": true,
+                "qualidade": 95,
+                "subamostragem": "4:4:4"
+              },
+              "altura_folha_na_leitura_150dpi_px": {
+                "antes": 1441.6,
+                "depois": 1756.0,
+                "ampliacao_do_leitor_sobre_a_imagem": 1.134
+              },
+              "medidas": {
+                "lados": {
+                  "superior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.111,
+                    "contraste_log": 0.833,
+                    "pontos": 256,
+                    "comprimento_px": 1027.5
+                  },
+                  "direito": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.11,
+                    "contraste_log": 0.939,
+                    "pontos": 378,
+                    "comprimento_px": 1512.2
+                  },
+                  "inferior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.113,
+                    "contraste_log": 0.96,
+                    "pontos": 290,
+                    "comprimento_px": 1161.9
+                  },
+                  "esquerdo": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.115,
+                    "contraste_log": 0.808,
+                    "pontos": 398,
+                    "comprimento_px": 1594.3
+                  }
+                },
+                "largura_media_px": 1094.7,
+                "altura_media_px": 1553.2,
+                "proporcao_medida": 0.7048,
+                "area_fracao": 0.6323,
+                "angulos_cantos_graus": [
+                  89.94,
+                  95.04,
+                  89.3,
+                  85.72
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "ferritina",
+      "nome_impresso": "FERRITINA",
+      "valor_impresso": "41,0",
+      "valor_numerico_impresso": 41.0,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 41.0,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "7,0 a 140,0 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-21",
+      "hora_liberacao": "10:34"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "ferro_serico",
+      "nome_impresso": "FERRO SÉRICO",
+      "valor_impresso": "40",
+      "valor_numerico_impresso": 40.0,
+      "unidade_impressa": "ug/dL",
+      "valor_canonico": 40.0,
+      "unidade_canonica": "µg/dL",
+      "faixa_referencia_impressa": "50 a 120 ug/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (ferrozina)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "13:34"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D (25-HIDROXI)",
+      "valor_impresso": "27,9",
+      "valor_numerico_impresso": 27.9,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 27.9,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-23",
+      "hora_liberacao": "10:01"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "vitamina_b12",
+      "nome_impresso": "VITAMINA B12",
+      "valor_impresso": "376",
+      "valor_numerico_impresso": 376.0,
+      "unidade_impressa": "pg/mL",
+      "valor_canonico": 376.0,
+      "unidade_canonica": "pg/mL",
+      "faixa_referencia_impressa": "211 a 911 pg/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-22",
+      "hora_liberacao": "11:43"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "acido_folico",
+      "nome_impresso": "ÁCIDO FÓLICO",
+      "valor_impresso": "14,0",
+      "valor_numerico_impresso": 14.0,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 14.0,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Superior a 3,9 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-22",
+      "hora_liberacao": "11:08"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "zinco",
+      "nome_impresso": "ZINCO",
+      "valor_impresso": "81",
+      "valor_numerico_impresso": 81.0,
+      "unidade_impressa": "ug/dL",
+      "valor_canonico": 81.0,
+      "unidade_canonica": "µg/dL",
+      "faixa_referencia_impressa": "70 a 120 ug/dL",
+      "material_impresso": "Soro (tubo livre de metais)",
+      "metodo_impresso": "Colorimétrico (nitro-PAPS)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-25",
+      "hora_liberacao": "13:51"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "calcio",
+      "nome_impresso": "CÁLCIO TOTAL - SORO",
+      "valor_impresso": "9,5",
+      "valor_numerico_impresso": 9.5,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 9.5,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "8,8 a 10,8 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (arsenazo III)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "18:24"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,78",
+      "valor_numerico_impresso": 4.78,
+      "unidade_impressa": "milhões/mm3",
+      "valor_canonico": 4.78,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "4,00 a 5,20 milhões/mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "12,8",
+      "valor_numerico_impresso": 12.8,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 12.8,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5 g/dL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "38,0",
+      "valor_numerico_impresso": 38.0,
+      "unidade_impressa": "%",
+      "valor_canonico": 38.0,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "35,0 a 45,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "vcm",
+      "nome_impresso": "V.C.M.",
+      "valor_impresso": "79,5",
+      "valor_numerico_impresso": 79.5,
+      "unidade_impressa": "fl",
+      "valor_canonico": 79.5,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "77,0 a 95,0 fl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "6.430",
+      "valor_numerico_impresso": 6430.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 6430.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "3.050",
+      "valor_numerico_impresso": 3050.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 3050.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "1.500 a 8.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "286.000",
+      "valor_numerico_impresso": 286000.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 286000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150.000 a 450.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-10-20",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-10-20",
+      "hora_liberacao": "12:39"
+    }
+  ]
+}

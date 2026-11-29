@@ -1,0 +1,108 @@
+{
+ "lote": "L-20261119-04",
+ "registrado_em_utc": "2026-11-19T16:26:32Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 2026,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "61d2a14375d59bd7a0631b1e34d83ceedf2cd59d3d0247228ed536746e3e5345",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "84fc3415b10223f9db92c7dc0c8bc16f2d90130ee38a533fe50e2c768530adcc",
+   "verdade_sha256": "70e535dc975f50aba4d3428f4cc15793300eb2fb83539933ce53f0eab2bc40aa"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "4d3ba1ba201f5d2fd7ae4838fff0522c77d700530b6825f87a44084dbe581290",
+   "verdade_sha256": "dfe02f266ae4731bac8b5e4109c057ba3d9ba40d4c0b1f856c1285a86162a2d2"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "011b739503e743638f15dbdfdd39320042abbb05424ba78d15bc5b075b266f4c",
+   "verdade_sha256": "a311fc0d5b8367c249d20439e27917362b3b2e4dfd39b557f672f5b2d9be32a7"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "096bad6955e9f25176e3effc0503bd274d283535e0b15fd0424b8c46c0f9440e",
+   "verdade_sha256": "ae5bb2917d617046c70fed9ec990066e4cccbe9ddf9393d0dd1e0a4aff58132c"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "4fc36796585efeade59575d82177af833e20787627bd1f0441ac2e34decf63cd",
+   "verdade_sha256": "8e7260a12564e09c1267819f7cd815c8edbb6803ffb2029947077c998564ac0a"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "51534e97b89c2bd389adab4c8d975eb6a366218ef843d8a4c4a9ace194faefb7",
+   "verdade_sha256": "639621e1cddb490679d3e96b3a7f6a673ca5309d0a7e1c7da824d4812165fe49"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "97423deb2d8d51d3a8d8c6c80ada72efd8debda64936699b6e1f1af986dac9c7",
+   "verdade_sha256": "b3beab63ab919b366a823bbc9cf886d70305185f4cbc082467329d1c5a29ffe0"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "30b913dd872c72e39ce40104c68e9be85da62dfbc5157e1ccebcca368909c525",
+   "verdade_sha256": "8b0145f54f245601d9a3bf7c0cb9b37ce7e5d3d8fd11ef7256206f8623fb753a"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "7b53dff6056f3cb19c3672e42f3af2baf261125584278386c10843ea23b0e28f",
+   "verdade_sha256": "052e8318676f3b44ef9869156faa09d86ad7f551c81b10d46a0e4235f9628447"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "06c646863994daa115f91e82f0a0070d39bf8ddacd0cd82b13b008292b794a0d",
+   "verdade_sha256": "ee29792d402dd86db792ef992b665fa631699fd5924e2a65773b9907473a9ce2"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "7abf0ba8b1713427c14afd2cea7430739282e19962a2050b3f9afbb0e22dbdf0",
+   "verdade_sha256": "4296a497b8ce51330c24fe4d8e187b0b41b18fb50f795d6e6b7f149d5d5531e3"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "4921a6fda897acd728a4ff45dbe6e9cb627f35d44af5d54187f3bcfbc4398533",
+   "verdade_sha256": "0aa787b1a804848e0bdff441b39886bd1e374e1721add2f2d207a4a79c80d0aa"
+  }
+ ],
+ "total_documentos": 12,
+ "total_itens": 210,
+ "variacao": {
+  "condicao": "foto_leve",
+  "tipo": "imagem",
+  "semente": 2026,
+  "descricao": "Foto de celular boa: leve perspectiva, luz razoável e levemente desigual, um pouco de mesa em volta da folha.",
+  "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm.",
+  "origem": {
+   "pasta": "lote_amostra",
+   "lote_registrado": "L-20261119-01",
+   "documentos": 12
+  }
+ }
+}

@@ -1,0 +1,516 @@
+{
+ "ambiente": {
+  "tipo_de_maquina": "n2-standard-4",
+  "zona": "us-central1-c",
+  "processador": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+  "processadores": 4,
+  "nucleo_da_maquina": "6.8.0-1073-gcp",
+  "sistema": "Ubuntu 22.04.5 LTS",
+  "docker": "29.1.3",
+  "firecracker": [
+   "Firecracker v1.18.0"
+  ],
+  "nucleo_da_caixa": "vmlinux-6.1.188",
+  "bytes_nucleo_da_caixa": 45188080,
+  "bytes_raiz_ext4": 62914560,
+  "bytes_imagem_de_conteiner": "13774062",
+  "poppler": [
+   "pdftoppm version 22.02.0"
+  ],
+  "python": "3.10.12",
+  "resolucao": 150,
+  "memoria_da_microvm_mib": 256,
+  "processadores_da_microvm": 1,
+  "virtualizacao": "aninhada (KVM dentro de uma máquina virtual do Google)"
+ },
+ "sonda": [
+  {
+   "ok": true,
+   "erro": null,
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_paginas": [
+    78.46
+   ],
+   "ms_primeira_pagina": 78.46,
+   "ms_ultima_pagina": 78.46,
+   "ms_fim_do_fluxo": 78.57,
+   "ms_caixa_encerrada": 78.628,
+   "codigo_de_saida": 0,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "processo"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_paginas": [
+    1119.919
+   ],
+   "ms_primeira_pagina": 1119.919,
+   "ms_ultima_pagina": 1119.919,
+   "ms_fim_do_fluxo": 1301.698,
+   "ms_caixa_encerrada": 1301.765,
+   "codigo_de_saida": 0,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "conteiner"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "falante",
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_comando_dado": 0.797,
+   "ms_caixa_de_pe": 1520.256,
+   "ms_paginas": [
+    1806.583
+   ],
+   "ms_primeira_pagina": 1806.583,
+   "ms_ultima_pagina": 1806.583,
+   "ms_fim_do_fluxo": 1808.627,
+   "ms_caixa_encerrada": 1830.688,
+   "regra_de_pagina_pronta": [
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "console_final": "/O 0x3f8 (irq = 29, base_baud = 115200) is a 16550A\r\n[    0.628927] loop: module loaded\r\n[    0.630980] virtio_blk virtio0: 1/0/0 default/read/poll queues\r\n[    0.635392] virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)\r\n2026-11-23T13:11:22.343459433 [anonymous-instance:fc_vcpu 0] [Block:raiz] notifying queues\n[    0.641033] virtio_blk virtio1: 1/0/0 default/read/poll queues\r\n[    0.645300] virtio_blk virtio1: [vdb] 81 512-byte logical blocks (41.5 kB/40.5 KiB)\r\n2026-11-23T13:11:22.353233766 [anonymous-instance:fc_vcpu 0] [Block:entrada] notifying queues\n[    0.650934] virtio_blk virtio2: 1/0/0 default/read/poll queues\r\n[    0.655073] virtio_blk virtio2: [vdc] 524288 512-byte logical blocks (268 MB/256 MiB)\r\n2026-11-23T13:11:22.363098736 [anonymous-instance:fc_vcpu 0] [Block:saida] notifying queues\n[    0.660477] Loading iSCSI transport class v2.0-870.\r\n[    0.663396] iscsi: registered transport (tcp)\r\n[    0.665921] tun: Universal TUN/TAP device driver, 1.6\r\n[    0.668768] i8042: PNP: PS/2 Controller [PNP0303:PS2] at 0x60,0x64 irq 30\r\n[    0.672134] i8042: PNP: PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp\r\n[    0.677899] serio: i8042 KBD port at 0x60,0x64 irq 30\r\n[    0.681133] vmclock AMZNC10C:00: vmclock0: registered miscdev\r\n[    0.684034] intel_pstate: CPU model not supported\r\n[    0.686490] hid: raw HID events driver (C) Jiri Kosina\r\n[    0.689663] Initializing XFRM netlink socket\r\n[    0.691982] NET: Registered PF_INET6 protocol family\r\n[    0.696459] Segment Routing with IPv6\r\n[    0.698360] In-situ OAM (IOAM) with IPv6\r\n[    0.706239] bpfilter: Loaded bpfilter_umh pid 193\r\n[    0.709519] NET: Registered PF_PACKET protocol family\r\n[    0.712140] Bridge firewalling registered\r\n[    0.714288] Key type dns_resolver registered\r\n[    0.716491] NET: Registered PF_VSOCK protocol family\r\n[    0.719101] IPI shorthand broadcast: enabled\r\n[    0.721223] sched_clock: Marking stable (441343248, 277619550)->(935985802, -217023004)\r\n[    0.725376] registered taskstats version 1\r\n[    0.728014] Loading compiled-in X.509 certificates\r\n[    0.730680] zswap: loaded using pool lzo/zbud\r\n[    0.733087] Key type .fscrypt registered\r\n[    0.735139] Key type fscrypt-provisioning registered\r\n[    0.738461] Key type encrypted registered\r\n[    0.847389] clk: Disabling unused clocks\r\n[    1.186615] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input0\r\n[    1.190904] EXT4-fs (vda): mounted filesystem without journal. Quota mode: none.\r\n[    1.193030] VFS: Mounted root (ext4 filesystem) readonly on device 254:0.\r\n[    1.195248] devtmpfs: mounted\r\n[    1.198875] Freeing unused kernel image (initmem) memory: 2608K\r\n[    1.200556] Write protecting the kernel read-only data: 20480k\r\n[    1.210279] Freeing unused kernel image (text/rodata gap) memory: 2044K\r\n[    1.218181] Freeing unused kernel image (rodata/data gap) memory: 1320K\r\n[    1.220044] Run /sbin/init as init process\r\n",
+   "ms_caixa_destruida": 1849.026,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "quieto",
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_comando_dado": 0.661,
+   "ms_caixa_de_pe": 384.097,
+   "ms_paginas": [
+    672.915
+   ],
+   "ms_primeira_pagina": 672.915,
+   "ms_ultima_pagina": 672.915,
+   "ms_fim_do_fluxo": 674.69,
+   "ms_caixa_encerrada": 694.377,
+   "regra_de_pagina_pronta": [
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 712.693,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "sem_serial",
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_comando_dado": 0.675,
+   "ms_caixa_de_pe": 387.193,
+   "ms_paginas": [
+    674.532
+   ],
+   "ms_primeira_pagina": 674.532,
+   "ms_ultima_pagina": 674.532,
+   "ms_fim_do_fluxo": 676.619,
+   "ms_caixa_encerrada": 696.528,
+   "regra_de_pagina_pronta": [
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 715.135,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "sem_serial",
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_comando_dado": 0.683,
+   "ms_caixa_de_pe": 382.505,
+   "ms_paginas": [
+    659.674
+   ],
+   "ms_primeira_pagina": 659.674,
+   "ms_ultima_pagina": 659.674,
+   "ms_fim_do_fluxo": 661.63,
+   "ms_caixa_encerrada": 682.09,
+   "regra_de_pagina_pronta": [
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 700.267,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "quieto",
+   "paginas": 1,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 6546599,
+   "sha256": "a3450874707c886d640a8b3627346ba1377ab0f929df8d18c6498e7a57641e0f",
+   "ms_comando_dado": 0.762,
+   "ms_caixa_de_pe": 406.657,
+   "ms_paginas": [
+    696.016
+   ],
+   "ms_primeira_pagina": 696.016,
+   "ms_ultima_pagina": 696.016,
+   "ms_fim_do_fluxo": 697.805,
+   "ms_caixa_encerrada": 722.676,
+   "regra_de_pagina_pronta": [
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 740.973,
+   "lote": "L-20261121-04",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_paginas": [
+    116.952,
+    162.869,
+    181.083
+   ],
+   "ms_primeira_pagina": 116.952,
+   "ms_ultima_pagina": 181.083,
+   "ms_fim_do_fluxo": 181.163,
+   "ms_caixa_encerrada": 181.212,
+   "codigo_de_saida": 0,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "processo"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_paginas": [
+    347.775,
+    472.806,
+    560.741
+   ],
+   "ms_primeira_pagina": 347.775,
+   "ms_ultima_pagina": 560.741,
+   "ms_fim_do_fluxo": 1177.314,
+   "ms_caixa_encerrada": 1177.375,
+   "codigo_de_saida": 0,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "conteiner"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "falante",
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_comando_dado": 0.676,
+   "ms_caixa_de_pe": 1505.582,
+   "ms_paginas": [
+    1847.275,
+    2027.866,
+    2176.542
+   ],
+   "ms_primeira_pagina": 1847.275,
+   "ms_ultima_pagina": 2176.542,
+   "ms_fim_do_fluxo": 2178.572,
+   "ms_caixa_encerrada": 2206.585,
+   "regra_de_pagina_pronta": [
+    "marca_seguinte",
+    "marca_seguinte",
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "console_final": "O 0x3f8 (irq = 29, base_baud = 115200) is a 16550A\r\n[    0.630207] loop: module loaded\r\n[    0.632222] virtio_blk virtio0: 1/0/0 default/read/poll queues\r\n[    0.636712] virtio_blk virtio0: [vda] 122880 512-byte logical blocks (62.9 MB/60.0 MiB)\r\n2026-11-23T13:11:28.402202860 [anonymous-instance:fc_vcpu 0] [Block:raiz] notifying queues\n[    0.642429] virtio_blk virtio1: 1/0/0 default/read/poll queues\r\n[    0.646811] virtio_blk virtio1: [vdb] 127 512-byte logical blocks (65.0 kB/63.5 KiB)\r\n2026-11-23T13:11:28.412356416 [anonymous-instance:fc_vcpu 0] [Block:entrada] notifying queues\n[    0.652687] virtio_blk virtio2: 1/0/0 default/read/poll queues\r\n[    0.657069] virtio_blk virtio2: [vdc] 524288 512-byte logical blocks (268 MB/256 MiB)\r\n2026-11-23T13:11:28.422664801 [anonymous-instance:fc_vcpu 0] [Block:saida] notifying queues\n[    0.662673] Loading iSCSI transport class v2.0-870.\r\n[    0.665811] iscsi: registered transport (tcp)\r\n[    0.668564] tun: Universal TUN/TAP device driver, 1.6\r\n[    0.671684] i8042: PNP: PS/2 Controller [PNP0303:PS2] at 0x60,0x64 irq 30\r\n[    0.675212] i8042: PNP: PS/2 appears to have AUX port disabled, if this is incorrect please boot with i8042.nopnp\r\n[    0.681127] serio: i8042 KBD port at 0x60,0x64 irq 30\r\n[    0.684576] vmclock AMZNC10C:00: vmclock0: registered miscdev\r\n[    0.687564] intel_pstate: CPU model not supported\r\n[    0.690052] hid: raw HID events driver (C) Jiri Kosina\r\n[    0.693332] Initializing XFRM netlink socket\r\n[    0.695757] NET: Registered PF_INET6 protocol family\r\n[    0.700473] Segment Routing with IPv6\r\n[    0.702408] In-situ OAM (IOAM) with IPv6\r\n[    0.710943] bpfilter: Loaded bpfilter_umh pid 193\r\n[    0.714242] NET: Registered PF_PACKET protocol family\r\n[    0.716960] Bridge firewalling registered\r\n[    0.719150] Key type dns_resolver registered\r\n[    0.721427] NET: Registered PF_VSOCK protocol family\r\n[    0.724172] IPI shorthand broadcast: enabled\r\n[    0.726407] sched_clock: Marking stable (445214507, 278809751)->(937657990, -213633732)\r\n[    0.730732] registered taskstats version 1\r\n[    0.733512] Loading compiled-in X.509 certificates\r\n[    0.736274] zswap: loaded using pool lzo/zbud\r\n[    0.738763] Key type .fscrypt registered\r\n[    0.740846] Key type fscrypt-provisioning registered\r\n[    0.744192] Key type encrypted registered\r\n[    0.860348] clk: Disabling unused clocks\r\n[    1.191797] input: AT Raw Set 2 keyboard as /devices/platform/i8042/serio0/input/input0\r\n[    1.196133] EXT4-fs (vda): mounted filesystem without journal. Quota mode: none.\r\n[    1.198361] VFS: Mounted root (ext4 filesystem) readonly on device 254:0.\r\n[    1.200758] devtmpfs: mounted\r\n[    1.204595] Freeing unused kernel image (initmem) memory: 2608K\r\n[    1.206357] Write protecting the kernel read-only data: 20480k\r\n[    1.216638] Freeing unused kernel image (text/rodata gap) memory: 2044K\r\n[    1.224881] Freeing unused kernel image (rodata/data gap) memory: 1320K\r\n[    1.226903] Run /sbin/init as init process\r\n",
+   "ms_caixa_destruida": 2259.094,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "quieto",
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_comando_dado": 2.079,
+   "ms_caixa_de_pe": 390.683,
+   "ms_paginas": [
+    721.37,
+    885.097,
+    1024.386
+   ],
+   "ms_primeira_pagina": 721.37,
+   "ms_ultima_pagina": 1024.386,
+   "ms_fim_do_fluxo": 1026.387,
+   "ms_caixa_encerrada": 1049.291,
+   "regra_de_pagina_pronta": [
+    "marca_seguinte",
+    "marca_seguinte",
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 1102.043,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "sem_serial",
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_comando_dado": 0.81,
+   "ms_caixa_de_pe": 385.259,
+   "ms_paginas": [
+    711.583,
+    879.202,
+    1013.189
+   ],
+   "ms_primeira_pagina": 711.583,
+   "ms_ultima_pagina": 1013.189,
+   "ms_fim_do_fluxo": 1015.251,
+   "ms_caixa_encerrada": 1037.066,
+   "regra_de_pagina_pronta": [
+    "marca_seguinte",
+    "marca_seguinte",
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 1090.083,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "sem_serial",
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_comando_dado": 0.727,
+   "ms_caixa_de_pe": 388.468,
+   "ms_paginas": [
+    696.181,
+    876.918,
+    1025.763
+   ],
+   "ms_primeira_pagina": 696.181,
+   "ms_ultima_pagina": 1025.763,
+   "ms_fim_do_fluxo": 1027.797,
+   "ms_caixa_encerrada": 1045.948,
+   "regra_de_pagina_pronta": [
+    "marca_seguinte",
+    "marca_seguinte",
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 1099.098,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  },
+  {
+   "ok": true,
+   "erro": null,
+   "console": "quieto",
+   "paginas": 3,
+   "dimensoes": [
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ],
+    [
+     1242,
+     1757
+    ]
+   ],
+   "bytes_saida": 19639797,
+   "sha256": "66dda4bc03a8b184f95bc6ec4fad0752f3fcc522903b0dfb4280f7f1e8072eef",
+   "ms_comando_dado": 0.82,
+   "ms_caixa_de_pe": 412.465,
+   "ms_paginas": [
+    760.799,
+    943.547,
+    1091.432
+   ],
+   "ms_primeira_pagina": 760.799,
+   "ms_ultima_pagina": 1091.432,
+   "ms_fim_do_fluxo": 1093.217,
+   "ms_caixa_encerrada": 1121.707,
+   "regra_de_pagina_pronta": [
+    "marca_seguinte",
+    "marca_seguinte",
+    "ultimo_byte"
+   ],
+   "codigo_de_saida": "0",
+   "ms_caixa_destruida": 1175.248,
+   "lote": "L-20261121-01",
+   "documento": "crianca01_laudo01.pdf",
+   "arranjo": "microvm"
+  }
+ ]
+}

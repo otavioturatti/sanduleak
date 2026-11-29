@@ -1,0 +1,379 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "semente": 20261122,
+  "perfis": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "coletas_por_crianca": 6,
+  "laboratorios": [
+    "dalvorim",
+    "ganduva"
+  ],
+  "versao_catalogo": "0.1.0",
+  "criancas": [
+    {
+      "id": "crianca01",
+      "perfil": "a",
+      "nome": "Aurora Fontarel Ourivel"
+    },
+    {
+      "id": "crianca02",
+      "perfil": "b",
+      "nome": "Benício Sarnelho Fontarel"
+    },
+    {
+      "id": "crianca03",
+      "perfil": "c",
+      "nome": "Joaquim Tamandi Arandela"
+    },
+    {
+      "id": "crianca04",
+      "perfil": "d",
+      "nome": "Iara Pedrassi Caldenho"
+    }
+  ],
+  "variacao": {
+    "condicao": "foto_forte",
+    "descricao": "Foto de celular ruim: folha girada vários graus, perspectiva forte, sombra atravessando a página, desfoque leve, luz amarelada, mesa visível, resolução mais baixa.",
+    "tipo": "imagem",
+    "semente": 20261122,
+    "derivacao_da_semente": "random.Random(\"<semente>:<documento>:<condição>\"), como em variacoes/base.py",
+    "conteudo": "Os mesmos laudos da origem: itens, paciente e datas iguais. Só muda a imagem; a verdade ganha a etapa em documento.etapas e documento.origem vira \"variacao\" (contrato de base.py).",
+    "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm.",
+    "faixas": {
+      "descricao": "Foto de celular ruim: folha girada vários graus, perspectiva forte, sombra atravessando a página, desfoque leve, luz amarelada, mesa visível, resolução mais baixa.",
+      "lado_maior_px": [
+        1700,
+        1900
+      ],
+      "fracao_altura_papel": [
+        0.78,
+        0.85
+      ],
+      "angulo_graus": [
+        4.0,
+        9.0
+      ],
+      "trapezio_vertical": [
+        0.08,
+        0.15
+      ],
+      "trapezio_horizontal": [
+        0.02,
+        0.06
+      ],
+      "deslocamento_centro_fracao": [
+        -0.04,
+        0.04
+      ],
+      "tremor_cantos_fracao": 0.008,
+      "mesas": [
+        "azul_acinzentado",
+        "cinza_fosco",
+        "madeira_clara",
+        "madeira_escura"
+      ],
+      "papel_tom": [
+        0.9,
+        0.96
+      ],
+      "exposicao": [
+        0.88,
+        0.98
+      ],
+      "gradiente_luz": [
+        0.15,
+        0.28
+      ],
+      "gradiente_direcao_graus": [
+        0.0,
+        360.0
+      ],
+      "vinheta": [
+        0.1,
+        0.2
+      ],
+      "ganho_rgb": {
+        "r": [
+          1.0,
+          1.04
+        ],
+        "g": [
+          0.9,
+          0.94
+        ],
+        "b": [
+          0.68,
+          0.78
+        ]
+      },
+      "sombra": {
+        "ponto_na_folha_fracao": [
+          0.25,
+          0.75
+        ],
+        "angulo_graus": [
+          0.0,
+          180.0
+        ],
+        "largura_fracao_da_folha": [
+          0.18,
+          0.35
+        ],
+        "borda_fracao_da_foto": [
+          0.01,
+          0.03
+        ],
+        "multiplicador": [
+          0.55,
+          0.7
+        ]
+      },
+      "desfoque_sigma_px": [
+        0.45,
+        0.65
+      ],
+      "ruido_sigma": [
+        3.0,
+        5.0
+      ],
+      "jpeg_qualidade": [
+        68,
+        80
+      ]
+    },
+    "origem": {
+      "pasta": "lote_nunca_visto_2",
+      "lote_registrado": "L-20261121-04",
+      "documentos": 24
+    },
+    "ambiente": {
+      "python": "3.14.2",
+      "PyMuPDF": "1.27.2",
+      "opencv": "5.0.0",
+      "numpy": "2.4.2",
+      "Pillow": "12.1.1"
+    }
+  },
+  "documentos": [
+    {
+      "id": "crianca01_laudo01",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "dalvorim",
+      "itens": 24,
+      "paginas": 1,
+      "pdf_sha256": "f829165abe8f4278e33347493fddab3cbd37398933ddc90d8d4298f823464d33",
+      "origem_pdf_sha256": "6b1f7cdf7fa8c04e639cacbac6d882be7a5e732898a9dab8591f8be0a14e5771"
+    },
+    {
+      "id": "crianca01_laudo02",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "ganduva",
+      "itens": 18,
+      "paginas": 1,
+      "pdf_sha256": "9b359eeb00b2681b88260dea557de7acb929a2568d50eaae49948945f809a21f",
+      "origem_pdf_sha256": "a7ef4c5bcaed733729249770231b170bce3b3a84cc0190d7f05eaac88b1a4d3d"
+    },
+    {
+      "id": "crianca01_laudo03",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "dalvorim",
+      "itens": 24,
+      "paginas": 1,
+      "pdf_sha256": "2b7fe43ddc0033bf3f73012db838efe441343f67405dda80a05f7bfcb1ab3c10",
+      "origem_pdf_sha256": "3f6c1572ebd29204b06e9648bc0ed0c4bcd4325207f3be33c33b86867a1ac163"
+    },
+    {
+      "id": "crianca01_laudo04",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "ganduva",
+      "itens": 18,
+      "paginas": 1,
+      "pdf_sha256": "0f0df142662c6f27a8a944750a5c0bafa6247f75131947fd10b4123007a9d256",
+      "origem_pdf_sha256": "07bb419736934b96afd343a9901f2495b21d6df930ef1ce0dd01246f702564b2"
+    },
+    {
+      "id": "crianca01_laudo05",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "dalvorim",
+      "itens": 24,
+      "paginas": 1,
+      "pdf_sha256": "417455af452178710a604ef07f64ec52df211aff9187d14d0c4ed7f3d9b06494",
+      "origem_pdf_sha256": "94e378c32628001d0ee68d88c789c250e29b06374f61c3898c251d6f36f995d5"
+    },
+    {
+      "id": "crianca01_laudo06",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "ganduva",
+      "itens": 18,
+      "paginas": 1,
+      "pdf_sha256": "2ee3ce22f8581567de626eceda02e4cb8638f38ecd1bfcb20fc48978a0fabbfb",
+      "origem_pdf_sha256": "e71296e85983625b5695a415167c59c2ccdefa831c65484bb22338389c391c8e"
+    },
+    {
+      "id": "crianca02_laudo01",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "ganduva",
+      "itens": 15,
+      "paginas": 1,
+      "pdf_sha256": "f3c0f14030b8b1e53cada29559e9a231973ea5d3ed80fd105337fcf0b8e90649",
+      "origem_pdf_sha256": "ee5dcc0e0c65515d1778e23cbb8895848d21b4386cd5e6568e73d190b29bbc61"
+    },
+    {
+      "id": "crianca02_laudo02",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "dalvorim",
+      "itens": 15,
+      "paginas": 1,
+      "pdf_sha256": "eaebdfde81dbc28773f135b2e822c3250765df497e28d5ba6397d4d361e9bdc5",
+      "origem_pdf_sha256": "ed9da4cf24bd8c85edf7532c8768113549aa0dc1fc3dde7c6a069b725adbc88e"
+    },
+    {
+      "id": "crianca02_laudo03",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "ganduva",
+      "itens": 16,
+      "paginas": 1,
+      "pdf_sha256": "87a0ef4e17c0c06f48fe45ee1d6dfb12b835b5f0cbd4dce307ac5c86df34360b",
+      "origem_pdf_sha256": "53583bbd895c2f6d9c7027d425e0f16b61927218afa7e8b16b5aa8b464db575e"
+    },
+    {
+      "id": "crianca02_laudo04",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "dalvorim",
+      "itens": 16,
+      "paginas": 1,
+      "pdf_sha256": "c8dd840a4a06e544bbb54ad117e20fa821e4dc451244c06bac27aa7464a8e5c1",
+      "origem_pdf_sha256": "00e1a84fa9c2d6356ceb47b13ede889eeacade9414ff6d4e2164ee1a26a87bea"
+    },
+    {
+      "id": "crianca02_laudo05",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "ganduva",
+      "itens": 16,
+      "paginas": 1,
+      "pdf_sha256": "1f0463128a386d0397461c581f1965575ca10136fa3edd4001e3adcfd1773862",
+      "origem_pdf_sha256": "5815e2973e3606f8e443c162573512cb2d43e10be0604f49456245db9ce5963c"
+    },
+    {
+      "id": "crianca02_laudo06",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "dalvorim",
+      "itens": 16,
+      "paginas": 1,
+      "pdf_sha256": "3db57011d1537772f72ccf64efc9bfd89390ee2d38774d2355ad534c8a38f7ad",
+      "origem_pdf_sha256": "4d613621ea878e626bc3bd96fcb97ae9e6689af6ad8306a7853c012aeb5e94c1"
+    },
+    {
+      "id": "crianca03_laudo01",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "dalvorim",
+      "itens": 14,
+      "paginas": 1,
+      "pdf_sha256": "e978185607088b61b5119c0d5017979263448f5e2910d3010a0b74e14180a2a5",
+      "origem_pdf_sha256": "34fd408f929eec98a41d6555c7eddb5a5df180c7e4f1d351e09eb843eda1f767"
+    },
+    {
+      "id": "crianca03_laudo02",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "ganduva",
+      "itens": 14,
+      "paginas": 1,
+      "pdf_sha256": "3486ea044b60d99a7834c3aac6246996ce114f09cae156a1d91dc7ac61f093d1",
+      "origem_pdf_sha256": "dd5591a92ee01b2a1e92f49dfeb3c85b0dcdd85d607caa8f1bc9b349e8f0b517"
+    },
+    {
+      "id": "crianca03_laudo03",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "dalvorim",
+      "itens": 14,
+      "paginas": 1,
+      "pdf_sha256": "3079d20af1941e48a46b15669f06abfed8e76359909707a636bb2cf01addc966",
+      "origem_pdf_sha256": "356720632eca2f50f06e7e283574f1d0d2d40e43a7ac0f583cb21d012fc69975"
+    },
+    {
+      "id": "crianca03_laudo04",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "ganduva",
+      "itens": 14,
+      "paginas": 1,
+      "pdf_sha256": "681aed79707e90c0633d57f224f729455c15594e1cd5ed5fa21bc3677c89ff1a",
+      "origem_pdf_sha256": "264a68c3907fa825749e47a111a8f822c15dbc9c665e8dfc289a85f8c7124b33"
+    },
+    {
+      "id": "crianca03_laudo05",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "dalvorim",
+      "itens": 14,
+      "paginas": 1,
+      "pdf_sha256": "5246077089a5a545e61ba5ae2b0493273df6eb9512ba526624c5401408445257",
+      "origem_pdf_sha256": "727acf5b032c20df2048f9e16bae2f6c59f438e245cbb24482d38bc7e1968743"
+    },
+    {
+      "id": "crianca03_laudo06",
+      "crianca_id": "crianca03",
+      "laboratorio_id": "ganduva",
+      "itens": 14,
+      "paginas": 1,
+      "pdf_sha256": "5fe1a7f5163b134cc8aa639c25c2d7b274f984884148e1d8c2b5894164f3e42e",
+      "origem_pdf_sha256": "534fd7e4189c4e05513442a09f0a94458495ba2ee42b5c9ad164c198b79d7719"
+    },
+    {
+      "id": "crianca04_laudo01",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "ganduva",
+      "itens": 9,
+      "paginas": 1,
+      "pdf_sha256": "5e9d70682e77c12a682475d9f7586d37420ed1760ce1daea5acc7f2ca08bfdab",
+      "origem_pdf_sha256": "4eb82ddef4d13cd3f212cfdc3da253a726756d2ea8a7a9fcaace147d63db50cb"
+    },
+    {
+      "id": "crianca04_laudo02",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "dalvorim",
+      "itens": 8,
+      "paginas": 1,
+      "pdf_sha256": "848970eb7bf570b37c02e19946759a8787c829e0ab011ac640f6d0fc8a8c00c8",
+      "origem_pdf_sha256": "9a87ddacfde8c177d71954d0a6141598a9ea0d4f2b8675025211efeb23367ed4"
+    },
+    {
+      "id": "crianca04_laudo03",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "dalvorim",
+      "itens": 10,
+      "paginas": 1,
+      "pdf_sha256": "c69dc4ba28c990bc0b4925d223e798f30732928de38b439154481c4f27448726",
+      "origem_pdf_sha256": "89466d8846ade0f4e1bff9e3ff1b0a28b898624370de43c1f0bd7339e1e11b7c"
+    },
+    {
+      "id": "crianca04_laudo04",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "dalvorim",
+      "itens": 8,
+      "paginas": 1,
+      "pdf_sha256": "2fc847cd5b789f004e705995035564e4d21bdfe03d968e35c1ee44b29401d8bb",
+      "origem_pdf_sha256": "6923808bce9466a1c09992be0a619a985381f4ef4b65dc92b0854d679079268e"
+    },
+    {
+      "id": "crianca04_laudo05",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "ganduva",
+      "itens": 10,
+      "paginas": 1,
+      "pdf_sha256": "eaadc94f3797a99103e2eef525dc1e1539b9568353f6079511e566cd8d8b3216",
+      "origem_pdf_sha256": "6fa6db3f976a40cb9ba15ecc82a8ae4bdf54bffbe33478154bc2d2b14d69364f"
+    },
+    {
+      "id": "crianca04_laudo06",
+      "crianca_id": "crianca04",
+      "laboratorio_id": "ganduva",
+      "itens": 7,
+      "paginas": 1,
+      "pdf_sha256": "0c1d532ab95233ecc83bdc05402897a96a2f7374760249ed730ecc227ae59517",
+      "origem_pdf_sha256": "86890c1fc96f915b4315a2eecc6972c991b3c87e249aaeca134768aa3ecad97c"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "rodada": "R-20261121-10",
+ "lote": "L-20261121-01",
+ "condicao": "pdf_limpo",
+ "modelo": "Qwen/Qwen3.5-4B",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "exames_da_ficha": 370,
+ "numeros_errados_na_leitura": 0,
+ "valores_com_texto_junto_na_leitura": 186,
+ "resultado": {
+  "certo_aceito": 220,
+  "certo_confirmar": 148,
+  "errado_pego": 0,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 2,
+  "casados_pelo_catalogo": 3,
+  "corrigidos_pelo_filtro": 163,
+  "sobras": 2,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 2,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 370,
+  "para_confirmar": 150,
+  "para_confirmar_pct": 40.5,
+  "certos_mandados_para_confirmar": 148,
+  "motivos_dos_certos": {
+   "pagina_suspeita": 108,
+   "nome_nao_reconhecido": 31,
+   "unidade_incompativel": 9
+  },
+  "paginas": 49,
+  "paginas_suspeitas": 9
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": []
+}

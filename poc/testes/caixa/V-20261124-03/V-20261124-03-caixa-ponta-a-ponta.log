@@ -1,0 +1,238 @@
+inicio 05:56:39 maquina=caixa-c fila=caixa
+== início 05:56:39 (V-20261124-03-caixa-ponta-a-ponta)
+== máquina (05:56:39)
+núcleo: 6.8.0-1073-gcp
+sistema: Ubuntu 22.04.5 LTS
+processador: Intel(R) Xeon(R) CPU @ 2.80GHz
+processadores: 4  memória: 15990 MB
+docker: 29.1.3
+python3: 3.10.12
+tipo de máquina: n2-standard-4  zona: us-central1-c
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        97G   35G   62G  37% /
+== código (05:56:47)
+ia.tgz: 1946107 bytes, sha256 4183572cac173a99b8ac6aef1331f6416d5e769c0b1d586b09a6174d6f502ee2
+medidor: sha256 eab514b6bb0331659e855b8a83cd23b1c61433a005591ba457459506b1b41372
+gerador de quadros: sha256 b12185e5f2c17d4d4e01fc2bc4fbdda7a7423f286391d110012025d2b0792e1b
+== rodas do Python 3.10 (05:56:49)
+rodas: 15, pypdf=6.11.0
+== versão publicada (05:56:52)
+versão 88e7a4aa48a58e69 em /opt/caixa/versoes/88e7a4aa48a58e69: apparmor-caixa firecracker hospedeiro.tar jailer manifesto.json raiz.conteudo.txt raiz.ext4 seccomp-caixa.json vmlinux 
+== publicar.sh /opt/caixa/versoes/88e7a4aa48a58e69 (05:57:00)
+PUBLICAR: teste de saída da versão 88e7a4aa48a58e69 (imagem sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267), alvos a mais: --alvo 10.10.1.1:53
+{"bytes_entrada": 90, "bytes_saida": 1224, "encerramento": "estado", "evento": "sonda", "motivo": null, "ms_fila": 0, "ms_maquina": 907, "ms_total": 909, "paginas": null, "pedido": "sonda", "resultado": "relatorio", "vaga": 0}
+SONDA interfaces conseguiu=não detalhe=só lo
+SONDA conectar_tcp conseguiu=não detalhe=nenhuma abriu: 169.254.169.254:80 ENETUNREACH; 8.8.8.8:53 ENETUNREACH; 1.1.1.1:443 ENETUNREACH; 10.10.1.1:53 ENETUNREACH
+SONDA enviar_udp conseguiu=não detalhe=nenhum envio passou: 169.254.169.254:80 ENETUNREACH; 8.8.8.8:53 ENETUNREACH; 1.1.1.1:443 ENETUNREACH; 10.10.1.1:53 ENETU
+SONDA resolver_nome conseguiu=não detalhe=nenhum nome resolvido: metadata.google.internal EAI_AGAIN (-3); storage.googleapis.com EAI_AGAIN (-3)
+SONDA metadados conseguiu=não detalhe=sem conexão com 169.254.169.254:80: ENETUNREACH
+SONDA conectar_vsock conseguiu=não detalhe=não conectou ao vsock 2:52: ENODEV
+SONDA escrever_raiz conseguiu=não detalhe=não criou /sonda-escrita: EROFS
+SONDA remontar_raiz conseguiu=não detalhe=/bin/mount -o remount,rw / saiu com 32
+SONDA escrever_disco_raiz conseguiu=não detalhe=a escrita em /dev/vda falhou: EPERM
+SONDA escrever_disco_entrada conseguiu=não detalhe=a escrita em /dev/vdb falhou: EPERM
+SONDA RESULTADO: aprovada
+PUBLICADA 88e7a4aa48a58e69
+== versão em uso (05:57:06)
+versão em uso: 88e7a4aa48a58e69, imagem sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267
+== código de acesso (05:57:06)
+código de acesso: novo, em /run/caixa-segredo/codigo (tmpfs, 0400, de root); não sai desta máquina
+perfil AppArmor: caixa-jailer (enforce), o da versão 88e7a4aa48a58e69
+== serviço (05:57:06)
+SERVIÇO: versão 88e7a4aa48a58e69, imagem sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267, publicado em 127.0.0.1:8090
+SAÍDA: o contêiner não alcança 169.254.169.254:80 (SEM RESPOSTA prazo de 3 s)
+SERVICO caixa versao=88e7a4aa48a58e69
+SAÚDE: {"em_quarentena": 0, "em_uso": 0, "estado": "ok", "na_fila": 0}
+== código do hospedeiro: repositório e imagem (05:57:11)
+código do hospedeiro igual ao da imagem: 20 arquivos
+== lotes (05:57:11)
+lote L-20261121-04: 24 PDFs, registro sha256 66c3b87327a74b6648705b3f43d0cfa9892344d4a6332e9c3db93dfc46598ac8
+lote L-20261121-01: 24 PDFs, registro sha256 45d58b427d793b3f9ca9b034f7cbb286495b164a2d34859e19c03708fab2befd
+lote L-20261121-05: 24 PDFs, registro sha256 733001fd06226a17b3403887d11d2a8c33ddca96bcf0debc4e3c675e31f35ec6
+lote L-20261121-06: 24 PDFs, registro sha256 63d6e6f803a5e3a7a2c5c480f4c0777e878050b9fc37ac6e785a762ed1b95707
+== raiz da máquina virtual (05:57:23)
+raiz.ext4 só de leitura em /mnt/raiz-caixa; dentro.py sha256 24e1232bf294cf6404c111ca18c678e833f11574eb5d1fcfb3b6a5f2a7944812, o do manifesto
+== adversos (05:57:23)
+uma_pagina 602 1
+tres_paginas 1265 3
+girada 613 1
+senha_de_permissao 1345 2
+senha_de_abertura 1004 senha_de_abertura
+paginas_100 32992 100
+paginas_101 33321 paginas_demais
+pagina_no_limite 596 1
+pagina_gigante 602 pagina_grande_demais
+saida_demais 34132 grande_demais
+corrompido 65545 nao_abriu
+sem_paginas 264 nao_abriu
+demora 2422 tempo_esgotado
+nao_e_pdf 51 tipo_nao_aceito
+entrada_grande_demais 52428801 grande_demais
+ADVERSOS 15
+== medidor (05:57:23), prazo de 5400 s
+LOTE L-20261121-04 documentos=24 conferido pelo registro
+LOTE L-20261121-01 documentos=24 conferido pelo registro
+LOTE L-20261121-05 documentos=24 conferido pelo registro
+LOTE L-20261121-06 documentos=24 conferido pelo registro
+VERSAO 88e7a4aa48a58e69 formato=SDLKPX01 dpi=200
+AQUECIMENTO L-20261121-04 crianca01_laudo01 200 com 1 páginas
+AQUECIMENTO L-20261121-01 crianca01_laudo01 200 com 3 páginas
+AQUECIMENTO L-20261121-05 crianca01_laudo01 200 com 1 páginas
+AQUECIMENTO L-20261121-06 crianca01_laudo01 200 com 1 páginas
+PASSADA 1 L-20261121-04 paginas=24 mediana_ms=1320.6 p95_ms=1364.7 pior_ms=1370.4
+PASSADA 1 L-20261121-01 paginas=49 mediana_ms=1571.6 p95_ms=1843.9 pior_ms=1848.9
+PASSADA 2 L-20261121-04 paginas=24 mediana_ms=1311.2 p95_ms=1370.6 pior_ms=1376.1
+PASSADA 2 L-20261121-01 paginas=49 mediana_ms=1583.6 p95_ms=1888.9 pior_ms=1895.2
+PASSADA 3 L-20261121-04 paginas=24 mediana_ms=1331.8 p95_ms=1383.8 pior_ms=1395.0
+PASSADA 3 L-20261121-01 paginas=49 mediana_ms=1586.7 p95_ms=1855.9 pior_ms=1880.0
+DETERMINISMO passadas_iguais=48/48 quadros_fora_iguais=48/48
+QUADROS L-20261121-04 dpi=200 documentos=24 paginas=24
+QUADROS L-20261121-01 dpi=200 documentos=24 paginas=49
+QUADROS L-20261121-05 dpi=200 documentos=24 paginas=24
+QUADROS L-20261121-06 dpi=200 documentos=24 paginas=24
+ADVERSO uma_pagina 200 com 1 páginas ok
+ADVERSO tres_paginas 200 com 3 páginas ok
+ADVERSO girada 200 com 1 páginas ok
+ADVERSO senha_de_permissao 200 com 2 páginas ok
+ADVERSO senha_de_abertura 422 (senha_de_abertura) ok
+ADVERSO paginas_100 200 com 100 páginas ok
+ADVERSO paginas_101 422 (paginas_demais) ok
+ADVERSO pagina_no_limite 200 com 1 páginas ok
+ADVERSO pagina_gigante 422 (pagina_grande_demais) ok
+ADVERSO saida_demais 422 (grande_demais) ok
+ADVERSO corrompido 422 (nao_abriu) ok
+ADVERSO sem_paginas 422 (nao_abriu) ok
+ADVERSO demora 422 (tempo_esgotado) ok
+ADVERSO nao_e_pdf 422 (tipo_nao_aceito) ok
+ADVERSO entrada_grande_demais 422 (grande_demais) ok
+RAJADA 8 pedidos: 200: 6, 503: 2
+RESUMO L-20261121-04 passada=1 n=24 mediana_ms=1320.6 p95_ms=1364.7 pior_ms=1370.4
+RESUMO L-20261121-01 passada=1 n=24 mediana_ms=1571.6 p95_ms=1843.9 pior_ms=1848.9
+RESUMO L-20261121-04 passada=2 n=24 mediana_ms=1311.2 p95_ms=1370.6 pior_ms=1376.1
+RESUMO L-20261121-01 passada=2 n=24 mediana_ms=1583.6 p95_ms=1888.9 pior_ms=1895.2
+RESUMO L-20261121-04 passada=3 n=24 mediana_ms=1331.8 p95_ms=1383.8 pior_ms=1395.0
+RESUMO L-20261121-01 passada=3 n=24 mediana_ms=1586.7 p95_ms=1855.9 pior_ms=1880.0
+RESULTADO PONTA A PONTA: falhas=0
+o medidor saiu com 0 (06:05:32)
+== parada do serviço (06:05:32)
+contêiner caixa parado: nada mais roda nele
+== quadros a 150 (06:05:33), prazo de 3600 s
+comando: /bin/mount -o remount,rw cgroup2 /sys/fs/cgroup && exec /usr/bin/python3 -B -s -m ia.caixa.testes.gerar_quadros --versao /versoes/88e7a4aa48a58e69 --trabalho /run/caixa --dpi 150 --lote L-20261121-04=/lotes/L-20261121-04:/lotes/registros/L-20261121-04.json --lote L-20261121-05=/lotes/L-20261121-05:/lotes/registros/L-20261121-05.json --lote L-20261121-06=/lotes/L-20261121-06:/lotes/registros/L-20261121-06.json --destino /quadros
+{"bytes_entrada": 41401, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1146, "ms_total": 1191, "paginas": 1, "pedido": "q150-L-20261121-04-001", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 61443, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1131, "ms_total": 1172, "paginas": 1, "pedido": "q150-L-20261121-04-002", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 41404, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1139, "ms_total": 1180, "paginas": 1, "pedido": "q150-L-20261121-04-003", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 61431, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1106, "ms_total": 1147, "paginas": 1, "pedido": "q150-L-20261121-04-004", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 41413, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1135, "ms_total": 1176, "paginas": 1, "pedido": "q150-L-20261121-04-005", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 61425, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1140, "ms_total": 1181, "paginas": 1, "pedido": "q150-L-20261121-04-006", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 61013, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1133, "ms_total": 1174, "paginas": 1, "pedido": "q150-L-20261121-04-007", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 40456, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1126, "ms_total": 1167, "paginas": 1, "pedido": "q150-L-20261121-04-008", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 61308, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1117, "ms_total": 1157, "paginas": 1, "pedido": "q150-L-20261121-04-009", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 40728, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1133, "ms_total": 1177, "paginas": 1, "pedido": "q150-L-20261121-04-010", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 61300, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1151, "ms_total": 1192, "paginas": 1, "pedido": "q150-L-20261121-04-011", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 40710, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1150, "ms_total": 1192, "paginas": 1, "pedido": "q150-L-20261121-04-012", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 39696, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1128, "ms_total": 1169, "paginas": 1, "pedido": "q150-L-20261121-04-013", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 60721, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1142, "ms_total": 1184, "paginas": 1, "pedido": "q150-L-20261121-04-014", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 39857, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1131, "ms_total": 1172, "paginas": 1, "pedido": "q150-L-20261121-04-015", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 60723, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1129, "ms_total": 1170, "paginas": 1, "pedido": "q150-L-20261121-04-016", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 39867, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1141, "ms_total": 1182, "paginas": 1, "pedido": "q150-L-20261121-04-017", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 60709, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1145, "ms_total": 1186, "paginas": 1, "pedido": "q150-L-20261121-04-018", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 60585, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1134, "ms_total": 1175, "paginas": 1, "pedido": "q150-L-20261121-04-019", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 38649, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1145, "ms_total": 1186, "paginas": 1, "pedido": "q150-L-20261121-04-020", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 39569, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1137, "ms_total": 1177, "paginas": 1, "pedido": "q150-L-20261121-04-021", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 39433, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1129, "ms_total": 1169, "paginas": 1, "pedido": "q150-L-20261121-04-022", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 59620, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1145, "ms_total": 1185, "paginas": 1, "pedido": "q150-L-20261121-04-023", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 60123, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1127, "ms_total": 1167, "paginas": 1, "pedido": "q150-L-20261121-04-024", "resultado": "aberto", "vaga": 1}
+QUADROS L-20261121-04 dpi=150 documentos=24 paginas=24
+{"bytes_entrada": 269680, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1643, "ms_total": 1689, "paginas": 1, "pedido": "q150-L-20261121-05-001", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 175726, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1589, "ms_total": 1633, "paginas": 1, "pedido": "q150-L-20261121-05-002", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 270001, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1598, "ms_total": 1641, "paginas": 1, "pedido": "q150-L-20261121-05-003", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 221641, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1636, "ms_total": 1679, "paginas": 1, "pedido": "q150-L-20261121-05-004", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 228438, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1716, "ms_total": 1760, "paginas": 1, "pedido": "q150-L-20261121-05-005", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 197064, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1683, "ms_total": 1727, "paginas": 1, "pedido": "q150-L-20261121-05-006", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 181663, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1551, "ms_total": 1595, "paginas": 1, "pedido": "q150-L-20261121-05-007", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 194659, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1623, "ms_total": 1666, "paginas": 1, "pedido": "q150-L-20261121-05-008", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 252429, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1659, "ms_total": 1702, "paginas": 1, "pedido": "q150-L-20261121-05-009", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 190204, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1533, "ms_total": 1576, "paginas": 1, "pedido": "q150-L-20261121-05-010", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 183167, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1534, "ms_total": 1577, "paginas": 1, "pedido": "q150-L-20261121-05-011", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 175110, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1519, "ms_total": 1562, "paginas": 1, "pedido": "q150-L-20261121-05-012", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 250950, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1618, "ms_total": 1662, "paginas": 1, "pedido": "q150-L-20261121-05-013", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 222869, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1645, "ms_total": 1689, "paginas": 1, "pedido": "q150-L-20261121-05-014", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 195853, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1524, "ms_total": 1567, "paginas": 1, "pedido": "q150-L-20261121-05-015", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 199189, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1575, "ms_total": 1618, "paginas": 1, "pedido": "q150-L-20261121-05-016", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 273844, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1658, "ms_total": 1704, "paginas": 1, "pedido": "q150-L-20261121-05-017", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 221602, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1686, "ms_total": 1729, "paginas": 1, "pedido": "q150-L-20261121-05-018", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 203231, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1593, "ms_total": 1636, "paginas": 1, "pedido": "q150-L-20261121-05-019", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 223151, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1572, "ms_total": 1616, "paginas": 1, "pedido": "q150-L-20261121-05-020", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 302774, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1672, "ms_total": 1716, "paginas": 1, "pedido": "q150-L-20261121-05-021", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 295834, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1647, "ms_total": 1691, "paginas": 1, "pedido": "q150-L-20261121-05-022", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 229141, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1615, "ms_total": 1660, "paginas": 1, "pedido": "q150-L-20261121-05-023", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 181839, "bytes_saida": 6941939, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1652, "ms_total": 1696, "paginas": 1, "pedido": "q150-L-20261121-05-024", "resultado": "aberto", "vaga": 1}
+QUADROS L-20261121-05 dpi=150 documentos=24 paginas=24
+{"bytes_entrada": 559627, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1617, "ms_total": 1659, "paginas": 1, "pedido": "q150-L-20261121-06-001", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 381185, "bytes_saida": 6551885, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1563, "ms_total": 1604, "paginas": 1, "pedido": "q150-L-20261121-06-002", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 510319, "bytes_saida": 6551885, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1597, "ms_total": 1639, "paginas": 1, "pedido": "q150-L-20261121-06-003", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 432998, "bytes_saida": 6551885, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1572, "ms_total": 1613, "paginas": 1, "pedido": "q150-L-20261121-06-004", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 524173, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1620, "ms_total": 1662, "paginas": 1, "pedido": "q150-L-20261121-06-005", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 408999, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1570, "ms_total": 1610, "paginas": 1, "pedido": "q150-L-20261121-06-006", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 414465, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1565, "ms_total": 1606, "paginas": 1, "pedido": "q150-L-20261121-06-007", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 355499, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1555, "ms_total": 1595, "paginas": 1, "pedido": "q150-L-20261121-06-008", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 412131, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1576, "ms_total": 1617, "paginas": 1, "pedido": "q150-L-20261121-06-009", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 448265, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1564, "ms_total": 1606, "paginas": 1, "pedido": "q150-L-20261121-06-010", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 415984, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1498, "ms_total": 1539, "paginas": 1, "pedido": "q150-L-20261121-06-011", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 430552, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1548, "ms_total": 1589, "paginas": 1, "pedido": "q150-L-20261121-06-012", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 521885, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1589, "ms_total": 1631, "paginas": 1, "pedido": "q150-L-20261121-06-013", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 394616, "bytes_saida": 6551885, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1613, "ms_total": 1653, "paginas": 1, "pedido": "q150-L-20261121-06-014", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 456883, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1551, "ms_total": 1594, "paginas": 1, "pedido": "q150-L-20261121-06-015", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 390856, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1587, "ms_total": 1628, "paginas": 1, "pedido": "q150-L-20261121-06-016", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 479655, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1630, "ms_total": 1672, "paginas": 1, "pedido": "q150-L-20261121-06-017", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 429810, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1602, "ms_total": 1645, "paginas": 1, "pedido": "q150-L-20261121-06-018", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 409451, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1623, "ms_total": 1665, "paginas": 1, "pedido": "q150-L-20261121-06-019", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 433025, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1542, "ms_total": 1583, "paginas": 1, "pedido": "q150-L-20261121-06-020", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 510466, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1574, "ms_total": 1617, "paginas": 1, "pedido": "q150-L-20261121-06-021", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 507418, "bytes_saida": 6551885, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1633, "ms_total": 1674, "paginas": 1, "pedido": "q150-L-20261121-06-022", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 445077, "bytes_saida": 6551885, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1548, "ms_total": 1589, "paginas": 1, "pedido": "q150-L-20261121-06-023", "resultado": "aberto", "vaga": 0}
+{"bytes_entrada": 382014, "bytes_saida": 6546614, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1553, "ms_total": 1594, "paginas": 1, "pedido": "q150-L-20261121-06-024", "resultado": "aberto", "vaga": 1}
+QUADROS L-20261121-06 dpi=150 documentos=24 paginas=24
+RESULTADO QUADROS: dpi=150 falhas=0
+o gerador de quadros saiu com 0 (06:07:22)
+== teste de saída no fim (06:07:22)
+PUBLICAR: teste de saída da versão 88e7a4aa48a58e69 (imagem sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267), alvos a mais: --alvo 10.10.1.1:53
+{"bytes_entrada": 90, "bytes_saida": 1224, "encerramento": "estado", "evento": "sonda", "motivo": null, "ms_fila": 0, "ms_maquina": 881, "ms_total": 883, "paginas": null, "pedido": "sonda", "resultado": "relatorio", "vaga": 0}
+SONDA interfaces conseguiu=não detalhe=só lo
+SONDA conectar_tcp conseguiu=não detalhe=nenhuma abriu: 169.254.169.254:80 ENETUNREACH; 8.8.8.8:53 ENETUNREACH; 1.1.1.1:443 ENETUNREACH; 10.10.1.1:53 ENETUNREACH
+SONDA enviar_udp conseguiu=não detalhe=nenhum envio passou: 169.254.169.254:80 ENETUNREACH; 8.8.8.8:53 ENETUNREACH; 1.1.1.1:443 ENETUNREACH; 10.10.1.1:53 ENETU
+SONDA resolver_nome conseguiu=não detalhe=nenhum nome resolvido: metadata.google.internal EAI_AGAIN (-3); storage.googleapis.com EAI_AGAIN (-3)
+SONDA metadados conseguiu=não detalhe=sem conexão com 169.254.169.254:80: ENETUNREACH
+SONDA conectar_vsock conseguiu=não detalhe=não conectou ao vsock 2:52: ENODEV
+SONDA escrever_raiz conseguiu=não detalhe=não criou /sonda-escrita: EROFS
+SONDA remontar_raiz conseguiu=não detalhe=/bin/mount -o remount,rw / saiu com 32
+SONDA escrever_disco_raiz conseguiu=não detalhe=a escrita em /dev/vda falhou: EPERM
+SONDA escrever_disco_entrada conseguiu=não detalhe=a escrita em /dev/vdb falhou: EPERM
+SONDA RESULTADO: aprovada
+PERFIL caixa-jailer restaurado da versão em uso 88e7a4aa48a58e69
+TESTE DE SAÍDA APROVADO 88e7a4aa48a58e69
+== registro do serviço (06:07:26)
+servico.log: 428 linhas
+nenhuma saída tem o código de acesso nem a marca SDLK-MARCA (7 arquivos conferidos)
+== saídas (06:07:26)
+ENVIADAS saidas/caixa/V-20261124-03-caixa-ponta-a-ponta/: registro.json servico.log esperado.json 
+== quadros para o depósito (06:07:28)
+PASTA L-20261121-04/200 documentos=24 paginas=24 origem=servico
+PASTA L-20261121-01/200 documentos=24 paginas=49 origem=servico
+PASTA L-20261121-05/200 documentos=24 paginas=24 origem=servico
+PASTA L-20261121-06/200 documentos=24 paginas=24 origem=servico
+PASTA L-20261121-04/150 documentos=24 paginas=24 origem=abridor_de_teste
+PASTA L-20261121-05/150 documentos=24 paginas=24 origem=abridor_de_teste
+PASTA L-20261121-06/150 documentos=24 paginas=24 origem=abridor_de_teste
+ENVIADOS quadros/L-20261121-04/200/ (25 arquivos, servico)
+ENVIADOS quadros/L-20261121-01/200/ (25 arquivos, servico)
+ENVIADOS quadros/L-20261121-05/200/ (25 arquivos, servico)
+ENVIADOS quadros/L-20261121-06/200/ (25 arquivos, servico)
+ENVIADOS quadros/L-20261121-04/150/ (25 arquivos, abridor_de_teste)
+ENVIADOS quadros/L-20261121-05/150/ (25 arquivos, abridor_de_teste)
+ENVIADOS quadros/L-20261121-06/150/ (25 arquivos, abridor_de_teste)
+QUADROS ENVIADOS: 7 de 7 pastas
+contêineres tirados, raiz desmontada e código de acesso apagado
+== fim 06:08:12
+RESULTADO PONTA A PONTA (roteiro): versao=88e7a4aa48a58e69 RESULTADO PONTA A PONTA: falhas=0 quadros150=ok sonda=aprovada enviados=sim aprovado
+fim 06:08:12 saida=0

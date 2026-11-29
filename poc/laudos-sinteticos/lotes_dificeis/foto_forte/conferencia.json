@@ -1,0 +1,53 @@
+{
+  "conferido_por": "conferir_variacoes.py",
+  "comparado_com_outra_geracao": false,
+  "condicao": "foto_forte",
+  "documentos": 12,
+  "paginas": 21,
+  "itens": 210,
+  "diferencas_de_verdade": {
+    "crianca01_laudo01": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca01_laudo02": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca01_laudo03": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca01_laudo04": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca01_laudo05": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca01_laudo06": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca02_laudo01": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca02_laudo02": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca02_laudo03": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca02_laudo04": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca02_laudo05": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ],
+    "crianca02_laudo06": [
+      ".documento.origem: 'nativo' x 'variacao'"
+    ]
+  },
+  "palavras_dentro": 5751,
+  "palavras_total": 5751,
+  "menor_folga_palavra": 88.99,
+  "menor_folga_frase_rodape": 106.48,
+  "unidade_folga": "px da foto",
+  "verificacoes": 290,
+  "falhas": []
+}

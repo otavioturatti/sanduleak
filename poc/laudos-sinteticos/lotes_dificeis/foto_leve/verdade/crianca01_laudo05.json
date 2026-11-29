@@ -1,0 +1,674 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca01_laudo05",
+    "crianca_id": "crianca01",
+    "coleta_indice": 5,
+    "perfil": "a",
+    "laboratorio_id": "quelvara",
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "modelo": "tabela_classica",
+    "numero_pedido": "QV 708.704-7",
+    "paciente": {
+      "nome": "Benício Pedrassi Ervedal",
+      "data_nascimento": "2017-08-31",
+      "data_nascimento_impressa": "31/08/2017",
+      "sexo": "M",
+      "sexo_impresso": "Masculino",
+      "idade_impressa": "7 anos e 11 meses"
+    },
+    "medico_solicitante": {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Centro (fictícia)",
+    "data_coleta": "2025-08-22",
+    "data_coleta_impressa": "22/08/2025",
+    "hora_coleta": "07:50",
+    "data_liberacao": "2025-08-23",
+    "data_liberacao_impressa": "23/08/2025",
+    "hora_liberacao": "18:20",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_leve",
+        "parametros": {
+          "condicao": "foto_leve",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 2026,
+          "semente_derivada": "2026:crianca01_laudo05:foto_leve",
+          "semente_ruido": 400432877557107589,
+          "origem": {
+            "arquivo": "crianca01_laudo05.pdf",
+            "sha256": "26bf3fc1dff95b0a4dbc3c895370f9861fdd8e70d521517216fe9afedc11c510",
+            "paginas": 2,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca01_laudo05.pdf",
+            "paginas": 2,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1575,
+              2100
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_clara",
+            "papel_tom": 0.932,
+            "ganho_rgb": [
+              1.011,
+              1.0,
+              0.971
+            ],
+            "ruido_sigma": 2.66,
+            "jpeg_qualidade": 85,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1575,
+                2100
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 1.265,
+              "fracao_altura_papel_sorteada": 0.85,
+              "fracao_altura_papel": 0.85,
+              "trapezio_vertical": -0.038,
+              "trapezio_horizontal": 0.006,
+              "centro_fracao": [
+                0.4985,
+                0.5149
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  -0.0014,
+                  -0.0012
+                ],
+                [
+                  0.0034,
+                  0.0025
+                ],
+                [
+                  -0.0035,
+                  0.0012
+                ],
+                [
+                  -0.0025,
+                  -0.0014
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  119.72,
+                  203.36
+                ],
+                [
+                  1415.35,
+                  177.39
+                ],
+                [
+                  1416.41,
+                  1965.1
+                ],
+                [
+                  180.67,
+                  1981.62
+                ]
+              ],
+              "folga_minima_folha_px": 118.4,
+              "dpi_efetivo_folha": 152.3,
+              "dpi_rasterizacao_origem": 320,
+              "exposicao": 1.013,
+              "gradiente_luz": {
+                "intensidade": 0.082,
+                "direcao_graus": 265.5
+              },
+              "vinheta": 0.046,
+              "sombra": null,
+              "desfoque_sigma_px": 0.502
+            },
+            {
+              "pagina": 2,
+              "imagem_px": [
+                1575,
+                2100
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 1.893,
+              "fracao_altura_papel_sorteada": 0.853,
+              "fracao_altura_papel": 0.853,
+              "trapezio_vertical": 0.05,
+              "trapezio_horizontal": 0.002,
+              "centro_fracao": [
+                0.4859,
+                0.4968
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0034,
+                  0.0007
+                ],
+                [
+                  0.0008,
+                  0.0015
+                ],
+                [
+                  -0.0022,
+                  0.0024
+                ],
+                [
+                  -0.0034,
+                  0.0004
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  125.82,
+                  170.88
+                ],
+                [
+                  1354.42,
+                  129.98
+                ],
+                [
+                  1438.99,
+                  1922.94
+                ],
+                [
+                  139.0,
+                  1959.83
+                ]
+              ],
+              "folga_minima_folha_px": 125.8,
+              "dpi_efetivo_folha": 153.1,
+              "dpi_rasterizacao_origem": 322,
+              "exposicao": 0.992,
+              "gradiente_luz": {
+                "intensidade": 0.099,
+                "direcao_graus": 59.6
+              },
+              "vinheta": 0.06,
+              "sombra": null,
+              "desfoque_sigma_px": 0.364
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "glicose_jejum",
+      "nome_impresso": "GLICOSE - SORO",
+      "valor_impresso": "95",
+      "valor_numerico_impresso": 95.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 95.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "70 a 99 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático (hexoquinase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "12:06"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hemoglobina_glicada",
+      "nome_impresso": "HEMOGLOBINA GLICADA (HbA1c)",
+      "valor_impresso": "5,7",
+      "valor_numerico_impresso": 5.7,
+      "unidade_impressa": "%",
+      "valor_canonico": 5.7,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "4,0 a 5,6 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Cromatografia líquida de alta eficiência (HPLC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-23",
+      "hora_liberacao": "09:18"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "colesterol_total",
+      "nome_impresso": "COLESTEROL TOTAL",
+      "valor_impresso": "158",
+      "valor_numerico_impresso": 158.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 158.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Inferior a 170 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (colesterol oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "18:13"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "colesterol_hdl",
+      "nome_impresso": "COLESTEROL HDL",
+      "valor_impresso": "44",
+      "valor_numerico_impresso": 44.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 44.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Superior a 45 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico direto",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "18:13"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "COLESTEROL LDL (CALCULADO)",
+      "valor_impresso": "97",
+      "valor_numerico_impresso": 97.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 97.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Inferior a 110 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "18:13"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "triglicerides",
+      "nome_impresso": "TRIGLICERÍDEOS",
+      "valor_impresso": "84",
+      "valor_numerico_impresso": 84.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 84.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Inferior a 75 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "18:13"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor_impresso": "35",
+      "valor_numerico_impresso": 35.0,
+      "unidade_impressa": "UI/L",
+      "valor_canonico": 35.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40 UI/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "16:06"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "tgp",
+      "nome_impresso": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor_impresso": "22",
+      "valor_numerico_impresso": 22.0,
+      "unidade_impressa": "UI/L",
+      "valor_canonico": 22.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35 UI/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "17:06"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "ggt",
+      "nome_impresso": "GAMA GT",
+      "valor_impresso": "12",
+      "valor_numerico_impresso": 12.0,
+      "unidade_impressa": "UI/L",
+      "valor_canonico": 12.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "5 a 25 UI/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (IFCC)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "12:22"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "creatinina",
+      "nome_impresso": "CREATININA - SORO",
+      "valor_impresso": "0,42",
+      "valor_numerico_impresso": 0.42,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 0.42,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "0,30 a 0,70 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (Jaffé)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "12:19"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "ureia",
+      "nome_impresso": "UREIA - SORO",
+      "valor_impresso": "25",
+      "valor_numerico_impresso": 25.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 25.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "11 a 36 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV (urease)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "12:56"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "sodio",
+      "nome_impresso": "SÓDIO",
+      "valor_impresso": "139",
+      "valor_numerico_impresso": 139.0,
+      "unidade_impressa": "mEq/L",
+      "valor_canonico": 139.0,
+      "unidade_canonica": "mEq/L",
+      "faixa_referencia_impressa": "136 a 145 mEq/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletrodo íon-seletivo indireto",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "17:15"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "potassio",
+      "nome_impresso": "POTÁSSIO",
+      "valor_impresso": "4,3",
+      "valor_numerico_impresso": 4.3,
+      "unidade_impressa": "mEq/L",
+      "valor_canonico": 4.3,
+      "unidade_canonica": "mEq/L",
+      "faixa_referencia_impressa": "3,5 a 5,1 mEq/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletrodo íon-seletivo indireto",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "10:42"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "insulina",
+      "nome_impresso": "INSULINA - SORO",
+      "valor_impresso": "7,3",
+      "valor_numerico_impresso": 7.3,
+      "unidade_impressa": "uUI/mL",
+      "valor_canonico": 7.3,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "2,6 a 24,9 uUI/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-23",
+      "hora_liberacao": "18:18"
+    },
+    {
+      "ordem": 15,
+      "exame_id": "prolactina",
+      "nome_impresso": "PROLACTINA",
+      "valor_impresso": "22,5",
+      "valor_numerico_impresso": 22.5,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 22.5,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "4,0 a 15,2 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-23",
+      "hora_liberacao": "14:59"
+    },
+    {
+      "ordem": 16,
+      "exame_id": "tsh",
+      "nome_impresso": "TSH - HORMÔNIO TIREOESTIMULANTE",
+      "valor_impresso": "2,23",
+      "valor_numerico_impresso": 2.23,
+      "unidade_impressa": "uUI/mL",
+      "valor_canonico": 2.23,
+      "unidade_canonica": "µUI/mL",
+      "faixa_referencia_impressa": "0,64 a 6,27 uUI/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-23",
+      "hora_liberacao": "09:58"
+    },
+    {
+      "ordem": 17,
+      "exame_id": "t4_livre",
+      "nome_impresso": "T4 LIVRE",
+      "valor_impresso": "1,15",
+      "valor_numerico_impresso": 1.15,
+      "unidade_impressa": "ng/dL",
+      "valor_canonico": 1.15,
+      "unidade_canonica": "ng/dL",
+      "faixa_referencia_impressa": "0,80 a 1,70 ng/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-23",
+      "hora_liberacao": "18:20"
+    },
+    {
+      "ordem": 18,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,51",
+      "valor_numerico_impresso": 4.51,
+      "unidade_impressa": "milhões/mm3",
+      "valor_canonico": 4.51,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "4,00 a 5,20 milhões/mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    },
+    {
+      "ordem": 19,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "13,2",
+      "valor_numerico_impresso": 13.2,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 13.2,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5 g/dL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    },
+    {
+      "ordem": 20,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "39,0",
+      "valor_numerico_impresso": 39.0,
+      "unidade_impressa": "%",
+      "valor_canonico": 39.0,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "35,0 a 45,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    },
+    {
+      "ordem": 21,
+      "exame_id": "vcm",
+      "nome_impresso": "V.C.M.",
+      "valor_impresso": "86,4",
+      "valor_numerico_impresso": 86.4,
+      "unidade_impressa": "fl",
+      "valor_canonico": 86.4,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "77,0 a 95,0 fl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    },
+    {
+      "ordem": 22,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "4.930",
+      "valor_numerico_impresso": 4930.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 4930.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    },
+    {
+      "ordem": 23,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "2.930",
+      "valor_numerico_impresso": 2930.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 2930.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "1.500 a 8.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    },
+    {
+      "ordem": 24,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "322.000",
+      "valor_numerico_impresso": 322000.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 322000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150.000 a 450.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Automatizado (impedância e citometria de fluxo)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2025-08-22",
+      "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+      "data_liberacao": "2025-08-22",
+      "hora_liberacao": "14:55"
+    }
+  ]
+}

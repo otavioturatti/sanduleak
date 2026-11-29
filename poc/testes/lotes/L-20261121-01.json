@@ -1,0 +1,181 @@
+{
+ "lote": "L-20261121-01",
+ "registrado_em_utc": "2026-11-21T17:53:50Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 20261121,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "9f73c05b22b86d1b9c8d248e902e62b9bc20b129a210204d4b0ccb205c34b072",
+ "pasta": "lote_nunca_visto",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "ibirune",
+   "itens": 24,
+   "pdf_sha256": "45423469faa0621c3baa5adc67f71fc95a8d1ab52640e0d1466900936e50d419",
+   "verdade_sha256": "6b7b425e9122c1f9cdb4d851f4300843f0149a8be6e0d0e46a6b34877dd11684"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "orvalim",
+   "itens": 18,
+   "pdf_sha256": "ea4a6550dd112f5d884b34145e3522d26fded0896598662af252253d725ad1b6",
+   "verdade_sha256": "3282171539de824d73a29a71fa9e377295aab1eb08fe58f51a27ef281b55e9a0"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "ibirune",
+   "itens": 24,
+   "pdf_sha256": "e225d292f0b05ec7a09940e5bfd2a80a50a38808ead48101071a00832aee7048",
+   "verdade_sha256": "421b6ceb07bd7342d1031b393075bc5b50806de23a6a0638a2fd4c7864e90183"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "orvalim",
+   "itens": 18,
+   "pdf_sha256": "ebb80e9406177b530282027a41d55a8238d98afc01ad73cc230fedc13975056b",
+   "verdade_sha256": "b3267bf18efc458085e31d92fc578fb0c09761523711b598377d750bcef29842"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "ibirune",
+   "itens": 24,
+   "pdf_sha256": "0a42cdb4c6a3387c26322f9c6eb24d151914e39a8727c282c9d5dcef1c2efc79",
+   "verdade_sha256": "b827430db033eb082f13a8000894a621eee66dc76f7d7cb52e73cecb3c6e4237"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "orvalim",
+   "itens": 18,
+   "pdf_sha256": "a80dc122f8d4e15633d267b6ab854479b27a53b2ec7d8481f125fec1665d313a",
+   "verdade_sha256": "be4862728073d1672c3abaf49c5794c73ce3d257e5cfbdc33baec49fae9db3c5"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "orvalim",
+   "itens": 15,
+   "pdf_sha256": "196411d184242178070587e68dc5fcb0541ba05790c18301bb0bc2cda894197f",
+   "verdade_sha256": "3a4112376d49a5e46da6b2c8e58aecb170920c159d2d33ce1e780bf6d14bf6fd"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "ibirune",
+   "itens": 15,
+   "pdf_sha256": "c5086a1d64c44928e2f6e6ec23efb02d8f6fe682cb4831694f0055c513c49070",
+   "verdade_sha256": "a3edb7fa4c64d844d9763c99d1153df63810b3a395269901b50acbfaa0b49b2c"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "orvalim",
+   "itens": 16,
+   "pdf_sha256": "221413e92eb7f4eedce4c1d35b7de1f8de9aedecf0f6815d2de03824c4b11cbc",
+   "verdade_sha256": "5cc228a5ef85db0717ddcf521fb2308f9418b99524b5bfdcbb3e8e8de590de59"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "ibirune",
+   "itens": 16,
+   "pdf_sha256": "0e57d86f6f0f3504bc88bb936b64ade9828b06ad7ece1c00693bd23eda3a62c9",
+   "verdade_sha256": "6c5aa73a8a430a464e5d74a38ba3861b8962f6b5291f7360f1603a7593546d5b"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "orvalim",
+   "itens": 16,
+   "pdf_sha256": "c7a389487cdb1b9b5edda2e196144549faaff881108f84be2beaacef0fdf8d8d",
+   "verdade_sha256": "c5a152a9a0ee514d9c5639c979c6e19996a94e6031a69a35f811c115e360a74f"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "ibirune",
+   "itens": 16,
+   "pdf_sha256": "79bbaf265f234a287e9d509b55a096cdcea08a2bb534ab112e702b10d6644980",
+   "verdade_sha256": "1d56e1ef172b13bf15a938b7697071562f91750fbb6ad4bb62e95a6921191e0b"
+  },
+  {
+   "id": "crianca03_laudo01",
+   "laboratorio": "ibirune",
+   "itens": 14,
+   "pdf_sha256": "27356f378e76bb61047428cf32a8dea84a33d17034f2df16379c9ad73ba2048e",
+   "verdade_sha256": "e9f271e8d83bef14dae0cdfd04bddb3e340f3a7a7fa9b5099802b30b0385fed5"
+  },
+  {
+   "id": "crianca03_laudo02",
+   "laboratorio": "orvalim",
+   "itens": 14,
+   "pdf_sha256": "a9d9799db78b1defe0b681d6aaf4781c527a2dce3315f9cb75abf6127f19df11",
+   "verdade_sha256": "3f9ad32a36f4251c48ec24528b7dc3770f2edb308ac7473371cb588f58101e3e"
+  },
+  {
+   "id": "crianca03_laudo03",
+   "laboratorio": "ibirune",
+   "itens": 14,
+   "pdf_sha256": "289b78a05cceb7bdb3301e302b9071e0cc71484a200eefbbd6ff1480009ad432",
+   "verdade_sha256": "f1ad519c45c83a21741641cff39a8599a2e014b4a72b4b7d50911457a9e55ebd"
+  },
+  {
+   "id": "crianca03_laudo04",
+   "laboratorio": "orvalim",
+   "itens": 14,
+   "pdf_sha256": "6f47e175ff202bdeb17fadf842ac66fe196c8e494b438e24a87ce68fc799e15b",
+   "verdade_sha256": "0c44fd64f9140010c9912718c487e2386a612d99778d84acb31a3e114bc947c8"
+  },
+  {
+   "id": "crianca03_laudo05",
+   "laboratorio": "ibirune",
+   "itens": 14,
+   "pdf_sha256": "96f976917317f15f2194cd6edcd8767eff95b03b6dee26ff416dc8cfb638afbb",
+   "verdade_sha256": "142a6e6084303eafbb73ca9b81ec0238460a08864180f6ee6339a28b01840779"
+  },
+  {
+   "id": "crianca03_laudo06",
+   "laboratorio": "orvalim",
+   "itens": 14,
+   "pdf_sha256": "898482d16d9c935a44f01b8a398505d1cc090d79ef6aceae0280797771cc245d",
+   "verdade_sha256": "b505e4ec98c6140ee18928ed69f26c0c5dbfbf9bd77e6e012caf41809fcf5a76"
+  },
+  {
+   "id": "crianca04_laudo01",
+   "laboratorio": "orvalim",
+   "itens": 10,
+   "pdf_sha256": "1f8281ed6452bf71aa0489ed29be7122d10d4e11f335a1ccf3f2a6389b4157c7",
+   "verdade_sha256": "482c006be066c90db5e3999b0d435214b00973c8f38bd8d07446f8f9f8bf26b9"
+  },
+  {
+   "id": "crianca04_laudo02",
+   "laboratorio": "ibirune",
+   "itens": 12,
+   "pdf_sha256": "a966614deaad811ef22f5c91e0ee8022974ec2dce393b7a486a4d2c1619440bb",
+   "verdade_sha256": "d5d3a97185aed3604e65b4a1752308688396f7ff455e01cdb693868b86ec2305"
+  },
+  {
+   "id": "crianca04_laudo03",
+   "laboratorio": "ibirune",
+   "itens": 12,
+   "pdf_sha256": "4454debd5e7c8b299df843fb28021a1e1e195a9897fb3187ce0efadd6f97265b",
+   "verdade_sha256": "d52acec39f61b0c90cefa183a9ed04b7656c451d258d6fb005b08c9bc2977104"
+  },
+  {
+   "id": "crianca04_laudo04",
+   "laboratorio": "orvalim",
+   "itens": 10,
+   "pdf_sha256": "74873d079e757f72c9279352baa39a7af5ed1eb8aaf899e926aaeaa2ea48b481",
+   "verdade_sha256": "11d9d4121cb6612b45870e0fa2ab3c423a37aa6d4f1a67ba908df11452497055"
+  },
+  {
+   "id": "crianca04_laudo05",
+   "laboratorio": "orvalim",
+   "itens": 10,
+   "pdf_sha256": "ea5dd50bc70a912a4f8d6a73da9f20fc05cb589c45fd5d25b9b0cbfe76e8a775",
+   "verdade_sha256": "a110b77739466a6ddb151c43649a1f38693983a27c757298aaa6087d61125af2"
+  },
+  {
+   "id": "crianca04_laudo06",
+   "laboratorio": "ibirune",
+   "itens": 12,
+   "pdf_sha256": "09870c554515e9e4f759b9f795e7d75031923fe54a577ab6db570cc0cbccd36a",
+   "verdade_sha256": "152eecde52b2c0dfcfdb453a89ef60d83133abd5584ddb2f83cca8079467816b"
+  }
+ ],
+ "total_documentos": 24,
+ "total_itens": 370
+}

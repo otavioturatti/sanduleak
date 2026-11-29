@@ -1,0 +1,1842 @@
+{
+ "rodada": "R-20261124-5090-controle-1",
+ "rodada_base": "R-20261124-5090-controle",
+ "repeticao": 1,
+ "repeticoes": 1,
+ "protocolo": "2026-11-19",
+ "data_hora_utc": "2026-11-24T03:21:23Z",
+ "observacao": "",
+ "entradas": {
+  "lote": "L-20261121-04",
+  "conjunto": "d10",
+  "arquivos": [
+   {
+    "nome": "crianca01_laudo01.pdf",
+    "sha256": "6b1f7cdf7fa8c04e639cacbac6d882be7a5e732898a9dab8591f8be0a14e5771",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca01_laudo01.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca01_laudo03.pdf",
+    "sha256": "3f6c1572ebd29204b06e9648bc0ed0c4bcd4325207f3be33c33b86867a1ac163",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca01_laudo03.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca01_laudo05.pdf",
+    "sha256": "94e378c32628001d0ee68d88c789c250e29b06374f61c3898c251d6f36f995d5",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca01_laudo05.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca01_laudo02.pdf",
+    "sha256": "a7ef4c5bcaed733729249770231b170bce3b3a84cc0190d7f05eaac88b1a4d3d",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca01_laudo02.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca01_laudo04.pdf",
+    "sha256": "07bb419736934b96afd343a9901f2495b21d6df930ef1ce0dd01246f702564b2",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca01_laudo04.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca01_laudo06.pdf",
+    "sha256": "e71296e85983625b5695a415167c59c2ccdefa831c65484bb22338389c391c8e",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca01_laudo06.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca02_laudo03.pdf",
+    "sha256": "53583bbd895c2f6d9c7027d425e0f16b61927218afa7e8b16b5aa8b464db575e",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca02_laudo03.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca02_laudo04.pdf",
+    "sha256": "00e1a84fa9c2d6356ceb47b13ede889eeacade9414ff6d4e2164ee1a26a87bea",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca02_laudo04.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca02_laudo05.pdf",
+    "sha256": "5815e2973e3606f8e443c162573512cb2d43e10be0604f49456245db9ce5963c",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca02_laudo05.pdf",
+    "lote": "L-20261121-04"
+   },
+   {
+    "nome": "crianca02_laudo06.pdf",
+    "sha256": "4d613621ea878e626bc3bd96fcb97ae9e6689af6ad8306a7853c012aeb5e94c1",
+    "pdf_origem": "poc/laudos-sinteticos/lote_nunca_visto_2/laudos/crianca02_laudo06.pdf",
+    "lote": "L-20261121-04"
+   }
+  ],
+  "imagens": [
+   {
+    "png": "d10/crianca01_laudo01-1.png",
+    "sha256": "f831e6f215da0fc6b2713674a28184d82aac2cbc8f1943c66f7cee88ec280b86",
+    "documento": "crianca01_laudo01",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 358809
+   },
+   {
+    "png": "d10/crianca01_laudo03-1.png",
+    "sha256": "cb6120cfa2235c0cb9571162de5d8e224e76d9c76c8ad6017a85b46910370315",
+    "documento": "crianca01_laudo03",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 357658
+   },
+   {
+    "png": "d10/crianca01_laudo05-1.png",
+    "sha256": "05843b37bf5217a37d943467f9611aef45edfc53c5dd4246dd71377bf23a0fb3",
+    "documento": "crianca01_laudo05",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 359295
+   },
+   {
+    "png": "d10/crianca01_laudo02-1.png",
+    "sha256": "9e6603857049878fb8baa28dd3b3776656263736755511f86c3a9406d5917170",
+    "documento": "crianca01_laudo02",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 299805
+   },
+   {
+    "png": "d10/crianca01_laudo04-1.png",
+    "sha256": "bcc0028f712256fd3e7f65b431c33c533b48dca48fe3282974e783edae710ed2",
+    "documento": "crianca01_laudo04",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 300521
+   },
+   {
+    "png": "d10/crianca01_laudo06-1.png",
+    "sha256": "6c8f74983290d340e98dfb8d9b86d5e0039dffb1f3ce9d19716f3732b753f271",
+    "documento": "crianca01_laudo06",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 300926
+   },
+   {
+    "png": "d10/crianca02_laudo03-1.png",
+    "sha256": "519b36ec8a7535e4f731a3403b25783ab0dc8e74891cedc3a50d80abd8982caf",
+    "documento": "crianca02_laudo03",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 287088
+   },
+   {
+    "png": "d10/crianca02_laudo04-1.png",
+    "sha256": "bfd425e3ac92dc28df813473a1868e5f479169b16cec406ffb6343ca2579afee",
+    "documento": "crianca02_laudo04",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 297210
+   },
+   {
+    "png": "d10/crianca02_laudo05-1.png",
+    "sha256": "e6ae9443587664fa91052ab0c93bc2eb38109c3e57d7eccadf11dbcc98e14953",
+    "documento": "crianca02_laudo05",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 288462
+   },
+   {
+    "png": "d10/crianca02_laudo06-1.png",
+    "sha256": "02e9f906341a50f0837e2b9efd2bd4fcd3542926b9662dfce2655d792fa0824b",
+    "documento": "crianca02_laudo06",
+    "pagina_do_pdf": 1,
+    "largura": 1242,
+    "altura": 1757,
+    "bytes": 298067
+   }
+  ],
+  "pacote": {
+   "caminho": "/dados/pacote",
+   "manifesto_sha256": "2d2b7ae1159d73cfe93ef6edcb7f603addff4ce8fcd4f9cf611168c002bc270d",
+   "gerado_em": "2026-11-24T01:40:44Z"
+  },
+  "pedido": {
+   "versao": "v1",
+   "sha256": "6e74223bb33a762de0db4ce852b04aecaeee9a4588e942545233c325a0bd5547",
+   "texto": "A imagem é uma página de um laudo de exames laboratoriais em português. Extraia todas as linhas de resultado que aparecem na página. Responda somente com JSON neste formato: {\"laboratorio\": texto ou null, \"paciente\": texto ou null, \"data_coleta\": \"AAAA-MM-DD\" ou null, \"itens\": [{\"exame\": nome como impresso, \"valor\": valor como impresso, \"unidade\": unidade como impressa ou null, \"referencia\": faixa de referência como impressa ou null}]}. Copie os textos exatamente como estão impressos. Não invente nada, não interprete e não comente os resultados. Se a página não tiver resultados, devolva a lista de itens vazia."
+  },
+  "parametros": {
+   "temperature": 0,
+   "num_predict": 6000,
+   "pedido": "v1",
+   "raciocinio": false,
+   "formato": "json",
+   "paralelo": 10,
+   "prioridade": 0,
+   "cache_salt": "valor aleatório novo em cada pedido",
+   "aquecimento": true,
+   "pausa_s": 30,
+   "partida_a_frio": false
+  },
+  "medida_dos_tempos": "no cliente, com time.monotonic(): entrada = até o primeiro token, com a espera na fila do servidor",
+  "imagem": {
+   "dpi": 150,
+   "formato": "png",
+   "programa_de_imagem": {
+    "nome": "pypdfium2 (PDFium), PNG pelo Pillow",
+    "versao": "pypdfium2 5.15.2, PDFium 159.0.8149.0@sourcebuild-toolchained"
+   },
+   "convertida_em": "máquina do time, antes de subir (a máquina com placa não recebe PDF)"
+  },
+  "codigo_sha256": "8c0d2bbcf2d51995b77b590cf5fecaaee021e38b04d7e8400a44202c03d93ded",
+  "leitor": "v4",
+  "maquina": {
+   "placa": "name, driver_version, power.limit [W], clocks.max.sm [MHz], memory.total [MiB]\nNVIDIA GeForce RTX 5090, 595.112.07, 575.00 W, 3090 MHz, 32607 MiB\nNVIDIA GeForce RTX 5090, 595.112.07, 575.00 W, 3090 MHz, 32607 MiB",
+   "processador": "AMD EPYC 9554 64-Core Processor",
+   "nucleos": 256,
+   "sistema": "Ubuntu 24.04.3 LTS",
+   "runpod_pod_id": null,
+   "runpod_gpu_count": null
+  },
+  "servidor": {
+   "programa": "vllm",
+   "url": "http://127.0.0.1:8000",
+   "versao": "0.34.0",
+   "versao_pela_api": "0.34.0",
+   "processos": "3314 /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --host 127.0.0.1 --port 8001 --trust-remote-code --reasoning-parser qwen3 --max-model-len 16384 --gpu-memory-utilization 0.90 --default-chat-template-kwargs {\"enable_thinking\": false}\n   3627 VLLM::EngineCore\n   3628 /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs frontend --listen-fd 20 --input-listener-fd 27 --output-listener-fd 28 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {\"default_chat_template_kwargs\": {\"enable_thinking\": false}, \"engine_ready_timeout_secs\": 600, \"eplb_config\": {\"communicator\": null, \"enable_migration_batching\": false, \"log_balancedness\": false, \"log_balancedness_interval\": 1, \"num_redundant_experts\": 0, \"policy\": \"default\", \"step_interval\": 3000, \"use_async\": true, \"window_size\": 1000}, \"gpu_memory_utilization\": 0.9, \"host\": \"127.0.0.1\", \"http_timeout_keep_alive\": 5, \"max_model_len\": 16384, \"model\": \"Qwen/Qwen3.5-4B\", \"model_tag\": \"Qwen/Qwen3.5-4B\", \"port\": 8001, \"reasoning_parser\": \"qwen3\", \"revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\", \"structured_outputs_config\": {\"backend\": \"auto\", \"disable_additional_properties\": false, \"disable_any_whitespace\": false, \"enable_in_reasoning\": false, \"reasoning_parser\": \"qwen3\", \"reasoning_parser_plugin\": \"\"}, \"trust_remote_code\": true}\n   7404 /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen3.5-4B --revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a --host 127.0.0.1 --port 8000 --trust-remote-code --reasoning-parser qwen3 --max-model-len 16384 --gpu-memory-utilization 0.90 --default-chat-template-kwargs {\"enable_thinking\": false} --scheduling-policy priority\n   7717 VLLM::EngineCore\n   7718 /usr/local/lib/python3.12/dist-packages/vllm/vllm-rs frontend --listen-fd 20 --input-listener-fd 30 --output-listener-fd 31 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {\"default_chat_template_kwargs\": {\"enable_thinking\": false}, \"engine_ready_timeout_secs\": 600, \"eplb_config\": {\"communicator\": null, \"enable_migration_batching\": false, \"log_balancedness\": false, \"log_balancedness_interval\": 1, \"num_redundant_experts\": 0, \"policy\": \"default\", \"step_interval\": 3000, \"use_async\": true, \"window_size\": 1000}, \"gpu_memory_utilization\": 0.9, \"host\": \"127.0.0.1\", \"http_timeout_keep_alive\": 5, \"max_model_len\": 16384, \"model\": \"Qwen/Qwen3.5-4B\", \"model_tag\": \"Qwen/Qwen3.5-4B\", \"reasoning_parser\": \"qwen3\", \"revision\": \"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\", \"scheduling_policy\": \"priority\", \"structured_outputs_config\": {\"backend\": \"auto\", \"disable_additional_properties\": false, \"disable_any_whitespace\": false, \"enable_in_reasoning\": false, \"reasoning_parser\": \"qwen3\", \"reasoning_parser_plugin\": \"\"}, \"trust_remote_code\": true}"
+  },
+  "modelo": {
+   "nome": "Qwen/Qwen3.5-4B",
+   "identificador": "Qwen/Qwen3.5-4B",
+   "arquitetura": "Qwen3_5ForConditionalGeneration",
+   "parametros": null,
+   "quantizacao": "pesos originais, bfloat16",
+   "contexto_maximo": 16384,
+   "pasta_dos_pesos": "/dados/hf/hub/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  }
+ },
+ "modelos_carregados_antes": null,
+ "metricas_antes": {
+  "consultas": 23163.0,
+  "acertos": 0.0,
+  "nome_consultas": "vllm:prefix_cache_queries_total",
+  "nome_acertos": "vllm:prefix_cache_hits_total",
+  "mm_consultas": null,
+  "mm_acertos": null,
+  "externo_consultas": 0.0,
+  "externo_acertos": 0.0,
+  "encontradas": {
+   "vllm:external_prefix_cache_hits_total": 0.0,
+   "vllm:external_prefix_cache_queries_total": 0.0,
+   "vllm:prefix_cache_hits_total": 0.0,
+   "vllm:prefix_cache_queries_total": 23163.0,
+   "vllm:prompt_tokens_cached_by_source_total": 0.0,
+   "vllm:prompt_tokens_cached_total": 0.0
+  },
+  "lido_em_mono": 473402.4109,
+  "erro": null
+ },
+ "metricas_depois": {
+  "consultas": 46313.0,
+  "acertos": 0.0,
+  "nome_consultas": "vllm:prefix_cache_queries_total",
+  "nome_acertos": "vllm:prefix_cache_hits_total",
+  "mm_consultas": null,
+  "mm_acertos": null,
+  "externo_consultas": 0.0,
+  "externo_acertos": 0.0,
+  "encontradas": {
+   "vllm:external_prefix_cache_hits_total": 0.0,
+   "vllm:external_prefix_cache_queries_total": 0.0,
+   "vllm:prefix_cache_hits_total": 0.0,
+   "vllm:prefix_cache_queries_total": 46313.0,
+   "vllm:prompt_tokens_cached_by_source_total": 0.0,
+   "vllm:prompt_tokens_cached_total": 0.0
+  },
+  "lido_em_mono": 473417.7097,
+  "erro": null
+ },
+ "validade": {
+  "valida": true,
+  "motivos": [],
+  "reaproveitamento": {
+   "acertos_tokens": 0.0,
+   "consultas_tokens": 23150.0
+  },
+  "reaproveitamento_multimodal": {
+   "acertos_imagens": null,
+   "consultas_imagens": null
+  }
+ },
+ "resumo": {
+  "paginas": 10,
+  "respostas_aproveitaveis": 10,
+  "erros": 0,
+  "cortadas_pelo_limite": 0,
+  "partida_a_frio": null,
+  "raciocinio_caracteres": 0,
+  "laudo_s": 13.29,
+  "laudo_parede_s": 13.29,
+  "quente": {
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "paginas": 10,
+   "tempo_do_lote_s": 13.29,
+   "paginas_por_minuto": 45.14,
+   "tempo_por_pagina_s": {
+    "media": 11.24,
+    "mediana": 10.72,
+    "p95": 13.29,
+    "minimo": 10.01,
+    "maximo": 13.29
+   },
+   "tokens_por_s_media": 114.3,
+   "tokens_entrada_media": 2315,
+   "tokens_saida_media": 1181
+  },
+  "placa": {
+   "por_indice": {
+    "0": {
+     "memoria_pico_mib": 28262.0,
+     "uso_medio_pct": 92.3,
+     "amostras": 13
+    },
+    "1": {
+     "memoria_pico_mib": 28262.0,
+     "uso_medio_pct": 0.0,
+     "amostras": 13
+    }
+   }
+  },
+  "conversao_pdf_em_imagem_s": null
+ },
+ "paginas": [
+  {
+   "pagina": "crianca01_laudo01-1.png",
+   "documento": "crianca01_laudo01",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "f831e6f215da0fc6b2713674a28184d82aac2cbc8f1943c66f7cee88ec280b86",
+   "pagina_do_pdf": 1,
+   "indice": 0,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 358809,
+   "inicio_s": 1795490483.841,
+   "fim_s": 1795490497.114,
+   "inicio_mono": 473402.4178,
+   "fim_mono": 473415.6911,
+   "tempo_total_s": 13.273,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 0.744,
+   "tempo_saida_s": 12.528,
+   "tempo_servidor_s": 13.272,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1475,
+   "tokens_por_s": 117.7,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "13ba60ed396d3c34347792be9d927d05",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 24,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "paciente": "Aurora Fontarel Ourivel",
+    "data_coleta": "2024-02-24",
+    "itens": [
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "79",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+      "valor": "5,4",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6"
+     },
+     {
+      "exame": "COLESTEROL TOTAL",
+      "valor": "139",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 170"
+     },
+     {
+      "exame": "COLESTEROL HDL",
+      "valor": "51",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Maior que 45"
+     },
+     {
+      "exame": "COLESTEROL LDL",
+      "valor": "79",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 110"
+     },
+     {
+      "exame": "TRIGLICÉRIDES",
+      "valor": "43",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 75"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+      "valor": "37",
+      "unidade": "U/L",
+      "referencia": "Até 40"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+      "valor": "16",
+      "unidade": "U/L",
+      "referencia": "Até 35"
+     },
+     {
+      "exame": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "13",
+      "unidade": "U/L",
+      "referencia": "5 a 25"
+     },
+     {
+      "exame": "CREATININA",
+      "valor": "0,39",
+      "unidade": "mg/dL",
+      "referencia": "0,30 a 0,70"
+     },
+     {
+      "exame": "UREIA",
+      "valor": "23",
+      "unidade": "mg/dL",
+      "referencia": "11 a 36"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "140",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,4",
+      "unidade": "mEq/L",
+      "referencia": "3,5 a 5,1"
+     },
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,61",
+      "unidade": "milhões/mm³",
+      "referencia": "4,00 a 5,20"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,0",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,1",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0"
+     },
+     {
+      "exame": "VCM",
+      "valor": "84,9",
+      "unidade": "fL",
+      "referencia": "77,0 a 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.710",
+      "unidade": "/mm³",
+      "referencia": "4.500 a 13.500"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.630",
+      "unidade": "/mm³",
+      "referencia": "1.500 a 8.000"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "197",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "4,9",
+      "unidade": "mUI/L",
+      "referencia": "2,6 a 24,9"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "12,1",
+      "unidade": "ng/mL",
+      "referencia": "4,8 a 23,3"
+     },
+     {
+      "exame": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valor": "2,32",
+      "unidade": "mUI/L",
+      "referencia": "0,64 a 6,27"
+     },
+     {
+      "exame": "TIROXINA LIVRE (T4 LIVRE)",
+      "valor": "0,99",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo03-1.png",
+   "documento": "crianca01_laudo03",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "cb6120cfa2235c0cb9571162de5d8e224e76d9c76c8ad6017a85b46910370315",
+   "pagina_do_pdf": 1,
+   "indice": 1,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 357658,
+   "inicio_s": 1795490483.843,
+   "fim_s": 1795490497.13,
+   "inicio_mono": 473402.4203,
+   "fim_mono": 473415.7075,
+   "tempo_total_s": 13.287,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 0.874,
+   "tempo_saida_s": 12.412,
+   "tempo_servidor_s": 13.286,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1477,
+   "tokens_por_s": 119.0,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "4fa1e009d046abfda4dd47c6593a3661",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 24,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "paciente": "Aurora Fontarel Ourivel",
+    "data_coleta": "2024-11-16",
+    "itens": [
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "86",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+      "valor": "5,5",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6"
+     },
+     {
+      "exame": "COLESTEROL TOTAL",
+      "valor": "143",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 170"
+     },
+     {
+      "exame": "COLESTEROL HDL",
+      "valor": "49",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Maior que 45"
+     },
+     {
+      "exame": "COLESTEROL LDL",
+      "valor": "76",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 110"
+     },
+     {
+      "exame": "TRIGLICÉRIDES",
+      "valor": "88",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 75"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÁMICO-OXALACÉTICA (TGO)",
+      "valor": "29",
+      "unidade": "U/L",
+      "referencia": "Até 40"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÁMICO-PIRÚVICA (TGP)",
+      "valor": "22",
+      "unidade": "U/L",
+      "referencia": "Até 35"
+     },
+     {
+      "exame": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "12",
+      "unidade": "U/L",
+      "referencia": "5 a 25"
+     },
+     {
+      "exame": "CREATININA",
+      "valor": "0,39",
+      "unidade": "mg/dL",
+      "referencia": "0,30 a 0,70"
+     },
+     {
+      "exame": "UREIA",
+      "valor": "32",
+      "unidade": "mg/dL",
+      "referencia": "11 a 36"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "136",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,2",
+      "unidade": "mEq/L",
+      "referencia": "3,5 a 5,1"
+     },
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,34",
+      "unidade": "milhões/mm³",
+      "referencia": "4,00 a 5,20"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,5",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,6",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0"
+     },
+     {
+      "exame": "VCM",
+      "valor": "84,3",
+      "unidade": "fL",
+      "referencia": "77,0 a 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.370",
+      "unidade": "/mm³",
+      "referencia": "4.500 a 13.500"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.250",
+      "unidade": "/mm³",
+      "referencia": "1.500 a 8.000"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "266",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "4,4",
+      "unidade": "mUI/L",
+      "referencia": "2,6 a 24,9"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "43,7",
+      "unidade": "ng/mL",
+      "referencia": "4,8 a 23,3"
+     },
+     {
+      "exame": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valor": "1,92",
+      "unidade": "mUI/L",
+      "referencia": "0,64 a 6,27"
+     },
+     {
+      "exame": "TIROXINA LIVRE (T4 LIVRE)",
+      "valor": "1,09",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo05-1.png",
+   "documento": "crianca01_laudo05",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "05843b37bf5217a37d943467f9611aef45edfc53c5dd4246dd71377bf23a0fb3",
+   "pagina_do_pdf": 1,
+   "indice": 2,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 359295,
+   "inicio_s": 1795490483.847,
+   "fim_s": 1795490497.125,
+   "inicio_mono": 473402.4238,
+   "fim_mono": 473415.7018,
+   "tempo_total_s": 13.278,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 0.951,
+   "tempo_saida_s": 12.326,
+   "tempo_servidor_s": 13.276,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1475,
+   "tokens_por_s": 119.7,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "c2e8929dc4def25b452644465c77547a",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 24,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "paciente": "Aurora Fontarel Ourivel",
+    "data_coleta": "29/08/2025",
+    "itens": [
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "83",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+      "valor": "5,6",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6"
+     },
+     {
+      "exame": "COLESTEROL TOTAL",
+      "valor": "145",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 170"
+     },
+     {
+      "exame": "COLESTEROL HDL",
+      "valor": "58",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Maior que 45"
+     },
+     {
+      "exame": "COLESTEROL LDL",
+      "valor": "68",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 110"
+     },
+     {
+      "exame": "TRIGLICÉRIDES",
+      "valor": "94",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Menor que 90"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+      "valor": "35",
+      "unidade": "U/L",
+      "referencia": "Até 40"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+      "valor": "21",
+      "unidade": "U/L",
+      "referencia": "Até 35"
+     },
+     {
+      "exame": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "17",
+      "unidade": "U/L",
+      "referencia": "5 a 25"
+     },
+     {
+      "exame": "CREATININA",
+      "valor": "0,40",
+      "unidade": "mg/dL",
+      "referencia": "0,30 a 0,70"
+     },
+     {
+      "exame": "UREIA",
+      "valor": "21",
+      "unidade": "mg/dL",
+      "referencia": "11 a 36"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "137",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,8",
+      "unidade": "mEq/L",
+      "referencia": "3,5 a 5,1"
+     },
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,42",
+      "unidade": "milhões/mm³",
+      "referencia": "4,00 a 5,20"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,0",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,3",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0"
+     },
+     {
+      "exame": "VCM",
+      "valor": "86,7",
+      "unidade": "fL",
+      "referencia": "77,0 a 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7.850",
+      "unidade": "/mm³",
+      "referencia": "4.500 a 13.500"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.490",
+      "unidade": "/mm³",
+      "referencia": "1.500 a 8.000"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "252",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "5,9",
+      "unidade": "mUI/L",
+      "referencia": "2,6 a 24,9"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "61,7",
+      "unidade": "ng/mL",
+      "referencia": "4,8 a 23,3"
+     },
+     {
+      "exame": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+      "valor": "1,80",
+      "unidade": "mUI/L",
+      "referencia": "0,64 a 6,27"
+     },
+     {
+      "exame": "TIROXINA LIVRE (T4 LIVRE)",
+      "valor": "1,03",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo02-1.png",
+   "documento": "crianca01_laudo02",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "9e6603857049878fb8baa28dd3b3776656263736755511f86c3a9406d5917170",
+   "pagina_do_pdf": 1,
+   "indice": 3,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 299805,
+   "inicio_s": 1795490483.848,
+   "fim_s": 1795490494.624,
+   "inicio_mono": 473402.4253,
+   "fim_mono": 473413.2008,
+   "tempo_total_s": 10.775,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 1.205,
+   "tempo_saida_s": 9.569,
+   "tempo_servidor_s": 10.774,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1104,
+   "tokens_por_s": 115.4,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "99ddb83b1ce92c62e85fb93613c422a7",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 18,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "paciente": "Aurora Fontarel Ourivel",
+    "data_coleta": "2024-07-08",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,45 milhões/mm³",
+      "unidade": null,
+      "referencia": "4,00 a 5,20 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,9 g/dL",
+      "unidade": null,
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,0 %",
+      "unidade": null,
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "85,4 fL",
+      "unidade": null,
+      "referencia": "77,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "5.220 /mm³",
+      "unidade": null,
+      "referencia": "4.500 a 13.500 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.610 /mm³",
+      "unidade": null,
+      "referencia": "1.500 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "269 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "156 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL colesterol",
+      "valor": "55 mg/dL",
+      "unidade": null,
+      "referencia": "Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL colesterol",
+      "valor": "93 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicerídes",
+      "valor": "42 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 75 mg/dL"
+     },
+     {
+      "exame": "TGO (AST)",
+      "valor": "34 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TGP (ALT)",
+      "valor": "21 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "15 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "87 mg/dL",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+      "valor": "5,5 %",
+      "unidade": null,
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "3,1 mUI/L",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 mUI/L"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "37,0 ng/mL",
+      "unidade": null,
+      "referencia": "4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo04-1.png",
+   "documento": "crianca01_laudo04",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "bcc0028f712256fd3e7f65b431c33c533b48dca48fe3282974e783edae710ed2",
+   "pagina_do_pdf": 1,
+   "indice": 4,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 300521,
+   "inicio_s": 1795490483.851,
+   "fim_s": 1795490494.609,
+   "inicio_mono": 473402.428,
+   "fim_mono": 473413.1865,
+   "tempo_total_s": 10.759,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 1.336,
+   "tempo_saida_s": 9.421,
+   "tempo_servidor_s": 10.757,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1101,
+   "tokens_por_s": 116.9,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "df50d1398a47a025bb4ed0b253796b30",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 18,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "paciente": "Aurora Fontarel Ourivel",
+    "data_coleta": "2025-04-04",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,35 milhões/mm³",
+      "unidade": null,
+      "referencia": "4,00 a 5,20 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,5 g/dL",
+      "unidade": null,
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,7 %",
+      "unidade": null,
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "84,3 fL",
+      "unidade": null,
+      "referencia": "77,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "5.880 /mm³",
+      "unidade": null,
+      "referencia": "4.500 a 13.500 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.540 /mm³",
+      "unidade": null,
+      "referencia": "1.500 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "300 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "91 mg/dL",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "Hemoglobina glicada (HbA1c)",
+      "valor": "5,3 %",
+      "unidade": null,
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "138 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL colesterol",
+      "valor": "54 mg/dL",
+      "unidade": null,
+      "referencia": "Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL colesterol",
+      "valor": "65 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicerídes",
+      "valor": "97 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 90 mg/dL"
+     },
+     {
+      "exame": "TGO (AST)",
+      "valor": "33 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TGP (ALT)",
+      "valor": "26 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "15 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "5,2 mUI/L",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 mUI/L"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "48,2 ng/mL",
+      "unidade": null,
+      "referencia": "4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo06-1.png",
+   "documento": "crianca01_laudo06",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "6c8f74983290d340e98dfb8d9b86d5e0039dffb1f3ce9d19716f3732b753f271",
+   "pagina_do_pdf": 1,
+   "indice": 5,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 300926,
+   "inicio_s": 1795490483.855,
+   "fim_s": 1795490494.571,
+   "inicio_mono": 473402.4322,
+   "fim_mono": 473413.1478,
+   "tempo_total_s": 10.716,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 0.327,
+   "tempo_saida_s": 10.387,
+   "tempo_servidor_s": 10.714,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1105,
+   "tokens_por_s": 106.4,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "8d1869bd0bc419b5264053b37bceb03b",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 18,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "paciente": "Aurora Fontarel Ourivel",
+    "data_coleta": "2026-01-06",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,52 milhões/mm³",
+      "unidade": null,
+      "referencia": "4,00 a 5,20 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,0 g/dL",
+      "unidade": null,
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,4 %",
+      "unidade": null,
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "84,9 fL",
+      "unidade": null,
+      "referencia": "77,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "7.050 /mm³",
+      "unidade": null,
+      "referencia": "4.500 a 13.500 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.330 /mm³",
+      "unidade": null,
+      "referencia": "1.500 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "242 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "143 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 170 mg/dL"
+     },
+     {
+      "exame": "HDL colesterol",
+      "valor": "48 mg/dL",
+      "unidade": null,
+      "referencia": "Maior que 45 mg/dL"
+     },
+     {
+      "exame": "LDL colesterol",
+      "valor": "74 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 110 mg/dL"
+     },
+     {
+      "exame": "Triglicerídes",
+      "valor": "103 mg/dL",
+      "unidade": null,
+      "referencia": "Menor que 90 mg/dL"
+     },
+     {
+      "exame": "TGO (AST)",
+      "valor": "37 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TGP (ALT)",
+      "valor": "33 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "16 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "GLICEMIA DE JEJUM",
+      "valor": "89 mg/dL",
+      "unidade": null,
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+      "valor": "5,7 %",
+      "unidade": null,
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "INSULINA BASAL",
+      "valor": "5,0 mUI/L",
+      "unidade": null,
+      "referencia": "2,6 a 24,9 mUI/L"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "51,2 ng/mL",
+      "unidade": null,
+      "referencia": "4,8 a 23,3 ng/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo03-1.png",
+   "documento": "crianca02_laudo03",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "519b36ec8a7535e4f731a3403b25783ab0dc8e74891cedc3a50d80abd8982caf",
+   "pagina_do_pdf": 1,
+   "indice": 6,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 287088,
+   "inicio_s": 1795490483.858,
+   "fim_s": 1795490493.965,
+   "inicio_mono": 473402.435,
+   "fim_mono": 473412.5422,
+   "tempo_total_s": 10.107,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 1.564,
+   "tempo_saida_s": 8.542,
+   "tempo_servidor_s": 10.106,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1016,
+   "tokens_por_s": 118.9,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "93e7fb5c39545619956a942f40eee45c",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 16,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "paciente": "Benício Sarnelho Fontarel",
+    "data_coleta": "2024-11-22",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,54 milhões/mm³",
+      "unidade": null,
+      "referencia": "4,00 a 5,20 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,1 g/dL",
+      "unidade": null,
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,8 %",
+      "unidade": null,
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "85,4 fL",
+      "unidade": null,
+      "referencia": "77,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "9.610 /mm³",
+      "unidade": null,
+      "referencia": "4.500 a 13.500 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.030 /mm³",
+      "unidade": null,
+      "referencia": "1.500 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "296 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "13 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "183 U/L",
+      "unidade": null,
+      "referencia": "142 a 335 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,39 mg/dL",
+      "unidade": null,
+      "referencia": "Até 1,20 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "134 mEq/L",
+      "unidade": null,
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "AMÔNIA",
+      "valor": "80 µg/dL",
+      "unidade": null,
+      "referencia": "19 a 82 µg/dL"
+     },
+     {
+      "exame": "TGO (AST)",
+      "valor": "28 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TGP (ALT)",
+      "valor": "18 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "79,3 µg/mL",
+      "unidade": null,
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 µg/mL"
+     },
+     {
+      "exame": "CARBAMAZEPINA",
+      "valor": "6,8 µg/mL",
+      "unidade": null,
+      "referencia": "Faixa terapêutica: 4,0 a 12,0 µg/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo04-1.png",
+   "documento": "crianca02_laudo04",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "bfd425e3ac92dc28df813473a1868e5f479169b16cec406ffb6343ca2579afee",
+   "pagina_do_pdf": 1,
+   "indice": 7,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 297210,
+   "inicio_s": 1795490483.86,
+   "fim_s": 1795490493.94,
+   "inicio_mono": 473402.4373,
+   "fim_mono": 473412.5177,
+   "tempo_total_s": 10.08,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 0.39,
+   "tempo_saida_s": 9.689,
+   "tempo_servidor_s": 10.079,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1024,
+   "tokens_por_s": 105.7,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "6900b403715178d6adf56b655e0afb79",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 16,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "paciente": "Benício Sarnelho Fontarel",
+    "data_coleta": "2025-04-09",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+      "valor": "32",
+      "unidade": "U/L",
+      "referencia": "Até 40"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+      "valor": "16",
+      "unidade": "U/L",
+      "referencia": "Até 35"
+     },
+     {
+      "exame": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "12",
+      "unidade": "U/L",
+      "referencia": "5 a 25"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "222",
+      "unidade": "U/L",
+      "referencia": "142 a 335"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,69",
+      "unidade": "mg/dL",
+      "referencia": "Até 1,20"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "135",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145"
+     },
+     {
+      "exame": "AMÔNIA PLASMÁTICA",
+      "valor": "37",
+      "unidade": "µmol/L",
+      "referencia": "11 a 48"
+     },
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,31",
+      "unidade": "milhões/mm³",
+      "referencia": "4,00 a 5,20"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,9",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,2",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0"
+     },
+     {
+      "exame": "VCM",
+      "valor": "81,7",
+      "unidade": "fL",
+      "referencia": "77,0 a 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "10.120",
+      "unidade": "/mm³",
+      "referencia": "4.500 a 13.500"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.830",
+      "unidade": "/mm³",
+      "referencia": "1.500 a 8.000"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "258",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450"
+     },
+     {
+      "exame": "DOSAGEM DE ÁCIDO VALPROICO",
+      "valor": "88,8",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0"
+     },
+     {
+      "exame": "DOSAGEM DE CARBAMAZEPINA",
+      "valor": "6,7",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 4,0 a 12,0"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo05-1.png",
+   "documento": "crianca02_laudo05",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "e6ae9443587664fa91052ab0c93bc2eb38109c3e57d7eccadf11dbcc98e14953",
+   "pagina_do_pdf": 1,
+   "indice": 8,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 288462,
+   "inicio_s": 1795490483.866,
+   "fim_s": 1795490493.878,
+   "inicio_mono": 473402.4432,
+   "fim_mono": 473412.4551,
+   "tempo_total_s": 10.012,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 0.462,
+   "tempo_saida_s": 9.547,
+   "tempo_servidor_s": 10.009,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1016,
+   "tokens_por_s": 106.4,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "e20185e1c04602e97a934a85b7c48011",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 16,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "paciente": "Benício Sarnelho Fontarel",
+    "data_coleta": "2025-08-04",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,53 milhões/mm³",
+      "unidade": null,
+      "referencia": "4,00 a 5,20 milhões/mm³"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,8 g/dL",
+      "unidade": null,
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,0 %",
+      "unidade": null,
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "VCM",
+      "valor": "83,8 fL",
+      "unidade": null,
+      "referencia": "77,0 a 95,0 fL"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "8.480 /mm³",
+      "unidade": null,
+      "referencia": "4.500 a 13.500 /mm³"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "4.860 /mm³",
+      "unidade": null,
+      "referencia": "1.500 a 8.000 /mm³"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "300 mil/mm³",
+      "unidade": null,
+      "referencia": "150 a 450 mil/mm³"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "20 U/L",
+      "unidade": null,
+      "referencia": "5 a 25 U/L"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "190 U/L",
+      "unidade": null,
+      "referencia": "142 a 335 U/L"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,53 mg/dL",
+      "unidade": null,
+      "referencia": "Até 1,20 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "135 mEq/L",
+      "unidade": null,
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "AMÔNIA",
+      "valor": "95 µg/dL",
+      "unidade": null,
+      "referencia": "19 a 82 µg/dL"
+     },
+     {
+      "exame": "TGO (AST)",
+      "valor": "30 U/L",
+      "unidade": null,
+      "referencia": "Até 40 U/L"
+     },
+     {
+      "exame": "TGP (ALT)",
+      "valor": "20 U/L",
+      "unidade": null,
+      "referencia": "Até 35 U/L"
+     },
+     {
+      "exame": "ÁCIDO VALPROICO",
+      "valor": "82,7 µg/mL",
+      "unidade": null,
+      "referencia": "Faixa terapêutica: 50,0 a 100,0 µg/mL"
+     },
+     {
+      "exame": "CARBAMAZEPINA",
+      "valor": "8,8 µg/mL",
+      "unidade": null,
+      "referencia": "Faixa terapêutica: 4,0 a 12,0 µg/mL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo06-1.png",
+   "documento": "crianca02_laudo06",
+   "cenario": "C3 quente, 10 páginas ao mesmo tempo",
+   "lote": "L-20261121-04",
+   "png_sha256": "02e9f906341a50f0837e2b9efd2bd4fcd3542926b9662dfce2655d792fa0824b",
+   "pagina_do_pdf": 1,
+   "indice": 9,
+   "largura": 1242,
+   "altura": 1757,
+   "bytes": 298067,
+   "inicio_s": 1795490483.863,
+   "fim_s": 1795490493.989,
+   "inicio_mono": 473402.4405,
+   "fim_mono": 473412.5659,
+   "tempo_total_s": 10.125,
+   "tempo_carga_s": null,
+   "tempo_entrada_s": 1.405,
+   "tempo_saida_s": 8.719,
+   "tempo_servidor_s": 10.124,
+   "tokens_entrada": 2315,
+   "tokens_saida": 1021,
+   "tokens_por_s": 117.1,
+   "raciocinio_caracteres": 0,
+   "motivo_fim": "stop",
+   "salt": "c71e12d1e9b6261eb86b62d545d940ac",
+   "prioridade": 0,
+   "resposta_aproveitavel": true,
+   "itens": 16,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+    "paciente": "Benício Sarnelho Fontarel",
+    "data_coleta": "2025-12-23",
+    "itens": [
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+      "valor": "27",
+      "unidade": "U/L",
+      "referencia": "Até 40"
+     },
+     {
+      "exame": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+      "valor": "21",
+      "unidade": "U/L",
+      "referencia": "Até 35"
+     },
+     {
+      "exame": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor": "15",
+      "unidade": "U/L",
+      "referencia": "5 a 25"
+     },
+     {
+      "exame": "FOSFATASE ALCALINA",
+      "valor": "223",
+      "unidade": "U/L",
+      "referencia": "142 a 335"
+     },
+     {
+      "exame": "BILIRRUBINA TOTAL",
+      "valor": "0,47",
+      "unidade": "mg/dL",
+      "referencia": "Até 1,20"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "132",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145"
+     },
+     {
+      "exame": "AMÔNIA PLASMÁTICA",
+      "valor": "37",
+      "unidade": "µmol/L",
+      "referencia": "11 a 48"
+     },
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,66",
+      "unidade": "milhões/mm³",
+      "referencia": "4,00 a 5,20"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,8",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,3",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0"
+     },
+     {
+      "exame": "VCM",
+      "valor": "82,2",
+      "unidade": "fL",
+      "referencia": "77,0 a 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "9.710",
+      "unidade": "/mm³",
+      "referencia": "4.500 a 13.500"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "5.850",
+      "unidade": "/mm³",
+      "referencia": "1.500 a 8.000"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "276",
+      "unidade": "mil/mm³",
+      "referencia": "150 a 450"
+     },
+     {
+      "exame": "DOSAGEM DE ÁCIDO VALPROICO",
+      "valor": "97,4",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 50,0 a 100,0"
+     },
+     {
+      "exame": "DOSAGEM DE CARBAMAZEPINA",
+      "valor": "9,5",
+      "unidade": "µg/mL",
+      "referencia": "Faixa terapêutica: 4,0 a 12,0"
+     }
+    ]
+   }
+  }
+ ]
+}

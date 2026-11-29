@@ -1,0 +1,768 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca02_laudo03",
+    "crianca_id": "crianca02",
+    "coleta_indice": 3,
+    "perfil": "b",
+    "laboratorio_id": "orvalim",
+    "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+    "modelo": "listagem_pontilhada",
+    "numero_pedido": "OV 543.276-1",
+    "paciente": {
+      "nome": "Joaquim Quintanel Velasquim",
+      "data_nascimento": "2015-08-22",
+      "data_nascimento_impressa": "22/08/2015",
+      "sexo": "M",
+      "sexo_impresso": "MASC",
+      "idade_impressa": "9a 3m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Noêmia Fervedal Quist",
+      "registro": "CRM-ZZ 00032",
+      "especialidade": "Neurologia pediátrica"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Matriz (fictícia)",
+    "data_coleta": "2024-11-27",
+    "data_coleta_impressa": "27/11/2024",
+    "hora_coleta": "09:15",
+    "data_liberacao": "2024-12-02",
+    "data_liberacao_impressa": "02/12/2024",
+    "hora_liberacao": "18:23",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261121,
+          "semente_derivada": "20261121:crianca02_laudo03:foto_forte",
+          "semente_ruido": 3625722013690714596,
+          "origem": {
+            "arquivo": "crianca02_laudo03.pdf",
+            "sha256": "221413e92eb7f4eedce4c1d35b7de1f8de9aedecf0f6815d2de03824c4b11cbc",
+            "paginas": 2,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca02_laudo03.pdf",
+            "paginas": 2,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1422,
+              1896
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "cinza_fosco",
+            "papel_tom": 0.956,
+            "ganho_rgb": [
+              1.029,
+              0.936,
+              0.73
+            ],
+            "ruido_sigma": 4.75,
+            "jpeg_qualidade": 80,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1422,
+                1896
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 8.226,
+              "fracao_altura_papel_sorteada": 0.815,
+              "fracao_altura_papel": 0.815,
+              "trapezio_vertical": 0.103,
+              "trapezio_horizontal": 0.034,
+              "centro_fracao": [
+                0.5103,
+                0.4955
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0027,
+                  0.0009
+                ],
+                [
+                  0.0068,
+                  -0.0005
+                ],
+                [
+                  -0.0077,
+                  -0.0064
+                ],
+                [
+                  0.0038,
+                  0.0029
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  109.32,
+                  263.63
+                ],
+                [
+                  1138.9,
+                  86.72
+                ],
+                [
+                  1391.94,
+                  1622.82
+                ],
+                [
+                  273.05,
+                  1778.82
+                ]
+              ],
+              "folga_minima_folha_px": 30.1,
+              "dpi_efetivo_folha": 131.6,
+              "dpi_rasterizacao_origem": 277,
+              "exposicao": 0.973,
+              "gradiente_luz": {
+                "intensidade": 0.237,
+                "direcao_graus": 354.3
+              },
+              "vinheta": 0.132,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.67,
+                  0.394
+                ],
+                "angulo_graus": 103.0,
+                "largura_fracao_da_folha": 0.295,
+                "borda_fracao_da_foto": 0.026,
+                "multiplicador": 0.683,
+                "ponto_px": [
+                  877.8,
+                  719.8
+                ],
+                "largura_px": 454.4,
+                "borda_px": 49.3
+              },
+              "desfoque_sigma_px": 0.61
+            },
+            {
+              "pagina": 2,
+              "imagem_px": [
+                1422,
+                1896
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -6.392,
+              "fracao_altura_papel_sorteada": 0.817,
+              "fracao_altura_papel": 0.792,
+              "trapezio_vertical": 0.136,
+              "trapezio_horizontal": 0.026,
+              "centro_fracao": [
+                0.4648,
+                0.4996
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0014,
+                  0.0046
+                ],
+                [
+                  -0.0052,
+                  0.0009
+                ],
+                [
+                  -0.0009,
+                  0.0046
+                ],
+                [
+                  0.0078,
+                  0.0047
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  254.44,
+                  164.44
+                ],
+                [
+                  1227.42,
+                  248.18
+                ],
+                [
+                  1137.97,
+                  1774.93
+                ],
+                [
+                  29.83,
+                  1629.49
+                ]
+              ],
+              "folga_minima_folha_px": 29.8,
+              "dpi_efetivo_folha": 128.6,
+              "dpi_rasterizacao_origem": 271,
+              "exposicao": 0.969,
+              "gradiente_luz": {
+                "intensidade": 0.175,
+                "direcao_graus": 96.7
+              },
+              "vinheta": 0.186,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.497,
+                  0.696
+                ],
+                "angulo_graus": 62.9,
+                "largura_fracao_da_folha": 0.185,
+                "borda_fracao_da_foto": 0.017,
+                "multiplicador": 0.595,
+                "ponto_px": [
+                  624.6,
+                  1202.3
+                ],
+                "largura_px": 278.6,
+                "borda_px": 32.2
+              },
+              "desfoque_sigma_px": 0.639
+            }
+          ]
+        }
+      },
+      {
+        "etapa": "endireitar",
+        "parametros": {
+          "condicao": "foto_forte_endireitada",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "sorteio": "nenhum: o endireitamento é determinístico e só usa os pixels da página",
+          "metodo": "Acha os quatro cantos da folha só pelos pixels (bordas nítidas com papel claro dentro e mesa escura fora, retas de Hough, escolha do quadrilátero com borda confirmada nos quatro lados, refino de cada lado na resolução original) e projeta a folha num retângulo em pé, na proporção A4 (210 x 297), por homografia com interpolação bicúbica. O tamanho de saída sai dos lados achados, sem aumentar a resolução. Sem confiança, a página fica como estava. Não corrige luz, sombra, cor nem nitidez.",
+          "limites": {
+            "contraste_minimo_log": 0.18,
+            "confianca_minima": 0.6,
+            "area_minima_fracao": 0.2,
+            "proporcao_minima": 0.55,
+            "proporcao_maxima": 0.9,
+            "angulo_canto_minimo_graus": 60.0,
+            "angulo_canto_maximo_graus": 120.0,
+            "razao_lados_opostos_minima": 0.7,
+            "residuo_maximo_px": 1.5,
+            "tolerancia_borda_foto_px": 2.0
+          },
+          "proporcao_saida": "A4, largura/altura = 210/297 = 0.70707",
+          "origem": {
+            "arquivo": "crianca02_laudo03.pdf",
+            "sha256": "82db6ec6b372b4811430b334406988c621c4bf35231e54bda2b697c5dbb89c52",
+            "paginas": 2,
+            "pagina_pt": [
+              632.16,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca02_laudo03.pdf",
+            "paginas": 2,
+            "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem."
+          },
+          "paginas_endireitadas": 2,
+          "paginas": [
+            {
+              "pagina": 1,
+              "endireitou": true,
+              "motivo": "endireitei: quatro bordas confirmadas; o lado mais fraco (superior) tem borda em 100% do comprimento",
+              "confianca": 1.0,
+              "cantos_px": [
+                [
+                  109.35,
+                  263.71
+                ],
+                [
+                  1138.86,
+                  86.78
+                ],
+                [
+                  1391.89,
+                  1622.84
+                ],
+                [
+                  273.05,
+                  1778.83
+                ]
+              ],
+              "imagem_entrada_px": [
+                1422,
+                1896
+              ],
+              "imagem_saida_px": [
+                1087,
+                1537
+              ],
+              "pagina_pdf_pt": [
+                596.1,
+                842.88
+              ],
+              "jpeg": {
+                "recodificado": true,
+                "qualidade": 95,
+                "subamostragem": "4:4:4"
+              },
+              "altura_folha_na_leitura_150dpi_px": {
+                "antes": 1426.7,
+                "depois": 1756.0,
+                "ampliacao_do_leitor_sobre_a_imagem": 1.142
+              },
+              "medidas": {
+                "lados": {
+                  "superior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.108,
+                    "contraste_log": 0.662,
+                    "pontos": 261,
+                    "comprimento_px": 1044.6
+                  },
+                  "direito": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.103,
+                    "contraste_log": 0.793,
+                    "pontos": 389,
+                    "comprimento_px": 1556.8
+                  },
+                  "inferior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.11,
+                    "contraste_log": 0.834,
+                    "pontos": 282,
+                    "comprimento_px": 1129.7
+                  },
+                  "esquerdo": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.109,
+                    "contraste_log": 0.686,
+                    "pontos": 380,
+                    "comprimento_px": 1523.9
+                  }
+                },
+                "largura_media_px": 1087.1,
+                "altura_media_px": 1540.4,
+                "proporcao_medida": 0.7058,
+                "area_fracao": 0.6207,
+                "angulos_cantos_graus": [
+                  93.58,
+                  89.6,
+                  88.58,
+                  88.23
+                ]
+              }
+            },
+            {
+              "pagina": 2,
+              "endireitou": true,
+              "motivo": "endireitei: quatro bordas confirmadas; o lado mais fraco (superior) tem borda em 100% do comprimento",
+              "confianca": 1.0,
+              "cantos_px": [
+                [
+                  254.53,
+                  164.5
+                ],
+                [
+                  1227.44,
+                  248.21
+                ],
+                [
+                  1137.95,
+                  1774.86
+                ],
+                [
+                  29.9,
+                  1629.42
+                ]
+              ],
+              "imagem_entrada_px": [
+                1422,
+                1896
+              ],
+              "imagem_saida_px": [
+                1047,
+                1481
+              ],
+              "pagina_pdf_pt": [
+                595.88,
+                842.88
+              ],
+              "jpeg": {
+                "recodificado": true,
+                "qualidade": 95,
+                "subamostragem": "4:4:4"
+              },
+              "altura_folha_na_leitura_150dpi_px": {
+                "antes": 1394.5,
+                "depois": 1756.0,
+                "ampliacao_do_leitor_sobre_a_imagem": 1.186
+              },
+              "medidas": {
+                "lados": {
+                  "superior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.105,
+                    "contraste_log": 0.652,
+                    "pontos": 244,
+                    "comprimento_px": 976.5
+                  },
+                  "direito": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.105,
+                    "contraste_log": 0.787,
+                    "pontos": 382,
+                    "comprimento_px": 1529.3
+                  },
+                  "inferior": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.108,
+                    "contraste_log": 0.818,
+                    "pontos": 279,
+                    "comprimento_px": 1117.6
+                  },
+                  "esquerdo": {
+                    "apoio": 1.0,
+                    "residuo_px": 0.12,
+                    "contraste_log": 0.66,
+                    "pontos": 370,
+                    "comprimento_px": 1482.0
+                  }
+                },
+                "largura_media_px": 1047.0,
+                "altura_media_px": 1505.7,
+                "proporcao_medida": 0.6954,
+                "area_fracao": 0.5839,
+                "angulos_cantos_graus": [
+                  93.8,
+                  91.56,
+                  85.88,
+                  88.76
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,62",
+      "valor_numerico_impresso": 4.62,
+      "unidade_impressa": "milhões/mm3",
+      "valor_canonico": 4.62,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4,00 a 5,20 milhões/mm3\n12 a 17 anos: 4,10 a 5,50 milhões/mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "13,0",
+      "valor_numerico_impresso": 13.0,
+      "unidade_impressa": "g/dl",
+      "valor_canonico": 13.0,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "Até 11 anos: 11,5 a 15,5 g/dl\n12 a 17 anos: 12,0 a 16,0 g/dl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "38,5",
+      "valor_numerico_impresso": 38.5,
+      "unidade_impressa": "%",
+      "valor_canonico": 38.5,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "Até 11 anos: 35,0 a 45,0 %\n12 a 17 anos: 36,0 a 46,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "vcm",
+      "nome_impresso": "V.C.M.",
+      "valor_impresso": "83,4",
+      "valor_numerico_impresso": 83.4,
+      "unidade_impressa": "fl",
+      "valor_canonico": 83.4,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "Até 11 anos: 77,0 a 95,0 fl\n12 a 17 anos: 78,0 a 95,0 fl",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "7.910",
+      "valor_numerico_impresso": 7910.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 7910.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 4.500 a 13.500 /mm3\n12 a 17 anos: 4.500 a 13.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "3.390",
+      "valor_numerico_impresso": 3390.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 3390.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "Até 11 anos: 1.500 a 8.000 /mm3\n12 a 17 anos: 1.800 a 8.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "233.000",
+      "valor_numerico_impresso": 233000.0,
+      "unidade_impressa": "/mm3",
+      "valor_canonico": 233000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150.000 a 450.000 /mm3",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:56"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "tgo",
+      "nome_impresso": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor_impresso": "29",
+      "valor_numerico_impresso": 29.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 29.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 40 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "13:26"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "tgp",
+      "nome_impresso": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor_impresso": "14",
+      "valor_numerico_impresso": 14.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 14.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "17:31"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "ggt",
+      "nome_impresso": "GAMA GLUTAMIL TRANSFERASE (GAMA GT)",
+      "valor_impresso": "11",
+      "valor_numerico_impresso": 11.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 11.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "5 a 25 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético colorimétrico (Szasz)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "18:24"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "fosfatase_alcalina",
+      "nome_impresso": "FOSFATASE ALCALINA",
+      "valor_impresso": "192",
+      "valor_numerico_impresso": 192.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 192.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 9 anos: 142 a 335 U/L\n10 a 17 anos: 129 a 417 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético (p-nitrofenilfosfato)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "13:07"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "bilirrubina_total",
+      "nome_impresso": "BILIRRUBINA TOTAL",
+      "valor_impresso": "0,57",
+      "valor_numerico_impresso": 0.57,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 0.57,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Até 1,20 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (diazo)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "12:03"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "sodio",
+      "nome_impresso": "SÓDIO",
+      "valor_impresso": "138",
+      "valor_numerico_impresso": 138.0,
+      "unidade_impressa": "mEq/L",
+      "valor_canonico": 138.0,
+      "unidade_canonica": "mEq/L",
+      "faixa_referencia_impressa": "136 a 145 mEq/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletrodo íon-seletivo direto",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "15:21"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "amonia",
+      "nome_impresso": "AMÔNIA",
+      "valor_impresso": "40",
+      "valor_numerico_impresso": 40.0,
+      "unidade_impressa": "umol/L",
+      "valor_canonico": 40.0,
+      "unidade_canonica": "µmol/L",
+      "faixa_referencia_impressa": "11 a 48 umol/L",
+      "material_impresso": "Plasma (EDTA), transportado em gelo",
+      "metodo_impresso": "Enzimático (glutamato desidrogenase)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-11-27",
+      "hora_liberacao": "11:54"
+    },
+    {
+      "ordem": 15,
+      "exame_id": "acido_valproico",
+      "nome_impresso": "ÁCIDO VALPROICO",
+      "valor_impresso": "66,9",
+      "valor_numerico_impresso": 66.9,
+      "unidade_impressa": "ug/mL",
+      "valor_canonico": 66.9,
+      "unidade_canonica": "µg/mL",
+      "faixa_referencia_impressa": "Faixa terapêutica: 50,0 a 100,0 ug/mL",
+      "material_impresso": "Soro (coleta antes da próxima dose)",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "monitoramento_terapeutico",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-12-02",
+      "hora_liberacao": "16:05"
+    },
+    {
+      "ordem": 16,
+      "exame_id": "carbamazepina",
+      "nome_impresso": "CARBAMAZEPINA",
+      "valor_impresso": "5,8",
+      "valor_numerico_impresso": 5.8,
+      "unidade_impressa": "ug/mL",
+      "valor_canonico": 5.8,
+      "unidade_canonica": "µg/mL",
+      "faixa_referencia_impressa": "Faixa terapêutica: 4,0 a 12,0 ug/mL",
+      "material_impresso": "Soro (coleta antes da próxima dose)",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "monitoramento_terapeutico",
+      "painel": null,
+      "data_coleta": "2024-11-27",
+      "laboratorio": "Laboratório Orvalim de Análises Clínicas",
+      "data_liberacao": "2024-12-02",
+      "hora_liberacao": "18:23"
+    }
+  ]
+}

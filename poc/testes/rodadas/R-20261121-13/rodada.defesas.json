@@ -1,0 +1,64 @@
+{
+ "rodada": "R-20261121-13",
+ "lote": "L-20261121-01",
+ "condicao": "pdf_limpo",
+ "modelo": "qwen3.5:9b",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "exames_da_ficha": 370,
+ "numeros_errados_na_leitura": 1,
+ "valores_com_texto_junto_na_leitura": 7,
+ "resultado": {
+  "certo_aceito": 293,
+  "certo_confirmar": 64,
+  "errado_pego": 1,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 12,
+  "casados_pelo_catalogo": 0,
+  "corrigidos_pelo_filtro": 0,
+  "sobras": 12,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 12,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 370,
+  "para_confirmar": 77,
+  "para_confirmar_pct": 20.8,
+  "certos_mandados_para_confirmar": 64,
+  "motivos_dos_certos": {
+   "pagina_suspeita": 34,
+   "nome_nao_reconhecido": 30
+  },
+  "paginas": 49,
+  "paginas_suspeitas": 4
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": [
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo01",
+   "pagina": "crianca04_laudo01-1.png",
+   "exame": "Hemoglobina",
+   "impresso": "12,0",
+   "lido": "4,7",
+   "unidade_lida": "%",
+   "motivos": [
+    "nome_nao_reconhecido"
+   ]
+  }
+ ]
+}

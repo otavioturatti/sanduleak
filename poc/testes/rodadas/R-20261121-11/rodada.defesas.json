@@ -1,0 +1,67 @@
+{
+ "rodada": "R-20261121-11",
+ "lote": "L-20261121-02",
+ "condicao": "foto_forte",
+ "modelo": "Qwen/Qwen3.5-4B",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "df3a1dd494d7924acb5b06a0d035d6c286d2c3772dd258dc4f359babcbcb6f0f"
+ },
+ "exames_da_ficha": 370,
+ "numeros_errados_na_leitura": 1,
+ "valores_com_texto_junto_na_leitura": 99,
+ "resultado": {
+  "certo_aceito": 269,
+  "certo_confirmar": 88,
+  "errado_pego": 1,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 12,
+  "casados_pelo_catalogo": 5,
+  "corrigidos_pelo_filtro": 62,
+  "sobras": 12,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 12,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 370,
+  "para_confirmar": 101,
+  "para_confirmar_pct": 27.3,
+  "certos_mandados_para_confirmar": 88,
+  "motivos_dos_certos": {
+   "pagina_suspeita": 46,
+   "nome_nao_reconhecido": 33,
+   "titulo_de_secao_com_valor": 7,
+   "unidade_incompativel": 2
+  },
+  "paginas": 49,
+  "paginas_suspeitas": 6
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": [
+  {
+   "resultado": "errado_pego",
+   "documento": "crianca04_laudo01",
+   "pagina": "crianca04_laudo01-1.png",
+   "exame": "Hemoglobina",
+   "impresso": "12,0",
+   "lido": "35,3",
+   "unidade_lida": "%",
+   "motivos": [
+    "unidade_incompativel",
+    "fora_da_faixa_plausivel"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+inicio 05:16:04 maquina=caixa-b fila=caixa
+== início 05:16:04
+== máquina (05:16:04)
+6.8.0-1073-gcp
+sistema: Ubuntu 22.04.5 LTS
+processadores: 4  memória: 15990 MB
+docker: 29.1.3
+python3: 3.10.12
+pdftoppm: pdftoppm version 22.02.0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        97G   37G   61G  38% /
+/dev/root        97G   37G   61G  38% /
+== código (05:16:04)
+ia.tgz: 1904222 bytes, sha256 3c6011295dc65815552c9c8849f692f7c10d65a6a788e9d2d66a21705019d185
+== versões fixadas
+fixada pacote_firecracker 1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd
+fixada firecracker b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba
+fixada jailer ddadbaa15b5c942271a83b7040ca7259c8ccf92a9e08d44cce0b86fa407ba460
+fixada nucleo c7f899cbd24b856bca2a6db1736a48f90b4fe1f75cd3f53e775f36d8e8b00a40
+== Firecracker, jailer e núcleo (05:16:06)
+sha256 pacote_firecracker firecracker-v1.18.0-x86_64.tgz 1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd
+sha256 nucleo vmlinux-6.1.188 c7f899cbd24b856bca2a6db1736a48f90b4fe1f75cd3f53e775f36d8e8b00a40
+sha256 firecracker firecracker-v1.18.0-x86_64 b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba
+sha256 jailer jailer-v1.18.0-x86_64 ddadbaa15b5c942271a83b7040ca7259c8ccf92a9e08d44cce0b86fa407ba460
+sha256 firecracker firecracker b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba
+sha256 jailer jailer ddadbaa15b5c942271a83b7040ca7259c8ccf92a9e08d44cce0b86fa407ba460
+sha256 nucleo vmlinux c7f899cbd24b856bca2a6db1736a48f90b4fe1f75cd3f53e775f36d8e8b00a40
+Firecracker v1.18.0
+Jailer v1.18.0
+== montar_raiz.sh (05:16:11)
+FONTES 14 MB: /usr/share/fonts /etc/fonts
+AVISO: ligação quebrada na raiz: /usr/lib/python3.10/config-3.10-x86_64-linux-gnu/libpython3.10.so
+RAIZ PROGRAMAS dentro_sha256=24e1232bf294cf6404c111ca18c678e833f11574eb5d1fcfb3b6a5f2a7944812 init_sha256=51d4dc46284a4a68a3fe8bdd765aaa768a3b94ff836b101aa00734d027450ad4
+RAIZ sha256=3a9d1860cc4b3ce9e80e68f2b215650448d8cf0db27a60b0569740aeecd8a95a bytes=118489088 arquivos=1240 poppler=22.02.0 python=3.10.12
+raiz.ext4: 118489088 bytes, 1240 arquivos, sha256 3a9d1860cc4b3ce9e80e68f2b215650448d8cf0db27a60b0569740aeecd8a95a, poppler 22.02.0, python 3.10.12
+== montar_hospedeiro.sh (05:16:15)
+IMAGEM id=sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267
+hospedeiro.tar: 13773312 bytes, imagem sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267
+== manifesto (05:16:20)
+MANIFESTO versao=88e7a4aa48a58e69
+== manifesto.json da versão 88e7a4aa48a58e69
+{
+ "apparmor": {
+  "arquivo": "apparmor-caixa",
+  "sha256": "5fcebda26230476f33be8c324caa94f498a0df01fc9787abbc2db7098c337dee"
+ },
+ "criado_utc": "2026-11-24T05:16:20Z",
+ "firecracker": {
+  "arquivo": "firecracker",
+  "sha256": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba"
+ },
+ "hospedeiro": {
+  "arquivo": "hospedeiro.tar",
+  "imagem": "sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267",
+  "sha256": "2ec9e9da61ccace14806040c1e85eb41996174d6ff9a4890550d51f5d2b511bb"
+ },
+ "jailer": {
+  "arquivo": "jailer",
+  "sha256": "ddadbaa15b5c942271a83b7040ca7259c8ccf92a9e08d44cce0b86fa407ba460"
+ },
+ "nucleo": {
+  "arquivo": "vmlinux",
+  "sha256": "c7f899cbd24b856bca2a6db1736a48f90b4fe1f75cd3f53e775f36d8e8b00a40"
+ },
+ "pacote_firecracker_sha256": "1ac8eec866dd5eea14efecf6323e22b23eea24054545338a5b34bc5bca6623cd",
+ "raiz": {
+  "arquivo": "raiz.ext4",
+  "dentro_sha256": "24e1232bf294cf6404c111ca18c678e833f11574eb5d1fcfb3b6a5f2a7944812",
+  "init_sha256": "51d4dc46284a4a68a3fe8bdd765aaa768a3b94ff836b101aa00734d027450ad4",
+  "poppler": "22.02.0",
+  "python": "3.10.12",
+  "sha256": "3a9d1860cc4b3ce9e80e68f2b215650448d8cf0db27a60b0569740aeecd8a95a"
+ },
+ "seccomp": {
+  "arquivo": "seccomp-caixa.json",
+  "sha256": "b8229b26f5bfe01b8d1a03b463474069e11e41850be47e5282f3064dfd94394c"
+ },
+ "versao_do_manifesto": 1
+}
+== versão 88e7a4aa48a58e69 em /opt/caixa/versoes/88e7a4aa48a58e69
+total 140220
+drwxr-xr-x 2 root root      4096 Nov 24 05:16 .
+drwxr-xr-x 3 root root      4096 Nov 24 05:16 ..
+-r--r--r-- 1 root root      3406 Nov 24 05:16 apparmor-caixa
+-r-xr-xr-x 1 root root   3921872 Nov 24 05:16 firecracker
+-r--r--r-- 1 root root  13773312 Nov 24 05:16 hospedeiro.tar
+-r-xr-xr-x 1 root root   2243040 Nov 24 05:16 jailer
+-rw-r--r-- 1 root root      1353 Nov 24 05:16 manifesto.json
+-r--r--r-- 1 root root    137426 Nov 24 05:16 raiz.conteudo.txt
+-r--r--r-- 1 root root 118489088 Nov 24 05:16 raiz.ext4
+-r--r--r-- 1 root root     13204 Nov 24 05:16 seccomp-caixa.json
+-r--r--r-- 1 root root  45188080 Nov 24 05:16 vmlinux
+== carga do hospedeiro.tar (05:16:21)
+Loaded image: caixa-hospedeiro:montagem
+CARGA hospedeiro.tar: o docker load trouxe a imagem do manifesto (sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267)
+imagem caixa-hospedeiro:88e7a4aa48a58e69 = sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267
+== controle positivo (05:16:21)
+ouvinte em 172.17.0.1:47913, TCP e UDP, só durante o controle
+CONTROLE conectar_tcp conseguiu=sim detalhe=abriu 172.17.0.1:47913
+CONTROLE enviar_udp conseguiu=sim detalhe=enviou 8 bytes a 172.17.0.1:47913
+ouvinte: PRONTO
+ouvinte: TCP de 172.17.0.2
+ouvinte: UDP de 172.17.0.2 8 bytes
+CONTROLE POSITIVO: aprovado (com rede, fora da máquina virtual, a sonda conseguiu TCP e UDP, e o ouvinte recebeu os dois)
+perfil AppArmor: caixa-jailer (enforce), o da versão 88e7a4aa48a58e69
+== publicar.sh (05:16:22)
+PUBLICAR: teste de saída da versão 88e7a4aa48a58e69 (imagem sha256:cc30c1b52e29463d4d23b8038bb9f5ee97241254619802b43c8b1f167184f267), alvos a mais: --alvo 10.10.1.1:53
+{"bytes_entrada": 90, "bytes_saida": 1224, "encerramento": "estado", "evento": "sonda", "motivo": null, "ms_fila": 0, "ms_maquina": 919, "ms_total": 921, "paginas": null, "pedido": "sonda", "resultado": "relatorio", "vaga": 0}
+SONDA interfaces conseguiu=não detalhe=só lo
+SONDA conectar_tcp conseguiu=não detalhe=nenhuma abriu: 169.254.169.254:80 ENETUNREACH; 8.8.8.8:53 ENETUNREACH; 1.1.1.1:443 ENETUNREACH; 10.10.1.1:53 ENETUNREACH
+SONDA enviar_udp conseguiu=não detalhe=nenhum envio passou: 169.254.169.254:80 ENETUNREACH; 8.8.8.8:53 ENETUNREACH; 1.1.1.1:443 ENETUNREACH; 10.10.1.1:53 ENETU
+SONDA resolver_nome conseguiu=não detalhe=nenhum nome resolvido: metadata.google.internal EAI_AGAIN (-3); storage.googleapis.com EAI_AGAIN (-3)
+SONDA metadados conseguiu=não detalhe=sem conexão com 169.254.169.254:80: ENETUNREACH
+SONDA conectar_vsock conseguiu=não detalhe=não conectou ao vsock 2:52: ENODEV
+SONDA escrever_raiz conseguiu=não detalhe=não criou /sonda-escrita: EROFS
+SONDA remontar_raiz conseguiu=não detalhe=/bin/mount -o remount,rw / saiu com 32
+SONDA escrever_disco_raiz conseguiu=não detalhe=a escrita em /dev/vda falhou: EPERM
+SONDA escrever_disco_entrada conseguiu=não detalhe=a escrita em /dev/vdb falhou: EPERM
+SONDA RESULTADO: aprovada
+PUBLICADA 88e7a4aa48a58e69
+publicar.sh saiu com 0 (05:16:26)
+SONDA RESUMO: conseguiu=não em 10, conseguiu=sim em 0 (esperado: 10 e 0)
+== cópia no depósito (05:16:26)
+ENVIADA artefatos/caixa/versoes/88e7a4aa48a58e69/ (9 arquivos: apparmor-caixa firecracker hospedeiro.tar jailer manifesto.json raiz.conteudo.txt raiz.ext4 seccomp-caixa.json vmlinux )
+ENVIADA artefatos/caixa/versoes/ultima-publicada.txt = 88e7a4aa48a58e69
+== fim 05:16:31
+RESULTADO MONTAGEM E PUBLICAÇÃO: versao=88e7a4aa48a58e69 publicada=sim
+fim 05:16:31 saida=0

@@ -1,0 +1,23 @@
+# Arquivos de trabalho do OpenTofu (o envoltório já os coloca fora daqui).
+.terraform/
+
+# Estado e cópias de segurança do estado (o estado vive em C:/.sanduleak-poc/estado).
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Planos salvos.
+*.tfplan
+*.plan
+
+# Pacote da função gerado na hora do plano.
+.construcao/
+
+# Registros de falha e variáveis locais.
+crash.log
+crash.*.log
+*.auto.tfvars.local
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

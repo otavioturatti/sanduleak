@@ -1,0 +1,2061 @@
+{
+ "rodada": "R-20261119-19",
+ "protocolo": "2026-11-19",
+ "data_hora_utc": "2026-11-19T17:06:33Z",
+ "observacao": "lote dificil, condicao foto_leve: servidor Ollama, modelo de 9B em 4 bits, quente, 8 paginas ao mesmo tempo, pedido v1; compara com a R-20261119-03, mudando so o lote (mesmos laudos, outra condicao de imagem); servidor reaproveitado entre rodadas da mesma serie",
+ "entradas": {
+  "lote": "L-20261119-04",
+  "arquivos": [
+   {
+    "nome": "crianca01_laudo01.pdf",
+    "sha256": "84fc3415b10223f9db92c7dc0c8bc16f2d90130ee38a533fe50e2c768530adcc"
+   },
+   {
+    "nome": "crianca01_laudo02.pdf",
+    "sha256": "4d3ba1ba201f5d2fd7ae4838fff0522c77d700530b6825f87a44084dbe581290"
+   },
+   {
+    "nome": "crianca01_laudo03.pdf",
+    "sha256": "011b739503e743638f15dbdfdd39320042abbb05424ba78d15bc5b075b266f4c"
+   },
+   {
+    "nome": "crianca01_laudo04.pdf",
+    "sha256": "096bad6955e9f25176e3effc0503bd274d283535e0b15fd0424b8c46c0f9440e"
+   },
+   {
+    "nome": "crianca01_laudo05.pdf",
+    "sha256": "4fc36796585efeade59575d82177af833e20787627bd1f0441ac2e34decf63cd"
+   },
+   {
+    "nome": "crianca01_laudo06.pdf",
+    "sha256": "51534e97b89c2bd389adab4c8d975eb6a366218ef843d8a4c4a9ace194faefb7"
+   },
+   {
+    "nome": "crianca02_laudo01.pdf",
+    "sha256": "97423deb2d8d51d3a8d8c6c80ada72efd8debda64936699b6e1f1af986dac9c7"
+   },
+   {
+    "nome": "crianca02_laudo02.pdf",
+    "sha256": "30b913dd872c72e39ce40104c68e9be85da62dfbc5157e1ccebcca368909c525"
+   },
+   {
+    "nome": "crianca02_laudo03.pdf",
+    "sha256": "7b53dff6056f3cb19c3672e42f3af2baf261125584278386c10843ea23b0e28f"
+   },
+   {
+    "nome": "crianca02_laudo04.pdf",
+    "sha256": "06c646863994daa115f91e82f0a0070d39bf8ddacd0cd82b13b008292b794a0d"
+   },
+   {
+    "nome": "crianca02_laudo05.pdf",
+    "sha256": "7abf0ba8b1713427c14afd2cea7430739282e19962a2050b3f9afbb0e22dbdf0"
+   },
+   {
+    "nome": "crianca02_laudo06.pdf",
+    "sha256": "4921a6fda897acd728a4ff45dbe6e9cb627f35d44af5d54187f3bcfbc4398533"
+   }
+  ],
+  "pedido": {
+   "versao": "v1",
+   "sha256": "6e74223bb33a762de0db4ce852b04aecaeee9a4588e942545233c325a0bd5547",
+   "texto": "A imagem é uma página de um laudo de exames laboratoriais em português. Extraia todas as linhas de resultado que aparecem na página. Responda somente com JSON neste formato: {\"laboratorio\": texto ou null, \"paciente\": texto ou null, \"data_coleta\": \"AAAA-MM-DD\" ou null, \"itens\": [{\"exame\": nome como impresso, \"valor\": valor como impresso, \"unidade\": unidade como impressa ou null, \"referencia\": faixa de referência como impressa ou null}]}. Copie os textos exatamente como estão impressos. Não invente nada, não interprete e não comente os resultados. Se a página não tiver resultados, devolva a lista de itens vazia."
+  },
+  "parametros": {
+   "temperature": 0,
+   "num_ctx": 16384,
+   "num_predict": 6000,
+   "raciocinio": false,
+   "formato": "json",
+   "paralelo": 8,
+   "partida_a_frio": false
+  },
+  "medida_dos_tempos": "informada pelo servidor",
+  "imagem": {
+   "dpi": 150,
+   "formato": "png"
+  },
+  "codigo_sha256": "6edd0554baa48f000ad61b4f85602ba85952c3ff88997ecaea43e63b59650d88",
+  "maquina": {
+   "tipo": "g2-standard-4",
+   "zona": "us-central1-c",
+   "nome": "preparo-l4",
+   "placa": "NVIDIA L4, 23034 MiB, 580.178.04",
+   "nucleos": 4,
+   "sistema": "Ubuntu 22.04.5 LTS"
+  },
+  "servidor": {
+   "programa": "ollama",
+   "versao": "ollama version is 0.40.16",
+   "imagem_do_conteiner": "sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+   "configuracao": {
+    "OLLAMA_NUM_PARALLEL": "8",
+    "OLLAMA_KEEP_ALIVE": "30m",
+    "OLLAMA_HOST": "0.0.0.0:11434"
+   }
+  },
+  "modelo": {
+   "nome": "qwen3.5:9b",
+   "identificador": "56671c2ab938",
+   "arquitetura": "qwen35",
+   "parametros": "9.0B",
+   "quantizacao": "Q4_K_M",
+   "contexto_maximo": "262144"
+  }
+ },
+ "modelos_carregados_antes": "NAME          ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL               \nqwen3.5:9b    56671c2ab938    10 GB    100% GPU     16384      llamacpp    27 minutes from now",
+ "conversao": {
+  "crianca01_laudo01": {
+   "segundos": 11.52,
+   "paginas": 2
+  },
+  "crianca01_laudo02": {
+   "segundos": 12.063,
+   "paginas": 2
+  },
+  "crianca01_laudo03": {
+   "segundos": 11.818,
+   "paginas": 2
+  },
+  "crianca01_laudo04": {
+   "segundos": 11.6,
+   "paginas": 2
+  },
+  "crianca01_laudo05": {
+   "segundos": 10.801,
+   "paginas": 2
+  },
+  "crianca01_laudo06": {
+   "segundos": 12.158,
+   "paginas": 2
+  },
+  "crianca02_laudo01": {
+   "segundos": 12.583,
+   "paginas": 2
+  },
+  "crianca02_laudo02": {
+   "segundos": 6.372,
+   "paginas": 1
+  },
+  "crianca02_laudo03": {
+   "segundos": 13.092,
+   "paginas": 2
+  },
+  "crianca02_laudo04": {
+   "segundos": 5.622,
+   "paginas": 1
+  },
+  "crianca02_laudo05": {
+   "segundos": 12.643,
+   "paginas": 2
+  },
+  "crianca02_laudo06": {
+   "segundos": 6.16,
+   "paginas": 1
+  }
+ },
+ "resumo": {
+  "paginas": 21,
+  "respostas_aproveitaveis": 21,
+  "erros": 0,
+  "partida_a_frio": null,
+  "raciocinio_caracteres": 0,
+  "quente": {
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "paginas": 21,
+   "tempo_do_lote_s": 212.32,
+   "paginas_por_minuto": 5.93,
+   "tempo_por_pagina_s": {
+    "media": 72.1,
+    "mediana": 77.47,
+    "p95": 132.28,
+    "minimo": 12.96,
+    "maximo": 141.26
+   },
+   "tokens_por_s_media": 11.2,
+   "tokens_entrada_media": 2425,
+   "tokens_saida_media": 629
+  },
+  "placa": {
+   "memoria_pico_mib": 10926.0,
+   "uso_medio_pct": 67.7,
+   "amostras": 206
+  },
+  "conversao_pdf_em_imagem_s": 126.43,
+  "custo": {
+   "preco_hora_usd": 0.71,
+   "fonte": "agregadores de preco, lista sob demanda em us-central1, meados de 2026, nao conferido na tabela oficial",
+   "usd_por_mil_paginas": 1.996
+  }
+ },
+ "paginas": [
+  {
+   "pagina": "crianca01_laudo01-1.png",
+   "documento": "crianca01_laudo01",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1499303,
+   "inicio_s": 1795107781.726,
+   "fim_s": 1795107922.987,
+   "tempo_total_s": 141.261,
+   "tempo_carga_s": 0.047,
+   "tempo_entrada_s": 6.018,
+   "tempo_saida_s": 134.645,
+   "tempo_servidor_s": 141.239,
+   "tokens_entrada": 2425,
+   "tokens_saida": 1143,
+   "tokens_por_s": 8.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 17,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2024-03-19",
+    "itens": [
+     {
+      "exame": "GLICOSE - SORO\nMaterial: Soro. Método: Enzimático (hexoquinase).",
+      "valor": "82",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA (HbA1c)\nMaterial: Sangue total (EDTA). Método: Cromatografia líquida de alta eficiência (HPLC).",
+      "valor": "5,1",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "COLESTEROL TOTAL\nMaterial: Soro. Método: Enzimático colorimétrico (colesterol oxidase).",
+      "valor": "156",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 170 mg/dL"
+     },
+     {
+      "exame": "COLESTEROL HDL\nMaterial: Soro. Método: Enzimático colorimétrico direto.",
+      "valor": "49",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Superior a 45 mg/dL"
+     },
+     {
+      "exame": "COLESTEROL LDL (CALCULADO)\nMaterial: Soro. Método: Calculado pela fórmula de Friedewald.",
+      "valor": "95",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 110 mg/dL"
+     },
+     {
+      "exame": "TRIGLICÉRIDOS\nMaterial: Soro. Método: Enzimático colorimétrico (glicerol fosfato oxidase).",
+      "valor": "61",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 75 mg/dL"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA (TGO)\nMaterial: Soro. Método: Cinético UV (IFCC).",
+      "valor": "29",
+      "unidade": "UI/L",
+      "referencia": "Até 40 UI/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)\nMaterial: Soro. Método: Cinético UV (IFCC).",
+      "valor": "16",
+      "unidade": "UI/L",
+      "referencia": "Até 35 UI/L"
+     },
+     {
+      "exame": "GAMA GT\nMaterial: Soro. Método: Cinético colorimétrico (IFCC).",
+      "valor": "12",
+      "unidade": "UI/L",
+      "referencia": "5 a 25 UI/L"
+     },
+     {
+      "exame": "CREATININA - SORO\nMaterial: Soro. Método: Cinético colorimétrico (Jaffé).",
+      "valor": "0,42",
+      "unidade": "mg/dL",
+      "referencia": "0,30 a 0,70 mg/dL"
+     },
+     {
+      "exame": "UREIA - SORO\nMaterial: Soro. Método: Cinético UV (urease).",
+      "valor": "22",
+      "unidade": "mg/dL",
+      "referencia": "11 a 36 mg/dL"
+     },
+     {
+      "exame": "SÓDIO\nMaterial: Soro. Método: Eletrodo ion-seletivo indireto.",
+      "valor": "141",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "POTÁSSIO\nMaterial: Soro. Método: Eletrodo ion-seletivo indireto.",
+      "valor": "4,2",
+      "unidade": "mEq/L",
+      "referencia": "3,5 a 5,1 mEq/L"
+     },
+     {
+      "exame": "INSULINA - SORO\nMaterial: Soro. Método: Quimioluminescência.",
+      "valor": "3,8",
+      "unidade": "uUI/mL",
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "PROLACTINA\nMaterial: Soro. Método: Quimioluminescência.",
+      "valor": "5,4",
+      "unidade": "ng/mL",
+      "referencia": "4,0 a 15,2 ng/mL"
+     },
+     {
+      "exame": "TSH - HORMÔNIO TIREOESTIMULANTE\nMaterial: Soro. Método: Quimioluminescência.",
+      "valor": "1,94",
+      "unidade": "uUI/mL",
+      "referencia": "0,64 a 6,27 uUI/mL"
+     },
+     {
+      "exame": "T4 LIVRE\nMaterial: Soro. Método: Quimioluminescência.",
+      "valor": "1,18",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70 ng/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo01-2.png",
+   "documento": "crianca01_laudo01",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1293075,
+   "inicio_s": 1795107781.682,
+   "fim_s": 1795107840.009,
+   "tempo_total_s": 58.327,
+   "tempo_carga_s": 0.06,
+   "tempo_entrada_s": 6.073,
+   "tempo_saida_s": 51.614,
+   "tempo_servidor_s": 58.266,
+   "tokens_entrada": 2425,
+   "tokens_saida": 386,
+   "tokens_por_s": 7.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 7,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2024-03-19",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,43",
+      "unidade": "milhões/mm3",
+      "referencia": "4,00 a 5,20 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,5",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "37,7",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "85,1",
+      "unidade": "fl",
+      "referencia": "77,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "4.730",
+      "unidade": "/mm3",
+      "referencia": "4.500 a 13.500 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.630",
+      "unidade": "/mm3",
+      "referencia": "1.500 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "242.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo02-1.png",
+   "documento": "crianca01_laudo02",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 2140148,
+   "inicio_s": 1795107781.709,
+   "fim_s": 1795107893.27,
+   "tempo_total_s": 111.56,
+   "tempo_carga_s": 0.168,
+   "tempo_entrada_s": 18.22,
+   "tempo_saida_s": 86.81,
+   "tempo_servidor_s": 111.513,
+   "tokens_entrada": 2425,
+   "tokens_saida": 857,
+   "tokens_por_s": 9.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral Medicina Diagnóstica",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2024-08-12",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,62",
+      "unidade": "x10⁶/μL",
+      "referencia": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,2",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,2",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0"
+     },
+     {
+      "exame": "Volume corpuscular médio (VCM)",
+      "valor": "84,9",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "5,21",
+      "unidade": "x10³/μL",
+      "referencia": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00"
+     },
+     {
+      "exame": "Neutrófilos totais",
+      "valor": "2,69",
+      "unidade": "x10³/μL",
+      "referencia": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00"
+     },
+     {
+      "exame": "Contagem de plaquetas",
+      "valor": "323",
+      "unidade": "x10³/μL",
+      "referencia": "150 - 450"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "89",
+      "unidade": "mg/dL",
+      "referencia": "70 - 99"
+     },
+     {
+      "exame": "Hemoglobina glicada (A1c)",
+      "valor": "5,4",
+      "unidade": "%",
+      "referencia": "4,0 - 5,6"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "146",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: < 170"
+     },
+     {
+      "exame": "HDL colesterol",
+      "valor": "55",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: > 45"
+     },
+     {
+      "exame": "LDL colesterol",
+      "valor": "79",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: < 110"
+     },
+     {
+      "exame": "Triglicérides",
+      "valor": "60",
+      "unidade": "mg/dL",
+      "referencia": "Desejável (0 a 9 anos): < 75\nDesejável (10 a 19 anos): < 90"
+     },
+     {
+      "exame": "AST (TGO)",
+      "valor": "36",
+      "unidade": "U/L",
+      "referencia": "≤ 40"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo02-2.png",
+   "documento": "crianca01_laudo02",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1883677,
+   "inicio_s": 1795107781.768,
+   "fim_s": 1795107822.176,
+   "tempo_total_s": 40.408,
+   "tempo_carga_s": 0.263,
+   "tempo_entrada_s": 17.891,
+   "tempo_saida_s": 16.048,
+   "tempo_servidor_s": 40.321,
+   "tokens_entrada": 2425,
+   "tokens_saida": 224,
+   "tokens_por_s": 14.0,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2024-08-12",
+    "itens": [
+     {
+      "exame": "ALT (TGP)",
+      "valor": "24",
+      "unidade": "U/L",
+      "referencia": "≤ 35"
+     },
+     {
+      "exame": "Gama glutamil transferase (GGT)",
+      "valor": "12",
+      "unidade": "U/L",
+      "referencia": "5 - 25"
+     },
+     {
+      "exame": "Insulina basal",
+      "valor": "4,0",
+      "unidade": "µUI/mL",
+      "referencia": "2,6 - 24,9"
+     },
+     {
+      "exame": "Prolactina sérica",
+      "valor": "500",
+      "unidade": "µUI/mL",
+      "referencia": "Masculino: 85 - 322\nFeminino: 102 - 494"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo03-1.png",
+   "documento": "crianca01_laudo03",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 2144115,
+   "inicio_s": 1795107781.798,
+   "fim_s": 1795107889.333,
+   "tempo_total_s": 107.535,
+   "tempo_carga_s": 0.197,
+   "tempo_entrada_s": 17.841,
+   "tempo_saida_s": 83.257,
+   "tempo_servidor_s": 107.481,
+   "tokens_entrada": 2425,
+   "tokens_saida": 850,
+   "tokens_por_s": 10.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 17,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2024-12-04",
+    "itens": [
+     {
+      "exame": "GLICOSE - SORO",
+      "valor": "92",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+      "valor": "5,6",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "COLESTEROL TOTAL",
+      "valor": "148",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 170 mg/dL"
+     },
+     {
+      "exame": "COLESTEROL HDL",
+      "valor": "46",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Superior a 45 mg/dL"
+     },
+     {
+      "exame": "COLESTEROL LDL (CALCULADO)",
+      "valor": "90",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 110 mg/dL"
+     },
+     {
+      "exame": "TRIGLICERÍDEOS",
+      "valor": "58",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 75 mg/dL"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor": "31",
+      "unidade": "UI/L",
+      "referencia": "Até 40 UI/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "17",
+      "unidade": "UI/L",
+      "referencia": "Até 35 UI/L"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "12",
+      "unidade": "UI/L",
+      "referencia": "5 a 25 UI/L"
+     },
+     {
+      "exame": "CREATININA - SORO",
+      "valor": "0,45",
+      "unidade": "mg/dL",
+      "referencia": "0,30 a 0,70 mg/dL"
+     },
+     {
+      "exame": "UREIA - SORO",
+      "valor": "21",
+      "unidade": "mg/dL",
+      "referencia": "11 a 36 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "139",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,0",
+      "unidade": "mEq/L",
+      "referencia": "3,5 a 5,1 mEq/L"
+     },
+     {
+      "exame": "INSULINA - SORO",
+      "valor": "4,1",
+      "unidade": "uUI/mL",
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "22,2",
+      "unidade": "ng/mL",
+      "referencia": "4,0 a 15,2 ng/mL"
+     },
+     {
+      "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+      "valor": "2,07",
+      "unidade": "uUI/mL",
+      "referencia": "0,64 a 6,27 uUI/mL"
+     },
+     {
+      "exame": "T4 LIVRE",
+      "valor": "1,15",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70 ng/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo03-2.png",
+   "documento": "crianca01_laudo03",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1916402,
+   "inicio_s": 1795107781.863,
+   "fim_s": 1795107840.313,
+   "tempo_total_s": 58.45,
+   "tempo_carga_s": 0.151,
+   "tempo_entrada_s": 18.169,
+   "tempo_saida_s": 33.905,
+   "tempo_servidor_s": 58.344,
+   "tokens_entrada": 2425,
+   "tokens_saida": 386,
+   "tokens_por_s": 11.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 7,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2024-12-04",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,28",
+      "unidade": "milhões/mm3",
+      "referencia": "4,00 a 5,20 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,6",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,8",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "86,0",
+      "unidade": "fl",
+      "referencia": "77,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "5.100",
+      "unidade": "/mm3",
+      "referencia": "4.500 a 13.500 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.260",
+      "unidade": "/mm3",
+      "referencia": "1.500 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "243.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo04-1.png",
+   "documento": "crianca01_laudo04",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 2099981,
+   "inicio_s": 1795107781.923,
+   "fim_s": 1795107914.206,
+   "tempo_total_s": 132.283,
+   "tempo_carga_s": 0.256,
+   "tempo_entrada_s": 17.929,
+   "tempo_saida_s": 108.193,
+   "tempo_servidor_s": 132.237,
+   "tokens_entrada": 2425,
+   "tokens_saida": 1063,
+   "tokens_por_s": 9.8,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2025-04-12",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,51",
+      "unidade": "x10⁶/µL",
+      "referencia": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,2",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,1",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0"
+     },
+     {
+      "exame": "Volume corpuscular médio (VCM)",
+      "valor": "86,7",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "6,00",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00"
+     },
+     {
+      "exame": "Neutrófilos totais",
+      "valor": "2,48",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00"
+     },
+     {
+      "exame": "Contagem de plaquetas",
+      "valor": "300",
+      "unidade": "x10³/µL",
+      "referencia": "150 - 450"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "89",
+      "unidade": "mg/dL",
+      "referencia": "70 - 99"
+     },
+     {
+      "exame": "Hemoglobina glicada (A1c)",
+      "valor": "5,5",
+      "unidade": "%",
+      "referencia": "4,0 - 5,6"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "152",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: < 170"
+     },
+     {
+      "exame": "HDL colesterol",
+      "valor": "47",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: > 45"
+     },
+     {
+      "exame": "LDL colesterol",
+      "valor": "89",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: < 110"
+     },
+     {
+      "exame": "Triglicérides",
+      "valor": "82",
+      "unidade": "mg/dL",
+      "referencia": "Desejável (0 a 9 anos): < 75\nDesejável (10 a 19 anos): < 90"
+     },
+     {
+      "exame": "AST (TGO)",
+      "valor": "31",
+      "unidade": "U/L",
+      "referencia": "≤ 40"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo04-2.png",
+   "documento": "crianca01_laudo04",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1823088,
+   "inicio_s": 1795107781.9,
+   "fim_s": 1795107830.437,
+   "tempo_total_s": 48.537,
+   "tempo_carga_s": 0.214,
+   "tempo_entrada_s": 18.118,
+   "tempo_saida_s": 24.082,
+   "tempo_servidor_s": 48.482,
+   "tokens_entrada": 2425,
+   "tokens_saida": 294,
+   "tokens_por_s": 12.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2025-04-12",
+    "itens": [
+     {
+      "exame": "ALT (TGP)",
+      "valor": "21",
+      "unidade": "U/L",
+      "referencia": "≤ 35"
+     },
+     {
+      "exame": "Gama glutamil transferase (GGT)",
+      "valor": "11",
+      "unidade": "U/L",
+      "referencia": "5 - 25"
+     },
+     {
+      "exame": "Insulina basal",
+      "valor": "4,7",
+      "unidade": "µUI/mL",
+      "referencia": "2,6 - 24,9"
+     },
+     {
+      "exame": "Prolactina sérica",
+      "valor": "526",
+      "unidade": "µUI/mL",
+      "referencia": "Masculino: 85 - 322\nFeminino: 102 - 494"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo05-1.png",
+   "documento": "crianca01_laudo05",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 2033440,
+   "inicio_s": 1795107822.19,
+   "fim_s": 1795107942.552,
+   "tempo_total_s": 120.361,
+   "tempo_carga_s": 0.048,
+   "tempo_entrada_s": 3.3,
+   "tempo_saida_s": 116.613,
+   "tempo_servidor_s": 120.34,
+   "tokens_entrada": 2425,
+   "tokens_saida": 1093,
+   "tokens_por_s": 9.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 17,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara",
+    "paciente": "Benicio Pedrassi Ervedal",
+    "data_coleta": "2025-08-22",
+    "itens": [
+     {
+      "exame": "GLICOSE - SORO",
+      "valor": "95",
+      "unidade": "mg/dL",
+      "referencia": "70 a 99 mg/dL"
+     },
+     {
+      "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+      "valor": "5,7",
+      "unidade": "%",
+      "referencia": "4,0 a 5,6 %"
+     },
+     {
+      "exame": "COLESTEROL TOTAL",
+      "valor": "158",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 170 mg/dL"
+     },
+     {
+      "exame": "COLESTEROL HDL",
+      "valor": "44",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Superior a 45 mg/dL"
+     },
+     {
+      "exame": "COLESTEROL LDL (CALCULADO)",
+      "valor": "97",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 110 mg/dL"
+     },
+     {
+      "exame": "TRIGLICÉRIDEOS",
+      "valor": "84",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: Inferior a 75 mg/dL"
+     },
+     {
+      "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+      "valor": "35",
+      "unidade": "UI/L",
+      "referencia": "Até 40 UI/L"
+     },
+     {
+      "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+      "valor": "22",
+      "unidade": "UI/L",
+      "referencia": "Até 35 UI/L"
+     },
+     {
+      "exame": "GAMA GT",
+      "valor": "12",
+      "unidade": "UI/L",
+      "referencia": "5 a 25 UI/L"
+     },
+     {
+      "exame": "CREATININA - SORO",
+      "valor": "0,42",
+      "unidade": "mg/dL",
+      "referencia": "0,30 a 0,70 mg/dL"
+     },
+     {
+      "exame": "UREIA - SORO",
+      "valor": "25",
+      "unidade": "mg/dL",
+      "referencia": "11 a 36 mg/dL"
+     },
+     {
+      "exame": "SÓDIO",
+      "valor": "139",
+      "unidade": "mEq/L",
+      "referencia": "136 a 145 mEq/L"
+     },
+     {
+      "exame": "POTÁSSIO",
+      "valor": "4,3",
+      "unidade": "mEq/L",
+      "referencia": "3,5 a 5,1 mEq/L"
+     },
+     {
+      "exame": "INSULINA - SORO",
+      "valor": "7,3",
+      "unidade": "uUI/mL",
+      "referencia": "2,6 a 24,9 uUI/mL"
+     },
+     {
+      "exame": "PROLACTINA",
+      "valor": "22,5",
+      "unidade": "ng/mL",
+      "referencia": "4,0 a 15,2 ng/mL"
+     },
+     {
+      "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+      "valor": "2,23",
+      "unidade": "uUI/mL",
+      "referencia": "0,64 a 6,27 uUI/mL"
+     },
+     {
+      "exame": "T4 LIVRE",
+      "valor": "1,15",
+      "unidade": "ng/dL",
+      "referencia": "0,80 a 1,70 ng/dL"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo05-2.png",
+   "documento": "crianca01_laudo05",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1804895,
+   "inicio_s": 1795107830.446,
+   "fim_s": 1795107871.227,
+   "tempo_total_s": 40.781,
+   "tempo_carga_s": 0.067,
+   "tempo_entrada_s": 3.317,
+   "tempo_saida_s": 36.983,
+   "tempo_servidor_s": 40.762,
+   "tokens_entrada": 2425,
+   "tokens_saida": 386,
+   "tokens_por_s": 10.4,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 7,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2025-08-22",
+    "itens": [
+     {
+      "exame": "Hemácias",
+      "valor": "4,51",
+      "unidade": "milhões/mm3",
+      "referencia": "4,00 a 5,20 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,2",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,0",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "86,4",
+      "unidade": "fl",
+      "referencia": "77,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "4.930",
+      "unidade": "/mm3",
+      "referencia": "4.500 a 13.500 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.930",
+      "unidade": "/mm3",
+      "referencia": "1.500 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "322.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo06-1.png",
+   "documento": "crianca01_laudo06",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 2115871,
+   "inicio_s": 1795107840.021,
+   "fim_s": 1795107955.025,
+   "tempo_total_s": 115.004,
+   "tempo_carga_s": 0.078,
+   "tempo_entrada_s": 6.318,
+   "tempo_saida_s": 108.091,
+   "tempo_servidor_s": 114.98,
+   "tokens_entrada": 2425,
+   "tokens_saida": 1067,
+   "tokens_por_s": 9.9,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral Medicina Diagnóstica",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2025-12-29",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,59",
+      "unidade": "x10⁶/µL",
+      "referencia": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "13,3",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "39,9",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0"
+     },
+     {
+      "exame": "Volume corpuscular médio (VCM)",
+      "valor": "86,9",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "5,21",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00"
+     },
+     {
+      "exame": "Neutrófilos totais",
+      "valor": "2,86",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00"
+     },
+     {
+      "exame": "Contagem de plaquetas",
+      "valor": "290",
+      "unidade": "x10³/µL",
+      "referencia": "150 - 450"
+     },
+     {
+      "exame": "Glicemia de jejum",
+      "valor": "88",
+      "unidade": "mg/dL",
+      "referencia": "70 - 99"
+     },
+     {
+      "exame": "Hemoglobina glicada (A1c)",
+      "valor": "5,4",
+      "unidade": "%",
+      "referencia": "4,0 - 5,6"
+     },
+     {
+      "exame": "Colesterol total",
+      "valor": "158",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: < 170"
+     },
+     {
+      "exame": "HDL colesterol",
+      "valor": "51",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: > 45"
+     },
+     {
+      "exame": "LDL colesterol",
+      "valor": "90",
+      "unidade": "mg/dL",
+      "referencia": "Desejável: < 110"
+     },
+     {
+      "exame": "Triglicérides",
+      "valor": "83",
+      "unidade": "mg/dL",
+      "referencia": "Desejável (0 a 9 anos): < 75\nDesejável (10 a 19 anos): < 90"
+     },
+     {
+      "exame": "AST (TGO)",
+      "valor": "29",
+      "unidade": "U/L",
+      "referencia": "≤ 40"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca01_laudo06-2.png",
+   "documento": "crianca01_laudo06",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1915450,
+   "inicio_s": 1795107840.332,
+   "fim_s": 1795107862.85,
+   "tempo_total_s": 22.517,
+   "tempo_carga_s": 0.07,
+   "tempo_entrada_s": 3.624,
+   "tempo_saida_s": 15.704,
+   "tempo_servidor_s": 22.491,
+   "tokens_entrada": 2425,
+   "tokens_saida": 224,
+   "tokens_por_s": 14.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 4,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Benício Pedrassi Ervedal",
+    "data_coleta": "2025-12-29",
+    "itens": [
+     {
+      "exame": "ALT (TGP)",
+      "valor": "21",
+      "unidade": "U/L",
+      "referencia": "≤ 35"
+     },
+     {
+      "exame": "Gama glutamil transferase (GGT)",
+      "valor": "11",
+      "unidade": "U/L",
+      "referencia": "5 - 25"
+     },
+     {
+      "exame": "Insulina basal",
+      "valor": "8,1",
+      "unidade": "µUI/mL",
+      "referencia": "2,6 - 24,9"
+     },
+     {
+      "exame": "Prolactina sérica",
+      "valor": "712",
+      "unidade": "µUI/mL",
+      "referencia": "Masculino: 85 - 322\nFeminino: 102 - 494"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo01-1.png",
+   "documento": "crianca02_laudo01",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1921942,
+   "inicio_s": 1795107862.857,
+   "fim_s": 1795107951.552,
+   "tempo_total_s": 88.695,
+   "tempo_carga_s": 0.046,
+   "tempo_entrada_s": 3.352,
+   "tempo_saida_s": 84.898,
+   "tempo_servidor_s": 88.675,
+   "tokens_entrada": 2425,
+   "tokens_saida": 803,
+   "tokens_por_s": 9.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2024-01-20",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,25",
+      "unidade": "x10⁶/µL",
+      "referencia": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "10,6",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "31,4",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0"
+     },
+     {
+      "exame": "Volume corpuscular médio (VCM)",
+      "valor": "73,8",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "7,28",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00"
+     },
+     {
+      "exame": "Neutrófilos totais",
+      "valor": "3,66",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00"
+     },
+     {
+      "exame": "Contagem de plaquetas",
+      "valor": "276",
+      "unidade": "x10³/µL",
+      "referencia": "150 - 450"
+     },
+     {
+      "exame": "Ferritina sérica",
+      "valor": "13,5",
+      "unidade": "ng/mL",
+      "referencia": "7,0 - 140,0"
+     },
+     {
+      "exame": "Ferro",
+      "valor": "52",
+      "unidade": "µg/dL",
+      "referencia": "50 - 120"
+     },
+     {
+      "exame": "25-hidroxivitamina D",
+      "valor": "12,5",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "Cobalamina (vitamina B12)",
+      "valor": "263",
+      "unidade": "pg/mL",
+      "referencia": "211 - 911"
+     },
+     {
+      "exame": "Folato sérico",
+      "valor": "4,2",
+      "unidade": "ng/mL",
+      "referencia": "> 3,9"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo01-2.png",
+   "documento": "crianca02_laudo01",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1618308,
+   "inicio_s": 1795107871.234,
+   "fim_s": 1795107884.398,
+   "tempo_total_s": 13.164,
+   "tempo_carga_s": 0.042,
+   "tempo_entrada_s": 3.339,
+   "tempo_saida_s": 9.368,
+   "tempo_servidor_s": 13.147,
+   "tokens_entrada": 2425,
+   "tokens_saida": 134,
+   "tokens_por_s": 14.3,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral Medicina Diagnóstica",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2024-01-20",
+    "itens": [
+     {
+      "exame": "Zinco sérico",
+      "valor": "7,8",
+      "unidade": "µmol/L",
+      "referencia": "10,7 - 18,3"
+     },
+     {
+      "exame": "Cálcio total",
+      "valor": "8,9",
+      "unidade": "mg/dL",
+      "referencia": "8,8 - 10,8"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo02-1.png",
+   "documento": "crianca02_laudo02",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1650249,
+   "inicio_s": 1795107884.408,
+   "fim_s": 1795107970.524,
+   "tempo_total_s": 86.116,
+   "tempo_carga_s": 0.04,
+   "tempo_entrada_s": 3.345,
+   "tempo_saida_s": 82.316,
+   "tempo_servidor_s": 86.093,
+   "tokens_entrada": 2425,
+   "tokens_saida": 751,
+   "tokens_por_s": 9.1,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2024-05-25",
+    "itens": [
+     {
+      "exame": "FERRITINA",
+      "valor": "28,8",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "66",
+      "unidade": "ug/dL",
+      "referencia": "50 a 120 ug/dL"
+     },
+     {
+      "exame": "VITAMINA D (25-HIDROXI)",
+      "valor": "23,7",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "357",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "5,6",
+      "unidade": "ng/mL",
+      "referencia": "Superior a 3,9 ng/mL"
+     },
+     {
+      "exame": "ZINCO",
+      "valor": "58",
+      "unidade": "ug/dL",
+      "referencia": "70 a 120 ug/dL"
+     },
+     {
+      "exame": "CÁLCIO TOTAL - SORO",
+      "valor": "9,1",
+      "unidade": "mg/dL",
+      "referencia": "8,8 a 10,8 mg/dL"
+     },
+     {
+      "exame": "Hemácias",
+      "valor": "4,47",
+      "unidade": "milhões/mm3",
+      "referencia": "4,00 a 5,20 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,5",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "34,3",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "76,7",
+      "unidade": "fl",
+      "referencia": "77,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "5.470",
+      "unidade": "/mm3",
+      "referencia": "4.500 a 13.500 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.660",
+      "unidade": "/mm3",
+      "referencia": "1.500 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "283.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo03-1.png",
+   "documento": "crianca02_laudo03",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1993841,
+   "inicio_s": 1795107889.347,
+   "fim_s": 1795107977.644,
+   "tempo_total_s": 88.297,
+   "tempo_carga_s": 0.064,
+   "tempo_entrada_s": 3.34,
+   "tempo_saida_s": 84.391,
+   "tempo_servidor_s": 88.266,
+   "tokens_entrada": 2425,
+   "tokens_saida": 803,
+   "tokens_por_s": 9.5,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2024-09-20",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,78",
+      "unidade": "x10⁶/µL",
+      "referencia": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,1",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "36,5",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0"
+     },
+     {
+      "exame": "Volume corpuscular médio (VCM)",
+      "valor": "76,4",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "6,68",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00"
+     },
+     {
+      "exame": "Neutrófilos totais",
+      "valor": "3,83",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00"
+     },
+     {
+      "exame": "Contagem de plaquetas",
+      "valor": "280",
+      "unidade": "x10³/µL",
+      "referencia": "150 - 450"
+     },
+     {
+      "exame": "Ferritina sérica",
+      "valor": "31,0",
+      "unidade": "ng/mL",
+      "referencia": "7,0 - 140,0"
+     },
+     {
+      "exame": "Ferro",
+      "valor": "47",
+      "unidade": "µg/dL",
+      "referencia": "50 - 120"
+     },
+     {
+      "exame": "25-hidroxivitamina D",
+      "valor": "19,2",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "Cobalamina (vitamina B12)",
+      "valor": "315",
+      "unidade": "pg/mL",
+      "referencia": "211 - 911"
+     },
+     {
+      "exame": "Folato sérico",
+      "valor": "7,7",
+      "unidade": "ng/mL",
+      "referencia": "> 3,9"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo03-2.png",
+   "documento": "crianca02_laudo03",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1710937,
+   "inicio_s": 1795107893.282,
+   "fim_s": 1795107906.37,
+   "tempo_total_s": 13.088,
+   "tempo_carga_s": 0.052,
+   "tempo_entrada_s": 3.299,
+   "tempo_saida_s": 9.277,
+   "tempo_servidor_s": 13.063,
+   "tokens_entrada": 2425,
+   "tokens_saida": 131,
+   "tokens_por_s": 14.1,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2024-09-20",
+    "itens": [
+     {
+      "exame": "Zinco sérico",
+      "valor": "13,0",
+      "unidade": "μmol/L",
+      "referencia": "10,7 - 18,3"
+     },
+     {
+      "exame": "Cálcio total",
+      "valor": "9,1",
+      "unidade": "mg/dL",
+      "referencia": "8,8 - 10,8"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo04-1.png",
+   "documento": "crianca02_laudo04",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1450298,
+   "inicio_s": 1795107906.379,
+   "fim_s": 1795107983.845,
+   "tempo_total_s": 77.466,
+   "tempo_carga_s": 0.046,
+   "tempo_entrada_s": 3.294,
+   "tempo_saida_s": 73.831,
+   "tempo_servidor_s": 77.445,
+   "tokens_entrada": 2425,
+   "tokens_saida": 752,
+   "tokens_por_s": 10.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2025-01-24",
+    "itens": [
+     {
+      "exame": "FERRITINA",
+      "valor": "45,7",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "75",
+      "unidade": "ug/dL",
+      "referencia": "50 a 120 ug/dL"
+     },
+     {
+      "exame": "VITAMINA D (25-HIDROXI)",
+      "valor": "23,4",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "342",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "12,4",
+      "unidade": "ng/mL",
+      "referencia": "Superior a 3,9 ng/mL"
+     },
+     {
+      "exame": "ZINCO",
+      "valor": "71",
+      "unidade": "ug/dL",
+      "referencia": "70 a 120 ug/dL"
+     },
+     {
+      "exame": "CÁLCIO TOTAL - SORO",
+      "valor": "9,1",
+      "unidade": "mg/dL",
+      "referencia": "8,8 a 10,8 mg/dL"
+     },
+     {
+      "exame": "Hemácias",
+      "valor": "4,51",
+      "unidade": "milhões/mm3",
+      "referencia": "4,00 a 5,20 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "11,7",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,3",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "78,3",
+      "unidade": "fl",
+      "referencia": "77,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "5.630",
+      "unidade": "/mm3",
+      "referencia": "4.500 a 13.500 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "2.920",
+      "unidade": "/mm3",
+      "referencia": "1.500 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "253.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo05-1.png",
+   "documento": "crianca02_laudo05",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1812966,
+   "inicio_s": 1795107914.215,
+   "fim_s": 1795107993.992,
+   "tempo_total_s": 79.776,
+   "tempo_carga_s": 0.047,
+   "tempo_entrada_s": 3.262,
+   "tempo_saida_s": 76.055,
+   "tempo_servidor_s": 79.755,
+   "tokens_entrada": 2425,
+   "tokens_saida": 986,
+   "tokens_por_s": 13.0,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 12,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2025-06-17",
+    "itens": [
+     {
+      "exame": "Eritrócitos",
+      "valor": "4,45",
+      "unidade": "x10⁹/µL",
+      "referencia": "Até 11 anos: 4,00 - 5,20\n12 a 17 anos: 4,10 - 5,50"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,2",
+      "unidade": "g/dL",
+      "referencia": "Até 11 anos: 11,5 - 15,5\n12 a 17 anos: 12,0 - 16,0"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "35,9",
+      "unidade": "%",
+      "referencia": "Até 11 anos: 35,0 - 45,0\n12 a 17 anos: 36,0 - 46,0"
+     },
+     {
+      "exame": "Volume corpuscular médio (VCM)",
+      "valor": "80,6",
+      "unidade": "fL",
+      "referencia": "Até 11 anos: 77,0 - 95,0\n12 a 17 anos: 78,0 - 95,0"
+     },
+     {
+      "exame": "Leucócitos totais",
+      "valor": "5,58",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 4,50 - 13,50\n12 a 17 anos: 4,50 - 13,00"
+     },
+     {
+      "exame": "Neutrófilos totais",
+      "valor": "2,60",
+      "unidade": "x10³/µL",
+      "referencia": "Até 11 anos: 1,50 - 8,00\n12 a 17 anos: 1,80 - 8,00"
+     },
+     {
+      "exame": "Contagem de plaquetas",
+      "valor": "256",
+      "unidade": "x10³/µL",
+      "referencia": "150 - 450"
+     },
+     {
+      "exame": "Ferritina sérica",
+      "valor": "27,4",
+      "unidade": "ng/mL",
+      "referencia": "7,0 - 140,0"
+     },
+     {
+      "exame": "Ferro",
+      "valor": "79",
+      "unidade": "µg/dL",
+      "referencia": "50 - 120"
+     },
+     {
+      "exame": "25-hidroxivitamina D",
+      "valor": "27,9",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "Cobalamina (vitamina B12)",
+      "valor": "368",
+      "unidade": "pg/mL",
+      "referencia": "211 - 911"
+     },
+     {
+      "exame": "Folato sérico",
+      "valor": "12,4",
+      "unidade": "ng/mL",
+      "referencia": "> 3,9"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo05-2.png",
+   "documento": "crianca02_laudo05",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1426236,
+   "inicio_s": 1795107922.998,
+   "fim_s": 1795107935.962,
+   "tempo_total_s": 12.964,
+   "tempo_carga_s": 0.034,
+   "tempo_entrada_s": 3.336,
+   "tempo_saida_s": 9.245,
+   "tempo_servidor_s": 12.952,
+   "tokens_entrada": 2425,
+   "tokens_saida": 131,
+   "tokens_por_s": 14.2,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 2,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Lumeral",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2025-06-17",
+    "itens": [
+     {
+      "exame": "Zinco sérico",
+      "valor": "12,5",
+      "unidade": "µmol/L",
+      "referencia": "10,7 - 18,3"
+     },
+     {
+      "exame": "Cálcio total",
+      "valor": "9,0",
+      "unidade": "mg/dL",
+      "referencia": "8,8 - 10,8"
+     }
+    ]
+   }
+  },
+  {
+   "pagina": "crianca02_laudo06-1.png",
+   "documento": "crianca02_laudo06",
+   "cenario": "C3 quente, 8 páginas ao mesmo tempo",
+   "largura": 1317,
+   "altura": 1757,
+   "bytes": 1547270,
+   "inicio_s": 1795107935.974,
+   "fim_s": 1795107993.413,
+   "tempo_total_s": 57.44,
+   "tempo_carga_s": 0.039,
+   "tempo_entrada_s": 3.336,
+   "tempo_saida_s": 53.723,
+   "tempo_servidor_s": 57.415,
+   "tokens_entrada": 2425,
+   "tokens_saida": 753,
+   "tokens_por_s": 14.0,
+   "raciocinio_caracteres": null,
+   "resposta_aproveitavel": true,
+   "itens": 14,
+   "erro": null,
+   "lido": {
+    "laboratorio": "Laboratório Quelvara de Análises Clínicas",
+    "paciente": "Theo Quintanel Brandimar",
+    "data_coleta": "2025-10-20",
+    "itens": [
+     {
+      "exame": "FERRITINA",
+      "valor": "41,0",
+      "unidade": "ng/mL",
+      "referencia": "7,0 a 140,0 ng/mL"
+     },
+     {
+      "exame": "FERRO SÉRICO",
+      "valor": "40",
+      "unidade": "ug/dL",
+      "referencia": "50 a 120 ug/dL"
+     },
+     {
+      "exame": "VITAMINA D (25-HIDROXI)",
+      "valor": "27,9",
+      "unidade": "ng/mL",
+      "referencia": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia"
+     },
+     {
+      "exame": "VITAMINA B12",
+      "valor": "376",
+      "unidade": "pg/mL",
+      "referencia": "211 a 911 pg/mL"
+     },
+     {
+      "exame": "ÁCIDO FÓLICO",
+      "valor": "14,0",
+      "unidade": "ng/mL",
+      "referencia": "Superior a 3,9 ng/mL"
+     },
+     {
+      "exame": "ZINCO",
+      "valor": "81",
+      "unidade": "ug/dL",
+      "referencia": "70 a 120 ug/dL"
+     },
+     {
+      "exame": "CÁLCIO TOTAL - SORO",
+      "valor": "9,5",
+      "unidade": "mg/dL",
+      "referencia": "8,8 a 10,8 mg/dL"
+     },
+     {
+      "exame": "Hemácias",
+      "valor": "4,78",
+      "unidade": "milhões/mm3",
+      "referencia": "4,00 a 5,20 milhões/mm3"
+     },
+     {
+      "exame": "Hemoglobina",
+      "valor": "12,8",
+      "unidade": "g/dL",
+      "referencia": "11,5 a 15,5 g/dL"
+     },
+     {
+      "exame": "Hematócrito",
+      "valor": "38,0",
+      "unidade": "%",
+      "referencia": "35,0 a 45,0 %"
+     },
+     {
+      "exame": "V.C.M.",
+      "valor": "79,5",
+      "unidade": "fl",
+      "referencia": "77,0 a 95,0 fl"
+     },
+     {
+      "exame": "Leucócitos",
+      "valor": "6.430",
+      "unidade": "/mm3",
+      "referencia": "4.500 a 13.500 /mm3"
+     },
+     {
+      "exame": "Neutrófilos",
+      "valor": "3.050",
+      "unidade": "/mm3",
+      "referencia": "1.500 a 8.000 /mm3"
+     },
+     {
+      "exame": "Plaquetas",
+      "valor": "286.000",
+      "unidade": "/mm3",
+      "referencia": "150.000 a 450.000 /mm3"
+     }
+    ]
+   }
+  }
+ ]
+}

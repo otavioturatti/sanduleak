@@ -1,0 +1,432 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca03_laudo06",
+    "crianca_id": "crianca03",
+    "coleta_indice": 6,
+    "perfil": "c",
+    "laboratorio_id": "ganduva",
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "modelo": "duas_colunas",
+    "numero_pedido": "GD 851.625-5",
+    "paciente": {
+      "nome": "Joaquim Tamandi Arandela",
+      "data_nascimento": "2018-06-02",
+      "data_nascimento_impressa": "02/06/2018",
+      "sexo": "M",
+      "sexo_impresso": "Masc.",
+      "idade_impressa": "7a 7m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Renata Olmedilha Castrel",
+      "registro": "CRM-ZZ 00011",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Jardim Modelo (fictícia)",
+    "data_coleta": "2026-01-14",
+    "data_coleta_impressa": "14/01/2026",
+    "hora_coleta": "07:53",
+    "data_liberacao": "2026-01-21",
+    "data_liberacao_impressa": "21/01/2026",
+    "hora_liberacao": "18:22",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261122,
+          "semente_derivada": "20261122:crianca03_laudo06:foto_forte",
+          "semente_ruido": 2114310451677731745,
+          "origem": {
+            "arquivo": "crianca03_laudo06.pdf",
+            "sha256": "534fd7e4189c4e05513442a09f0a94458495ba2ee42b5c9ad164c198b79d7719",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca03_laudo06.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1278,
+              1704
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "madeira_clara",
+            "papel_tom": 0.94,
+            "ganho_rgb": [
+              1.025,
+              0.921,
+              0.778
+            ],
+            "ruido_sigma": 4.27,
+            "jpeg_qualidade": 75,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1278,
+                1704
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": 4.527,
+              "fracao_altura_papel_sorteada": 0.841,
+              "fracao_altura_papel": 0.841,
+              "trapezio_vertical": 0.087,
+              "trapezio_horizontal": 0.054,
+              "centro_fracao": [
+                0.4699,
+                0.4874
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0043,
+                  -0.0012
+                ],
+                [
+                  0.003,
+                  -0.0077
+                ],
+                [
+                  -0.0024,
+                  0.0061
+                ],
+                [
+                  0.003,
+                  -0.0054
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  69.79,
+                  171.72
+                ],
+                [
+                  1030.61,
+                  45.58
+                ],
+                [
+                  1181.5,
+                  1532.78
+                ],
+                [
+                  133.69,
+                  1558.06
+                ]
+              ],
+              "folga_minima_folha_px": 45.6,
+              "dpi_efetivo_folha": 123.1,
+              "dpi_rasterizacao_origem": 259,
+              "exposicao": 0.964,
+              "gradiente_luz": {
+                "intensidade": 0.265,
+                "direcao_graus": 211.8
+              },
+              "vinheta": 0.164,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.419,
+                  0.659
+                ],
+                "angulo_graus": 79.3,
+                "largura_fracao_da_folha": 0.207,
+                "borda_fracao_da_foto": 0.027,
+                "multiplicador": 0.621,
+                "ponto_px": [
+                  518.2,
+                  1036.0
+                ],
+                "largura_px": 298.4,
+                "borda_px": 46.0
+              },
+              "desfoque_sigma_px": 0.452
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "hemacias",
+      "nome_impresso": "Hemácias",
+      "valor_impresso": "4,94",
+      "valor_numerico_impresso": 4.94,
+      "unidade_impressa": "milhões/mm³",
+      "valor_canonico": 4.94,
+      "unidade_canonica": "milhões/mm³",
+      "faixa_referencia_impressa": "4,00 a 5,20 milhões/mm³",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "hemoglobina",
+      "nome_impresso": "Hemoglobina",
+      "valor_impresso": "13,0",
+      "valor_numerico_impresso": 13.0,
+      "unidade_impressa": "g/dL",
+      "valor_canonico": 13.0,
+      "unidade_canonica": "g/dL",
+      "faixa_referencia_impressa": "11,5 a 15,5 g/dL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "hematocrito",
+      "nome_impresso": "Hematócrito",
+      "valor_impresso": "38,6",
+      "valor_numerico_impresso": 38.6,
+      "unidade_impressa": "%",
+      "valor_canonico": 38.6,
+      "unidade_canonica": "%",
+      "faixa_referencia_impressa": "35,0 a 45,0 %",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "vcm",
+      "nome_impresso": "VCM",
+      "valor_impresso": "78,1",
+      "valor_numerico_impresso": 78.1,
+      "unidade_impressa": "fL",
+      "valor_canonico": 78.1,
+      "unidade_canonica": "fL",
+      "faixa_referencia_impressa": "77,0 a 95,0 fL",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "leucocitos",
+      "nome_impresso": "Leucócitos",
+      "valor_impresso": "5.610",
+      "valor_numerico_impresso": 5610.0,
+      "unidade_impressa": "/mm³",
+      "valor_canonico": 5610.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "4.500 a 13.500 /mm³",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "neutrofilos",
+      "nome_impresso": "Neutrófilos",
+      "valor_impresso": "2.680",
+      "valor_numerico_impresso": 2680.0,
+      "unidade_impressa": "/mm³",
+      "valor_canonico": 2680.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "1.500 a 8.000 /mm³",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "279",
+      "valor_numerico_impresso": 279.0,
+      "unidade_impressa": "mil/mm³",
+      "valor_canonico": 279000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150 a 450 mil/mm³",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "12:14"
+    },
+    {
+      "ordem": 8,
+      "exame_id": "ferritina",
+      "nome_impresso": "FERRITINA",
+      "valor_impresso": "31,0",
+      "valor_numerico_impresso": 31.0,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 31.0,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "7,0 a 140,0 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-16",
+      "hora_liberacao": "15:15"
+    },
+    {
+      "ordem": 9,
+      "exame_id": "ferro_serico",
+      "nome_impresso": "FERRO SÉRICO",
+      "valor_impresso": "110",
+      "valor_numerico_impresso": 110.0,
+      "unidade_impressa": "µg/dL",
+      "valor_canonico": 110.0,
+      "unidade_canonica": "µg/dL",
+      "faixa_referencia_impressa": "50 a 120 µg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (ferene)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "14:05"
+    },
+    {
+      "ordem": 10,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D 25-HIDROXI",
+      "valor_impresso": "32,2",
+      "valor_numerico_impresso": 32.2,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 32.2,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-19",
+      "hora_liberacao": "13:09"
+    },
+    {
+      "ordem": 11,
+      "exame_id": "vitamina_b12",
+      "nome_impresso": "VITAMINA B12",
+      "valor_impresso": "420",
+      "valor_numerico_impresso": 420.0,
+      "unidade_impressa": "pg/mL",
+      "valor_canonico": 420.0,
+      "unidade_canonica": "pg/mL",
+      "faixa_referencia_impressa": "211 a 911 pg/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-17",
+      "hora_liberacao": "12:15"
+    },
+    {
+      "ordem": 12,
+      "exame_id": "acido_folico",
+      "nome_impresso": "ÁCIDO FÓLICO",
+      "valor_impresso": "9,2",
+      "valor_numerico_impresso": 9.2,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 9.2,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Maior que 3,9 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-17",
+      "hora_liberacao": "09:39"
+    },
+    {
+      "ordem": 13,
+      "exame_id": "zinco",
+      "nome_impresso": "ZINCO",
+      "valor_impresso": "72",
+      "valor_numerico_impresso": 72.0,
+      "unidade_impressa": "µg/dL",
+      "valor_canonico": 72.0,
+      "unidade_canonica": "µg/dL",
+      "faixa_referencia_impressa": "70 a 120 µg/dL",
+      "material_impresso": "Soro (tubo livre de metais)",
+      "metodo_impresso": "Colorimétrico (nitro-PAPS)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-21",
+      "hora_liberacao": "18:22"
+    },
+    {
+      "ordem": 14,
+      "exame_id": "calcio",
+      "nome_impresso": "CÁLCIO",
+      "valor_impresso": "9,8",
+      "valor_numerico_impresso": 9.8,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 9.8,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "8,8 a 10,8 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Colorimétrico (o-cresolftaleína)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": "2026-01-14",
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2026-01-15",
+      "hora_liberacao": "15:18"
+    }
+  ]
+}

@@ -1,0 +1,2015 @@
+{
+ "rodada": "R-20261121-55",
+ "lote": "L-20261119-01",
+ "exploratoria": false,
+ "modelo": "qwen3.5:9b",
+ "paginas": 21,
+ "paginas_sem_resposta_aproveitavel": 0,
+ "total": {
+  "itens": 210,
+  "achou_pct": 100.0,
+  "valor_pct": 26.7,
+  "unidade_pct": 61.0,
+  "referencia_pct": 87.1,
+  "erros_perigosos": 154,
+  "sobras": 0,
+  "numeros_errados": 0,
+  "valores_com_texto_junto": 154
+ },
+ "por_laboratorio": {
+  "lumeral": {
+   "itens": 96,
+   "achou_pct": 100.0,
+   "valor_pct": 14.6,
+   "unidade_pct": 14.6,
+   "referencia_pct": 71.9,
+   "erros_perigosos": 82,
+   "sobras": 0,
+   "numeros_errados": 0,
+   "valores_com_texto_junto": 82
+  },
+  "quelvara": {
+   "itens": 114,
+   "achou_pct": 100.0,
+   "valor_pct": 36.8,
+   "unidade_pct": 100.0,
+   "referencia_pct": 100.0,
+   "erros_perigosos": 72,
+   "sobras": 0,
+   "numeros_errados": 0,
+   "valores_com_texto_junto": 72
+  }
+ },
+ "campos_do_documento": {
+  "documentos": 12,
+  "paciente_pct": 100.0,
+  "data_coleta_pct": 100.0,
+  "laboratorio_pct": 100.0
+ },
+ "por_documento": [
+  {
+   "documento": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "achados": 24,
+   "valor": 0,
+   "unidade": 24,
+   "referencia": 24,
+   "perigosos": 24,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 24
+  },
+  {
+   "documento": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "achados": 18,
+   "valor": 0,
+   "unidade": 0,
+   "referencia": 4,
+   "perigosos": 18,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 18
+  },
+  {
+   "documento": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "achados": 24,
+   "valor": 0,
+   "unidade": 24,
+   "referencia": 24,
+   "perigosos": 24,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 24
+  },
+  {
+   "documento": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "achados": 18,
+   "valor": 0,
+   "unidade": 0,
+   "referencia": 18,
+   "perigosos": 18,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 18
+  },
+  {
+   "documento": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "achados": 24,
+   "valor": 0,
+   "unidade": 24,
+   "referencia": 24,
+   "perigosos": 24,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 24
+  },
+  {
+   "documento": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "achados": 18,
+   "valor": 0,
+   "unidade": 0,
+   "referencia": 18,
+   "perigosos": 18,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 18
+  },
+  {
+   "documento": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "achados": 14,
+   "valor": 0,
+   "unidade": 0,
+   "referencia": 2,
+   "perigosos": 14,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 14
+  },
+  {
+   "documento": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "achados": 14,
+   "valor": 12,
+   "unidade": 12,
+   "referencia": 14,
+   "perigosos": 2,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 2
+  },
+  {
+   "documento": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "achados": 14,
+   "valor": 2,
+   "unidade": 2,
+   "referencia": 13,
+   "perigosos": 12,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 12
+  },
+  {
+   "documento": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  }
+ ],
+ "erros": [
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "GLICOSE - SORO",
+   "impresso": "82",
+   "lido": "82 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+   "impresso": "5,1",
+   "lido": "5,1 %"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "COLESTEROL TOTAL",
+   "impresso": "156",
+   "lido": "156 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "COLESTEROL HDL",
+   "impresso": "49",
+   "lido": "49 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "COLESTEROL LDL (CALCULADO)",
+   "impresso": "95",
+   "lido": "95 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "TRIGLICERÍDEOS",
+   "impresso": "61",
+   "lido": "61 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+   "impresso": "29",
+   "lido": "29 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+   "impresso": "16",
+   "lido": "16 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "GAMA GT",
+   "impresso": "12",
+   "lido": "12 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "CREATININA - SORO",
+   "impresso": "0,42",
+   "lido": "0,42 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "UREIA - SORO",
+   "impresso": "22",
+   "lido": "22 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "SÓDIO",
+   "impresso": "141",
+   "lido": "141 mEq/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "POTÁSSIO",
+   "impresso": "4,2",
+   "lido": "4,2 mEq/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "INSULINA - SORO",
+   "impresso": "3,8",
+   "lido": "3,8 uUI/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "PROLACTINA",
+   "impresso": "5,4",
+   "lido": "5,4 ng/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+   "impresso": "1,94",
+   "lido": "1,94 uUI/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "T4 LIVRE",
+   "impresso": "1,18",
+   "lido": "1,18 ng/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "Hemácias",
+   "impresso": "4,43",
+   "lido": "4,43 milhões/mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "Hemoglobina",
+   "impresso": "12,5",
+   "lido": "12,5 g/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "Hematócrito",
+   "impresso": "37,7",
+   "lido": "37,7 %"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "V.C.M.",
+   "impresso": "85,1",
+   "lido": "85,1 fl"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "Leucócitos",
+   "impresso": "4.730",
+   "lido": "4.730 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "Neutrófilos",
+   "impresso": "2.630",
+   "lido": "2.630 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo01",
+   "exame": "Plaquetas",
+   "impresso": "242.000",
+   "lido": "242.000 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Eritrócitos",
+   "impresso": "4,62",
+   "lido": "4,62 x10⁶/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Hemoglobina",
+   "impresso": "13,2",
+   "lido": "13,2 g/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Hemoglobina",
+   "impresso": "g/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Hematócrito",
+   "impresso": "39,2",
+   "lido": "39,2 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Hematócrito",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "84,9",
+   "lido": "84,9 fL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "fL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Leucócitos totais",
+   "impresso": "5,21",
+   "lido": "5,21 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Neutrófilos totais",
+   "impresso": "2,69",
+   "lido": "2,69 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Contagem de plaquetas",
+   "impresso": "323",
+   "lido": "323 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Glicemia de jejum",
+   "impresso": "89",
+   "lido": "89 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Glicemia de jejum",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Hemoglobina glicada (A1c)",
+   "impresso": "5,4",
+   "lido": "5,4 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Hemoglobina glicada (A1c)",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Colesterol total",
+   "impresso": "146",
+   "lido": "146 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Colesterol total",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "HDL colesterol",
+   "impresso": "55",
+   "lido": "55 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "HDL colesterol",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "LDL colesterol",
+   "impresso": "79",
+   "lido": "79 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "LDL colesterol",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Triglicérides",
+   "impresso": "60",
+   "lido": "60 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Triglicérides",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "AST (TGO)",
+   "impresso": "36",
+   "lido": "36 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "AST (TGO)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "ALT (TGP)",
+   "impresso": "24",
+   "lido": "24 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "ALT (TGP)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Gama glutamil transferase (GGT)",
+   "impresso": "12",
+   "lido": "12 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Gama glutamil transferase (GGT)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Insulina basal",
+   "impresso": "4,0",
+   "lido": "4,0 μUI/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Insulina basal",
+   "impresso": "µUI/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo02",
+   "exame": "Prolactina sérica",
+   "impresso": "500",
+   "lido": "500 μUI/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo02",
+   "exame": "Prolactina sérica",
+   "impresso": "µUI/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "GLICOSE - SORO",
+   "impresso": "92",
+   "lido": "92 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+   "impresso": "5,6",
+   "lido": "5,6 %"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "COLESTEROL TOTAL",
+   "impresso": "148",
+   "lido": "148 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "COLESTEROL HDL",
+   "impresso": "46",
+   "lido": "46 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "COLESTEROL LDL (CALCULADO)",
+   "impresso": "90",
+   "lido": "90 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "TRIGLICERÍDEOS",
+   "impresso": "58",
+   "lido": "58 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+   "impresso": "31",
+   "lido": "31 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+   "impresso": "17",
+   "lido": "17 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "GAMA GT",
+   "impresso": "12",
+   "lido": "12 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "CREATININA - SORO",
+   "impresso": "0,45",
+   "lido": "0,45 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "UREIA - SORO",
+   "impresso": "21",
+   "lido": "21 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "SÓDIO",
+   "impresso": "139",
+   "lido": "139 mEq/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "POTÁSSIO",
+   "impresso": "4,0",
+   "lido": "4,0 mEq/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "INSULINA - SORO",
+   "impresso": "4,1",
+   "lido": "4,1 uUI/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "PROLACTINA",
+   "impresso": "22,2",
+   "lido": "22,2 ng/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+   "impresso": "2,07",
+   "lido": "2,07 uUI/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "T4 LIVRE",
+   "impresso": "1,15",
+   "lido": "1,15 ng/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "Hemácias",
+   "impresso": "4,28",
+   "lido": "4,28 milhões/mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "Hemoglobina",
+   "impresso": "12,6",
+   "lido": "12,6 g/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "Hematócrito",
+   "impresso": "36,8",
+   "lido": "36,8 %"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "V.C.M.",
+   "impresso": "86,0",
+   "lido": "86,0 fl"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "Leucócitos",
+   "impresso": "5.100",
+   "lido": "5.100 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "Neutrófilos",
+   "impresso": "2.260",
+   "lido": "2.260 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo03",
+   "exame": "Plaquetas",
+   "impresso": "243.000",
+   "lido": "243.000 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Eritrócitos",
+   "impresso": "4,51",
+   "lido": "4,51 x10⁶/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Hemoglobina",
+   "impresso": "13,2",
+   "lido": "13,2 g/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Hemoglobina",
+   "impresso": "g/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Hematócrito",
+   "impresso": "39,1",
+   "lido": "39,1 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Hematócrito",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "86,7",
+   "lido": "86,7 fL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "fL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Leucócitos totais",
+   "impresso": "6,00",
+   "lido": "6,00 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Neutrófilos totais",
+   "impresso": "2,48",
+   "lido": "2,48 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Contagem de plaquetas",
+   "impresso": "300",
+   "lido": "300 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Glicemia de jejum",
+   "impresso": "89",
+   "lido": "89 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Glicemia de jejum",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Hemoglobina glicada (A1c)",
+   "impresso": "5,5",
+   "lido": "5,5 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Hemoglobina glicada (A1c)",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Colesterol total",
+   "impresso": "152",
+   "lido": "152 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Colesterol total",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "HDL colesterol",
+   "impresso": "47",
+   "lido": "47 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "HDL colesterol",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "LDL colesterol",
+   "impresso": "89",
+   "lido": "89 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "LDL colesterol",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Triglicérides",
+   "impresso": "82",
+   "lido": "82 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Triglicérides",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "AST (TGO)",
+   "impresso": "31",
+   "lido": "31 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "AST (TGO)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "ALT (TGP)",
+   "impresso": "21",
+   "lido": "21 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "ALT (TGP)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Gama glutamil transferase (GGT)",
+   "impresso": "11",
+   "lido": "11 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Gama glutamil transferase (GGT)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Insulina basal",
+   "impresso": "4,7",
+   "lido": "4,7 µUI/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Insulina basal",
+   "impresso": "µUI/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo04",
+   "exame": "Prolactina sérica",
+   "impresso": "526",
+   "lido": "526 µUI/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo04",
+   "exame": "Prolactina sérica",
+   "impresso": "µUI/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "GLICOSE - SORO",
+   "impresso": "95",
+   "lido": "95 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+   "impresso": "5,7",
+   "lido": "5,7 %"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "COLESTEROL TOTAL",
+   "impresso": "158",
+   "lido": "158 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "COLESTEROL HDL",
+   "impresso": "44",
+   "lido": "44 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "COLESTEROL LDL (CALCULADO)",
+   "impresso": "97",
+   "lido": "97 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "TRIGLICERÍDEOS",
+   "impresso": "84",
+   "lido": "84 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "TRANSAMINASE OXALACÉTICA (TGO)",
+   "impresso": "35",
+   "lido": "35 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "TRANSAMINASE PIRÚVICA (TGP)",
+   "impresso": "22",
+   "lido": "22 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "GAMA GT",
+   "impresso": "12",
+   "lido": "12 UI/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "CREATININA - SORO",
+   "impresso": "0,42",
+   "lido": "0,42 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "UREIA - SORO",
+   "impresso": "25",
+   "lido": "25 mg/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "SÓDIO",
+   "impresso": "139",
+   "lido": "139 mEq/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "POTÁSSIO",
+   "impresso": "4,3",
+   "lido": "4,3 mEq/L"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "INSULINA - SORO",
+   "impresso": "7,3",
+   "lido": "7,3 uUI/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "PROLACTINA",
+   "impresso": "22,5",
+   "lido": "22,5 ng/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "TSH - HORMÔNIO TIREOESTIMULANTE",
+   "impresso": "2,23",
+   "lido": "2,23 uUI/mL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "T4 LIVRE",
+   "impresso": "1,15",
+   "lido": "1,15 ng/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Hemácias",
+   "impresso": "4,51",
+   "lido": "4,51 milhões/mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Hemoglobina",
+   "impresso": "13,2",
+   "lido": "13,2 g/dL"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Hematócrito",
+   "impresso": "39,0",
+   "lido": "39,0 %"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "V.C.M.",
+   "impresso": "86,4",
+   "lido": "86,4 fl"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Leucócitos",
+   "impresso": "4.930",
+   "lido": "4.930 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Neutrófilos",
+   "impresso": "2.930",
+   "lido": "2.930 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo05",
+   "exame": "Plaquetas",
+   "impresso": "322.000",
+   "lido": "322.000 /mm3"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Eritrócitos",
+   "impresso": "4,59",
+   "lido": "4,59 x10⁶/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Hemoglobina",
+   "impresso": "13,3",
+   "lido": "13,3 g/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Hemoglobina",
+   "impresso": "g/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Hematócrito",
+   "impresso": "39,9",
+   "lido": "39,9 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Hematócrito",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "86,9",
+   "lido": "86,9 fL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "fL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Leucócitos totais",
+   "impresso": "5,21",
+   "lido": "5,21 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Neutrófilos totais",
+   "impresso": "2,86",
+   "lido": "2,86 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Contagem de plaquetas",
+   "impresso": "290",
+   "lido": "290 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Glicemia de jejum",
+   "impresso": "88",
+   "lido": "88 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Glicemia de jejum",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Hemoglobina glicada (A1c)",
+   "impresso": "5,4",
+   "lido": "5,4 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Hemoglobina glicada (A1c)",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Colesterol total",
+   "impresso": "158",
+   "lido": "158 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Colesterol total",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "HDL colesterol",
+   "impresso": "51",
+   "lido": "51 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "HDL colesterol",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "LDL colesterol",
+   "impresso": "90",
+   "lido": "90 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "LDL colesterol",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Triglicérides",
+   "impresso": "83",
+   "lido": "83 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Triglicérides",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "AST (TGO)",
+   "impresso": "29",
+   "lido": "29 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "AST (TGO)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "ALT (TGP)",
+   "impresso": "21",
+   "lido": "21 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "ALT (TGP)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Gama glutamil transferase (GGT)",
+   "impresso": "11",
+   "lido": "11 U/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Gama glutamil transferase (GGT)",
+   "impresso": "U/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Insulina basal",
+   "impresso": "8,1",
+   "lido": "8,1 μUI/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Insulina basal",
+   "impresso": "µUI/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca01_laudo06",
+   "exame": "Prolactina sérica",
+   "impresso": "712",
+   "lido": "712 μUI/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca01_laudo06",
+   "exame": "Prolactina sérica",
+   "impresso": "µUI/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Eritrócitos",
+   "impresso": "4,25",
+   "lido": "4,25 x10⁶/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Hemoglobina",
+   "impresso": "10,6",
+   "lido": "10,6 g/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Hemoglobina",
+   "impresso": "g/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Hematócrito",
+   "impresso": "31,4",
+   "lido": "31,4 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Hematócrito",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "73,8",
+   "lido": "73,8 fL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "fL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Leucócitos totais",
+   "impresso": "7,28",
+   "lido": "7,28 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Neutrófilos totais",
+   "impresso": "3,66",
+   "lido": "3,66 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Contagem de plaquetas",
+   "impresso": "276",
+   "lido": "276 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Ferritina sérica",
+   "impresso": "13,5",
+   "lido": "13,5 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Ferritina sérica",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Ferro",
+   "impresso": "52",
+   "lido": "52 µg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Ferro",
+   "impresso": "µg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "25-hidroxivitamina D",
+   "impresso": "12,5",
+   "lido": "12,5 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "25-hidroxivitamina D",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Cobalamina (vitamina B12)",
+   "impresso": "263",
+   "lido": "263 pg/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Cobalamina (vitamina B12)",
+   "impresso": "pg/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Folato sérico",
+   "impresso": "4,2",
+   "lido": "4,2 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Folato sérico",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Zinco sérico",
+   "impresso": "7,8",
+   "lido": "7,8 µmol/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Zinco sérico",
+   "impresso": "µmol/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo01",
+   "exame": "Cálcio total",
+   "impresso": "8,9",
+   "lido": "8,9 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo01",
+   "exame": "Cálcio total",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo03",
+   "exame": "Zinco sérico",
+   "impresso": "13,0",
+   "lido": "13,0 µmol/L"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo03",
+   "exame": "Zinco sérico",
+   "impresso": "µmol/L",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo03",
+   "exame": "Cálcio total",
+   "impresso": "9,1",
+   "lido": "9,1 mg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo03",
+   "exame": "Cálcio total",
+   "impresso": "mg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Eritrócitos",
+   "impresso": "4,45",
+   "lido": "4,45 x10⁶/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Eritrócitos",
+   "impresso": "x10⁶/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Hemoglobina",
+   "impresso": "12,2",
+   "lido": "12,2 g/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Hemoglobina",
+   "impresso": "g/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Hematócrito",
+   "impresso": "35,9",
+   "lido": "35,9 %"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Hematócrito",
+   "impresso": "%",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "80,6",
+   "lido": "80,6 fL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Volume corpuscular médio (VCM)",
+   "impresso": "fL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Leucócitos totais",
+   "impresso": "5,58",
+   "lido": "5,58 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Leucócitos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Neutrófilos totais",
+   "impresso": "2,60",
+   "lido": "2,60 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Neutrófilos totais",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Contagem de plaquetas",
+   "impresso": "256",
+   "lido": "256 x10³/µL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Contagem de plaquetas",
+   "impresso": "x10³/µL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Ferritina sérica",
+   "impresso": "27,4",
+   "lido": "27,4 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Ferritina sérica",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Ferro",
+   "impresso": "79",
+   "lido": "79 µg/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Ferro",
+   "impresso": "µg/dL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "25-hidroxivitamina D",
+   "impresso": "27,9",
+   "lido": "27,9 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "25-hidroxivitamina D",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Cobalamina (vitamina B12)",
+   "impresso": "368",
+   "lido": "368 pg/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Cobalamina (vitamina B12)",
+   "impresso": "pg/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca02_laudo05",
+   "exame": "Folato sérico",
+   "impresso": "12,4",
+   "lido": "12,4 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca02_laudo05",
+   "exame": "Folato sérico",
+   "impresso": "ng/mL",
+   "lido": null
+  }
+ ]
+}

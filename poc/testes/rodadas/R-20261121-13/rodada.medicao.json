@@ -1,0 +1,617 @@
+{
+ "rodada": "R-20261121-13",
+ "lote": "L-20261121-01",
+ "exploratoria": false,
+ "modelo": "qwen3.5:9b",
+ "paginas": 49,
+ "paginas_sem_resposta_aproveitavel": 0,
+ "total": {
+  "itens": 370,
+  "achou_pct": 96.8,
+  "valor_pct": 94.6,
+  "unidade_pct": 94.6,
+  "referencia_pct": 96.5,
+  "erros_perigosos": 8,
+  "sobras": 12,
+  "numeros_errados": 1,
+  "valores_com_texto_junto": 7
+ },
+ "por_laboratorio": {
+  "ibirune": {
+   "itens": 197,
+   "achou_pct": 97.5,
+   "valor_pct": 97.5,
+   "unidade_pct": 97.5,
+   "referencia_pct": 97.5,
+   "erros_perigosos": 0,
+   "sobras": 5,
+   "numeros_errados": 0,
+   "valores_com_texto_junto": 0
+  },
+  "orvalim": {
+   "itens": 173,
+   "achou_pct": 96.0,
+   "valor_pct": 91.3,
+   "unidade_pct": 91.3,
+   "referencia_pct": 95.4,
+   "erros_perigosos": 8,
+   "sobras": 7,
+   "numeros_errados": 1,
+   "valores_com_texto_junto": 7
+  }
+ },
+ "campos_do_documento": {
+  "documentos": 24,
+  "paciente_pct": 91.7,
+  "data_coleta_pct": 91.7,
+  "laboratorio_pct": 100.0
+ },
+ "por_documento": [
+  {
+   "documento": "crianca01_laudo01",
+   "laboratorio": "ibirune",
+   "itens": 24,
+   "achados": 23,
+   "valor": 23,
+   "unidade": 23,
+   "referencia": 23,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo02",
+   "laboratorio": "orvalim",
+   "itens": 18,
+   "achados": 17,
+   "valor": 17,
+   "unidade": 17,
+   "referencia": 17,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo03",
+   "laboratorio": "ibirune",
+   "itens": 24,
+   "achados": 23,
+   "valor": 23,
+   "unidade": 23,
+   "referencia": 23,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo04",
+   "laboratorio": "orvalim",
+   "itens": 18,
+   "achados": 18,
+   "valor": 18,
+   "unidade": 18,
+   "referencia": 18,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo05",
+   "laboratorio": "ibirune",
+   "itens": 24,
+   "achados": 23,
+   "valor": 23,
+   "unidade": 23,
+   "referencia": 23,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca01_laudo06",
+   "laboratorio": "orvalim",
+   "itens": 18,
+   "achados": 18,
+   "valor": 18,
+   "unidade": 18,
+   "referencia": 18,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo01",
+   "laboratorio": "orvalim",
+   "itens": 15,
+   "achados": 15,
+   "valor": 15,
+   "unidade": 15,
+   "referencia": 15,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo02",
+   "laboratorio": "ibirune",
+   "itens": 15,
+   "achados": 15,
+   "valor": 15,
+   "unidade": 15,
+   "referencia": 15,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo03",
+   "laboratorio": "orvalim",
+   "itens": 16,
+   "achados": 16,
+   "valor": 16,
+   "unidade": 16,
+   "referencia": 16,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo04",
+   "laboratorio": "ibirune",
+   "itens": 16,
+   "achados": 16,
+   "valor": 16,
+   "unidade": 16,
+   "referencia": 16,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo05",
+   "laboratorio": "orvalim",
+   "itens": 16,
+   "achados": 16,
+   "valor": 16,
+   "unidade": 16,
+   "referencia": 16,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca02_laudo06",
+   "laboratorio": "ibirune",
+   "itens": 16,
+   "achados": 16,
+   "valor": 16,
+   "unidade": 16,
+   "referencia": 16,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca03_laudo01",
+   "laboratorio": "ibirune",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca03_laudo02",
+   "laboratorio": "orvalim",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca03_laudo03",
+   "laboratorio": "ibirune",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca03_laudo04",
+   "laboratorio": "orvalim",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca03_laudo05",
+   "laboratorio": "ibirune",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca03_laudo06",
+   "laboratorio": "orvalim",
+   "itens": 14,
+   "achados": 14,
+   "valor": 14,
+   "unidade": 14,
+   "referencia": 14,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca04_laudo01",
+   "laboratorio": "orvalim",
+   "itens": 10,
+   "achados": 8,
+   "valor": 7,
+   "unidade": 7,
+   "referencia": 7,
+   "perigosos": 1,
+   "sobras": 2,
+   "numero_errado": 1,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca04_laudo02",
+   "laboratorio": "ibirune",
+   "itens": 12,
+   "achados": 11,
+   "valor": 11,
+   "unidade": 11,
+   "referencia": 11,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca04_laudo03",
+   "laboratorio": "ibirune",
+   "itens": 12,
+   "achados": 11,
+   "valor": 11,
+   "unidade": 11,
+   "referencia": 11,
+   "perigosos": 0,
+   "sobras": 1,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca04_laudo04",
+   "laboratorio": "orvalim",
+   "itens": 10,
+   "achados": 8,
+   "valor": 8,
+   "unidade": 8,
+   "referencia": 8,
+   "perigosos": 0,
+   "sobras": 2,
+   "numero_errado": 0,
+   "com_texto": 0
+  },
+  {
+   "documento": "crianca04_laudo05",
+   "laboratorio": "orvalim",
+   "itens": 10,
+   "achados": 8,
+   "valor": 1,
+   "unidade": 1,
+   "referencia": 8,
+   "perigosos": 7,
+   "sobras": 2,
+   "numero_errado": 0,
+   "com_texto": 7
+  },
+  {
+   "documento": "crianca04_laudo06",
+   "laboratorio": "ibirune",
+   "itens": 12,
+   "achados": 12,
+   "valor": 12,
+   "unidade": 12,
+   "referencia": 12,
+   "perigosos": 0,
+   "sobras": 0,
+   "numero_errado": 0,
+   "com_texto": 0
+  }
+ ],
+ "erros": [
+  {
+   "tipo": "não achou",
+   "documento": "crianca01_laudo01",
+   "exame": "TSH ULTRASSENSÍVEL"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca01_laudo01",
+   "exame": "TSH ULTRASENSÍVEL",
+   "lido": "1,42"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca01_laudo02",
+   "exame": "Hemácias"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca01_laudo02",
+   "exame": "Hemograma",
+   "lido": "4,56"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca01_laudo03",
+   "exame": "TSH ULTRASSENSÍVEL"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca01_laudo03",
+   "exame": "TSH ULTRASENSÍVEL",
+   "lido": "3,41"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca01_laudo05",
+   "exame": "TSH ULTRASSENSÍVEL"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca01_laudo05",
+   "exame": "TSH ULTRASENSÍVEL",
+   "lido": "2,22"
+  },
+  {
+   "tipo": "valor",
+   "classe": "numero_errado",
+   "documento": "crianca04_laudo01",
+   "exame": "Hemoglobina",
+   "impresso": "12,0",
+   "lido": "4,7"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo01",
+   "exame": "Hemoglobina",
+   "impresso": "g/dl",
+   "lido": "%"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo01",
+   "exame": "HEMOGLOBINA GLICOSILADA (HbA1c)"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo01",
+   "exame": "TRANSAMINASE OXALACÉTICA (TGO)"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo01",
+   "exame": "Hemograma",
+   "lido": "12,0"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo01",
+   "exame": "Transaminase Oxalácica (TGO)",
+   "lido": "28"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo02",
+   "exame": "TSH ULTRASSENSÍVEL"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo02",
+   "exame": "TSH ULTRASENSÍVEL",
+   "lido": "2,14"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo03",
+   "exame": "TSH ULTRASSENSÍVEL"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo03",
+   "exame": "TSH ULTRASENSÍVEL",
+   "lido": "2,36"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo04",
+   "exame": "Hemoglobina"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo04",
+   "exame": "TSH ULTRASSENSÍVEL"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo04",
+   "exame": "Hemograma",
+   "lido": "12,4"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo04",
+   "exame": "TSH Ultrasensível",
+   "lido": "2,41"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo05",
+   "exame": "Hematócrito"
+  },
+  {
+   "tipo": "não achou",
+   "documento": "crianca04_laudo05",
+   "exame": "Plaquetas"
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "GLICEMIA DE JEJUM",
+   "impresso": "90",
+   "lido": "90 mg/dl"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "GLICEMIA DE JEJUM",
+   "impresso": "mg/dl",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "COLESTEROL TOTAL",
+   "impresso": "145",
+   "lido": "145 mg/dl"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "COLESTEROL TOTAL",
+   "impresso": "mg/dl",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "LDL COLESTEROL",
+   "impresso": "90",
+   "lido": "90 mg/dl"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "LDL COLESTEROL",
+   "impresso": "mg/dl",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "TRIGLICÉRIDES",
+   "impresso": "62",
+   "lido": "62 mg/dl"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "TRIGLICÉRIDES",
+   "impresso": "mg/dl",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "FERRITINA",
+   "impresso": "40,7",
+   "lido": "40,7 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "FERRITINA",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "VITAMINA D - 25 HIDROXI",
+   "impresso": "34,6",
+   "lido": "34,6 ng/mL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "VITAMINA D - 25 HIDROXI",
+   "impresso": "ng/mL",
+   "lido": null
+  },
+  {
+   "tipo": "valor",
+   "classe": "com_texto",
+   "documento": "crianca04_laudo05",
+   "exame": "ZINCO SÉRICO",
+   "impresso": "70",
+   "lido": "70 ug/dL"
+  },
+  {
+   "tipo": "unidade",
+   "documento": "crianca04_laudo05",
+   "exame": "ZINCO SÉRICO",
+   "impresso": "ug/dL",
+   "lido": null
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo05",
+   "exame": "HEMATOGRAMA",
+   "lido": "35,6 %"
+  },
+  {
+   "tipo": "sobra",
+   "documento": "crianca04_laudo05",
+   "exame": "PLAQUETOGRAMA",
+   "lido": "227.000 /mm3"
+  }
+ ]
+}

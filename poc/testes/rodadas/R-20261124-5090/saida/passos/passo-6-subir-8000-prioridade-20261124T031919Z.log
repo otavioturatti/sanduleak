@@ -1,0 +1,3 @@
+vLLM subindo: placa 0, porta 8000, política priority, PID 7404, registro /dados/saida/vllm-8000.log
+vLLM pronto na porta 8000 em 77.7s
+modelos servidos: ['Qwen/Qwen3.5-4B']

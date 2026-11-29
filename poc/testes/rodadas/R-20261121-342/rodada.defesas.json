@@ -1,0 +1,50 @@
+{
+ "rodada": "R-20261121-342",
+ "lote": "L-20261121-06",
+ "condicao": "foto_forte_endireitada",
+ "modelo": "Qwen/Qwen3.5-4B",
+ "conferencias": {
+  "versao": "1",
+  "regras": [
+   "nome",
+   "filtro_valor",
+   "estrutura",
+   "unidade",
+   "faixa",
+   "contagio"
+  ],
+  "versao_catalogo": "0.1.0",
+  "codigo_sha256": "a648145067f68ecac72fa72185f9d6346f825a44a38a6d272ac790ad2dcebe26"
+ },
+ "exames_da_ficha": 356,
+ "numeros_errados_na_leitura": 0,
+ "valores_com_texto_junto_na_leitura": 175,
+ "resultado": {
+  "certo_aceito": 324,
+  "certo_confirmar": 25,
+  "errado_pego": 0,
+  "errado_passa": 0,
+  "descartado_indevido": 0,
+  "nao_achado": 7,
+  "casados_pelo_catalogo": 1,
+  "corrigidos_pelo_filtro": 175,
+  "sobras": 0,
+  "sobra_aceita": 0,
+  "sobra_confirmar": 0,
+  "sobra_descartada": 0
+ },
+ "passam_sem_aviso": 0,
+ "trabalho_de_confirmacao": {
+  "itens_lidos": 349,
+  "para_confirmar": 25,
+  "para_confirmar_pct": 7.2,
+  "certos_mandados_para_confirmar": 25,
+  "motivos_dos_certos": {
+   "nome_nao_reconhecido": 25
+  },
+  "paginas": 24,
+  "paginas_suspeitas": 0
+ },
+ "limite": "regras escritas depois de olhar os erros destas rodadas; não é teste às cegas",
+ "casos": []
+}

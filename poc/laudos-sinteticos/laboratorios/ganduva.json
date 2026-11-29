@@ -1,0 +1,137 @@
+{
+ "id": "ganduva",
+ "ordem_alternancia": 8,
+ "ficticio": true,
+ "nomes_livres": true,
+ "nome": "Rede Ganduva de Análises Clínicas",
+ "nome_curto": "Ganduva",
+ "slogan": "Seu exame perto de casa",
+ "modelo": "duas_colunas",
+ "endereco": [
+  "Central técnica: Rua dos Jatobás Inventados, 000, Vila Exemplo",
+  "Cidade Exemplo (ZZ), CEP 00000-000"
+ ],
+ "telefone": "(00) 0000-0000",
+ "cnpj": "00.000.000/0000-00",
+ "unidade_atendimento": "Unidade Jardim Modelo (fictícia)",
+ "responsavel_tecnico": {
+  "nome": "Dra. Jordelina Prazenta Mouriz",
+  "titulo": "Biomédica, responsável técnica",
+  "registro": "CRBM-ZZ 00008",
+  "assinatura": "Jordelina P. Mouriz"
+ },
+ "prefixo_pedido": "GD",
+ "convenio": "Particular",
+ "formato_data": "%d/%m/%Y",
+ "formato_idade": "compacto",
+ "sexo_impresso": {
+  "M": "Masc.",
+  "F": "Fem."
+ },
+ "numeros": {
+  "separador_milhar": "."
+ },
+ "referencia": {
+  "modo": "faixa_do_paciente",
+  "conector": " a ",
+  "menor_que": "Menor que",
+  "maior_que": "Maior que",
+  "ate": "Até",
+  "unidade_na_referencia": true
+ },
+ "indice_metodo": 1,
+ "ordem_grupos": [
+  "hematologia",
+  "bioquimica",
+  "endocrinologia",
+  "vitaminas_minerais",
+  "monitoramento_terapeutico"
+ ],
+ "titulos_grupos": {
+  "hematologia": "HEMATOLOGIA",
+  "bioquimica": "BIOQUÍMICA",
+  "endocrinologia": "HORMÔNIOS",
+  "vitaminas_minerais": "VITAMINAS E MINERAIS",
+  "monitoramento_terapeutico": "DOSAGEM DE MEDICAMENTOS"
+ },
+ "agrupar_paineis": [
+  "hemograma",
+  "lipidograma"
+ ],
+ "titulos_paineis": {
+  "hemograma": "HEMOGRAMA",
+  "lipidograma": "LIPIDOGRAMA"
+ },
+ "pagina": {
+  "margens_mm": {
+   "top": 9,
+   "right": 10,
+   "bottom": 15,
+   "left": 10
+  }
+ },
+ "prazo_liberacao_dias": {
+  "padrao": 1,
+  "hemoglobina_glicada": 2,
+  "insulina": 2,
+  "prolactina": 2,
+  "tsh": 2,
+  "t4_livre": 2,
+  "ferritina": 2,
+  "vitamina_b12": 3,
+  "acido_folico": 3,
+  "vitamina_d": 4,
+  "zinco": 7,
+  "acido_valproico": 3,
+  "carbamazepina": 3
+ },
+ "nomes": {
+  "glicose_jejum": "GLICEMIA DE JEJUM",
+  "hemoglobina_glicada": "HEMOGLOBINA GLICADA (HbA1c)",
+  "insulina": "INSULINA BASAL",
+  "colesterol_total": "Colesterol total",
+  "colesterol_hdl": "HDL colesterol",
+  "colesterol_ldl": "LDL colesterol",
+  "triglicerides": "Triglicérides",
+  "prolactina": "PROLACTINA",
+  "tgo": "TGO (AST)",
+  "tgp": "TGP (ALT)",
+  "ggt": "GAMA GT",
+  "fosfatase_alcalina": "FOSFATASE ALCALINA",
+  "bilirrubina_total": "BILIRRUBINA TOTAL",
+  "hemacias": "Hemácias",
+  "hemoglobina": "Hemoglobina",
+  "hematocrito": "Hematócrito",
+  "vcm": "VCM",
+  "leucocitos": "Leucócitos",
+  "neutrofilos": "Neutrófilos",
+  "plaquetas": "Plaquetas",
+  "tsh": "TSH ULTRASSENSÍVEL",
+  "t4_livre": "T4 LIVRE",
+  "creatinina": "CREATININA",
+  "ureia": "UREIA",
+  "sodio": "SÓDIO",
+  "potassio": "POTÁSSIO",
+  "acido_valproico": "ÁCIDO VALPROICO",
+  "carbamazepina": "CARBAMAZEPINA",
+  "amonia": "AMÔNIA",
+  "ferritina": "FERRITINA",
+  "ferro_serico": "FERRO SÉRICO",
+  "vitamina_d": "VITAMINA D 25-HIDROXI",
+  "vitamina_b12": "VITAMINA B12",
+  "acido_folico": "ÁCIDO FÓLICO",
+  "zinco": "ZINCO",
+  "calcio": "CÁLCIO"
+ },
+ "unidades": {
+  "insulina": "mUI/L",
+  "tsh": "mUI/L",
+  "plaquetas": "mil/mm³",
+  "amonia": "µg/dL"
+ },
+ "metodos": {
+  "creatinina": "Cinético colorimétrico (Jaffé)",
+  "vitamina_d": "Quimioluminescência",
+  "zinco": "Colorimétrico (nitro-PAPS)"
+ }
+}

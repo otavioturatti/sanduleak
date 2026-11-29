@@ -1,0 +1,49 @@
+horario_utc,passo,item,evento,codigo_saida,duracao_s,observacao
+2026-11-24T02:32:27.870Z,0,rodar,inicio,,,desde 1; placas 2; prefixo R-20261124-5090
+2026-11-24T02:32:27.876Z,1,passo,inicio,,,
+2026-11-24T02:32:27.882Z,1,preparar,inicio,,,passos/passo-1-preparar-20261124T023227Z.log
+2026-11-24T02:32:39.343Z,1,preparar,fim,0,11.5,
+2026-11-24T02:32:39.351Z,1,subir-8000,inicio,,,passos/passo-1-subir-8000-20261124T023239Z.log
+2026-11-24T02:35:37.968Z,1,subir-8000,fim,0,178.6,
+2026-11-24T02:35:37.978Z,1,metricas-8000,inicio,,,passos/passo-1-metricas-8000-20261124T023537Z.log
+2026-11-24T02:35:38.073Z,1,metricas-8000,fim,0,0.1,
+2026-11-24T02:35:38.081Z,1,subir-8001,inicio,,,passos/passo-1-subir-8001-20261124T023538Z.log
+2026-11-24T02:36:53.488Z,1,subir-8001,fim,0,75.4,
+2026-11-24T02:36:53.497Z,1,metricas-8001,inicio,,,passos/passo-1-metricas-8001-20261124T023653Z.log
+2026-11-24T02:36:53.589Z,1,metricas-8001,fim,0,0.1,
+2026-11-24T02:36:53.595Z,1,passo,fim,,,
+2026-11-24T02:36:55.721Z,2,passo,inicio,,,
+2026-11-24T02:36:55.871Z,2,m1,inicio,,,passos/passo-2-m1-20261124T023655Z.log
+2026-11-24T02:44:44.947Z,2,m1,fim,0,469.1,
+2026-11-24T02:44:45.036Z,2,passo,fim,,,
+2026-11-24T02:44:45.043Z,3,passo,inicio,,,
+2026-11-24T02:44:45.198Z,3,ponte,inicio,,,passos/passo-3-ponte-20261124T024445Z.log
+2026-11-24T02:46:30.997Z,3,ponte,fim,0,105.8,
+2026-11-24T02:46:31.162Z,3,denso,inicio,,,passos/passo-3-denso-20261124T024631Z.log
+2026-11-24T02:48:38.593Z,3,denso,fim,0,127.4,
+2026-11-24T02:48:38.686Z,3,passo,fim,,,
+2026-11-24T02:48:38.694Z,4,passo,inicio,,,
+2026-11-24T02:48:38.851Z,4,capacidade,inicio,,,passos/passo-4-capacidade-20261124T024838Z.log
+2026-11-24T03:08:44.171Z,4,capacidade,fim,0,1205.3,
+2026-11-24T03:08:44.299Z,4,passo,fim,0,,CAPACIDADE=12; VALIDA=sim
+2026-11-24T03:08:44.305Z,5,passo,inicio,,,
+2026-11-24T03:08:44.461Z,5,ritmo,info,,,ritmo 12 (capacidade do passo 4)
+2026-11-24T03:08:44.607Z,5,separada,inicio,,,passos/passo-5-separada-20261124T030844Z.log
+2026-11-24T03:19:14.845Z,5,separada,fim,0,630.2,
+2026-11-24T03:19:15.040Z,5,passo,fim,,,
+2026-11-24T03:19:15.045Z,6,passo,inicio,,,
+2026-11-24T03:19:15.129Z,6,sonda-sem-prioridade,inicio,,,passos/passo-6-sonda-sem-prioridade-20261124T031915Z.log
+2026-11-24T03:19:15.247Z,6,sonda-sem-prioridade,fim,0,0.1,
+2026-11-24T03:19:15.257Z,6,descer-8000,inicio,,,passos/passo-6-descer-8000-20261124T031915Z.log
+2026-11-24T03:19:19.417Z,6,descer-8000,fim,0,4.1,
+2026-11-24T03:19:19.426Z,6,subir-8000-prioridade,inicio,,,passos/passo-6-subir-8000-prioridade-20261124T031919Z.log
+2026-11-24T03:20:37.322Z,6,subir-8000-prioridade,fim,0,77.9,
+2026-11-24T03:20:37.331Z,6,sonda-com-prioridade,inicio,,,passos/passo-6-sonda-com-prioridade-20261124T032037Z.log
+2026-11-24T03:20:37.524Z,6,sonda-com-prioridade,fim,0,0.2,
+2026-11-24T03:20:37.607Z,6,controle,inicio,,,passos/passo-6-controle-20261124T032037Z.log
+2026-11-24T03:21:39.168Z,6,controle,fim,0,61.6,
+2026-11-24T03:21:39.269Z,6,ritmo,info,,,ritmo 12 (capacidade do passo 4)
+2026-11-24T03:21:39.347Z,6,prioridade,inicio,,,passos/passo-6-prioridade-20261124T032139Z.log
+2026-11-24T03:23:08.162Z,6,prioridade,falha,143,88.8,
+2026-11-24T03:23:08.272Z,6,passo,fim,,,
+2026-11-24T03:23:16.596Z,0,rodar,fim,,,1 falha(s); 0 rodada(s) de carga inválida(s)

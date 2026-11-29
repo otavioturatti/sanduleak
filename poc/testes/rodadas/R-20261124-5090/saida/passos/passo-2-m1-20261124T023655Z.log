@@ -1,0 +1,13 @@
+aquecimento: 10 páginas em 14.6 s, erros 0
+R-20261124-5090-m1-1: válida, laudo 13.29 s, 45.11 páginas/min, mediana 10.74 s, p95 13.29 s
+R-20261124-5090-m1-2: válida, laudo 13.31 s, 45.04 páginas/min, mediana 10.78 s, p95 13.31 s
+R-20261124-5090-m1-3: válida, laudo 13.18 s, 45.52 páginas/min, mediana 10.61 s, p95 13.18 s
+R-20261124-5090-m1-4: válida, laudo 13.38 s, 44.85 páginas/min, mediana 10.79 s, p95 13.38 s
+R-20261124-5090-m1-5: válida, laudo 13.12 s, 45.69 páginas/min, mediana 10.55 s, p95 13.12 s
+R-20261124-5090-m1-6: válida, laudo 13.18 s, 45.49 páginas/min, mediana 10.67 s, p95 13.18 s
+R-20261124-5090-m1-7: válida, laudo 13.21 s, 45.41 páginas/min, mediana 10.63 s, p95 13.21 s
+R-20261124-5090-m1-8: válida, laudo 13.29 s, 45.09 páginas/min, mediana 10.71 s, p95 13.29 s
+R-20261124-5090-m1-9: válida, laudo 13.25 s, 45.24 páginas/min, mediana 10.66 s, p95 13.25 s
+R-20261124-5090-m1-10: válida, laudo 13.19 s, 45.49 páginas/min, mediana 10.58 s, p95 13.19 s
+válidas 10 de 10; laudo mais lento entre as válidas: 13.38 s
+resumo em /dados/saida/rodadas/R-20261124-5090-m1/R-20261124-5090-m1-resumo.json

@@ -1,0 +1,22 @@
+{
+ "o_que_e": "Impressão digital da versão 2 das regras de conferência e do catálogo, tirada antes de existir qualquer laudo do terceiro lote. A versão 2 não muda até o resultado do terceiro lote estar medido e registrado.",
+ "congelado_em_utc": "2026-11-22T01:51:28Z",
+ "regras_e_catalogo": {
+  "testes/conferir_leitura.py": "a648145067f68ecac72fa72185f9d6346f825a44a38a6d272ac790ad2dcebe26",
+  "testes/juntar_nomes.py": "e1f5055b6ce87fb881ffbe86cd26db696f2f04aa32c3e8368b797cb8b0ea5942",
+  "laudos-sinteticos/catalogo_exames.json": "5ed5a2f6aab3c5111bfa285f07b95ca3561c2b2ddccba2a88d55093bd732e36d"
+ },
+ "medidores": {
+  "testes/medir.py": "6e88ee4922ede90495ed64bdf81c1bd4962401053df59fc87f321ddfc44108b2",
+  "testes/medir_defesas.py": "9fa4a30f551b5740e2f3be31cea85f9baa9557c36f755c81cec254cc26135180",
+  "testes/medir_versao_2.py": "cfaf0e4015c25db03f574273a4e764c8a4b7b25f32b537d7ed90a2f213974220",
+  "testes/simular_aprendizado_de_nomes.py": "d70662724a9d828d46b13b0eb957e8b014032cc7e034bb9ff2227231dce0e7b1",
+  "testes/teste_conferir_leitura_v2.py": "3ea36451a2303d2bda82b4df70c0b57560bcc3c9c52fc0be1ef70d9a3fe38d64"
+ },
+ "laboratorios_que_a_versao_2_ja_viu": [
+  "quelvara",
+  "lumeral",
+  "ibirune",
+  "orvalim"
+ ]
+}

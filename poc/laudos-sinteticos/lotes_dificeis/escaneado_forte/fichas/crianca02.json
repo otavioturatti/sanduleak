@@ -1,0 +1,553 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "id": "crianca02",
+  "semente": "2026:crianca02:c",
+  "nome": "Theo Quintanel Brandimar",
+  "data_nascimento": "2017-11-06",
+  "sexo": "M",
+  "perfil": "c",
+  "perfil_nome": "Seletividade alimentar",
+  "perfil_descricao": "Criança com TEA e seletividade alimentar importante, com carências que melhoram depois de suplementação iniciada após a primeira coleta.",
+  "condicoes": [
+    "Transtorno do espectro autista (TEA)",
+    "Seletividade alimentar"
+  ],
+  "medicacoes": [
+    {
+      "nome": "colecalciferol",
+      "desde_a_coleta": 2
+    },
+    {
+      "nome": "sulfato ferroso",
+      "desde_a_coleta": 2
+    },
+    {
+      "nome": "sulfato de zinco",
+      "desde_a_coleta": 2
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Dra. Lúcia Vandrel Amaranto",
+      "registro": "CRM-ZZ 00022",
+      "especialidade": "Pediatria"
+    },
+    {
+      "nome": "Dr. Abel Moncorvo Tiscate",
+      "registro": "CRM-ZZ 00012",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    }
+  ],
+  "coletas": [
+    {
+      "indice": 1,
+      "data": "2024-01-20",
+      "hora": "09:04",
+      "laboratorio_id": "lumeral",
+      "documento_id": "crianca02_laudo01",
+      "medico_solicitante": {
+        "nome": "Dra. Lúcia Vandrel Amaranto",
+        "registro": "CRM-ZZ 00022",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.25,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 10.6,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 31.4,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 73.8,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7280.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3660.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 276000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 13.5,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 52.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 12.5,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 263.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 4.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 51.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 8.9,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 2,
+      "data": "2024-05-25",
+      "hora": "08:11",
+      "laboratorio_id": "quelvara",
+      "documento_id": "crianca02_laudo02",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.47,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 11.5,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 34.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 76.7,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5470.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2660.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 283000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 28.8,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 66.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 23.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 357.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 5.6,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 58.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.1,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 3,
+      "data": "2024-09-20",
+      "hora": "08:01",
+      "laboratorio_id": "lumeral",
+      "documento_id": "crianca02_laudo03",
+      "medico_solicitante": {
+        "nome": "Dra. Lúcia Vandrel Amaranto",
+        "registro": "CRM-ZZ 00022",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.78,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.1,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 36.5,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 76.4,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 6680.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3830.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 280000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 31.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 47.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 19.2,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 315.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 7.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 85.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.1,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 4,
+      "data": "2025-01-24",
+      "hora": "07:15",
+      "laboratorio_id": "quelvara",
+      "documento_id": "crianca02_laudo04",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.51,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 11.7,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 35.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 78.3,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5630.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2920.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 253000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 45.7,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 75.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 23.4,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 342.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 12.4,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 71.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.1,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 5,
+      "data": "2025-06-17",
+      "hora": "08:57",
+      "laboratorio_id": "lumeral",
+      "documento_id": "crianca02_laudo05",
+      "medico_solicitante": {
+        "nome": "Dra. Lúcia Vandrel Amaranto",
+        "registro": "CRM-ZZ 00022",
+        "especialidade": "Pediatria"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.45,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.2,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 35.9,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 80.6,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 5580.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 2600.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 256000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 27.4,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 79.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 27.9,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 368.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 12.4,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 82.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.0,
+          "unidade": "mg/dL"
+        }
+      ]
+    },
+    {
+      "indice": 6,
+      "data": "2025-10-20",
+      "hora": "09:03",
+      "laboratorio_id": "quelvara",
+      "documento_id": "crianca02_laudo06",
+      "medico_solicitante": {
+        "nome": "Dr. Abel Moncorvo Tiscate",
+        "registro": "CRM-ZZ 00012",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "hemacias",
+          "valor": 4.78,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.8,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.0,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 79.5,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 6430.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3050.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 286000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "ferritina",
+          "valor": 41.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "ferro_serico",
+          "valor": 40.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "vitamina_d",
+          "valor": 27.9,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "vitamina_b12",
+          "valor": 376.0,
+          "unidade": "pg/mL"
+        },
+        {
+          "exame_id": "acido_folico",
+          "valor": 14.0,
+          "unidade": "ng/mL"
+        },
+        {
+          "exame_id": "zinco",
+          "valor": 81.0,
+          "unidade": "µg/dL"
+        },
+        {
+          "exame_id": "calcio",
+          "valor": 9.5,
+          "unidade": "mg/dL"
+        }
+      ]
+    }
+  ]
+}

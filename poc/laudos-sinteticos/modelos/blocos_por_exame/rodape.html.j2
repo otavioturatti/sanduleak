@@ -1,0 +1,10 @@
+<div style="width:100%; box-sizing:border-box; padding:0 13mm; font-family:'Segoe UI', Calibri, Arial, sans-serif; font-size:7.5px; color:{{ lab.cores.texto_suave }}; -webkit-print-color-adjust:exact;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;">
+    <div style="line-height:1.45;">
+      {{ lab.nome }} | CNPJ {{ lab.cnpj }} | {{ lab.telefone }}<br>
+      {{ lab.endereco | join(", ") }}<br>
+      <span style="color:#1d2433; font-weight:600;">{{ frase_rodape }}</span>
+    </div>
+    <div style="white-space:nowrap; color:#1d2433;">{{ doc.paciente.nome }} | <span class="pageNumber"></span>/<span class="totalPages"></span></div>
+  </div>
+</div>

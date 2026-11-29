@@ -1,0 +1,105 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+................s....................................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+...............s........................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+............................................ssssssssssssssssssssssssssss [ 26%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss. [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+.....................................................ss................. [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+..........X............................................................. [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+................................                                         [100%]
+=========================== short test summary info ============================
+SKIPPED [1] ia/caixa/testes/test_gerar_manifesto.py:124: o registro da medida (poc/testes/caixa/V-20261123-03) não vem no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_maquina.py:270: caminho com letra de unidade só no Windows
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:122: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:131: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:139: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:144: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:153: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:166: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:189: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:203: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:211: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:230: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_roteiros_nuvem.py:242: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:250: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:276: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:284: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:290: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:305: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [20] ia/caixa/testes/test_roteiros_nuvem.py:325: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [4] ia/caixa/testes/test_roteiros_nuvem.py:382: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:404: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:409: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:434: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:451: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:468: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:479: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:494: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:502: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [5] ia/caixa/testes/test_roteiros_nuvem.py:514: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:534: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [6] ia/caixa/testes/test_roteiros_nuvem.py:547: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:569: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:580: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [4] ia/caixa/testes/test_roteiros_nuvem.py:596: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:613: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:620: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:636: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [5] ia/caixa/testes/test_roteiros_nuvem.py:644: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:687: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:723: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:742: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [7] ia/caixa/testes/test_roteiros_nuvem.py:793: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [1] ia/caixa/testes/test_roteiros_nuvem.py:830: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [3] ia/caixa/testes/test_roteiros_nuvem.py:836: os roteiros de nuvem (infra/poc-gcp/maquina/tarefas/) não vêm no ia.tgz
+SKIPPED [2] ia/caixa/testes/test_sonda.py:785: como root, a permissão do arquivo não barra a escrita
+4032 passed, 103 skipped, 1 xpassed in 254.80s (0:04:14)

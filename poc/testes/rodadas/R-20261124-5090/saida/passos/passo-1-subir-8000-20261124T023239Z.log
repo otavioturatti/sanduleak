@@ -1,0 +1,3 @@
+vLLM subindo: placa 0, porta 8000, política fcfs, PID 2543, registro /dados/saida/vllm-8000.log
+vLLM pronto na porta 8000 em 178.4s
+modelos servidos: ['Qwen/Qwen3.5-4B']

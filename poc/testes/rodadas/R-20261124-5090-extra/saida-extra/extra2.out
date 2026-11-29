@@ -1,0 +1,10 @@
+descendo o vLLM da porta 8000 (PID 8866, grupo 8866) em 2026-11-24T03:52:07.995Z
+placa 0 com 2 MiB em uso
+porta 8000 livre
+vLLM subindo: placa 0, porta 8000, política fcfs, PID 12643, registro /dados/saida/vllm-8000.log
+vLLM pronto na porta 8000 em 79.7s
+modelos servidos: ['Qwen/Qwen3.5-4B']
+servidores prontos 2026-11-24T03:53:32Z
+telemetria gravando desde 2026-11-24T03:53:34.260Z: /dados/saida/telemetria/placas-20261124T035332Z.csv e /dados/saida/telemetria/processador-20261124T035332Z.csv
+telemetria parada em 2026-11-24T04:03:56.277Z
+FIM_EXTRA2 2026-11-24T04:03:56Z

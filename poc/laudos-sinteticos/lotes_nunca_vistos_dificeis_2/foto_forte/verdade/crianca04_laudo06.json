@@ -1,0 +1,299 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "documento": {
+    "id": "crianca04_laudo06",
+    "crianca_id": "crianca04",
+    "coleta_indice": 6,
+    "perfil": "d",
+    "laboratorio_id": "ganduva",
+    "laboratorio": "Rede Ganduva de Análises Clínicas",
+    "modelo": "duas_colunas",
+    "numero_pedido": "GD 772.838-4",
+    "paciente": {
+      "nome": "Iara Pedrassi Caldenho",
+      "data_nascimento": "2018-11-16",
+      "data_nascimento_impressa": "16/11/2018",
+      "sexo": "F",
+      "sexo_impresso": "Fem.",
+      "idade_impressa": "6a 9m"
+    },
+    "medico_solicitante": {
+      "nome": "Dra. Lúcia Vandrel Amaranto",
+      "registro": "CRM-ZZ 00022",
+      "especialidade": "Pediatria"
+    },
+    "convenio": "Particular",
+    "unidade_atendimento": "Unidade Jardim Modelo (fictícia)",
+    "data_coleta": null,
+    "data_coleta_impressa": null,
+    "hora_coleta": null,
+    "data_liberacao": "2025-09-01",
+    "data_liberacao_impressa": "01/09/2025",
+    "hora_liberacao": "13:15",
+    "origem": "variacao",
+    "etapas": [
+      {
+        "etapa": "foto_forte",
+        "parametros": {
+          "condicao": "foto_forte",
+          "tipo": "imagem",
+          "versao_etapa": "1",
+          "semente": 20261122,
+          "semente_derivada": "20261122:crianca04_laudo06:foto_forte",
+          "semente_ruido": 3653831221074202184,
+          "origem": {
+            "arquivo": "crianca04_laudo06.pdf",
+            "sha256": "86890c1fc96f915b4315a2eecc6972c991b3c87e249aaeca134768aa3ecad97c",
+            "paginas": 1,
+            "pagina_pt": [
+              595.92,
+              842.88
+            ]
+          },
+          "saida": {
+            "arquivo": "crianca04_laudo06.pdf",
+            "paginas": 1,
+            "embrulho": "A foto (JPEG colorido) vira uma página de PDF só de imagem, com a proporção da foto (3:4) e a mesma altura da página de origem, porque o leitor só aceita PDF e rasteriza com pdftoppm."
+          },
+          "documento": {
+            "foto_px": [
+              1389,
+              1852
+            ],
+            "orientacao": "retrato, proporção 3:4",
+            "superamostragem": 2,
+            "mesa": "cinza_fosco",
+            "papel_tom": 0.905,
+            "ganho_rgb": [
+              1.031,
+              0.924,
+              0.702
+            ],
+            "ruido_sigma": 4.8,
+            "jpeg_qualidade": 68,
+            "jpeg_subamostragem": "4:2:0"
+          },
+          "paginas": [
+            {
+              "pagina": 1,
+              "imagem_px": [
+                1389,
+                1852
+              ],
+              "pagina_pdf_pt": [
+                632.16,
+                842.88
+              ],
+              "angulo_graus": -8.299,
+              "fracao_altura_papel_sorteada": 0.828,
+              "fracao_altura_papel": 0.733,
+              "trapezio_vertical": 0.145,
+              "trapezio_horizontal": 0.024,
+              "centro_fracao": [
+                0.4687,
+                0.4959
+              ],
+              "tremor_cantos_fracao": [
+                [
+                  0.0065,
+                  0.0051
+                ],
+                [
+                  -0.0023,
+                  -0.0042
+                ],
+                [
+                  0.002,
+                  -0.0039
+                ],
+                [
+                  -0.0072,
+                  0.0069
+                ]
+              ],
+              "cantos_papel_px": [
+                [
+                  319.43,
+                  200.02
+                ],
+                [
+                  1186.34,
+                  295.16
+                ],
+                [
+                  1064.87,
+                  1665.18
+                ],
+                [
+                  31.61,
+                  1520.49
+                ]
+              ],
+              "folga_minima_folha_px": 31.6,
+              "dpi_efetivo_folha": 116.5,
+              "dpi_rasterizacao_origem": 245,
+              "exposicao": 0.934,
+              "gradiente_luz": {
+                "intensidade": 0.179,
+                "direcao_graus": 79.7
+              },
+              "vinheta": 0.154,
+              "sombra": {
+                "ponto_na_folha_fracao": [
+                  0.508,
+                  0.581
+                ],
+                "angulo_graus": 9.7,
+                "largura_fracao_da_folha": 0.213,
+                "borda_fracao_da_foto": 0.022,
+                "multiplicador": 0.597,
+                "ponto_px": [
+                  645.6,
+                  969.8
+                ],
+                "largura_px": 290.4,
+                "borda_px": 40.7
+              },
+              "desfoque_sigma_px": 0.595
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "itens": [
+    {
+      "ordem": 1,
+      "exame_id": "plaquetas",
+      "nome_impresso": "Plaquetas",
+      "valor_impresso": "179",
+      "valor_numerico_impresso": 179.0,
+      "unidade_impressa": "mil/mm³",
+      "valor_canonico": 179000.0,
+      "unidade_canonica": "/mm³",
+      "faixa_referencia_impressa": "150 a 450 mil/mm³",
+      "material_impresso": "Sangue total (EDTA)",
+      "metodo_impresso": "Contagem automatizada com revisão microscópica",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-08-29",
+      "hora_liberacao": "17:47"
+    },
+    {
+      "ordem": 2,
+      "exame_id": "colesterol_ldl",
+      "nome_impresso": "LDL colesterol",
+      "valor_impresso": "100",
+      "valor_numerico_impresso": 100.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 100.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 110 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Calculado pela fórmula de Friedewald",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-08-29",
+      "hora_liberacao": "13:12"
+    },
+    {
+      "ordem": 3,
+      "exame_id": "triglicerides",
+      "nome_impresso": "Triglicérides",
+      "valor_impresso": "80",
+      "valor_numerico_impresso": 80.0,
+      "unidade_impressa": "mg/dL",
+      "valor_canonico": 80.0,
+      "unidade_canonica": "mg/dL",
+      "faixa_referencia_impressa": "Desejável: Menor que 75 mg/dL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Enzimático colorimétrico (glicerol fosfato oxidase)",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-08-29",
+      "hora_liberacao": "13:12"
+    },
+    {
+      "ordem": 4,
+      "exame_id": "tgp",
+      "nome_impresso": "TGP (ALT)",
+      "valor_impresso": "22",
+      "valor_numerico_impresso": 22.0,
+      "unidade_impressa": "U/L",
+      "valor_canonico": 22.0,
+      "unidade_canonica": "U/L",
+      "faixa_referencia_impressa": "Até 35 U/L",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Cinético UV otimizado",
+      "grupo": "bioquimica",
+      "painel": null,
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-08-29",
+      "hora_liberacao": "16:32"
+    },
+    {
+      "ordem": 5,
+      "exame_id": "prolactina",
+      "nome_impresso": "PROLACTINA",
+      "valor_impresso": "35,6",
+      "valor_numerico_impresso": 35.6,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 35.6,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "4,8 a 23,3 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-08-30",
+      "hora_liberacao": "17:49"
+    },
+    {
+      "ordem": 6,
+      "exame_id": "ferritina",
+      "nome_impresso": "FERRITINA",
+      "valor_impresso": "38,4",
+      "valor_numerico_impresso": 38.4,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 38.4,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "7,0 a 140,0 ng/mL",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Eletroquimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-08-30",
+      "hora_liberacao": "14:57"
+    },
+    {
+      "ordem": 7,
+      "exame_id": "vitamina_d",
+      "nome_impresso": "VITAMINA D 25-HIDROXI",
+      "valor_impresso": "34,8",
+      "valor_numerico_impresso": 34.8,
+      "unidade_impressa": "ng/mL",
+      "valor_canonico": 34.8,
+      "unidade_canonica": "ng/mL",
+      "faixa_referencia_impressa": "Acima de 20,0 ng/mL: desejável para a população geral saudável\nEntre 30,0 e 60,0 ng/mL: recomendado para grupos de risco\nAcima de 100,0 ng/mL: risco de toxicidade e hipercalcemia",
+      "material_impresso": "Soro",
+      "metodo_impresso": "Quimioluminescência",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "data_coleta": null,
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "data_liberacao": "2025-09-01",
+      "hora_liberacao": "13:15"
+    }
+  ]
+}

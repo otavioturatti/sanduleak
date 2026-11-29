@@ -1,0 +1,2074 @@
+{
+  "aviso": "Dados fictícios para teste de software.",
+  "medida": "Erro de canto contra os cantos reais da folha (cantos_papel_px gravados pelo gerador, conferidos recalculando com a mesma semente). Coordenadas com origem no canto superior esquerdo da foto, nas duas fontes.",
+  "condicoes": {
+    "foto_forte": {
+      "condicao": "foto_forte",
+      "lote_endireitado": "lotes_dificeis/foto_forte_endireitada",
+      "paginas": 21,
+      "endireitadas": 21,
+      "sem_mexer": 0,
+      "paginas_sem_mexer": [],
+      "erro_canto_px": {
+        "media": 0.07,
+        "mediana": 0.066,
+        "p95": 0.12,
+        "maximo": 0.144
+      },
+      "erro_canto_pct_largura_folha": {
+        "media": 0.007,
+        "mediana": 0.006,
+        "p95": 0.012,
+        "maximo": 0.014
+      },
+      "desvio_radial_medio_px": -0.044,
+      "erro_na_saida_px": {
+        "media": 0.07,
+        "mediana": 0.067,
+        "p95": 0.133,
+        "maximo": 0.171
+      },
+      "pior_caso": {
+        "documento": "crianca02_laudo05",
+        "pagina": 1,
+        "canto": "superior esquerdo",
+        "erro_px": 0.144,
+        "erro_pct_largura": 0.0145
+      },
+      "conteudo": {
+        "paginas_com_conteudo_cortado": 0,
+        "menor_margem_px": 23.55
+      },
+      "cantos_reais_recalculados": {
+        "feito": true,
+        "paginas_iguais": 21,
+        "paginas": 21,
+        "maior_diferenca_px": 0.0
+      },
+      "segundos": 26.2,
+      "por_pagina": [
+        {
+          "documento": "crianca01_laudo01",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1033.2,
+          "erro_canto_px": [
+            0.042,
+            0.057,
+            0.041,
+            0.063
+          ],
+          "erro_canto_pct_largura": [
+            0.0041,
+            0.0055,
+            0.004,
+            0.0061
+          ],
+          "desvio_radial_px": [
+            0.011,
+            0.057,
+            0.028,
+            -0.023
+          ],
+          "erro_na_saida_px": [
+            0.039,
+            0.053,
+            0.045,
+            0.065
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              58.01,
+              60.7,
+              57.97,
+              25.8
+            ],
+            "se_fosse_perfeito": [
+              58.07,
+              60.67,
+              57.94,
+              25.79
+            ],
+            "menor": 25.8,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo01",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 971.5,
+          "erro_canto_px": [
+            0.085,
+            0.04,
+            0.071,
+            0.12
+          ],
+          "erro_canto_pct_largura": [
+            0.0088,
+            0.0041,
+            0.0073,
+            0.0124
+          ],
+          "desvio_radial_px": [
+            -0.062,
+            -0.03,
+            -0.02,
+            -0.12
+          ],
+          "erro_na_saida_px": [
+            0.096,
+            0.045,
+            0.064,
+            0.108
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              54.56,
+              57.02,
+              54.52,
+              24.17
+            ],
+            "se_fosse_perfeito": [
+              54.64,
+              57.06,
+              54.52,
+              24.26
+            ],
+            "menor": 24.17,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo02",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1090.9,
+          "erro_canto_px": [
+            0.098,
+            0.028,
+            0.1,
+            0.1
+          ],
+          "erro_canto_pct_largura": [
+            0.009,
+            0.0026,
+            0.0092,
+            0.0092
+          ],
+          "desvio_radial_px": [
+            -0.078,
+            -0.004,
+            -0.09,
+            -0.1
+          ],
+          "erro_na_saida_px": [
+            0.111,
+            0.031,
+            0.083,
+            0.085
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              65.81,
+              51.68,
+              66.67,
+              27.16
+            ],
+            "se_fosse_perfeito": [
+              65.91,
+              51.71,
+              66.68,
+              27.24
+            ],
+            "menor": 27.16,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo02",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1128.2,
+          "erro_canto_px": [
+            0.072,
+            0.063,
+            0.05,
+            0.014
+          ],
+          "erro_canto_pct_largura": [
+            0.0064,
+            0.0056,
+            0.0044,
+            0.0013
+          ],
+          "desvio_radial_px": [
+            -0.072,
+            -0.062,
+            -0.032,
+            -0.014
+          ],
+          "erro_na_saida_px": [
+            0.081,
+            0.067,
+            0.045,
+            0.014
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              67.26,
+              52.75,
+              68.04,
+              27.81
+            ],
+            "se_fosse_perfeito": [
+              67.3,
+              52.82,
+              68.08,
+              27.82
+            ],
+            "menor": 27.81,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo03",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 999.2,
+          "erro_canto_px": [
+            0.03,
+            0.067,
+            0.061,
+            0.05
+          ],
+          "erro_canto_pct_largura": [
+            0.003,
+            0.0067,
+            0.0061,
+            0.005
+          ],
+          "desvio_radial_px": [
+            0.021,
+            -0.067,
+            0.051,
+            0.045
+          ],
+          "erro_na_saida_px": [
+            0.026,
+            0.065,
+            0.069,
+            0.053
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              55.83,
+              58.26,
+              55.66,
+              24.84
+            ],
+            "se_fosse_perfeito": [
+              55.82,
+              58.31,
+              55.69,
+              24.79
+            ],
+            "menor": 24.84,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo03",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1024.6,
+          "erro_canto_px": [
+            0.078,
+            0.051,
+            0.064,
+            0.078
+          ],
+          "erro_canto_pct_largura": [
+            0.0076,
+            0.005,
+            0.0062,
+            0.0076
+          ],
+          "desvio_radial_px": [
+            -0.073,
+            -0.033,
+            -0.064,
+            -0.077
+          ],
+          "erro_na_saida_px": [
+            0.088,
+            0.058,
+            0.054,
+            0.069
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              55.59,
+              58.09,
+              55.49,
+              24.67
+            ],
+            "se_fosse_perfeito": [
+              55.65,
+              58.14,
+              55.53,
+              24.72
+            ],
+            "menor": 24.67,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo04",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1055.6,
+          "erro_canto_px": [
+            0.098,
+            0.081,
+            0.092,
+            0.028
+          ],
+          "erro_canto_pct_largura": [
+            0.0093,
+            0.0076,
+            0.0087,
+            0.0027
+          ],
+          "desvio_radial_px": [
+            -0.094,
+            -0.08,
+            -0.05,
+            -0.008
+          ],
+          "erro_na_saida_px": [
+            0.107,
+            0.098,
+            0.092,
+            0.025
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              63.77,
+              49.94,
+              64.45,
+              26.34
+            ],
+            "se_fosse_perfeito": [
+              63.79,
+              50.04,
+              64.54,
+              26.36
+            ],
+            "menor": 26.34,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo04",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1052.6,
+          "erro_canto_px": [
+            0.091,
+            0.073,
+            0.07,
+            0.099
+          ],
+          "erro_canto_pct_largura": [
+            0.0086,
+            0.0069,
+            0.0067,
+            0.0094
+          ],
+          "desvio_radial_px": [
+            -0.048,
+            -0.038,
+            -0.061,
+            -0.099
+          ],
+          "erro_na_saida_px": [
+            0.093,
+            0.082,
+            0.062,
+            0.084
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              62.86,
+              49.3,
+              63.68,
+              25.94
+            ],
+            "se_fosse_perfeito": [
+              62.95,
+              49.37,
+              63.68,
+              26.0
+            ],
+            "menor": 25.94,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo05",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1015.3,
+          "erro_canto_px": [
+            0.085,
+            0.03,
+            0.08,
+            0.063
+          ],
+          "erro_canto_pct_largura": [
+            0.0084,
+            0.003,
+            0.0079,
+            0.0062
+          ],
+          "desvio_radial_px": [
+            -0.081,
+            0.019,
+            -0.07,
+            -0.056
+          ],
+          "erro_na_saida_px": [
+            0.098,
+            0.029,
+            0.071,
+            0.063
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              56.31,
+              58.83,
+              56.25,
+              24.97
+            ],
+            "se_fosse_perfeito": [
+              56.38,
+              58.89,
+              56.25,
+              25.03
+            ],
+            "menor": 24.97,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo05",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1026.8,
+          "erro_canto_px": [
+            0.063,
+            0.067,
+            0.058,
+            0.064
+          ],
+          "erro_canto_pct_largura": [
+            0.0062,
+            0.0065,
+            0.0057,
+            0.0062
+          ],
+          "desvio_radial_px": [
+            -0.045,
+            0.016,
+            -0.058,
+            -0.063
+          ],
+          "erro_na_saida_px": [
+            0.067,
+            0.072,
+            0.053,
+            0.056
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              57.67,
+              60.27,
+              57.57,
+              25.59
+            ],
+            "se_fosse_perfeito": [
+              57.73,
+              60.3,
+              57.6,
+              25.63
+            ],
+            "menor": 25.59,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo06",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 953.2,
+          "erro_canto_px": [
+            0.117,
+            0.061,
+            0.09,
+            0.114
+          ],
+          "erro_canto_pct_largura": [
+            0.0122,
+            0.0064,
+            0.0094,
+            0.012
+          ],
+          "desvio_radial_px": [
+            -0.099,
+            -0.052,
+            -0.079,
+            -0.113
+          ],
+          "erro_na_saida_px": [
+            0.138,
+            0.067,
+            0.076,
+            0.108
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              57.03,
+              44.78,
+              57.81,
+              23.55
+            ],
+            "se_fosse_perfeito": [
+              57.15,
+              44.84,
+              57.82,
+              23.62
+            ],
+            "menor": 23.55,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo06",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 948.8,
+          "erro_canto_px": [
+            0.045,
+            0.03,
+            0.04,
+            0.071
+          ],
+          "erro_canto_pct_largura": [
+            0.0047,
+            0.0032,
+            0.0042,
+            0.0075
+          ],
+          "desvio_radial_px": [
+            -0.003,
+            0.022,
+            0.017,
+            -0.039
+          ],
+          "erro_na_saida_px": [
+            0.043,
+            0.026,
+            0.041,
+            0.079
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              57.25,
+              45.0,
+              58.0,
+              23.68
+            ],
+            "se_fosse_perfeito": [
+              57.33,
+              44.98,
+              58.0,
+              23.69
+            ],
+            "menor": 23.68,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo01",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 985.6,
+          "erro_canto_px": [
+            0.061,
+            0.045,
+            0.076,
+            0.058
+          ],
+          "erro_canto_pct_largura": [
+            0.0062,
+            0.0045,
+            0.0077,
+            0.0059
+          ],
+          "desvio_radial_px": [
+            -0.035,
+            0.011,
+            -0.045,
+            -0.057
+          ],
+          "erro_na_saida_px": [
+            0.062,
+            0.049,
+            0.069,
+            0.048
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              59.5,
+              46.71,
+              60.29,
+              24.55
+            ],
+            "se_fosse_perfeito": [
+              59.57,
+              46.72,
+              60.26,
+              24.61
+            ],
+            "menor": 24.55,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo01",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 981.3,
+          "erro_canto_px": [
+            0.063,
+            0.051,
+            0.058,
+            0.022
+          ],
+          "erro_canto_pct_largura": [
+            0.0064,
+            0.0052,
+            0.0059,
+            0.0023
+          ],
+          "desvio_radial_px": [
+            0.041,
+            0.042,
+            0.058,
+            -0.02
+          ],
+          "erro_na_saida_px": [
+            0.054,
+            0.05,
+            0.071,
+            0.023
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              58.76,
+              46.13,
+              59.5,
+              24.28
+            ],
+            "se_fosse_perfeito": [
+              58.78,
+              46.12,
+              59.46,
+              24.29
+            ],
+            "menor": 24.28,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo02",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1061.9,
+          "erro_canto_px": [
+            0.117,
+            0.076,
+            0.082,
+            0.022
+          ],
+          "erro_canto_pct_largura": [
+            0.011,
+            0.0072,
+            0.0078,
+            0.0021
+          ],
+          "desvio_radial_px": [
+            -0.108,
+            -0.076,
+            -0.071,
+            0.022
+          ],
+          "erro_na_saida_px": [
+            0.136,
+            0.082,
+            0.072,
+            0.02
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              59.68,
+              62.25,
+              59.5,
+              26.49
+            ],
+            "se_fosse_perfeito": [
+              59.7,
+              62.38,
+              59.56,
+              26.52
+            ],
+            "menor": 26.49,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo03",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 957.8,
+          "erro_canto_px": [
+            0.136,
+            0.098,
+            0.06,
+            0.04
+          ],
+          "erro_canto_pct_largura": [
+            0.0142,
+            0.0103,
+            0.0063,
+            0.0042
+          ],
+          "desvio_radial_px": [
+            -0.125,
+            -0.098,
+            -0.042,
+            -0.035
+          ],
+          "erro_na_saida_px": [
+            0.16,
+            0.115,
+            0.055,
+            0.034
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              57.79,
+              45.24,
+              58.43,
+              23.87
+            ],
+            "se_fosse_perfeito": [
+              57.81,
+              45.38,
+              58.49,
+              23.9
+            ],
+            "menor": 23.87,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo03",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1009.7,
+          "erro_canto_px": [
+            0.071,
+            0.091,
+            0.057,
+            0.02
+          ],
+          "erro_canto_pct_largura": [
+            0.007,
+            0.009,
+            0.0056,
+            0.002
+          ],
+          "desvio_radial_px": [
+            -0.046,
+            -0.076,
+            -0.001,
+            0.009
+          ],
+          "erro_na_saida_px": [
+            0.076,
+            0.103,
+            0.056,
+            0.018
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              60.79,
+              47.59,
+              61.44,
+              25.12
+            ],
+            "se_fosse_perfeito": [
+              60.77,
+              47.69,
+              61.48,
+              25.12
+            ],
+            "menor": 25.12,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo04",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1102.5,
+          "erro_canto_px": [
+            0.089,
+            0.06,
+            0.071,
+            0.1
+          ],
+          "erro_canto_pct_largura": [
+            0.0081,
+            0.0054,
+            0.0064,
+            0.0091
+          ],
+          "desvio_radial_px": [
+            -0.072,
+            -0.047,
+            -0.053,
+            -0.1
+          ],
+          "erro_na_saida_px": [
+            0.093,
+            0.07,
+            0.062,
+            0.081
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              61.87,
+              64.68,
+              61.82,
+              27.45
+            ],
+            "se_fosse_perfeito": [
+              61.95,
+              64.74,
+              61.81,
+              27.52
+            ],
+            "menor": 27.45,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo05",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 995.1,
+          "erro_canto_px": [
+            0.144,
+            0.04,
+            0.108,
+            0.12
+          ],
+          "erro_canto_pct_largura": [
+            0.0145,
+            0.004,
+            0.0108,
+            0.0121
+          ],
+          "desvio_radial_px": [
+            -0.144,
+            -0.032,
+            -0.106,
+            -0.12
+          ],
+          "erro_na_saida_px": [
+            0.171,
+            0.045,
+            0.089,
+            0.111
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              60.01,
+              47.03,
+              60.78,
+              24.76
+            ],
+            "se_fosse_perfeito": [
+              60.11,
+              47.16,
+              60.81,
+              24.84
+            ],
+            "menor": 24.76,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo05",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1048.6,
+          "erro_canto_px": [
+            0.126,
+            0.089,
+            0.102,
+            0.032
+          ],
+          "erro_canto_pct_largura": [
+            0.0121,
+            0.0085,
+            0.0097,
+            0.003
+          ],
+          "desvio_radial_px": [
+            -0.116,
+            -0.089,
+            -0.084,
+            -0.023
+          ],
+          "erro_na_saida_px": [
+            0.141,
+            0.097,
+            0.093,
+            0.031
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              63.35,
+              49.57,
+              64.03,
+              26.16
+            ],
+            "se_fosse_perfeito": [
+              63.37,
+              49.7,
+              64.11,
+              26.18
+            ],
+            "menor": 26.16,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo06",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1094.7,
+          "erro_canto_px": [
+            0.07,
+            0.054,
+            0.058,
+            0.058
+          ],
+          "erro_canto_pct_largura": [
+            0.0064,
+            0.0049,
+            0.0053,
+            0.0053
+          ],
+          "desvio_radial_px": [
+            -0.031,
+            0.018,
+            -0.028,
+            -0.057
+          ],
+          "erro_na_saida_px": [
+            0.071,
+            0.059,
+            0.054,
+            0.049
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              61.49,
+              64.28,
+              61.44,
+              27.28
+            ],
+            "se_fosse_perfeito": [
+              61.56,
+              64.29,
+              61.41,
+              27.33
+            ],
+            "menor": 27.28,
+            "cortado": false
+          }
+        }
+      ]
+    },
+    "foto_leve": {
+      "condicao": "foto_leve",
+      "lote_endireitado": "lotes_dificeis/foto_leve_endireitada",
+      "paginas": 21,
+      "endireitadas": 21,
+      "sem_mexer": 0,
+      "paginas_sem_mexer": [],
+      "erro_canto_px": {
+        "media": 0.042,
+        "mediana": 0.039,
+        "p95": 0.089,
+        "maximo": 0.12
+      },
+      "erro_canto_pct_largura_folha": {
+        "media": 0.003,
+        "mediana": 0.003,
+        "p95": 0.006,
+        "maximo": 0.008
+      },
+      "desvio_radial_medio_px": -0.029,
+      "erro_na_saida_px": {
+        "media": 0.042,
+        "mediana": 0.038,
+        "p95": 0.092,
+        "maximo": 0.129
+      },
+      "pior_caso": {
+        "documento": "crianca01_laudo04",
+        "pagina": 1,
+        "canto": "superior direito",
+        "erro_px": 0.12,
+        "erro_pct_largura": 0.0084
+      },
+      "conteudo": {
+        "paginas_com_conteudo_cortado": 0,
+        "menor_margem_px": 30.2
+      },
+      "cantos_reais_recalculados": {
+        "feito": true,
+        "paginas_iguais": 21,
+        "paginas": 21,
+        "maior_diferenca_px": 0.0
+      },
+      "segundos": 31.1,
+      "por_pagina": [
+        {
+          "documento": "crianca01_laudo01",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1394.4,
+          "erro_canto_px": [
+            0.045,
+            0.054,
+            0.01,
+            0.036
+          ],
+          "erro_canto_pct_largura": [
+            0.0032,
+            0.0039,
+            0.0007,
+            0.0026
+          ],
+          "desvio_radial_px": [
+            -0.044,
+            -0.053,
+            0.008,
+            -0.033
+          ],
+          "erro_na_saida_px": [
+            0.046,
+            0.056,
+            0.009,
+            0.034
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              78.34,
+              81.85,
+              78.16,
+              34.8
+            ],
+            "se_fosse_perfeito": [
+              78.36,
+              81.89,
+              78.18,
+              34.81
+            ],
+            "menor": 34.8,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo01",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1410.5,
+          "erro_canto_px": [
+            0.022,
+            0.022,
+            0.01,
+            0.041
+          ],
+          "erro_canto_pct_largura": [
+            0.0016,
+            0.0016,
+            0.0007,
+            0.0029
+          ],
+          "desvio_radial_px": [
+            -0.019,
+            -0.01,
+            -0.008,
+            -0.032
+          ],
+          "erro_na_saida_px": [
+            0.022,
+            0.022,
+            0.01,
+            0.041
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              79.17,
+              82.75,
+              79.03,
+              35.17
+            ],
+            "se_fosse_perfeito": [
+              79.21,
+              82.77,
+              79.03,
+              35.18
+            ],
+            "menor": 35.17,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo02",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1485.9,
+          "erro_canto_px": [
+            0.032,
+            0.051,
+            0.014,
+            0.045
+          ],
+          "erro_canto_pct_largura": [
+            0.0021,
+            0.0034,
+            0.001,
+            0.003
+          ],
+          "desvio_radial_px": [
+            -0.018,
+            -0.037,
+            0.002,
+            -0.044
+          ],
+          "erro_na_saida_px": [
+            0.032,
+            0.052,
+            0.014,
+            0.043
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              89.75,
+              70.37,
+              90.81,
+              37.06
+            ],
+            "se_fosse_perfeito": [
+              89.77,
+              70.42,
+              90.82,
+              37.09
+            ],
+            "menor": 37.06,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo02",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1443.6,
+          "erro_canto_px": [
+            0.058,
+            0.014,
+            0.014,
+            0.032
+          ],
+          "erro_canto_pct_largura": [
+            0.004,
+            0.001,
+            0.001,
+            0.0022
+          ],
+          "desvio_radial_px": [
+            -0.058,
+            -0.002,
+            -0.003,
+            -0.026
+          ],
+          "erro_na_saida_px": [
+            0.06,
+            0.014,
+            0.014,
+            0.031
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              87.2,
+              68.39,
+              88.26,
+              36.04
+            ],
+            "se_fosse_perfeito": [
+              87.23,
+              68.44,
+              88.25,
+              36.05
+            ],
+            "menor": 36.04,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo03",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1380.8,
+          "erro_canto_px": [
+            0.028,
+            0.061,
+            0.041,
+            0.081
+          ],
+          "erro_canto_pct_largura": [
+            0.002,
+            0.0044,
+            0.003,
+            0.0058
+          ],
+          "desvio_radial_px": [
+            -0.028,
+            0.026,
+            -0.032,
+            0.072
+          ],
+          "erro_na_saida_px": [
+            0.026,
+            0.06,
+            0.043,
+            0.085
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              77.44,
+              80.91,
+              77.25,
+              34.4
+            ],
+            "se_fosse_perfeito": [
+              77.47,
+              80.94,
+              77.29,
+              34.41
+            ],
+            "menor": 34.4,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo03",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1340.4,
+          "erro_canto_px": [
+            0.05,
+            0.028,
+            0.01,
+            0.028
+          ],
+          "erro_canto_pct_largura": [
+            0.0037,
+            0.0021,
+            0.0007,
+            0.0021
+          ],
+          "desvio_radial_px": [
+            -0.047,
+            -0.004,
+            -0.008,
+            -0.028
+          ],
+          "erro_na_saida_px": [
+            0.052,
+            0.029,
+            0.009,
+            0.028
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              75.35,
+              78.71,
+              75.21,
+              33.45
+            ],
+            "se_fosse_perfeito": [
+              75.39,
+              78.74,
+              75.21,
+              33.47
+            ],
+            "menor": 33.45,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo04",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1428.7,
+          "erro_canto_px": [
+            0.032,
+            0.12,
+            0.014,
+            0.061
+          ],
+          "erro_canto_pct_largura": [
+            0.0022,
+            0.0084,
+            0.001,
+            0.0043
+          ],
+          "desvio_radial_px": [
+            -0.009,
+            -0.106,
+            0.002,
+            -0.055
+          ],
+          "erro_na_saida_px": [
+            0.032,
+            0.129,
+            0.014,
+            0.056
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              86.24,
+              67.59,
+              87.26,
+              35.61
+            ],
+            "se_fosse_perfeito": [
+              86.27,
+              67.7,
+              87.27,
+              35.66
+            ],
+            "menor": 35.61,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo04",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1469.7,
+          "erro_canto_px": [
+            0.117,
+            0.091,
+            0.01,
+            0.036
+          ],
+          "erro_canto_pct_largura": [
+            0.008,
+            0.0062,
+            0.0007,
+            0.0025
+          ],
+          "desvio_radial_px": [
+            -0.114,
+            -0.068,
+            -0.008,
+            -0.034
+          ],
+          "erro_na_saida_px": [
+            0.124,
+            0.095,
+            0.01,
+            0.035
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              88.7,
+              69.5,
+              89.78,
+              36.65
+            ],
+            "se_fosse_perfeito": [
+              88.74,
+              69.61,
+              89.78,
+              36.67
+            ],
+            "menor": 36.65,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo05",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1265.9,
+          "erro_canto_px": [
+            0.032,
+            0.081,
+            0.022,
+            0.054
+          ],
+          "erro_canto_pct_largura": [
+            0.0025,
+            0.0064,
+            0.0018,
+            0.0043
+          ],
+          "desvio_radial_px": [
+            -0.01,
+            -0.073,
+            -0.022,
+            -0.044
+          ],
+          "erro_na_saida_px": [
+            0.031,
+            0.077,
+            0.023,
+            0.056
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              70.84,
+              74.06,
+              70.67,
+              31.47
+            ],
+            "se_fosse_perfeito": [
+              70.89,
+              74.09,
+              70.72,
+              31.49
+            ],
+            "menor": 31.47,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo05",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1264.9,
+          "erro_canto_px": [
+            0.05,
+            0.091,
+            0.054,
+            0.036
+          ],
+          "erro_canto_pct_largura": [
+            0.004,
+            0.0072,
+            0.0043,
+            0.0029
+          ],
+          "desvio_radial_px": [
+            -0.048,
+            -0.081,
+            -0.046,
+            -0.033
+          ],
+          "erro_na_saida_px": [
+            0.053,
+            0.096,
+            0.052,
+            0.035
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              71.07,
+              74.21,
+              70.91,
+              31.57
+            ],
+            "se_fosse_perfeito": [
+              71.11,
+              74.29,
+              70.95,
+              31.58
+            ],
+            "menor": 31.57,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo06",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1309.0,
+          "erro_canto_px": [
+            0.06,
+            0.054,
+            0.022,
+            0.058
+          ],
+          "erro_canto_pct_largura": [
+            0.0046,
+            0.0041,
+            0.0017,
+            0.0045
+          ],
+          "desvio_radial_px": [
+            -0.033,
+            -0.052,
+            -0.022,
+            -0.054
+          ],
+          "erro_na_saida_px": [
+            0.061,
+            0.055,
+            0.022,
+            0.057
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              79.02,
+              61.99,
+              79.99,
+              32.65
+            ],
+            "se_fosse_perfeito": [
+              79.08,
+              62.04,
+              80.0,
+              32.68
+            ],
+            "menor": 32.65,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca01_laudo06",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1269.5,
+          "erro_canto_px": [
+            0.078,
+            0.01,
+            0.045,
+            0.094
+          ],
+          "erro_canto_pct_largura": [
+            0.0062,
+            0.0008,
+            0.0035,
+            0.0074
+          ],
+          "desvio_radial_px": [
+            -0.075,
+            -0.008,
+            -0.022,
+            -0.094
+          ],
+          "erro_na_saida_px": [
+            0.082,
+            0.01,
+            0.043,
+            0.093
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              76.6,
+              60.12,
+              77.55,
+              31.61
+            ],
+            "se_fosse_perfeito": [
+              76.66,
+              60.16,
+              77.55,
+              31.69
+            ],
+            "menor": 31.61,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo01",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1346.3,
+          "erro_canto_px": [
+            0.064,
+            0.028,
+            0.014,
+            0.058
+          ],
+          "erro_canto_pct_largura": [
+            0.0048,
+            0.0021,
+            0.0011,
+            0.0043
+          ],
+          "desvio_radial_px": [
+            -0.061,
+            -0.028,
+            0.003,
+            -0.054
+          ],
+          "erro_na_saida_px": [
+            0.066,
+            0.029,
+            0.014,
+            0.058
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              81.27,
+              63.78,
+              82.24,
+              33.59
+            ],
+            "se_fosse_perfeito": [
+              81.31,
+              63.81,
+              82.26,
+              33.61
+            ],
+            "menor": 33.59,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo01",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1372.5,
+          "erro_canto_px": [
+            0.064,
+            0.032,
+            0.06,
+            0.03
+          ],
+          "erro_canto_pct_largura": [
+            0.0047,
+            0.0023,
+            0.0044,
+            0.0022
+          ],
+          "desvio_radial_px": [
+            -0.061,
+            -0.03,
+            -0.05,
+            -0.019
+          ],
+          "erro_na_saida_px": [
+            0.066,
+            0.033,
+            0.057,
+            0.029
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              82.23,
+              64.51,
+              83.23,
+              33.95
+            ],
+            "se_fosse_perfeito": [
+              82.28,
+              64.55,
+              83.24,
+              34.0
+            ],
+            "menor": 33.95,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo02",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1353.1,
+          "erro_canto_px": [
+            0.041,
+            0.071,
+            0.01,
+            0.028
+          ],
+          "erro_canto_pct_largura": [
+            0.003,
+            0.0052,
+            0.0007,
+            0.0021
+          ],
+          "desvio_radial_px": [
+            -0.014,
+            -0.063,
+            0.006,
+            -0.028
+          ],
+          "erro_na_saida_px": [
+            0.042,
+            0.073,
+            0.01,
+            0.028
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              75.8,
+              79.17,
+              75.66,
+              33.66
+            ],
+            "se_fosse_perfeito": [
+              75.83,
+              79.24,
+              75.66,
+              33.68
+            ],
+            "menor": 33.66,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo03",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1431.1,
+          "erro_canto_px": [
+            0.041,
+            0.03,
+            0.05,
+            0.03
+          ],
+          "erro_canto_pct_largura": [
+            0.0029,
+            0.0021,
+            0.0035,
+            0.0021
+          ],
+          "desvio_radial_px": [
+            -0.031,
+            -0.018,
+            0.027,
+            -0.018
+          ],
+          "erro_na_saida_px": [
+            0.041,
+            0.03,
+            0.051,
+            0.03
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              86.41,
+              67.83,
+              87.43,
+              35.73
+            ],
+            "se_fosse_perfeito": [
+              86.45,
+              67.84,
+              87.46,
+              35.73
+            ],
+            "menor": 35.73,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo03",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1443.5,
+          "erro_canto_px": [
+            0.022,
+            0.022,
+            0.01,
+            0.041
+          ],
+          "erro_canto_pct_largura": [
+            0.0015,
+            0.0015,
+            0.0007,
+            0.0029
+          ],
+          "desvio_radial_px": [
+            -0.022,
+            -0.022,
+            0.008,
+            -0.014
+          ],
+          "erro_na_saida_px": [
+            0.022,
+            0.021,
+            0.01,
+            0.043
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              87.2,
+              68.42,
+              88.24,
+              36.06
+            ],
+            "se_fosse_perfeito": [
+              87.23,
+              68.44,
+              88.25,
+              36.05
+            ],
+            "menor": 36.06,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo04",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1210.3,
+          "erro_canto_px": [
+            0.051,
+            0.045,
+            0.054,
+            0.036
+          ],
+          "erro_canto_pct_largura": [
+            0.0042,
+            0.0037,
+            0.0044,
+            0.003
+          ],
+          "desvio_radial_px": [
+            -0.036,
+            -0.044,
+            -0.045,
+            -0.034
+          ],
+          "erro_na_saida_px": [
+            0.052,
+            0.046,
+            0.053,
+            0.035
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              68.03,
+              71.06,
+              67.88,
+              30.2
+            ],
+            "se_fosse_perfeito": [
+              68.08,
+              71.1,
+              67.92,
+              30.22
+            ],
+            "menor": 30.2,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo05",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1360.4,
+          "erro_canto_px": [
+            0.045,
+            0.028,
+            0.022,
+            0.058
+          ],
+          "erro_canto_pct_largura": [
+            0.0033,
+            0.0021,
+            0.0016,
+            0.0043
+          ],
+          "desvio_radial_px": [
+            -0.038,
+            -0.004,
+            -0.022,
+            -0.054
+          ],
+          "erro_na_saida_px": [
+            0.046,
+            0.029,
+            0.021,
+            0.057
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              82.12,
+              64.46,
+              83.11,
+              33.94
+            ],
+            "se_fosse_perfeito": [
+              82.16,
+              64.48,
+              83.12,
+              33.97
+            ],
+            "menor": 33.94,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo05",
+          "pagina": 2,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1296.9,
+          "erro_canto_px": [
+            0.042,
+            0.032,
+            0.01,
+            0.058
+          ],
+          "erro_canto_pct_largura": [
+            0.0033,
+            0.0024,
+            0.0008,
+            0.0045
+          ],
+          "desvio_radial_px": [
+            -0.042,
+            -0.018,
+            0.008,
+            -0.054
+          ],
+          "erro_na_saida_px": [
+            0.044,
+            0.032,
+            0.01,
+            0.057
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              77.71,
+              60.97,
+              78.65,
+              32.1
+            ],
+            "se_fosse_perfeito": [
+              77.75,
+              61.0,
+              78.65,
+              32.13
+            ],
+            "menor": 32.1,
+            "cortado": false
+          }
+        },
+        {
+          "documento": "crianca02_laudo06",
+          "pagina": 1,
+          "endireitou": true,
+          "confianca": 1.0,
+          "largura_real_folha_px": 1396.0,
+          "erro_canto_px": [
+            0.054,
+            0.01,
+            0.032,
+            0.03
+          ],
+          "erro_canto_pct_largura": [
+            0.0039,
+            0.0007,
+            0.0023,
+            0.0021
+          ],
+          "desvio_radial_px": [
+            -0.052,
+            -0.008,
+            0.018,
+            -0.016
+          ],
+          "erro_na_saida_px": [
+            0.052,
+            0.01,
+            0.032,
+            0.03
+          ],
+          "margem_conteudo_px": {
+            "esquerda_cima_direita_baixo": [
+              78.45,
+              81.93,
+              78.29,
+              34.85
+            ],
+            "se_fosse_perfeito": [
+              78.48,
+              81.98,
+              78.3,
+              34.85
+            ],
+            "menor": 34.85,
+            "cortado": false
+          }
+        }
+      ]
+    }
+  }
+}

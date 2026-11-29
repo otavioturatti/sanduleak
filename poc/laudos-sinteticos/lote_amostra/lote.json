@@ -1,0 +1,100 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "semente": 2026,
+  "perfis": [
+    "a",
+    "c"
+  ],
+  "coletas_por_crianca": 6,
+  "laboratorios": [
+    "quelvara",
+    "lumeral"
+  ],
+  "versao_catalogo": "0.1.0",
+  "criancas": [
+    {
+      "id": "crianca01",
+      "perfil": "a",
+      "nome": "Benício Pedrassi Ervedal"
+    },
+    {
+      "id": "crianca02",
+      "perfil": "c",
+      "nome": "Theo Quintanel Brandimar"
+    }
+  ],
+  "documentos": [
+    {
+      "id": "crianca01_laudo01",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "quelvara",
+      "itens": 24
+    },
+    {
+      "id": "crianca01_laudo02",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "lumeral",
+      "itens": 18
+    },
+    {
+      "id": "crianca01_laudo03",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "quelvara",
+      "itens": 24
+    },
+    {
+      "id": "crianca01_laudo04",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "lumeral",
+      "itens": 18
+    },
+    {
+      "id": "crianca01_laudo05",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "quelvara",
+      "itens": 24
+    },
+    {
+      "id": "crianca01_laudo06",
+      "crianca_id": "crianca01",
+      "laboratorio_id": "lumeral",
+      "itens": 18
+    },
+    {
+      "id": "crianca02_laudo01",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "lumeral",
+      "itens": 14
+    },
+    {
+      "id": "crianca02_laudo02",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "quelvara",
+      "itens": 14
+    },
+    {
+      "id": "crianca02_laudo03",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "lumeral",
+      "itens": 14
+    },
+    {
+      "id": "crianca02_laudo04",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "quelvara",
+      "itens": 14
+    },
+    {
+      "id": "crianca02_laudo05",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "lumeral",
+      "itens": 14
+    },
+    {
+      "id": "crianca02_laudo06",
+      "crianca_id": "crianca02",
+      "laboratorio_id": "quelvara",
+      "itens": 14
+    }
+  ]
+}

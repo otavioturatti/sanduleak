@@ -1,0 +1,109 @@
+{
+ "lote": "L-20261119-06",
+ "registrado_em_utc": "2026-11-19T19:32:20Z",
+ "aviso": "Dados fictícios para teste de software. Não validados por médico.",
+ "semente": 2026,
+ "versao_catalogo": "0.1.0",
+ "gerador_sha256": "61d2a14375d59bd7a0631b1e34d83ceedf2cd59d3d0247228ed536746e3e5345",
+ "documentos": [
+  {
+   "id": "crianca01_laudo01",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "5995ab515190a07bdcbff30bf8586609ffd29daa8efa8c58d91b95d6fdf0ccf2",
+   "verdade_sha256": "ea784f8b1c9b381b213eedbd8c05dce177d82d1408ad2ab77c38345e78a8dbc0"
+  },
+  {
+   "id": "crianca01_laudo02",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "0016f4058e89e2f997f426eccd4f426aee175e8783bb75645230af9a9404699b",
+   "verdade_sha256": "d0f6760d0628fdb50f3c653bfb220a6c19e2cdc27cf59586742ae6a6a9f5cb59"
+  },
+  {
+   "id": "crianca01_laudo03",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "2f471e0fdcd8e287efeab7a6ad317b75a9fd5040a24caec051375689b21f2da2",
+   "verdade_sha256": "ad2e1f08c1f92f7795c879573bac897889b680e253ca32dc125a9d51e9f187a6"
+  },
+  {
+   "id": "crianca01_laudo04",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "6e4347817bc9e526da15866866f4b67f1f61e6c49f0786bc11807367e16e15c9",
+   "verdade_sha256": "28f82677795ecafcdedd886800a35a4550d813035b247915434fb38bcfea571c"
+  },
+  {
+   "id": "crianca01_laudo05",
+   "laboratorio": "quelvara",
+   "itens": 24,
+   "pdf_sha256": "49133aa04fa288c393449e620602f3cef191b7058802bbc657fa8184ce0820e3",
+   "verdade_sha256": "01cd282289d89f0c52cb3f5d55909f99a0907172b0e428928e2eb45a03780c7d"
+  },
+  {
+   "id": "crianca01_laudo06",
+   "laboratorio": "lumeral",
+   "itens": 18,
+   "pdf_sha256": "54cd7a194a6a3689344ba0913b9584ed6136c9e0a6f75c0b9009a947983f4e5d",
+   "verdade_sha256": "ab75abf04b98e82d3ab5a852f80fff1421ac3683cd5db3fd4dc1c7c0500a3496"
+  },
+  {
+   "id": "crianca02_laudo01",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "9b020ab4c1aaedc294302319ffbbc6f5f3ed43f9ef72243b326c6932672d5c45",
+   "verdade_sha256": "ae0ea2eca3a77ebd62a78d84bb1c9ce6db8f5a5d16c42cf726683014307138eb"
+  },
+  {
+   "id": "crianca02_laudo02",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "ee7f5ed0a19f7f74e3743ace78a279600dc48f82aab215515b9b71c135f0deae",
+   "verdade_sha256": "bff2743862e9404fae83086ab3acfde87447c08ccd4d9efdea244f36de9810b7"
+  },
+  {
+   "id": "crianca02_laudo03",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "657ad8ff1a3dbdd808cbb97827b9dd706c1bc1eaaa3b7631500b90d8baf4502c",
+   "verdade_sha256": "8dd77bc85bae6ba448567c2b43275966857e0c16fc0491b4e5b5c6f7bad870cc"
+  },
+  {
+   "id": "crianca02_laudo04",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "2b776ada3b17c5756ea8f2f884f1734eb96c9cddd8426d87a1143d52a4e2dcc3",
+   "verdade_sha256": "183bcbd809e8e8261e3c930055fbe398b18ff243a06888fa0ac73b0ab31b1d06"
+  },
+  {
+   "id": "crianca02_laudo05",
+   "laboratorio": "lumeral",
+   "itens": 14,
+   "pdf_sha256": "c38d345a5ae4fab923c995fdd68a8c3b87631dd63a6c0a296af55078e3de511d",
+   "verdade_sha256": "ff44445c57b0fac21164ecdde718e1b182556bd4b02b4d01a58ef866482f09b2"
+  },
+  {
+   "id": "crianca02_laudo06",
+   "laboratorio": "quelvara",
+   "itens": 14,
+   "pdf_sha256": "26cb88291c9cc4b239f3aec0be85e9c5f0777c572fac9892d200305cbb492887",
+   "verdade_sha256": "8b0ba3b2edb8badf189875f76e3bc8335f9719f274cd9c15d0acbbc26b34389f"
+  }
+ ],
+ "total_documentos": 12,
+ "total_itens": 210,
+ "variacao": {
+  "condicao": "foto_forte_endireitada",
+  "tipo": "imagem",
+  "semente": 2026,
+  "descricao": "As mesmas fotos de foto_forte, endireitadas por código antes da leitura: a folha achada na foto é projetada num retângulo em pé, na proporção A4. Só geometria.",
+  "embrulho": "Cada página endireitada vira uma página de PDF só de imagem (JPEG colorido, qualidade 95, 4:4:4), com a proporção da imagem endireitada e a mesma altura de página da origem. Página não endireitada mantém o JPEG e o tamanho de página da origem.",
+  "origem": {
+   "pasta": "lotes_dificeis/foto_forte",
+   "condicao": "foto_forte",
+   "lote_registrado": "L-20261119-05",
+   "documentos": 12
+  }
+ }
+}

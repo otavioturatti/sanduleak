@@ -1,0 +1,599 @@
+{
+  "aviso": "Dados fictícios para teste de software. Valores, faixas e tendências são plausíveis, mas não foram validados por médico. Não usar para nenhuma decisão clínica.",
+  "id": "crianca02",
+  "semente": "20261121:crianca02:b",
+  "nome": "Joaquim Quintanel Velasquim",
+  "data_nascimento": "2015-08-22",
+  "sexo": "M",
+  "perfil": "b",
+  "perfil_nome": "Epilepsia com TEA",
+  "perfil_descricao": "Criança com TEA e epilepsia em uso de ácido valproico desde antes da primeira coleta, com carbamazepina associada a partir da terceira coleta. Monitoramento de nível sérico, fígado, amônia e hemograma.",
+  "condicoes": [
+    "Transtorno do espectro autista (TEA)",
+    "Epilepsia"
+  ],
+  "medicacoes": [
+    {
+      "nome": "ácido valproico",
+      "desde_a_coleta": 1
+    },
+    {
+      "nome": "carbamazepina",
+      "desde_a_coleta": 3
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Dra. Noêmia Fervedal Quist",
+      "registro": "CRM-ZZ 00032",
+      "especialidade": "Neurologia pediátrica"
+    },
+    {
+      "nome": "Dra. Renata Olmedilha Castrel",
+      "registro": "CRM-ZZ 00011",
+      "especialidade": "Psiquiatria da infância e adolescência"
+    }
+  ],
+  "coletas": [
+    {
+      "indice": 1,
+      "data": "2024-03-01",
+      "hora": "07:53",
+      "laboratorio_id": "orvalim",
+      "documento_id": "crianca02_laudo01",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 24.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 13.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 9.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 169.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.61,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.62,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 12.9,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.5,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 83.3,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 6340.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3400.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 278000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 140.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 64.8,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 40.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 2,
+      "data": "2024-07-12",
+      "hora": "08:41",
+      "laboratorio_id": "ibirune",
+      "documento_id": "crianca02_laudo02",
+      "medico_solicitante": {
+        "nome": "Dra. Renata Olmedilha Castrel",
+        "registro": "CRM-ZZ 00011",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 28.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 15.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 11.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 193.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.44,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.54,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.4,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 84.6,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7990.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3470.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 351000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 141.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 89.5,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 43.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 3,
+      "data": "2024-11-27",
+      "hora": "09:15",
+      "laboratorio_id": "orvalim",
+      "documento_id": "crianca02_laudo03",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 29.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 14.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 11.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 192.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.57,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.62,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.5,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 83.4,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7910.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3390.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 233000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 138.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 66.9,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 5.8,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 40.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 4,
+      "data": "2025-03-31",
+      "hora": "08:51",
+      "laboratorio_id": "ibirune",
+      "documento_id": "crianca02_laudo04",
+      "medico_solicitante": {
+        "nome": "Dra. Renata Olmedilha Castrel",
+        "registro": "CRM-ZZ 00011",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 30.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 17.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 15.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 191.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.54,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.83,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.3,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 39.4,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 81.6,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7260.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3590.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 230000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 138.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 56.7,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 7.2,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 43.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 5,
+      "data": "2025-08-11",
+      "hora": "09:21",
+      "laboratorio_id": "orvalim",
+      "documento_id": "crianca02_laudo05",
+      "medico_solicitante": {
+        "nome": "Dra. Noêmia Fervedal Quist",
+        "registro": "CRM-ZZ 00032",
+        "especialidade": "Neurologia pediátrica"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 27.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 17.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 17.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 178.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 1.0,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.68,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.0,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 39.2,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 83.7,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 8650.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 3900.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 276000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 137.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 98.1,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 8.7,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 42.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    },
+    {
+      "indice": 6,
+      "data": "2025-12-17",
+      "hora": "07:52",
+      "laboratorio_id": "ibirune",
+      "documento_id": "crianca02_laudo06",
+      "medico_solicitante": {
+        "nome": "Dra. Renata Olmedilha Castrel",
+        "registro": "CRM-ZZ 00011",
+        "especialidade": "Psiquiatria da infância e adolescência"
+      },
+      "data_coleta_impressa_no_laudo": true,
+      "resultados": [
+        {
+          "exame_id": "tgo",
+          "valor": 27.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "tgp",
+          "valor": 16.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "ggt",
+          "valor": 17.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "fosfatase_alcalina",
+          "valor": 201.0,
+          "unidade": "U/L"
+        },
+        {
+          "exame_id": "bilirrubina_total",
+          "valor": 0.62,
+          "unidade": "mg/dL"
+        },
+        {
+          "exame_id": "hemacias",
+          "valor": 4.58,
+          "unidade": "milhões/mm³"
+        },
+        {
+          "exame_id": "hemoglobina",
+          "valor": 13.1,
+          "unidade": "g/dL"
+        },
+        {
+          "exame_id": "hematocrito",
+          "valor": 38.3,
+          "unidade": "%"
+        },
+        {
+          "exame_id": "vcm",
+          "valor": 83.7,
+          "unidade": "fL"
+        },
+        {
+          "exame_id": "leucocitos",
+          "valor": 7140.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "neutrofilos",
+          "valor": 4050.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "plaquetas",
+          "valor": 228000.0,
+          "unidade": "/mm³"
+        },
+        {
+          "exame_id": "sodio",
+          "valor": 139.0,
+          "unidade": "mEq/L"
+        },
+        {
+          "exame_id": "acido_valproico",
+          "valor": 71.1,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "carbamazepina",
+          "valor": 10.6,
+          "unidade": "µg/mL"
+        },
+        {
+          "exame_id": "amonia",
+          "valor": 37.0,
+          "unidade": "µmol/L"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+rodada R-20261124-5090-prioridade, modo fila-prioridade, leitor /dados/codigo/ler_laudos_v4.py
+d10: 10 páginas; pasta150: 150 páginas
+
+fila com prioridade em http://127.0.0.1:8000: pasta inteira com prioridade 10; laudos com prioridade 0, 12 por minuto por 10 min
+  [pasta] volta 1: 150 páginas mandadas de uma vez, prioridade 10
+  [12/min] laudo 1, chegou em 7.0 s: 68.2 s (mais lenta: crianca01_laudo03-1.png), primeiro minuto
+  [12/min] laudo 2, chegou em 18.4 s: 60.6 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+  [12/min] laudo 3, chegou em 23.7 s: 59.4 s (mais lenta: crianca01_laudo03-1.png), primeiro minuto
+  [12/min] laudo 4, chegou em 24.6 s: 60.5 s (mais lenta: crianca01_laudo05-1.png), primeiro minuto
+Terminated

@@ -1,0 +1,30 @@
+{
+ "fonte": "leituras das ferramentas oficiais do RunPod (MCP: get-pod, get-balance, stream-pod-logs) feitas pela sessão de material em 24/11/2026; copiadas aqui à mão porque o pacote de dados não as grava",
+ "maquina_do_teste": {
+  "id": "8lvf3rxoiiwjh5",
+  "nome": "sanduleak-teste-5090-duas",
+  "nuvem": "SECURE",
+  "dataCenterId": "EUR-IS-2",
+  "gpu": {"id": "NVIDIA GeForce RTX 5090", "count": 2, "vcpuCount": 64, "memory_gb": 282},
+  "cudaVersion_do_hospedeiro": "13.2",
+  "imagem": "vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1",
+  "linha_do_registro_do_sistema": "Digest: sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1 (02:27:21Z)",
+  "custo_por_hora_usd": 2.78,
+  "createdAt": "2026-11-24T02:21:59.157Z",
+  "apagada_em": "2026-11-24, por volta de 04:17Z (delete-pod com resposta 204; list-pods vazio em seguida)"
+ },
+ "maquina_de_uma_placa_apagada_antes_do_teste": {
+  "id": "m9obntf0wo09ex",
+  "nuvem": "SECURE",
+  "dataCenterId": "EUR-IS-2",
+  "custo_por_hora_usd": 1.39,
+  "createdAt": "2026-11-24T02:11:05.55Z",
+  "apagada": "por volta de 02:28Z, antes de qualquer medida; estava no mesmo servidor (os registros do sistema das duas mostravam as mesmas linhas com os mesmos horários)"
+ },
+ "saldo": {
+  "antes": "15 (get-balance em 23/11/2026, antes de criar qualquer máquina)",
+  "depois": "9.4433070325 (get-balance depois de apagar a máquina do teste)",
+  "gasto_usd": "5.56, diferença do saldo lido; inclui as duas máquinas"
+ },
+ "perda_registrada": "A telemetria das medidas extras (placas-20261124T032628Z.csv, processador-..., e as do extra2 e extra3) não foi copiada para saida-extra: o padrão de cópia não casava com o nome dos arquivos, e a máquina foi apagada. Os registros de laudos dessas medidas estão completos; só a telemetria se perdeu."
+}

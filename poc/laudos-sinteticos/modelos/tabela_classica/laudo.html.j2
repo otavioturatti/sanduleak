@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Laudo {{ doc.numero_pedido }}</title>
+<style>
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: Arial, Helvetica, sans-serif; font-size: 8.8pt; color: #111; line-height: 1.25;
+    font-variant-ligatures: none; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  table.moldura { width: 100%; border-collapse: collapse; }
+  table.moldura > thead > tr > td, table.moldura > tbody > tr > td { padding: 0; }
+
+  .cabecalho { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 5px; border-bottom: 3px double #111; }
+  .marca { display: flex; align-items: center; gap: 9px; }
+  .selo {
+    width: 40px; height: 40px; border: 2px solid #111; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, "Times New Roman", serif; font-size: 20pt; font-weight: bold; line-height: 1;
+  }
+  .nome-lab { font-family: Georgia, "Times New Roman", serif; font-size: 13.5pt; font-weight: bold; text-wrap: balance; max-width: 92mm; line-height: 1.15; }
+  .slogan { font-size: 7.5pt; color: #444; font-style: italic; margin-top: 2px; }
+  .dados-lab { text-align: right; font-size: 6.9pt; color: #333; line-height: 1.4; }
+  .dados-lab div { white-space: nowrap; }
+
+  table.paciente { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 8.2pt; }
+  table.paciente td { border: 1px solid #666; padding: 2.5px 5px; vertical-align: top; }
+
+  .titulo-res { text-align: center; font-weight: bold; letter-spacing: 1.5px; font-size: 9.5pt; margin: 2px 0 5px; }
+
+  table.res { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.res thead th {
+    font-size: 7.4pt; text-align: left; padding: 3px 4px; background: #e4e4e4;
+    border-top: 1.5px solid #111; border-bottom: 1.5px solid #111;
+  }
+  table.res td { padding: 3.5px 4px; vertical-align: top; border-bottom: 1px dotted #9a9a9a; }
+  table.res tr { break-inside: avoid; page-break-inside: avoid; }
+  /* Seção curta não se divide entre páginas; seção longa divide, mas linha a linha. */
+  table.res tbody.inteira { break-inside: avoid; page-break-inside: avoid; }
+  tr.secao td {
+    font-weight: bold; font-size: 8.4pt; padding-top: 6px; background: #f2f2f2; border-bottom: 1px solid #111;
+    break-after: avoid; page-break-after: avoid;
+  }
+  tr.secao .meta { font-weight: normal; }
+  th.c-exame { width: 41%; } th.c-res { width: 13%; text-align: right; padding-right: 12px; }
+  th.c-unid { width: 14%; } th.c-ref { width: 32%; }
+  .exame { font-weight: bold; }
+  .meta { font-size: 6.8pt; color: #555; margin-top: 1px; }
+  td.valor {
+    font-family: "Courier New", Courier, monospace; font-size: 10pt; font-weight: bold;
+    text-align: right; white-space: nowrap; padding-right: 12px;
+  }
+  td.unid { white-space: nowrap; }
+  td.ref { font-size: 7.8pt; }
+
+  .fecho { margin-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; break-inside: avoid; page-break-inside: avoid; }
+  .liberacao { font-size: 7.5pt; color: #333; line-height: 1.45; }
+  .assinatura { text-align: center; width: 66mm; }
+  .rubrica { font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 13pt; color: #1b2a5a; line-height: 1.1; }
+  .linha-ass { border-top: 1px solid #111; margin-top: 2px; padding-top: 2px; font-size: 7pt; line-height: 1.35; }
+</style>
+</head>
+<body>
+<table class="moldura">
+<thead><tr><td>
+  <div class="cabecalho">
+    <div class="marca">
+      <div class="selo">Q</div>
+      <div>
+        <div class="nome-lab">{{ lab.nome }}</div>
+        <div class="slogan">{{ lab.slogan }}</div>
+      </div>
+    </div>
+    <div class="dados-lab">
+      {% for linha in lab.endereco %}<div>{{ linha }}</div>{% endfor %}
+      <div>Telefone {{ lab.telefone }} | CNPJ {{ lab.cnpj }}</div>
+      <div>Responsável técnica: {{ lab.responsavel_tecnico.nome }}</div>
+      <div>{{ lab.responsavel_tecnico.registro }}</div>
+    </div>
+  </div>
+  <table class="paciente">
+    <tr>
+      <td colspan="2"><b>Paciente:</b> {{ doc.paciente.nome }}</td>
+      <td><b>Pedido:</b> {{ doc.numero_pedido }}</td>
+    </tr>
+    <tr>
+      <td><b>Data de nascimento:</b> {{ doc.paciente.data_nascimento_impressa }}</td>
+      <td><b>Idade:</b> {{ doc.paciente.idade_impressa }}</td>
+      <td><b>Sexo:</b> {{ doc.paciente.sexo_impresso }}</td>
+    </tr>
+    <tr>
+      <td colspan="2"><b>Médico solicitante:</b> {{ doc.medico_solicitante.nome }} ({{ doc.medico_solicitante.registro }})</td>
+      <td><b>Convênio:</b> {{ doc.convenio }}</td>
+    </tr>
+    <tr>
+      {% if doc.data_coleta_impressa %}
+      <td><b>Data da coleta:</b> {{ doc.data_coleta_impressa }} às {{ doc.hora_coleta }}</td>
+      {% else %}
+      <td><b>Atendimento:</b> {{ doc.unidade_atendimento }}</td>
+      {% endif %}
+      <td><b>Data de liberação:</b> {{ doc.data_liberacao_impressa }}</td>
+      <td>{% if doc.data_coleta_impressa %}<b>Unidade:</b> {{ doc.unidade_atendimento }}{% endif %}</td>
+    </tr>
+  </table>
+</td></tr></thead>
+<tbody><tr><td>
+  <div class="titulo-res">LAUDO DE EXAMES LABORATORIAIS</div>
+  <table class="res">
+    <thead>
+      <tr>
+        <th class="c-exame">Exame</th>
+        <th class="c-res">Resultado</th>
+        <th class="c-unid">Unidade</th>
+        <th class="c-ref">Valores de referência</th>
+      </tr>
+    </thead>
+    {% for secao in secoes %}
+    <tbody{% if secao.itens | length <= 12 %} class="inteira"{% endif %}>
+      <tr class="secao">
+        <td colspan="4">{{ secao.titulo }}{% if secao.meta_comum %} <span class="meta">(Material: {{ secao.material_comum }}. Método: {{ secao.metodo_comum }}.)</span>{% endif %}</td>
+      </tr>
+      {% for it in secao.itens %}
+      <tr>
+        <td>
+          <div class="exame">{{ it.nome_impresso }}</div>
+          {% if not secao.meta_comum %}
+          <div class="meta">Material: {{ it.material_impresso }}. Método: {{ it.metodo_impresso }}.</div>
+          {% endif %}
+        </td>
+        <td class="valor">{{ it.valor_impresso }}</td>
+        <td class="unid">{{ it.unidade_impressa }}</td>
+        <td class="ref">{{ it.faixa_referencia_impressa | quebras }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% endfor %}
+  </table>
+  <div class="fecho">
+    <div class="liberacao">
+      Laudo liberado em {{ doc.data_liberacao_impressa }} às {{ doc.hora_liberacao }}.<br>
+      Exames processados na área técnica do laboratório.
+    </div>
+    <div class="assinatura">
+      <div class="rubrica">{{ lab.responsavel_tecnico.assinatura }}</div>
+      <div class="linha-ass">
+        {{ lab.responsavel_tecnico.nome }}<br>
+        {{ lab.responsavel_tecnico.titulo }}<br>
+        {{ lab.responsavel_tecnico.registro }}
+      </div>
+    </div>
+  </div>
+</td></tr></tbody>
+</table>
+</body>
+</html>

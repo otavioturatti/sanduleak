@@ -1,0 +1,4 @@
+aquecimento: 10 páginas em 14.5 s, erros 0
+R-20261124-5090-controle-1: válida, laudo 13.29 s, 45.14 páginas/min, mediana 10.72 s, p95 13.29 s
+válidas 1 de 1; laudo mais lento entre as válidas: 13.29 s
+resumo em /dados/saida/rodadas/R-20261124-5090-controle/R-20261124-5090-controle-resumo.json

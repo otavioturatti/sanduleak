@@ -1,0 +1,37 @@
+inicio 13:12:43 maquina=caixa-a fila=caixa
+cdfab7ae15b2b392d0c1849893b83c841d1e1d94587dfe9265703168c0a7962b  /opt/caixa/codigo/medir_partida.py
+66d8e85a7873af39d9658b878a402f1a6d17d0744e80ad9529e85aa7a0fe6515  /opt/caixa/raiz.ext4
+c7f899cbd24b856bca2a6db1736a48f90b4fe1f75cd3f53e775f36d8e8b00a40  /opt/caixa/artefatos/vmlinux-6.1.188
+b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba  /opt/caixa/firecracker
+carga antes: 0.46 0.19 0.07 1/237 3933
+== medição, console da máquina virtual leve: sem_serial, início 13:12:45
+passada 1, lote L-20261121-04: feito (78 medidas até aqui)
+passada 1, lote L-20261121-01: feito (150 medidas até aqui)
+passada 2, lote L-20261121-04: feito (222 medidas até aqui)
+passada 2, lote L-20261121-01: feito (294 medidas até aqui)
+passada 3, lote L-20261121-04: feito (366 medidas até aqui)
+passada 3, lote L-20261121-01: feito (438 medidas até aqui)
+RESUMO L-20261121-01  conteiner passada 1  n=24 | de pé       -       -       - | 1a página   341.1   355.4   356.6 | última   427.9   564.1   565.1
+RESUMO L-20261121-01  conteiner passada 2  n=24 | de pé       -       -       - | 1a página   335.2   354.5   355.1 | última   424.0   559.7   596.3
+RESUMO L-20261121-01  conteiner passada 3  n=24 | de pé       -       -       - | 1a página   338.2   350.4   350.5 | última   426.9   550.8   566.4
+RESUMO L-20261121-01  microvm   passada 1  n=24 | de pé   390.2   409.9   410.3 | 1a página   699.9   741.3   749.1 | última   847.1   970.5  1016.3
+RESUMO L-20261121-01  microvm   passada 2  n=24 | de pé   395.8   411.0   413.0 | 1a página   706.1   737.4   748.9 | última   850.2   978.5  1044.8
+RESUMO L-20261121-01  microvm   passada 3  n=24 | de pé   394.9   408.8   409.1 | 1a página   707.1   741.6   743.8 | última   847.9   996.7  1060.3
+RESUMO L-20261121-01  processo  passada 1  n=24 | de pé       -       -       - | 1a página   106.0   116.6   117.5 | última   124.1   180.7   181.4
+RESUMO L-20261121-01  processo  passada 2  n=24 | de pé       -       -       - | 1a página   105.5   117.6   117.6 | última   123.0   181.9   181.9
+RESUMO L-20261121-01  processo  passada 3  n=24 | de pé       -       -       - | 1a página   105.3   117.0   129.1 | última   123.1   180.7   193.2
+RESUMO L-20261121-04  conteiner passada 1  n=24 | de pé       -       -       - | 1a página   299.1   312.1   317.6 | última   299.1   312.1   317.6
+RESUMO L-20261121-04  conteiner passada 2  n=24 | de pé       -       -       - | 1a página   298.5   310.1   310.8 | última   298.5   310.1   310.8
+RESUMO L-20261121-04  conteiner passada 3  n=24 | de pé       -       -       - | 1a página   298.3   309.5   310.3 | última   298.3   309.5   310.3
+RESUMO L-20261121-04  microvm   passada 1  n=24 | de pé   401.4   410.4   411.4 | 1a página   679.1   702.9   704.2 | última   679.1   702.9   704.2
+RESUMO L-20261121-04  microvm   passada 2  n=24 | de pé   387.1   409.8   410.4 | 1a página   659.0   701.4   712.0 | última   659.0   701.4   712.0
+RESUMO L-20261121-04  microvm   passada 3  n=24 | de pé   389.5   410.4   413.9 | 1a página   658.7   696.6   706.2 | última   658.7   696.6   706.2
+RESUMO L-20261121-04  processo  passada 1  n=24 | de pé       -       -       - | 1a página    69.0    75.1    75.5 | última    69.0    75.1    75.5
+RESUMO L-20261121-04  processo  passada 2  n=24 | de pé       -       -       - | 1a página    68.5    75.8    75.9 | última    68.5    75.8    75.9
+RESUMO L-20261121-04  processo  passada 3  n=24 | de pé       -       -       - | 1a página    69.0    75.6    76.4 | última    69.0    75.6    76.4
+PONTOS DE IMAGEM: {"documentos": 48, "com_saida_identica": 48, "com_saida_diferente": []}
+FALHAS: 0
+medição terminou com código 0, fim 13:16:34
+carga depois: 1.33 0.91 0.40 1/215 15451
+registro guardado no depósito
+fim 13:16:36 saida=0

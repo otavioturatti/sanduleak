@@ -1,0 +1,428 @@
+{"evento": "partida", "ms_partida": 1015, "sobras": 0, "versao": "88e7a4aa48a58e69"}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-aq-0001", "status": 200}
+{"bytes_entrada": 41401, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1271, "ms_total": 1350, "paginas": 1, "pedido": "t15-aq-0001", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 113, "pedido": "t15-aq-0002", "status": 200}
+{"bytes_entrada": 64560, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1653, "ms_total": 1867, "paginas": 3, "pedido": "t15-aq-0002", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 45, "pedido": "t15-aq-0003", "status": 200}
+{"bytes_entrada": 269680, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2068, "ms_total": 2154, "paginas": 1, "pedido": "t15-aq-0003", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-aq-0004", "status": 200}
+{"bytes_entrada": 559627, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2004, "ms_total": 2079, "paginas": 1, "pedido": "t15-aq-0004", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p1-0001", "status": 200}
+{"bytes_entrada": 41401, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1295, "ms_total": 1368, "paginas": 1, "pedido": "t15-p1-0001", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 44, "pedido": "t15-p1-0002", "status": 200}
+{"bytes_entrada": 61443, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1242, "ms_total": 1321, "paginas": 1, "pedido": "t15-p1-0002", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0003", "status": 200}
+{"bytes_entrada": 41404, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1249, "ms_total": 1322, "paginas": 1, "pedido": "t15-p1-0003", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p1-0004", "status": 200}
+{"bytes_entrada": 61431, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1256, "ms_total": 1328, "paginas": 1, "pedido": "t15-p1-0004", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0005", "status": 200}
+{"bytes_entrada": 41413, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1291, "ms_total": 1363, "paginas": 1, "pedido": "t15-p1-0005", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0006", "status": 200}
+{"bytes_entrada": 61425, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1226, "ms_total": 1298, "paginas": 1, "pedido": "t15-p1-0006", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p1-0007", "status": 200}
+{"bytes_entrada": 61013, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1261, "ms_total": 1334, "paginas": 1, "pedido": "t15-p1-0007", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 43, "pedido": "t15-p1-0008", "status": 200}
+{"bytes_entrada": 40456, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1255, "ms_total": 1333, "paginas": 1, "pedido": "t15-p1-0008", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 44, "pedido": "t15-p1-0009", "status": 200}
+{"bytes_entrada": 61308, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1254, "ms_total": 1332, "paginas": 1, "pedido": "t15-p1-0009", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0010", "status": 200}
+{"bytes_entrada": 40728, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1238, "ms_total": 1311, "paginas": 1, "pedido": "t15-p1-0010", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p1-0011", "status": 200}
+{"bytes_entrada": 61300, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1232, "ms_total": 1305, "paginas": 1, "pedido": "t15-p1-0011", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0012", "status": 200}
+{"bytes_entrada": 40710, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1252, "ms_total": 1323, "paginas": 1, "pedido": "t15-p1-0012", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p1-0013", "status": 200}
+{"bytes_entrada": 39696, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1228, "ms_total": 1301, "paginas": 1, "pedido": "t15-p1-0013", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-p1-0014", "status": 200}
+{"bytes_entrada": 60721, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1208, "ms_total": 1278, "paginas": 1, "pedido": "t15-p1-0014", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p1-0015", "status": 200}
+{"bytes_entrada": 39857, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1236, "ms_total": 1309, "paginas": 1, "pedido": "t15-p1-0015", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 43, "pedido": "t15-p1-0016", "status": 200}
+{"bytes_entrada": 60723, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1239, "ms_total": 1317, "paginas": 1, "pedido": "t15-p1-0016", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p1-0017", "status": 200}
+{"bytes_entrada": 39867, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1229, "ms_total": 1301, "paginas": 1, "pedido": "t15-p1-0017", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p1-0018", "status": 200}
+{"bytes_entrada": 60709, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1222, "ms_total": 1294, "paginas": 1, "pedido": "t15-p1-0018", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 43, "pedido": "t15-p1-0019", "status": 200}
+{"bytes_entrada": 60585, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1244, "ms_total": 1321, "paginas": 1, "pedido": "t15-p1-0019", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 43, "pedido": "t15-p1-0020", "status": 200}
+{"bytes_entrada": 38649, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1275, "ms_total": 1352, "paginas": 1, "pedido": "t15-p1-0020", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0021", "status": 200}
+{"bytes_entrada": 39569, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1246, "ms_total": 1318, "paginas": 1, "pedido": "t15-p1-0021", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p1-0022", "status": 200}
+{"bytes_entrada": 39433, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1264, "ms_total": 1337, "paginas": 1, "pedido": "t15-p1-0022", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 44, "pedido": "t15-p1-0023", "status": 200}
+{"bytes_entrada": 59620, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1225, "ms_total": 1304, "paginas": 1, "pedido": "t15-p1-0023", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0024", "status": 200}
+{"bytes_entrada": 60123, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1235, "ms_total": 1307, "paginas": 1, "pedido": "t15-p1-0024", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 126, "pedido": "t15-p1-0025", "status": 200}
+{"bytes_entrada": 64560, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1605, "ms_total": 1829, "paginas": 3, "pedido": "t15-p1-0025", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p1-0026", "status": 200}
+{"bytes_entrada": 104409, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1460, "ms_total": 1600, "paginas": 2, "pedido": "t15-p1-0026", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 109, "pedido": "t15-p1-0027", "status": 200}
+{"bytes_entrada": 64593, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1626, "ms_total": 1830, "paginas": 3, "pedido": "t15-p1-0027", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p1-0028", "status": 200}
+{"bytes_entrada": 104438, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1486, "ms_total": 1627, "paginas": 2, "pedido": "t15-p1-0028", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 117, "pedido": "t15-p1-0029", "status": 200}
+{"bytes_entrada": 64612, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1612, "ms_total": 1825, "paginas": 3, "pedido": "t15-p1-0029", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p1-0030", "status": 200}
+{"bytes_entrada": 104407, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1425, "ms_total": 1568, "paginas": 2, "pedido": "t15-p1-0030", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p1-0031", "status": 200}
+{"bytes_entrada": 98340, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1415, "ms_total": 1557, "paginas": 2, "pedido": "t15-p1-0031", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 81, "pedido": "t15-p1-0032", "status": 200}
+{"bytes_entrada": 58463, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1412, "ms_total": 1561, "paginas": 2, "pedido": "t15-p1-0032", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p1-0033", "status": 200}
+{"bytes_entrada": 100743, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1428, "ms_total": 1570, "paginas": 2, "pedido": "t15-p1-0033", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p1-0034", "status": 200}
+{"bytes_entrada": 58752, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1426, "ms_total": 1568, "paginas": 2, "pedido": "t15-p1-0034", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p1-0035", "status": 200}
+{"bytes_entrada": 100704, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1449, "ms_total": 1590, "paginas": 2, "pedido": "t15-p1-0035", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 74, "pedido": "t15-p1-0036", "status": 200}
+{"bytes_entrada": 58735, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1456, "ms_total": 1594, "paginas": 2, "pedido": "t15-p1-0036", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p1-0037", "status": 200}
+{"bytes_entrada": 58321, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1418, "ms_total": 1557, "paginas": 2, "pedido": "t15-p1-0037", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 79, "pedido": "t15-p1-0038", "status": 200}
+{"bytes_entrada": 98463, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1433, "ms_total": 1576, "paginas": 2, "pedido": "t15-p1-0038", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p1-0039", "status": 200}
+{"bytes_entrada": 58321, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1442, "ms_total": 1582, "paginas": 2, "pedido": "t15-p1-0039", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p1-0040", "status": 200}
+{"bytes_entrada": 98453, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1451, "ms_total": 1591, "paginas": 2, "pedido": "t15-p1-0040", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p1-0041", "status": 200}
+{"bytes_entrada": 58354, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1396, "ms_total": 1535, "paginas": 2, "pedido": "t15-p1-0041", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 81, "pedido": "t15-p1-0042", "status": 200}
+{"bytes_entrada": 98481, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1392, "ms_total": 1538, "paginas": 2, "pedido": "t15-p1-0042", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p1-0043", "status": 200}
+{"bytes_entrada": 89792, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1234, "ms_total": 1307, "paginas": 1, "pedido": "t15-p1-0043", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 74, "pedido": "t15-p1-0044", "status": 200}
+{"bytes_entrada": 57856, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1415, "ms_total": 1553, "paginas": 2, "pedido": "t15-p1-0044", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 74, "pedido": "t15-p1-0045", "status": 200}
+{"bytes_entrada": 59539, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1386, "ms_total": 1525, "paginas": 2, "pedido": "t15-p1-0045", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p1-0046", "status": 200}
+{"bytes_entrada": 89625, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1234, "ms_total": 1306, "paginas": 1, "pedido": "t15-p1-0046", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p1-0047", "status": 200}
+{"bytes_entrada": 97252, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1417, "ms_total": 1556, "paginas": 2, "pedido": "t15-p1-0047", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 81, "pedido": "t15-p1-0048", "status": 200}
+{"bytes_entrada": 59116, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1425, "ms_total": 1572, "paginas": 2, "pedido": "t15-p1-0048", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0001", "status": 200}
+{"bytes_entrada": 41401, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1247, "ms_total": 1319, "paginas": 1, "pedido": "t15-p2-0001", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p2-0002", "status": 200}
+{"bytes_entrada": 61443, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1273, "ms_total": 1345, "paginas": 1, "pedido": "t15-p2-0002", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0003", "status": 200}
+{"bytes_entrada": 41404, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1249, "ms_total": 1322, "paginas": 1, "pedido": "t15-p2-0003", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-p2-0004", "status": 200}
+{"bytes_entrada": 61431, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1256, "ms_total": 1327, "paginas": 1, "pedido": "t15-p2-0004", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p2-0005", "status": 200}
+{"bytes_entrada": 41413, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1243, "ms_total": 1315, "paginas": 1, "pedido": "t15-p2-0005", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-p2-0006", "status": 200}
+{"bytes_entrada": 61425, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1226, "ms_total": 1296, "paginas": 1, "pedido": "t15-p2-0006", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0007", "status": 200}
+{"bytes_entrada": 61013, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1260, "ms_total": 1333, "paginas": 1, "pedido": "t15-p2-0007", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p2-0008", "status": 200}
+{"bytes_entrada": 40456, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1233, "ms_total": 1305, "paginas": 1, "pedido": "t15-p2-0008", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-p2-0009", "status": 200}
+{"bytes_entrada": 61308, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1206, "ms_total": 1277, "paginas": 1, "pedido": "t15-p2-0009", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p2-0010", "status": 200}
+{"bytes_entrada": 40728, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1229, "ms_total": 1304, "paginas": 1, "pedido": "t15-p2-0010", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-p2-0011", "status": 200}
+{"bytes_entrada": 61300, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1239, "ms_total": 1309, "paginas": 1, "pedido": "t15-p2-0011", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0012", "status": 200}
+{"bytes_entrada": 40710, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1227, "ms_total": 1299, "paginas": 1, "pedido": "t15-p2-0012", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0013", "status": 200}
+{"bytes_entrada": 39696, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1215, "ms_total": 1287, "paginas": 1, "pedido": "t15-p2-0013", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0014", "status": 200}
+{"bytes_entrada": 60721, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1235, "ms_total": 1307, "paginas": 1, "pedido": "t15-p2-0014", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p2-0015", "status": 200}
+{"bytes_entrada": 39857, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1239, "ms_total": 1310, "paginas": 1, "pedido": "t15-p2-0015", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p2-0016", "status": 200}
+{"bytes_entrada": 60723, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1233, "ms_total": 1305, "paginas": 1, "pedido": "t15-p2-0016", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0017", "status": 200}
+{"bytes_entrada": 39867, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1242, "ms_total": 1316, "paginas": 1, "pedido": "t15-p2-0017", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p2-0018", "status": 200}
+{"bytes_entrada": 60709, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1238, "ms_total": 1310, "paginas": 1, "pedido": "t15-p2-0018", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0019", "status": 200}
+{"bytes_entrada": 60585, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1239, "ms_total": 1311, "paginas": 1, "pedido": "t15-p2-0019", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p2-0020", "status": 200}
+{"bytes_entrada": 38649, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1237, "ms_total": 1312, "paginas": 1, "pedido": "t15-p2-0020", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0021", "status": 200}
+{"bytes_entrada": 39569, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1298, "ms_total": 1371, "paginas": 1, "pedido": "t15-p2-0021", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p2-0022", "status": 200}
+{"bytes_entrada": 39433, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1302, "ms_total": 1376, "paginas": 1, "pedido": "t15-p2-0022", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 41, "pedido": "t15-p2-0023", "status": 200}
+{"bytes_entrada": 59620, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1265, "ms_total": 1340, "paginas": 1, "pedido": "t15-p2-0023", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0024", "status": 200}
+{"bytes_entrada": 60123, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1267, "ms_total": 1340, "paginas": 1, "pedido": "t15-p2-0024", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 115, "pedido": "t15-p2-0025", "status": 200}
+{"bytes_entrada": 64560, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1615, "ms_total": 1826, "paginas": 3, "pedido": "t15-p2-0025", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p2-0026", "status": 200}
+{"bytes_entrada": 104409, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1446, "ms_total": 1589, "paginas": 2, "pedido": "t15-p2-0026", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 124, "pedido": "t15-p2-0027", "status": 200}
+{"bytes_entrada": 64593, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1656, "ms_total": 1879, "paginas": 3, "pedido": "t15-p2-0027", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 80, "pedido": "t15-p2-0028", "status": 200}
+{"bytes_entrada": 104438, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1452, "ms_total": 1599, "paginas": 2, "pedido": "t15-p2-0028", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 123, "pedido": "t15-p2-0029", "status": 200}
+{"bytes_entrada": 64612, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1651, "ms_total": 1872, "paginas": 3, "pedido": "t15-p2-0029", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p2-0030", "status": 200}
+{"bytes_entrada": 104407, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1447, "ms_total": 1591, "paginas": 2, "pedido": "t15-p2-0030", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p2-0031", "status": 200}
+{"bytes_entrada": 98340, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1434, "ms_total": 1574, "paginas": 2, "pedido": "t15-p2-0031", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p2-0032", "status": 200}
+{"bytes_entrada": 58463, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1440, "ms_total": 1583, "paginas": 2, "pedido": "t15-p2-0032", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p2-0033", "status": 200}
+{"bytes_entrada": 100743, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1462, "ms_total": 1601, "paginas": 2, "pedido": "t15-p2-0033", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 74, "pedido": "t15-p2-0034", "status": 200}
+{"bytes_entrada": 58752, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1431, "ms_total": 1570, "paginas": 2, "pedido": "t15-p2-0034", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 82, "pedido": "t15-p2-0035", "status": 200}
+{"bytes_entrada": 100704, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1440, "ms_total": 1589, "paginas": 2, "pedido": "t15-p2-0035", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p2-0036", "status": 200}
+{"bytes_entrada": 58735, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1465, "ms_total": 1606, "paginas": 2, "pedido": "t15-p2-0036", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p2-0037", "status": 200}
+{"bytes_entrada": 58321, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1422, "ms_total": 1561, "paginas": 2, "pedido": "t15-p2-0037", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 82, "pedido": "t15-p2-0038", "status": 200}
+{"bytes_entrada": 98463, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1432, "ms_total": 1580, "paginas": 2, "pedido": "t15-p2-0038", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 84, "pedido": "t15-p2-0039", "status": 200}
+{"bytes_entrada": 58321, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1388, "ms_total": 1540, "paginas": 2, "pedido": "t15-p2-0039", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p2-0040", "status": 200}
+{"bytes_entrada": 98453, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1413, "ms_total": 1553, "paginas": 2, "pedido": "t15-p2-0040", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 80, "pedido": "t15-p2-0041", "status": 200}
+{"bytes_entrada": 58354, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1427, "ms_total": 1572, "paginas": 2, "pedido": "t15-p2-0041", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p2-0042", "status": 200}
+{"bytes_entrada": 98481, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1396, "ms_total": 1539, "paginas": 2, "pedido": "t15-p2-0042", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 43, "pedido": "t15-p2-0043", "status": 200}
+{"bytes_entrada": 89792, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1257, "ms_total": 1335, "paginas": 1, "pedido": "t15-p2-0043", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p2-0044", "status": 200}
+{"bytes_entrada": 57856, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1432, "ms_total": 1573, "paginas": 2, "pedido": "t15-p2-0044", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p2-0045", "status": 200}
+{"bytes_entrada": 59539, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1392, "ms_total": 1532, "paginas": 2, "pedido": "t15-p2-0045", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p2-0046", "status": 200}
+{"bytes_entrada": 89625, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1240, "ms_total": 1311, "paginas": 1, "pedido": "t15-p2-0046", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p2-0047", "status": 200}
+{"bytes_entrada": 97252, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1447, "ms_total": 1587, "paginas": 2, "pedido": "t15-p2-0047", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 81, "pedido": "t15-p2-0048", "status": 200}
+{"bytes_entrada": 59116, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1460, "ms_total": 1607, "paginas": 2, "pedido": "t15-p2-0048", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 42, "pedido": "t15-p3-0001", "status": 200}
+{"bytes_entrada": 41401, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1265, "ms_total": 1342, "paginas": 1, "pedido": "t15-p3-0001", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p3-0002", "status": 200}
+{"bytes_entrada": 61443, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1209, "ms_total": 1280, "paginas": 1, "pedido": "t15-p3-0002", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p3-0003", "status": 200}
+{"bytes_entrada": 41404, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1298, "ms_total": 1370, "paginas": 1, "pedido": "t15-p3-0003", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p3-0004", "status": 200}
+{"bytes_entrada": 61431, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1311, "ms_total": 1384, "paginas": 1, "pedido": "t15-p3-0004", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0005", "status": 200}
+{"bytes_entrada": 41413, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1322, "ms_total": 1395, "paginas": 1, "pedido": "t15-p3-0005", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0006", "status": 200}
+{"bytes_entrada": 61425, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1224, "ms_total": 1296, "paginas": 1, "pedido": "t15-p3-0006", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 41, "pedido": "t15-p3-0007", "status": 200}
+{"bytes_entrada": 61013, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1273, "ms_total": 1347, "paginas": 1, "pedido": "t15-p3-0007", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p3-0008", "status": 200}
+{"bytes_entrada": 40456, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1242, "ms_total": 1314, "paginas": 1, "pedido": "t15-p3-0008", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p3-0009", "status": 200}
+{"bytes_entrada": 61308, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1247, "ms_total": 1320, "paginas": 1, "pedido": "t15-p3-0009", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p3-0010", "status": 200}
+{"bytes_entrada": 40728, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1290, "ms_total": 1364, "paginas": 1, "pedido": "t15-p3-0010", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p3-0011", "status": 200}
+{"bytes_entrada": 61300, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1250, "ms_total": 1322, "paginas": 1, "pedido": "t15-p3-0011", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0012", "status": 200}
+{"bytes_entrada": 40710, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1261, "ms_total": 1335, "paginas": 1, "pedido": "t15-p3-0012", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0013", "status": 200}
+{"bytes_entrada": 39696, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1235, "ms_total": 1307, "paginas": 1, "pedido": "t15-p3-0013", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0014", "status": 200}
+{"bytes_entrada": 60721, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1228, "ms_total": 1301, "paginas": 1, "pedido": "t15-p3-0014", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0015", "status": 200}
+{"bytes_entrada": 39857, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1277, "ms_total": 1349, "paginas": 1, "pedido": "t15-p3-0015", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0016", "status": 200}
+{"bytes_entrada": 60723, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1220, "ms_total": 1292, "paginas": 1, "pedido": "t15-p3-0016", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0017", "status": 200}
+{"bytes_entrada": 39867, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1259, "ms_total": 1332, "paginas": 1, "pedido": "t15-p3-0017", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0018", "status": 200}
+{"bytes_entrada": 60709, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1229, "ms_total": 1302, "paginas": 1, "pedido": "t15-p3-0018", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p3-0019", "status": 200}
+{"bytes_entrada": 60585, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1251, "ms_total": 1323, "paginas": 1, "pedido": "t15-p3-0019", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0020", "status": 200}
+{"bytes_entrada": 38649, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1268, "ms_total": 1341, "paginas": 1, "pedido": "t15-p3-0020", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-p3-0021", "status": 200}
+{"bytes_entrada": 39569, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1276, "ms_total": 1349, "paginas": 1, "pedido": "t15-p3-0021", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-p3-0022", "status": 200}
+{"bytes_entrada": 39433, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1251, "ms_total": 1323, "paginas": 1, "pedido": "t15-p3-0022", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 41, "pedido": "t15-p3-0023", "status": 200}
+{"bytes_entrada": 59620, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1257, "ms_total": 1332, "paginas": 1, "pedido": "t15-p3-0023", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-p3-0024", "status": 200}
+{"bytes_entrada": 60123, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1265, "ms_total": 1340, "paginas": 1, "pedido": "t15-p3-0024", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 113, "pedido": "t15-p3-0025", "status": 200}
+{"bytes_entrada": 64560, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1628, "ms_total": 1837, "paginas": 3, "pedido": "t15-p3-0025", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0026", "status": 200}
+{"bytes_entrada": 104409, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1445, "ms_total": 1585, "paginas": 2, "pedido": "t15-p3-0026", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 114, "pedido": "t15-p3-0027", "status": 200}
+{"bytes_entrada": 64593, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1652, "ms_total": 1861, "paginas": 3, "pedido": "t15-p3-0027", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p3-0028", "status": 200}
+{"bytes_entrada": 104438, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1432, "ms_total": 1572, "paginas": 2, "pedido": "t15-p3-0028", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 34905264, "evento": "envio", "ms_envio": 123, "pedido": "t15-p3-0029", "status": 200}
+{"bytes_entrada": 64612, "bytes_saida": 34905264, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1593, "ms_total": 1813, "paginas": 3, "pedido": "t15-p3-0029", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p3-0030", "status": 200}
+{"bytes_entrada": 104407, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1438, "ms_total": 1582, "paginas": 2, "pedido": "t15-p3-0030", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 78, "pedido": "t15-p3-0031", "status": 200}
+{"bytes_entrada": 98340, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1470, "ms_total": 1614, "paginas": 2, "pedido": "t15-p3-0031", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0032", "status": 200}
+{"bytes_entrada": 58463, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1492, "ms_total": 1633, "paginas": 2, "pedido": "t15-p3-0032", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0033", "status": 200}
+{"bytes_entrada": 100743, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1445, "ms_total": 1585, "paginas": 2, "pedido": "t15-p3-0033", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p3-0034", "status": 200}
+{"bytes_entrada": 58752, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1435, "ms_total": 1577, "paginas": 2, "pedido": "t15-p3-0034", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 75, "pedido": "t15-p3-0035", "status": 200}
+{"bytes_entrada": 100704, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1461, "ms_total": 1601, "paginas": 2, "pedido": "t15-p3-0035", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p3-0036", "status": 200}
+{"bytes_entrada": 58735, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1475, "ms_total": 1616, "paginas": 2, "pedido": "t15-p3-0036", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 83, "pedido": "t15-p3-0037", "status": 200}
+{"bytes_entrada": 58321, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1473, "ms_total": 1622, "paginas": 2, "pedido": "t15-p3-0037", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0038", "status": 200}
+{"bytes_entrada": 98463, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1441, "ms_total": 1582, "paginas": 2, "pedido": "t15-p3-0038", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p3-0039", "status": 200}
+{"bytes_entrada": 58321, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1439, "ms_total": 1582, "paginas": 2, "pedido": "t15-p3-0039", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0040", "status": 200}
+{"bytes_entrada": 98453, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1411, "ms_total": 1550, "paginas": 2, "pedido": "t15-p3-0040", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0041", "status": 200}
+{"bytes_entrada": 58354, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1463, "ms_total": 1604, "paginas": 2, "pedido": "t15-p3-0041", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 83, "pedido": "t15-p3-0042", "status": 200}
+{"bytes_entrada": 98481, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1404, "ms_total": 1554, "paginas": 2, "pedido": "t15-p3-0042", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 42, "pedido": "t15-p3-0043", "status": 200}
+{"bytes_entrada": 89792, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1279, "ms_total": 1356, "paginas": 1, "pedido": "t15-p3-0043", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p3-0044", "status": 200}
+{"bytes_entrada": 57856, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1460, "ms_total": 1602, "paginas": 2, "pedido": "t15-p3-0044", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 77, "pedido": "t15-p3-0045", "status": 200}
+{"bytes_entrada": 59539, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1440, "ms_total": 1582, "paginas": 2, "pedido": "t15-p3-0045", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 41, "pedido": "t15-p3-0046", "status": 200}
+{"bytes_entrada": 89625, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1248, "ms_total": 1323, "paginas": 1, "pedido": "t15-p3-0046", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 83, "pedido": "t15-p3-0047", "status": 200}
+{"bytes_entrada": 97252, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1423, "ms_total": 1571, "paginas": 2, "pedido": "t15-p3-0047", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23270176, "evento": "envio", "ms_envio": 76, "pedido": "t15-p3-0048", "status": 200}
+{"bytes_entrada": 59116, "bytes_saida": 23270176, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1487, "ms_total": 1630, "paginas": 2, "pedido": "t15-p3-0048", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 42, "pedido": "t15-q-0001", "status": 200}
+{"bytes_entrada": 269680, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2169, "ms_total": 2247, "paginas": 1, "pedido": "t15-q-0001", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 43, "pedido": "t15-q-0002", "status": 200}
+{"bytes_entrada": 175726, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1981, "ms_total": 2060, "paginas": 1, "pedido": "t15-q-0002", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0003", "status": 200}
+{"bytes_entrada": 270001, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2076, "ms_total": 2153, "paginas": 1, "pedido": "t15-q-0003", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0004", "status": 200}
+{"bytes_entrada": 221641, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2063, "ms_total": 2138, "paginas": 1, "pedido": "t15-q-0004", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 45, "pedido": "t15-q-0005", "status": 200}
+{"bytes_entrada": 228438, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2060, "ms_total": 2141, "paginas": 1, "pedido": "t15-q-0005", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0006", "status": 200}
+{"bytes_entrada": 197064, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2021, "ms_total": 2096, "paginas": 1, "pedido": "t15-q-0006", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0007", "status": 200}
+{"bytes_entrada": 181663, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1897, "ms_total": 1972, "paginas": 1, "pedido": "t15-q-0007", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0008", "status": 200}
+{"bytes_entrada": 194659, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1927, "ms_total": 2002, "paginas": 1, "pedido": "t15-q-0008", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0009", "status": 200}
+{"bytes_entrada": 252429, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2047, "ms_total": 2122, "paginas": 1, "pedido": "t15-q-0009", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0010", "status": 200}
+{"bytes_entrada": 190204, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1917, "ms_total": 1993, "paginas": 1, "pedido": "t15-q-0010", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0011", "status": 200}
+{"bytes_entrada": 183167, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1883, "ms_total": 1961, "paginas": 1, "pedido": "t15-q-0011", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0012", "status": 200}
+{"bytes_entrada": 175110, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1817, "ms_total": 1895, "paginas": 1, "pedido": "t15-q-0012", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 42, "pedido": "t15-q-0013", "status": 200}
+{"bytes_entrada": 250950, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2006, "ms_total": 2084, "paginas": 1, "pedido": "t15-q-0013", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0014", "status": 200}
+{"bytes_entrada": 222869, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2071, "ms_total": 2147, "paginas": 1, "pedido": "t15-q-0014", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0015", "status": 200}
+{"bytes_entrada": 195853, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1888, "ms_total": 1963, "paginas": 1, "pedido": "t15-q-0015", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0016", "status": 200}
+{"bytes_entrada": 199189, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1979, "ms_total": 2056, "paginas": 1, "pedido": "t15-q-0016", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0017", "status": 200}
+{"bytes_entrada": 273844, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2115, "ms_total": 2190, "paginas": 1, "pedido": "t15-q-0017", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0018", "status": 200}
+{"bytes_entrada": 221602, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2021, "ms_total": 2097, "paginas": 1, "pedido": "t15-q-0018", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0019", "status": 200}
+{"bytes_entrada": 203231, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1997, "ms_total": 2074, "paginas": 1, "pedido": "t15-q-0019", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0020", "status": 200}
+{"bytes_entrada": 223151, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1912, "ms_total": 1987, "paginas": 1, "pedido": "t15-q-0020", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0021", "status": 200}
+{"bytes_entrada": 302774, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2069, "ms_total": 2144, "paginas": 1, "pedido": "t15-q-0021", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0022", "status": 200}
+{"bytes_entrada": 295834, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2108, "ms_total": 2186, "paginas": 1, "pedido": "t15-q-0022", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0023", "status": 200}
+{"bytes_entrada": 229141, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1930, "ms_total": 2004, "paginas": 1, "pedido": "t15-q-0023", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 12337688, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0024", "status": 200}
+{"bytes_entrada": 181839, "bytes_saida": 12337688, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1953, "ms_total": 2029, "paginas": 1, "pedido": "t15-q-0024", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0025", "status": 200}
+{"bytes_entrada": 559627, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1966, "ms_total": 2040, "paginas": 1, "pedido": "t15-q-0025", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11642114, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0026", "status": 200}
+{"bytes_entrada": 381185, "bytes_saida": 11642114, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1849, "ms_total": 1922, "paginas": 1, "pedido": "t15-q-0026", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11642114, "evento": "envio", "ms_envio": 38, "pedido": "t15-q-0027", "status": 200}
+{"bytes_entrada": 510319, "bytes_saida": 11642114, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1865, "ms_total": 1937, "paginas": 1, "pedido": "t15-q-0027", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11642114, "evento": "envio", "ms_envio": 38, "pedido": "t15-q-0028", "status": 200}
+{"bytes_entrada": 432998, "bytes_saida": 11642114, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1872, "ms_total": 1944, "paginas": 1, "pedido": "t15-q-0028", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0029", "status": 200}
+{"bytes_entrada": 524173, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2013, "ms_total": 2087, "paginas": 1, "pedido": "t15-q-0029", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-q-0030", "status": 200}
+{"bytes_entrada": 408999, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1962, "ms_total": 2034, "paginas": 1, "pedido": "t15-q-0030", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0031", "status": 200}
+{"bytes_entrada": 414465, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1839, "ms_total": 1914, "paginas": 1, "pedido": "t15-q-0031", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0032", "status": 200}
+{"bytes_entrada": 355499, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1874, "ms_total": 1948, "paginas": 1, "pedido": "t15-q-0032", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0033", "status": 200}
+{"bytes_entrada": 412131, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1943, "ms_total": 2017, "paginas": 1, "pedido": "t15-q-0033", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-q-0034", "status": 200}
+{"bytes_entrada": 448265, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1924, "ms_total": 1995, "paginas": 1, "pedido": "t15-q-0034", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0035", "status": 200}
+{"bytes_entrada": 415984, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1839, "ms_total": 1911, "paginas": 1, "pedido": "t15-q-0035", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0036", "status": 200}
+{"bytes_entrada": 430552, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1811, "ms_total": 1884, "paginas": 1, "pedido": "t15-q-0036", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0037", "status": 200}
+{"bytes_entrada": 521885, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1934, "ms_total": 2008, "paginas": 1, "pedido": "t15-q-0037", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11642114, "evento": "envio", "ms_envio": 37, "pedido": "t15-q-0038", "status": 200}
+{"bytes_entrada": 394616, "bytes_saida": 11642114, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1945, "ms_total": 2015, "paginas": 1, "pedido": "t15-q-0038", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 37, "pedido": "t15-q-0039", "status": 200}
+{"bytes_entrada": 456883, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1847, "ms_total": 1918, "paginas": 1, "pedido": "t15-q-0039", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 38, "pedido": "t15-q-0040", "status": 200}
+{"bytes_entrada": 390856, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1870, "ms_total": 1943, "paginas": 1, "pedido": "t15-q-0040", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0041", "status": 200}
+{"bytes_entrada": 479655, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1999, "ms_total": 2073, "paginas": 1, "pedido": "t15-q-0041", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0042", "status": 200}
+{"bytes_entrada": 429810, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1936, "ms_total": 2012, "paginas": 1, "pedido": "t15-q-0042", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0043", "status": 200}
+{"bytes_entrada": 409451, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1921, "ms_total": 1994, "paginas": 1, "pedido": "t15-q-0043", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0044", "status": 200}
+{"bytes_entrada": 433025, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1899, "ms_total": 1972, "paginas": 1, "pedido": "t15-q-0044", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11635088, "evento": "envio", "ms_envio": 40, "pedido": "t15-q-0045", "status": 200}
+{"bytes_entrada": 510466, "bytes_saida": 11635088, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1921, "ms_total": 1997, "paginas": 1, "pedido": "t15-q-0045", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11642114, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0046", "status": 200}
+{"bytes_entrada": 507418, "bytes_saida": 11642114, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2042, "ms_total": 2115, "paginas": 1, "pedido": "t15-q-0046", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11642114, "evento": "envio", "ms_envio": 41, "pedido": "t15-q-0047", "status": 200}
+{"bytes_entrada": 445077, "bytes_saida": 11642114, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1917, "ms_total": 1993, "paginas": 1, "pedido": "t15-q-0047", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11628062, "evento": "envio", "ms_envio": 39, "pedido": "t15-q-0048", "status": 200}
+{"bytes_entrada": 382014, "bytes_saida": 11628062, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 2010, "ms_total": 2085, "paginas": 1, "pedido": "t15-q-0048", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 39, "pedido": "t15-adv-0001", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1229, "ms_total": 1301, "paginas": 1, "pedido": "t15-adv-0001", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 33660096, "evento": "envio", "ms_envio": 112, "pedido": "t15-adv-0002", "status": 200}
+{"bytes_entrada": 1265, "bytes_saida": 33660096, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1532, "ms_total": 1736, "paginas": 3, "pedido": "t15-adv-0002", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 39, "pedido": "t15-adv-0003", "status": 200}
+{"bytes_entrada": 613, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1237, "ms_total": 1309, "paginas": 1, "pedido": "t15-adv-0003", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 23198266, "evento": "envio", "ms_envio": 75, "pedido": "t15-adv-0004", "status": 200}
+{"bytes_entrada": 1345, "bytes_saida": 23198266, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1392, "ms_total": 1535, "paginas": 2, "pedido": "t15-adv-0004", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 1004, "bytes_saida": null, "encerramento": "estado", "evento": "abrir", "motivo": "senha_de_abertura", "ms_fila": 0, "ms_maquina": 940, "ms_total": 941, "paginas": null, "pedido": "t15-adv-0005", "resultado": "recusa", "vaga": 0}
+{"bytes_saida": 12003200, "evento": "envio", "ms_envio": 38, "pedido": "t15-adv-0006", "status": 200}
+{"bytes_entrada": 32992, "bytes_saida": 12003200, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1177, "ms_total": 1249, "paginas": 100, "pedido": "t15-adv-0006", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 33321, "bytes_saida": null, "encerramento": "estado", "evento": "abrir", "motivo": "paginas_demais", "ms_fila": 0, "ms_maquina": 945, "ms_total": 947, "paginas": null, "pedido": "t15-adv-0007", "resultado": "recusa", "vaga": 0}
+{"bytes_saida": 48000032, "evento": "envio", "ms_envio": 157, "pedido": "t15-adv-0008", "status": 200}
+{"bytes_entrada": 596, "bytes_saida": 48000032, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1979, "ms_total": 2288, "paginas": 1, "pedido": "t15-adv-0008", "resultado": "aberto", "vaga": 1}
+{"bytes_entrada": 602, "bytes_saida": null, "encerramento": "estado", "evento": "abrir", "motivo": "pagina_grande_demais", "ms_fila": 0, "ms_maquina": 974, "ms_total": 976, "paginas": null, "pedido": "t15-adv-0009", "resultado": "recusa", "vaga": 0}
+{"bytes_entrada": 34132, "bytes_saida": null, "encerramento": "estado", "evento": "abrir", "motivo": "grande_demais", "ms_fila": 0, "ms_maquina": 968, "ms_total": 970, "paginas": null, "pedido": "t15-adv-0010", "resultado": "recusa", "vaga": 1}
+{"bytes_entrada": 65545, "bytes_saida": null, "encerramento": "estado", "evento": "abrir", "motivo": "nao_abriu", "ms_fila": 0, "ms_maquina": 937, "ms_total": 938, "paginas": null, "pedido": "t15-adv-0011", "resultado": "recusa", "vaga": 0}
+{"bytes_entrada": 264, "bytes_saida": null, "encerramento": "estado", "evento": "abrir", "motivo": "nao_abriu", "ms_fila": 0, "ms_maquina": 959, "ms_total": 961, "paginas": null, "pedido": "t15-adv-0012", "resultado": "recusa", "vaga": 1}
+{"bytes_entrada": 2422, "bytes_saida": null, "encerramento": "prazo", "evento": "abrir", "motivo": "tempo_esgotado", "ms_fila": 0, "ms_maquina": 120032, "ms_total": 120034, "paginas": null, "pedido": "t15-adv-0013", "resultado": "recusa", "vaga": 0}
+{"bytes_entrada": 51, "bytes_saida": null, "encerramento": null, "evento": "abrir", "motivo": "tipo_nao_aceito", "ms_fila": null, "ms_maquina": null, "ms_total": 0, "paginas": null, "pedido": "t15-adv-0014", "resultado": "recusa", "vaga": null}
+{"bytes_entrada": 52428801, "erro": "grande_demais", "evento": "recusa_http", "pedido": "t15-adv-0015", "status": 422}
+{"bytes_entrada": 602, "erro": "fila_cheia", "evento": "recusa_http", "pedido": "t15-raj-0005", "status": 503}
+{"bytes_entrada": 602, "erro": "fila_cheia", "evento": "recusa_http", "pedido": "t15-raj-0003", "status": 503}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 43, "pedido": "t15-raj-0006", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1277, "ms_total": 1373, "paginas": 1, "pedido": "t15-raj-0006", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 49, "pedido": "t15-raj-0001", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 0, "ms_maquina": 1283, "ms_total": 1382, "paginas": 1, "pedido": "t15-raj-0001", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 48, "pedido": "t15-raj-0008", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 1379, "ms_maquina": 1275, "ms_total": 2741, "paginas": 1, "pedido": "t15-raj-0008", "resultado": "aberto", "vaga": 1}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 48, "pedido": "t15-raj-0007", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 1372, "ms_maquina": 1320, "ms_total": 2788, "paginas": 1, "pedido": "t15-raj-0007", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 47, "pedido": "t15-raj-0004", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 2786, "ms_maquina": 1296, "ms_total": 4167, "paginas": 1, "pedido": "t15-raj-0004", "resultado": "aberto", "vaga": 0}
+{"bytes_saida": 11599133, "evento": "envio", "ms_envio": 44, "pedido": "t15-raj-0002", "status": 200}
+{"bytes_entrada": 602, "bytes_saida": 11599133, "encerramento": "estado", "evento": "abrir", "motivo": null, "ms_fila": 2741, "ms_maquina": 1352, "ms_total": 4176, "paginas": 1, "pedido": "t15-raj-0002", "resultado": "aberto", "vaga": 1}

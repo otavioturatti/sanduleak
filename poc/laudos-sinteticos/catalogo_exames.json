@@ -1,0 +1,817 @@
+{
+  "versao": "0.1.0",
+  "aviso": "Catálogo fictício para teste de software. Faixas plausíveis, faixas de referência, métodos, materiais e tendências por perfil são plausíveis, mas NÃO foram validados por médico nem por laboratório. Não usar para nenhuma decisão clínica.",
+  "convencao_conversao": "valor na unidade canônica = valor na unidade alternativa x fator + deslocamento. Deslocamento ausente vale 0.",
+  "convencao_referencias": "Valores das referências estão na unidade canônica. Tipos: intervalo (min, max), menor_que, maior_que, ate (valor) e linhas (texto fixo com números convertidos). 'grupo' é o rótulo da população (idade ou sexo) e só é impresso quando o laboratório imprime todas as faixas. 'rotulo' (por exemplo Desejável) é sempre impresso.",
+  "convencao_faixas": "faixa_plausivel_crianca limita os valores gerados (inclui valores fora da referência). faixa_tipica_crianca é de onde sai o valor inicial quando o perfil não define tendência. variacao_entre_coletas é o coeficiente de variação aplicado em cada coleta.",
+  "grupos": {
+    "hematologia": "Hematologia",
+    "bioquimica": "Bioquímica",
+    "endocrinologia": "Endocrinologia",
+    "monitoramento_terapeutico": "Monitoramento terapêutico",
+    "vitaminas_minerais": "Vitaminas e minerais"
+  },
+  "paineis": {
+    "hemograma": "Hemograma",
+    "lipidograma": "Perfil lipídico"
+  },
+  "exames": [
+    {
+      "id": "glicose_jejum",
+      "nome_canonico": "Glicose de jejum",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "mg/dl", "fator": 1, "casas_decimais": 0},
+        {"unidade": "mmol/L", "fator": 18.016, "casas_decimais": 1}
+      ],
+      "sinonimos": ["Glicose", "Glicose de jejum", "Glicemia de jejum", "GLICOSE - SORO", "Glicemia", "GLICOSE EM JEJUM", "Glicose plasmática"],
+      "metodos": ["Enzimático (hexoquinase)", "Enzimático colorimétrico (glicose oxidase)"],
+      "faixa_plausivel_crianca": {"min": 60, "max": 130},
+      "faixa_tipica_crianca": {"min": 76, "max": 90},
+      "variacao_entre_coletas": 0.05,
+      "referencias": [{"tipo": "intervalo", "min": 70, "max": 99}]
+    },
+    {
+      "id": "hemoglobina_glicada",
+      "nome_canonico": "Hemoglobina glicada (HbA1c)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "%",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "mmol/mol", "fator": 0.09148, "deslocamento": 2.152, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Hemoglobina glicada", "HbA1c", "A1C", "HEMOGLOBINA GLICADA (HbA1c)", "Hemoglobina glicada (A1c)", "Hemoglobina glicosilada"],
+      "metodos": ["Cromatografia líquida de alta eficiência (HPLC)", "Imunoturbidimetria"],
+      "faixa_plausivel_crianca": {"min": 4.3, "max": 6.6},
+      "faixa_tipica_crianca": {"min": 4.9, "max": 5.3},
+      "variacao_entre_coletas": 0.025,
+      "referencias": [{"tipo": "intervalo", "min": 4.0, "max": 5.6}]
+    },
+    {
+      "id": "insulina",
+      "nome_canonico": "Insulina de jejum",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "µUI/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "uUI/mL", "fator": 1, "casas_decimais": 1},
+        {"unidade": "mUI/L", "fator": 1, "casas_decimais": 1},
+        {"unidade": "pmol/L", "fator": 0.16667, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Insulina", "Insulina de jejum", "Insulina basal", "INSULINA - SORO", "INSULINA"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 1.5, "max": 40},
+      "faixa_tipica_crianca": {"min": 3, "max": 8},
+      "variacao_entre_coletas": 0.18,
+      "referencias": [{"tipo": "intervalo", "min": 2.6, "max": 24.9}]
+    },
+    {
+      "id": "colesterol_total",
+      "nome_canonico": "Colesterol total",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "mg/dl", "fator": 1, "casas_decimais": 0},
+        {"unidade": "mmol/L", "fator": 38.67, "casas_decimais": 2}
+      ],
+      "sinonimos": ["Colesterol total", "COLESTEROL TOTAL", "Colesterol", "CT", "COLESTEROL TOTAL - SORO"],
+      "metodos": ["Enzimático colorimétrico (colesterol oxidase)"],
+      "faixa_plausivel_crianca": {"min": 110, "max": 250},
+      "faixa_tipica_crianca": {"min": 135, "max": 160},
+      "variacao_entre_coletas": 0.05,
+      "referencias": [{"tipo": "menor_que", "valor": 170, "rotulo": "Desejável"}]
+    },
+    {
+      "id": "colesterol_hdl",
+      "nome_canonico": "Colesterol HDL",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "mg/dl", "fator": 1, "casas_decimais": 0},
+        {"unidade": "mmol/L", "fator": 38.67, "casas_decimais": 2}
+      ],
+      "sinonimos": ["HDL", "Colesterol HDL", "COLESTEROL HDL", "HDL colesterol", "HDL-C", "Colesterol de alta densidade (HDL)"],
+      "metodos": ["Enzimático colorimétrico direto", "Colorimétrico homogêneo"],
+      "faixa_plausivel_crianca": {"min": 28, "max": 85},
+      "faixa_tipica_crianca": {"min": 47, "max": 62},
+      "variacao_entre_coletas": 0.07,
+      "referencias": [{"tipo": "maior_que", "valor": 45, "rotulo": "Desejável"}]
+    },
+    {
+      "id": "colesterol_ldl",
+      "nome_canonico": "Colesterol LDL",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "mg/dl", "fator": 1, "casas_decimais": 0},
+        {"unidade": "mmol/L", "fator": 38.67, "casas_decimais": 2}
+      ],
+      "sinonimos": ["LDL", "Colesterol LDL", "COLESTEROL LDL (CALCULADO)", "LDL colesterol", "LDL-C", "Colesterol de baixa densidade (LDL)"],
+      "metodos": ["Calculado pela fórmula de Friedewald"],
+      "faixa_plausivel_crianca": {"min": 40, "max": 190},
+      "derivado": {"formula": "friedewald", "depende_de": ["colesterol_total", "colesterol_hdl", "triglicerides"]},
+      "variacao_entre_coletas": 0.0,
+      "referencias": [{"tipo": "menor_que", "valor": 110, "rotulo": "Desejável"}]
+    },
+    {
+      "id": "triglicerides",
+      "nome_canonico": "Triglicerídeos",
+      "grupo": "bioquimica",
+      "painel": "lipidograma",
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "mg/dl", "fator": 1, "casas_decimais": 0},
+        {"unidade": "mmol/L", "fator": 88.57, "casas_decimais": 2}
+      ],
+      "sinonimos": ["Triglicerídeos", "TRIGLICERÍDEOS", "Triglicérides", "Triglicerídios", "TG", "TRIGLICÉRIDES - SORO"],
+      "metodos": ["Enzimático colorimétrico (glicerol fosfato oxidase)"],
+      "faixa_plausivel_crianca": {"min": 30, "max": 300},
+      "faixa_tipica_crianca": {"min": 45, "max": 70},
+      "variacao_entre_coletas": 0.15,
+      "referencias": [
+        {"grupo": "0 a 9 anos", "idade_min": 0, "idade_max": 9, "tipo": "menor_que", "valor": 75, "rotulo": "Desejável"},
+        {"grupo": "10 a 19 anos", "idade_min": 10, "idade_max": 19, "tipo": "menor_que", "valor": 90, "rotulo": "Desejável"}
+      ]
+    },
+    {
+      "id": "prolactina",
+      "nome_canonico": "Prolactina",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "ng/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "µUI/mL", "fator": 0.04717, "casas_decimais": 0},
+        {"unidade": "mUI/L", "fator": 0.04717, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Prolactina", "PROLACTINA", "Prolactina sérica", "PRL", "PROLACTINA - SORO"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 2, "max": 110},
+      "faixa_tipica_crianca": {"min": 5, "max": 12},
+      "variacao_entre_coletas": 0.18,
+      "referencias": [
+        {"grupo": "Masculino", "sexo": "M", "tipo": "intervalo", "min": 4.0, "max": 15.2},
+        {"grupo": "Feminino", "sexo": "F", "tipo": "intervalo", "min": 4.8, "max": 23.3}
+      ]
+    },
+    {
+      "id": "tgo",
+      "nome_canonico": "Aspartato aminotransferase (AST, TGO)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "U/L",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "UI/L", "fator": 1, "casas_decimais": 0}],
+      "sinonimos": ["TGO", "AST", "AST (TGO)", "TGO (AST)", "TRANSAMINASE OXALACÉTICA (TGO)", "Transaminase glutâmico oxalacética", "Aspartato aminotransferase"],
+      "metodos": ["Cinético UV (IFCC)", "Cinético UV otimizado"],
+      "faixa_plausivel_crianca": {"min": 12, "max": 90},
+      "faixa_tipica_crianca": {"min": 22, "max": 34},
+      "variacao_entre_coletas": 0.10,
+      "referencias": [{"tipo": "ate", "valor": 40}]
+    },
+    {
+      "id": "tgp",
+      "nome_canonico": "Alanina aminotransferase (ALT, TGP)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "U/L",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "UI/L", "fator": 1, "casas_decimais": 0}],
+      "sinonimos": ["TGP", "ALT", "ALT (TGP)", "TGP (ALT)", "TRANSAMINASE PIRÚVICA (TGP)", "Transaminase glutâmico pirúvica", "Alanina aminotransferase"],
+      "metodos": ["Cinético UV (IFCC)", "Cinético UV otimizado"],
+      "faixa_plausivel_crianca": {"min": 7, "max": 110},
+      "faixa_tipica_crianca": {"min": 12, "max": 22},
+      "variacao_entre_coletas": 0.12,
+      "referencias": [{"tipo": "ate", "valor": 35}]
+    },
+    {
+      "id": "ggt",
+      "nome_canonico": "Gama-glutamiltransferase (GGT)",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "U/L",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "UI/L", "fator": 1, "casas_decimais": 0}],
+      "sinonimos": ["GGT", "Gama GT", "GAMA GT", "Gama-glutamiltransferase", "Gama glutamil transferase (GGT)", "GAMA GLUTAMIL TRANSFERASE"],
+      "metodos": ["Cinético colorimétrico (IFCC)", "Cinético colorimétrico (Szasz)"],
+      "faixa_plausivel_crianca": {"min": 5, "max": 90},
+      "faixa_tipica_crianca": {"min": 9, "max": 15},
+      "variacao_entre_coletas": 0.10,
+      "referencias": [{"tipo": "intervalo", "min": 5, "max": 25}]
+    },
+    {
+      "id": "fosfatase_alcalina",
+      "nome_canonico": "Fosfatase alcalina",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "U/L",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "UI/L", "fator": 1, "casas_decimais": 0}],
+      "sinonimos": ["Fosfatase alcalina", "FOSFATASE ALCALINA", "FA", "Fosfatase alcalina total"],
+      "metodos": ["Cinético colorimétrico (IFCC)", "Cinético (p-nitrofenilfosfato)"],
+      "faixa_plausivel_crianca": {"min": 90, "max": 520},
+      "faixa_tipica_crianca": {"min": 170, "max": 260},
+      "variacao_entre_coletas": 0.08,
+      "referencias": [
+        {"grupo": "Até 9 anos", "idade_min": 0, "idade_max": 9, "tipo": "intervalo", "min": 142, "max": 335},
+        {"grupo": "10 a 17 anos", "idade_min": 10, "idade_max": 19, "tipo": "intervalo", "min": 129, "max": 417}
+      ]
+    },
+    {
+      "id": "bilirrubina_total",
+      "nome_canonico": "Bilirrubina total",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 2,
+      "unidades_alternativas": [{"unidade": "µmol/L", "fator": 0.05848, "casas_decimais": 1}],
+      "sinonimos": ["Bilirrubina total", "BILIRRUBINA TOTAL", "Bilirrubinas totais", "BT"],
+      "metodos": ["Colorimétrico (diazo)", "Colorimétrico (vanadato)"],
+      "faixa_plausivel_crianca": {"min": 0.1, "max": 2.0},
+      "faixa_tipica_crianca": {"min": 0.3, "max": 0.6},
+      "variacao_entre_coletas": 0.20,
+      "referencias": [{"tipo": "ate", "valor": 1.2}]
+    },
+    {
+      "id": "hemacias",
+      "nome_canonico": "Hemácias (eritrócitos)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "milhões/mm³",
+      "casas_decimais": 2,
+      "unidades_alternativas": [
+        {"unidade": "milhões/mm3", "fator": 1, "casas_decimais": 2},
+        {"unidade": "x10⁶/µL", "fator": 1, "casas_decimais": 2},
+        {"unidade": "x10¹²/L", "fator": 1, "casas_decimais": 2}
+      ],
+      "sinonimos": ["Hemácias", "Eritrócitos", "HEMÁCIAS", "Contagem de eritrócitos", "Glóbulos vermelhos", "RBC"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 3.5, "max": 6.0},
+      "derivado": {"formula": "hemacias", "depende_de": ["hematocrito", "vcm"]},
+      "variacao_entre_coletas": 0.0,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 4.0, "max": 5.2},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 4.1, "max": 5.5}
+      ]
+    },
+    {
+      "id": "hemoglobina",
+      "nome_canonico": "Hemoglobina",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "g/dL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "g/dl", "fator": 1, "casas_decimais": 1},
+        {"unidade": "g/L", "fator": 0.1, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Hemoglobina", "HEMOGLOBINA", "Hb", "Hgb", "Hemoglobina (Hb)"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 9.0, "max": 16.0},
+      "faixa_tipica_crianca": {"min": 12.0, "max": 13.4},
+      "variacao_entre_coletas": 0.035,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 11.5, "max": 15.5},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 12.0, "max": 16.0}
+      ]
+    },
+    {
+      "id": "hematocrito",
+      "nome_canonico": "Hematócrito",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "%",
+      "casas_decimais": 1,
+      "unidades_alternativas": [{"unidade": "L/L", "fator": 100, "casas_decimais": 3}],
+      "sinonimos": ["Hematócrito", "HEMATÓCRITO", "Ht", "Hct"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 28, "max": 48},
+      "derivado": {"formula": "hematocrito", "depende_de": ["hemoglobina"]},
+      "variacao_entre_coletas": 0.0,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 35.0, "max": 45.0},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 36.0, "max": 46.0}
+      ]
+    },
+    {
+      "id": "vcm",
+      "nome_canonico": "Volume corpuscular médio (VCM)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "fL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "fl", "fator": 1, "casas_decimais": 1},
+        {"unidade": "µm³", "fator": 1, "casas_decimais": 1}
+      ],
+      "sinonimos": ["VCM", "V.C.M.", "Volume corpuscular médio", "Volume corpuscular médio (VCM)", "MCV"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 62, "max": 96},
+      "faixa_tipica_crianca": {"min": 79, "max": 86},
+      "variacao_entre_coletas": 0.015,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 77.0, "max": 95.0},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 78.0, "max": 95.0}
+      ]
+    },
+    {
+      "id": "leucocitos",
+      "nome_canonico": "Leucócitos",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "/mm³",
+      "casas_decimais": 0,
+      "arredondar_para": 10,
+      "unidades_alternativas": [
+        {"unidade": "/mm3", "fator": 1, "casas_decimais": 0},
+        {"unidade": "/µL", "fator": 1, "casas_decimais": 0},
+        {"unidade": "x10³/µL", "fator": 1000, "casas_decimais": 2},
+        {"unidade": "mil/mm³", "fator": 1000, "casas_decimais": 1},
+        {"unidade": "x10⁹/L", "fator": 1000, "casas_decimais": 2}
+      ],
+      "sinonimos": ["Leucócitos", "LEUCÓCITOS", "Leucócitos totais", "Glóbulos brancos", "Contagem de leucócitos", "WBC"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 3500, "max": 16000},
+      "faixa_tipica_crianca": {"min": 5800, "max": 9000},
+      "variacao_entre_coletas": 0.15,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 4500, "max": 13500},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 4500, "max": 13000}
+      ]
+    },
+    {
+      "id": "neutrofilos",
+      "nome_canonico": "Neutrófilos (contagem absoluta)",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "/mm³",
+      "casas_decimais": 0,
+      "arredondar_para": 10,
+      "unidades_alternativas": [
+        {"unidade": "/mm3", "fator": 1, "casas_decimais": 0},
+        {"unidade": "/µL", "fator": 1, "casas_decimais": 0},
+        {"unidade": "x10³/µL", "fator": 1000, "casas_decimais": 2},
+        {"unidade": "mil/mm³", "fator": 1000, "casas_decimais": 1},
+        {"unidade": "x10⁹/L", "fator": 1000, "casas_decimais": 2}
+      ],
+      "sinonimos": ["Neutrófilos", "NEUTRÓFILOS", "Neutrófilos totais", "Neutrófilos absolutos", "Contagem absoluta de neutrófilos", "ANC"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 1000, "max": 11000},
+      "derivado": {"formula": "neutrofilos", "depende_de": ["leucocitos"]},
+      "variacao_entre_coletas": 0.0,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 1500, "max": 8000},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 1800, "max": 8000}
+      ]
+    },
+    {
+      "id": "plaquetas",
+      "nome_canonico": "Plaquetas",
+      "grupo": "hematologia",
+      "painel": "hemograma",
+      "material": "Sangue total (EDTA)",
+      "unidade_canonica": "/mm³",
+      "casas_decimais": 0,
+      "arredondar_para": 1000,
+      "unidades_alternativas": [
+        {"unidade": "/mm3", "fator": 1, "casas_decimais": 0},
+        {"unidade": "/µL", "fator": 1, "casas_decimais": 0},
+        {"unidade": "x10³/µL", "fator": 1000, "casas_decimais": 0},
+        {"unidade": "mil/mm³", "fator": 1000, "casas_decimais": 0},
+        {"unidade": "x10⁹/L", "fator": 1000, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Plaquetas", "PLAQUETAS", "Contagem de plaquetas", "Plaquetometria", "PLT"],
+      "metodos": ["Automatizado (impedância e citometria de fluxo)", "Contagem automatizada com revisão microscópica"],
+      "faixa_plausivel_crianca": {"min": 110000, "max": 520000},
+      "faixa_tipica_crianca": {"min": 230000, "max": 340000},
+      "variacao_entre_coletas": 0.10,
+      "referencias": [{"tipo": "intervalo", "min": 150000, "max": 450000}]
+    },
+    {
+      "id": "tsh",
+      "nome_canonico": "Hormônio tireoestimulante (TSH)",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "µUI/mL",
+      "casas_decimais": 2,
+      "unidades_alternativas": [
+        {"unidade": "uUI/mL", "fator": 1, "casas_decimais": 2},
+        {"unidade": "mUI/L", "fator": 1, "casas_decimais": 2}
+      ],
+      "sinonimos": ["TSH", "TSH - HORMÔNIO TIREOESTIMULANTE", "Hormônio tireoestimulante (TSH)", "TSH ultrassensível", "TSH ULTRASSENSÍVEL", "Tireotrofina"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 0.4, "max": 8.0},
+      "faixa_tipica_crianca": {"min": 1.3, "max": 3.2},
+      "variacao_entre_coletas": 0.20,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 0.64, "max": 6.27},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 0.51, "max": 4.30}
+      ]
+    },
+    {
+      "id": "t4_livre",
+      "nome_canonico": "Tiroxina livre (T4 livre)",
+      "grupo": "endocrinologia",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "ng/dL",
+      "casas_decimais": 2,
+      "unidades_alternativas": [{"unidade": "pmol/L", "fator": 0.0777, "casas_decimais": 1}],
+      "sinonimos": ["T4 livre", "T4 LIVRE", "T4L", "Tiroxina livre", "Tiroxina livre (T4L)", "FT4"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 0.7, "max": 2.0},
+      "faixa_tipica_crianca": {"min": 1.0, "max": 1.35},
+      "variacao_entre_coletas": 0.06,
+      "referencias": [{"tipo": "intervalo", "min": 0.80, "max": 1.70}]
+    },
+    {
+      "id": "creatinina",
+      "nome_canonico": "Creatinina",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 2,
+      "unidades_alternativas": [{"unidade": "µmol/L", "fator": 0.011312, "casas_decimais": 0}],
+      "sinonimos": ["Creatinina", "CREATININA", "Creatinina sérica", "CREATININA - SORO"],
+      "metodos": ["Cinético colorimétrico (Jaffé)", "Enzimático"],
+      "faixa_plausivel_crianca": {"min": 0.2, "max": 1.0},
+      "faixa_tipica_crianca": {"min": 0.36, "max": 0.50},
+      "variacao_entre_coletas": 0.07,
+      "referencias": [
+        {"grupo": "Até 11 anos", "idade_min": 0, "idade_max": 11, "tipo": "intervalo", "min": 0.30, "max": 0.70},
+        {"grupo": "12 a 17 anos", "idade_min": 12, "idade_max": 19, "tipo": "intervalo", "min": 0.50, "max": 1.00}
+      ]
+    },
+    {
+      "id": "ureia",
+      "nome_canonico": "Ureia",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "mmol/L", "fator": 6.006, "casas_decimais": 1}],
+      "sinonimos": ["Ureia", "UREIA", "Ureia sérica", "UREIA - SORO"],
+      "metodos": ["Cinético UV (urease)", "Enzimático (urease e glutamato desidrogenase)"],
+      "faixa_plausivel_crianca": {"min": 10, "max": 50},
+      "faixa_tipica_crianca": {"min": 19, "max": 30},
+      "variacao_entre_coletas": 0.12,
+      "referencias": [{"tipo": "intervalo", "min": 11, "max": 36}]
+    },
+    {
+      "id": "sodio",
+      "nome_canonico": "Sódio",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mEq/L",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "mmol/L", "fator": 1, "casas_decimais": 0}],
+      "sinonimos": ["Sódio", "SÓDIO", "Sódio sérico", "Na", "Na+"],
+      "metodos": ["Eletrodo íon-seletivo indireto", "Eletrodo íon-seletivo direto"],
+      "faixa_plausivel_crianca": {"min": 130, "max": 147},
+      "faixa_tipica_crianca": {"min": 137, "max": 141},
+      "variacao_entre_coletas": 0.01,
+      "referencias": [{"tipo": "intervalo", "min": 136, "max": 145}]
+    },
+    {
+      "id": "potassio",
+      "nome_canonico": "Potássio",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mEq/L",
+      "casas_decimais": 1,
+      "unidades_alternativas": [{"unidade": "mmol/L", "fator": 1, "casas_decimais": 1}],
+      "sinonimos": ["Potássio", "POTÁSSIO", "Potássio sérico", "K", "K+"],
+      "metodos": ["Eletrodo íon-seletivo indireto", "Eletrodo íon-seletivo direto"],
+      "faixa_plausivel_crianca": {"min": 3.3, "max": 5.3},
+      "faixa_tipica_crianca": {"min": 3.9, "max": 4.5},
+      "variacao_entre_coletas": 0.04,
+      "referencias": [{"tipo": "intervalo", "min": 3.5, "max": 5.1}]
+    },
+    {
+      "id": "acido_valproico",
+      "nome_canonico": "Ácido valproico (nível sérico)",
+      "grupo": "monitoramento_terapeutico",
+      "painel": null,
+      "material": "Soro (coleta antes da próxima dose)",
+      "unidade_canonica": "µg/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "ug/mL", "fator": 1, "casas_decimais": 1},
+        {"unidade": "mg/L", "fator": 1, "casas_decimais": 1},
+        {"unidade": "µmol/L", "fator": 0.1443, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Ácido valproico", "ÁCIDO VALPROICO", "Valproato", "Valproato (ácido valproico)", "Ácido valproico (nível sérico)", "Dosagem de ácido valproico"],
+      "metodos": ["Imunoensaio enzimático (EMIT)", "Quimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 15, "max": 140},
+      "faixa_tipica_crianca": {"min": 55, "max": 80},
+      "variacao_entre_coletas": 0.15,
+      "referencias": [{"tipo": "intervalo", "min": 50, "max": 100, "rotulo": "Faixa terapêutica"}]
+    },
+    {
+      "id": "carbamazepina",
+      "nome_canonico": "Carbamazepina (nível sérico)",
+      "grupo": "monitoramento_terapeutico",
+      "painel": null,
+      "material": "Soro (coleta antes da próxima dose)",
+      "unidade_canonica": "µg/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [
+        {"unidade": "ug/mL", "fator": 1, "casas_decimais": 1},
+        {"unidade": "mg/L", "fator": 1, "casas_decimais": 1},
+        {"unidade": "µmol/L", "fator": 0.2364, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Carbamazepina", "CARBAMAZEPINA", "Carbamazepina sérica", "Dosagem de carbamazepina", "Nível sérico de carbamazepina"],
+      "metodos": ["Imunoensaio turbidimétrico (PETINIA)", "Quimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 2, "max": 16},
+      "faixa_tipica_crianca": {"min": 5, "max": 8},
+      "variacao_entre_coletas": 0.15,
+      "referencias": [{"tipo": "intervalo", "min": 4, "max": 12, "rotulo": "Faixa terapêutica"}]
+    },
+    {
+      "id": "amonia",
+      "nome_canonico": "Amônia",
+      "grupo": "bioquimica",
+      "painel": null,
+      "material": "Plasma (EDTA), transportado em gelo",
+      "unidade_canonica": "µmol/L",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "umol/L", "fator": 1, "casas_decimais": 0},
+        {"unidade": "µg/dL", "fator": 0.5872, "casas_decimais": 0}
+      ],
+      "sinonimos": ["Amônia", "AMÔNIA", "Amônia plasmática", "Amonemia", "NH3"],
+      "metodos": ["Enzimático (glutamato desidrogenase)"],
+      "faixa_plausivel_crianca": {"min": 10, "max": 95},
+      "faixa_tipica_crianca": {"min": 18, "max": 32},
+      "variacao_entre_coletas": 0.18,
+      "referencias": [{"tipo": "intervalo", "min": 11, "max": 48}]
+    },
+    {
+      "id": "ferritina",
+      "nome_canonico": "Ferritina",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "ng/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [{"unidade": "µg/L", "fator": 1, "casas_decimais": 1}],
+      "sinonimos": ["Ferritina", "FERRITINA", "Ferritina sérica", "FERRITINA - SORO"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 4, "max": 160},
+      "faixa_tipica_crianca": {"min": 25, "max": 60},
+      "variacao_entre_coletas": 0.12,
+      "referencias": [{"tipo": "intervalo", "min": 7, "max": 140}]
+    },
+    {
+      "id": "ferro_serico",
+      "nome_canonico": "Ferro sérico",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "µg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "ug/dL", "fator": 1, "casas_decimais": 0},
+        {"unidade": "µmol/L", "fator": 5.585, "casas_decimais": 1}
+      ],
+      "sinonimos": ["Ferro sérico", "FERRO SÉRICO", "Ferro", "Sideremia", "Fe"],
+      "metodos": ["Colorimétrico (ferrozina)", "Colorimétrico (ferene)"],
+      "faixa_plausivel_crianca": {"min": 15, "max": 180},
+      "faixa_tipica_crianca": {"min": 60, "max": 105},
+      "variacao_entre_coletas": 0.22,
+      "referencias": [{"tipo": "intervalo", "min": 50, "max": 120}]
+    },
+    {
+      "id": "vitamina_d",
+      "nome_canonico": "25-hidroxivitamina D",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "ng/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [{"unidade": "nmol/L", "fator": 0.4006, "casas_decimais": 0}],
+      "sinonimos": ["Vitamina D", "25-hidroxivitamina D", "VITAMINA D (25-HIDROXI)", "25(OH)D", "25-OH vitamina D", "Vitamina D3 (25-OH)", "Calcidiol"],
+      "metodos": ["Quimioluminescência", "Cromatografia líquida acoplada à espectrometria de massas"],
+      "faixa_plausivel_crianca": {"min": 8, "max": 70},
+      "faixa_tipica_crianca": {"min": 22, "max": 34},
+      "variacao_entre_coletas": 0.10,
+      "referencias": [
+        {
+          "tipo": "linhas",
+          "linhas": [
+            {"texto": "Acima de {0} {u}: desejável para a população geral saudável", "valores": [20]},
+            {"texto": "Entre {0} e {1} {u}: recomendado para grupos de risco", "valores": [30, 60]},
+            {"texto": "Acima de {0} {u}: risco de toxicidade e hipercalcemia", "valores": [100]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vitamina_b12",
+      "nome_canonico": "Vitamina B12",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "pg/mL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [{"unidade": "pmol/L", "fator": 1.355, "casas_decimais": 0}],
+      "sinonimos": ["Vitamina B12", "VITAMINA B12", "Cobalamina", "Cobalamina (vitamina B12)", "B12"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 150, "max": 1300},
+      "faixa_tipica_crianca": {"min": 380, "max": 700},
+      "variacao_entre_coletas": 0.12,
+      "referencias": [{"tipo": "intervalo", "min": 211, "max": 911}]
+    },
+    {
+      "id": "acido_folico",
+      "nome_canonico": "Ácido fólico (folato sérico)",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "ng/mL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [{"unidade": "nmol/L", "fator": 0.4413, "casas_decimais": 1}],
+      "sinonimos": ["Ácido fólico", "ÁCIDO FÓLICO", "Folato", "Folato sérico", "Vitamina B9"],
+      "metodos": ["Quimioluminescência", "Eletroquimioluminescência"],
+      "faixa_plausivel_crianca": {"min": 2.5, "max": 25},
+      "faixa_tipica_crianca": {"min": 8, "max": 15},
+      "variacao_entre_coletas": 0.12,
+      "referencias": [{"tipo": "maior_que", "valor": 3.9}]
+    },
+    {
+      "id": "zinco",
+      "nome_canonico": "Zinco",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro (tubo livre de metais)",
+      "unidade_canonica": "µg/dL",
+      "casas_decimais": 0,
+      "unidades_alternativas": [
+        {"unidade": "ug/dL", "fator": 1, "casas_decimais": 0},
+        {"unidade": "µmol/L", "fator": 6.54, "casas_decimais": 1}
+      ],
+      "sinonimos": ["Zinco", "ZINCO", "Zinco sérico", "Zn", "Dosagem de zinco"],
+      "metodos": ["Colorimétrico (nitro-PAPS)", "Espectrometria de absorção atômica"],
+      "faixa_plausivel_crianca": {"min": 45, "max": 130},
+      "faixa_tipica_crianca": {"min": 76, "max": 98},
+      "variacao_entre_coletas": 0.08,
+      "referencias": [{"tipo": "intervalo", "min": 70, "max": 120}]
+    },
+    {
+      "id": "calcio",
+      "nome_canonico": "Cálcio total",
+      "grupo": "vitaminas_minerais",
+      "painel": null,
+      "material": "Soro",
+      "unidade_canonica": "mg/dL",
+      "casas_decimais": 1,
+      "unidades_alternativas": [{"unidade": "mmol/L", "fator": 4.008, "casas_decimais": 2}],
+      "sinonimos": ["Cálcio", "Cálcio total", "CÁLCIO TOTAL - SORO", "Cálcio sérico", "Ca"],
+      "metodos": ["Colorimétrico (arsenazo III)", "Colorimétrico (o-cresolftaleína)"],
+      "faixa_plausivel_crianca": {"min": 8.4, "max": 10.9},
+      "faixa_tipica_crianca": {"min": 9.3, "max": 10.0},
+      "variacao_entre_coletas": 0.025,
+      "referencias": [{"tipo": "intervalo", "min": 8.8, "max": 10.8}]
+    }
+  ],
+  "perfis": {
+    "a": {
+      "nome": "Antipsicótico com exames de controle",
+      "descricao": "Criança com TEA que inicia antipsicótico atípico (por exemplo, risperidona) depois da primeira coleta, com controle metabólico, hormonal, hepático, renal e hematológico.",
+      "condicoes": ["Transtorno do espectro autista (TEA)"],
+      "medicacoes": [{"nome": "risperidona", "desde_a_coleta": 2}],
+      "especialidades_solicitantes": ["psiquiatria"],
+      "exames": [
+        {"id": "glicose_jejum"}, {"id": "hemoglobina_glicada"}, {"id": "insulina"},
+        {"id": "colesterol_total"}, {"id": "colesterol_hdl"}, {"id": "colesterol_ldl"}, {"id": "triglicerides"},
+        {"id": "prolactina"},
+        {"id": "tgo"}, {"id": "tgp"}, {"id": "ggt"},
+        {"id": "hemacias"}, {"id": "hemoglobina"}, {"id": "hematocrito"}, {"id": "vcm"},
+        {"id": "leucocitos"}, {"id": "neutrofilos"}, {"id": "plaquetas"},
+        {"id": "tsh", "coletas": [1, 3, 5]}, {"id": "t4_livre", "coletas": [1, 3, 5]},
+        {"id": "creatinina", "coletas": [1, 3, 5]}, {"id": "ureia", "coletas": [1, 3, 5]},
+        {"id": "sodio", "coletas": [1, 3, 5]}, {"id": "potassio", "coletas": [1, 3, 5]}
+      ],
+      "tendencias": {
+        "glicose_jejum": {"forma": "linear", "fim_mult": [1.04, 1.12]},
+        "hemoglobina_glicada": {"forma": "linear", "fim_mult": [1.02, 1.07]},
+        "insulina": {"forma": "linear", "fim_mult": [1.5, 2.4]},
+        "colesterol_total": {"forma": "linear", "fim_mult": [1.03, 1.12]},
+        "colesterol_hdl": {"forma": "linear", "fim_mult": [0.82, 0.95]},
+        "triglicerides": {"forma": "linear", "fim_mult": [1.3, 1.9]},
+        "prolactina": {"forma": "degrau", "a_partir_da_coleta": 2, "fim_mult": [2.5, 4.5]},
+        "tgp": {"forma": "linear", "fim_mult": [1.1, 1.6]}
+      }
+    },
+    "b": {
+      "nome": "Epilepsia com TEA",
+      "descricao": "Criança com TEA e epilepsia em uso de ácido valproico desde antes da primeira coleta, com carbamazepina associada a partir da terceira coleta. Monitoramento de nível sérico, fígado, amônia e hemograma.",
+      "condicoes": ["Transtorno do espectro autista (TEA)", "Epilepsia"],
+      "medicacoes": [{"nome": "ácido valproico", "desde_a_coleta": 1}, {"nome": "carbamazepina", "desde_a_coleta": 3}],
+      "especialidades_solicitantes": ["neurologia_pediatrica", "psiquiatria"],
+      "exames": [
+        {"id": "acido_valproico"}, {"id": "carbamazepina", "coletas": [3, 4, 5, 6]}, {"id": "amonia"},
+        {"id": "tgo"}, {"id": "tgp"}, {"id": "ggt"}, {"id": "fosfatase_alcalina"}, {"id": "bilirrubina_total"},
+        {"id": "hemacias"}, {"id": "hemoglobina"}, {"id": "hematocrito"}, {"id": "vcm"},
+        {"id": "leucocitos"}, {"id": "neutrofilos"}, {"id": "plaquetas"},
+        {"id": "sodio"}
+      ],
+      "tendencias": {
+        "acido_valproico": {"forma": "linear", "inicio": [45, 70], "fim": [60, 95]},
+        "carbamazepina": {"forma": "linear", "inicio": [4.5, 7.0], "fim": [6.0, 10.0]},
+        "amonia": {"forma": "linear", "inicio": [25, 40], "fim": [30, 55]},
+        "plaquetas": {"forma": "linear", "fim_mult": [0.75, 0.9]},
+        "ggt": {"forma": "linear", "fim_mult": [1.3, 2.2]},
+        "tgp": {"forma": "linear", "fim_mult": [1.1, 1.5]},
+        "sodio": {"forma": "linear", "fim_mult": [0.97, 0.99]}
+      }
+    },
+    "c": {
+      "nome": "Seletividade alimentar",
+      "descricao": "Criança com TEA e seletividade alimentar importante, com carências que melhoram depois de suplementação iniciada após a primeira coleta.",
+      "condicoes": ["Transtorno do espectro autista (TEA)", "Seletividade alimentar"],
+      "medicacoes": [{"nome": "colecalciferol", "desde_a_coleta": 2}, {"nome": "sulfato ferroso", "desde_a_coleta": 2}, {"nome": "sulfato de zinco", "desde_a_coleta": 2}],
+      "especialidades_solicitantes": ["pediatria", "psiquiatria"],
+      "exames": [
+        {"id": "ferritina"}, {"id": "ferro_serico"}, {"id": "vitamina_d"}, {"id": "vitamina_b12"},
+        {"id": "acido_folico"}, {"id": "zinco"}, {"id": "calcio"},
+        {"id": "hemacias"}, {"id": "hemoglobina"}, {"id": "hematocrito"}, {"id": "vcm"},
+        {"id": "leucocitos"}, {"id": "neutrofilos"}, {"id": "plaquetas"}
+      ],
+      "tendencias": {
+        "ferritina": {"forma": "saturacao", "inicio": [6, 14], "fim": [28, 45]},
+        "ferro_serico": {"forma": "saturacao", "inicio": [28, 45], "fim": [65, 95]},
+        "vitamina_d": {"forma": "saturacao", "inicio": [11, 17], "fim": [28, 38]},
+        "vitamina_b12": {"forma": "linear", "inicio": [210, 280], "fim": [330, 480]},
+        "acido_folico": {"forma": "linear", "inicio": [4.5, 7.0], "fim": [9.0, 14.0]},
+        "zinco": {"forma": "saturacao", "inicio": [55, 66], "fim": [72, 88]},
+        "calcio": {"forma": "linear", "inicio": [8.7, 9.2], "fim": [9.3, 9.8]},
+        "hemoglobina": {"forma": "saturacao", "inicio": [10.6, 11.3], "fim": [12.2, 13.0]},
+        "vcm": {"forma": "saturacao", "inicio": [70, 75], "fim": [78, 83]}
+      }
+    },
+    "d": {
+      "nome": "Perfil bagunçado",
+      "descricao": "Criança com TEA, em uso de antipsicótico e com seletividade alimentar, acompanhada por vários profissionais. Coletas em laboratórios diferentes, intervalos irregulares, pedidos parciais e laudos sem data de coleta.",
+      "condicoes": ["Transtorno do espectro autista (TEA)", "Seletividade alimentar"],
+      "medicacoes": [{"nome": "risperidona", "desde_a_coleta": 2}, {"nome": "colecalciferol", "desde_a_coleta": 3}],
+      "especialidades_solicitantes": ["psiquiatria", "pediatria", "neurologia_pediatrica"],
+      "exames": [
+        {"id": "glicose_jejum", "probabilidade": 0.6}, {"id": "hemoglobina_glicada", "probabilidade": 0.4},
+        {"id": "insulina", "probabilidade": 0.4}, {"id": "colesterol_total", "probabilidade": 0.5},
+        {"id": "colesterol_hdl", "probabilidade": 0.5}, {"id": "colesterol_ldl", "probabilidade": 0.5},
+        {"id": "triglicerides", "probabilidade": 0.5}, {"id": "prolactina", "probabilidade": 0.5},
+        {"id": "tgo", "probabilidade": 0.4}, {"id": "tgp", "probabilidade": 0.4},
+        {"id": "hemoglobina", "probabilidade": 0.6}, {"id": "hematocrito", "probabilidade": 0.6},
+        {"id": "leucocitos", "probabilidade": 0.6}, {"id": "plaquetas", "probabilidade": 0.6},
+        {"id": "ferritina", "probabilidade": 0.5}, {"id": "vitamina_d", "probabilidade": 0.5},
+        {"id": "vitamina_b12", "probabilidade": 0.3}, {"id": "zinco", "probabilidade": 0.3},
+        {"id": "tsh", "probabilidade": 0.3}
+      ],
+      "herda_tendencias_de": ["a", "c"],
+      "tendencias": {},
+      "bagunca": {
+        "intervalo_dias": [15, 200],
+        "probabilidade_sem_data_coleta": 0.35,
+        "laboratorio": "aleatorio",
+        "minimo_de_exames": 4
+      }
+    }
+  }
+}
