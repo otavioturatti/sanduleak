@@ -1,0 +1,41 @@
+/* Diálogo: uma folha por cima da tela. A tela de baixo fica escurecida e sem toque (véu de cor chapada, sem
+   desfoque). No computador a folha fica no meio; no telefone, presa ao pé, com o canto de cima arredondado. */
+.dialogo {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 24px 32px 28px;
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--tinta);
+  overflow: auto;
+}
+.dialogo::backdrop { background: color-mix(in srgb, var(--escuro) 74%, transparent); }
+.dialogo[open] { animation: abre .2s var(--saida); }
+@keyframes abre { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+
+.cabeca { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* Ao lado do título, "Só dado fictício" é etiqueta chapada, sem a borda que a faria parecer o botão de fechar */
+.cabeca .ficticio { padding: 3px 8px; border-color: transparent; background: var(--campo); }
+.titulo { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 28px; line-height: 34px; color: var(--tinta); }
+.corpo { margin-top: 12px; font-size: 17px; line-height: 26px; color: var(--tinta); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+@media (max-width: 719.98px) {
+  .dialogo {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    margin: auto 0 0;
+    padding: 20px 16px 24px;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    border-bottom: 0;
+    border-radius: var(--raio) var(--raio) 0 0;
+  }
+  .dialogo[open] { animation: sobe var(--folha-sobe) var(--saida); }
+  .titulo { font-size: 26px; line-height: 32px; }
+  .corpo { font-size: var(--letra-controle); line-height: 22px; }
+  .acoes { flex-direction: column; align-items: stretch; margin-top: 16px; }
+}
+@keyframes sobe { from { translate: 0 100%; } to { translate: 0 0; } }

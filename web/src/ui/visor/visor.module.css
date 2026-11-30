@@ -1,0 +1,41 @@
+/* Visor (maquetes/fio.css, .visor): janela sobre a página do laudo em tamanho de leitura. Os controles ficam na
+   barra embaixo do papel, nunca em cima dele. Nada é marcado no papel. */
+.visor { display: flex; flex-direction: column; min-height: 0; }
+.janela {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--branco);
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-p);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.janela:focus-visible { outline: 2px solid var(--forte); outline-offset: 2px; }
+.arrastando { cursor: grabbing; }
+/* Sem a página (buscando, ou a falha), não há o que arrastar: o cursor de mão mentiria */
+.janela:has(.vazio) { cursor: default; }
+.pagina { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none; }
+.vazio { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+
+.barra { display: flex; align-items: center; gap: 8px; padding-top: 8px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.barra > button { flex: none; }
+/* O texto da página quebra linha; os botões ficam numa linha só, à direita */
+.situacao { flex: 1 1 auto; min-width: 0; margin-right: auto; font-variant-numeric: tabular-nums; }
+
+/* Tela cheia (telefone): o papel por cima da tela, a barra de voltar em cima e o que a tela pedir embaixo */
+.cheia { position: fixed; inset: 0; z-index: var(--camada-dialogo); display: flex; flex-direction: column; background: var(--branco); }
+.cheiaTopo { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--linha-campo); }
+.cheia .janela { border: 0; border-radius: 0; }
+.cheia .barra { padding: 6px 16px 8px; }
+.cheiaRodape { padding: 12px 16px max(20px, env(safe-area-inset-bottom)); background: var(--branco); border-top: 1px solid var(--linha-campo); }
+
+@media (max-width: 719.98px) {
+  /* No telefone o papel vai de lado a lado e passa por cima do fio, como folha presa nele */
+  .janela { border-left: 0; border-right: 0; border-radius: 0; z-index: 1; }
+  .barra { flex-wrap: wrap; justify-content: flex-end; padding: 6px 16px 0 48px; }
+  .situacao { font-size: var(--letra-minima); }
+}

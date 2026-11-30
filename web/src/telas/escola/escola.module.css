@@ -1,0 +1,120 @@
+/* A tela da escola (maquetes/50-escola.html, quadros es e es-t). Texto grande e calmo, para quem lê com pressa,
+   no corredor: a linha da crise é a maior letra da tela. O fio sai da pipa e passa em x = 140 no computador
+   (a folha começa em 168, alinhada com o nome), em x = 28 no telefone. */
+
+/* ---------- O corpo ---------- */
+.pagina { padding: 16px 40px 0 168px; }
+
+/* ---------- Sobre a criança ---------- */
+.sobre { padding: 16px 28px 18px; }
+.sobreCab { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.sobreTitulo { composes: redonda from '../../estilo/comum.module.css'; margin-right: 4px; font-size: 30px; line-height: 36px; color: var(--tinta); }
+.sobreCorpo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 56px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linha-clara); }
+.umaColuna { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
+.sobre dt { font-size: var(--letra-controle); line-height: 20px; font-weight: 600; color: var(--tinta-2); }
+.sobre dd { margin: 0; color: var(--tinta); }
+.crise dl > div + div { margin-top: 14px; }
+.crise dd { margin-top: 6px; font-size: 26px; line-height: 36px; }
+.resto > * + * { margin-top: 10px; }
+.resto dl > div + div { margin-top: 10px; }
+.resto dd { margin-top: 2px; font-size: 18px; line-height: 26px; }
+.livre { font-size: 18px; line-height: 26px; color: var(--tinta); }
+/* Só a crise, sem mais nada: a mesma letra, sem a segunda coluna */
+.semResto { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linha-clara); }
+
+/* Ainda sem cartão: o que vai aparecer aqui, sem culpar ninguém */
+.sobreVazio { margin-top: 14px; font-size: 20px; line-height: 30px; color: var(--tinta); }
+.sobreVazioNota { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+
+/* ---------- Avisos ---------- */
+.aviso { display: flex; align-items: center; gap: 32px; padding: 16px 24px; }
+.avisoCorpo { flex: 1; min-width: 0; }
+.avisoDe { font-size: var(--letra-texto); line-height: 24px; font-weight: 600; color: var(--tinta); }
+.avisoDe span { font-weight: 400; color: var(--tinta-2); }
+.avisoMsg { margin-top: 4px; font-size: 20px; line-height: 30px; color: var(--tinta); }
+.avisoNota { margin-top: 4px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.avisoFalha { margin-top: 12px; }
+.marcar { flex: none; min-width: 168px; }
+/* Com ciente: o mesmo desenho, um passo menor */
+.visto { padding: 10px 24px; }
+.visto .avisoDe { font-size: var(--letra-controle); line-height: 22px; }
+.visto .avisoMsg { margin-top: 2px; font-size: 18px; line-height: 26px; }
+.ciente { flex: none; width: 236px; text-align: right; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.ciente span { display: block; }
+.nenhum { display: flex; align-items: center; min-height: 44px; font-size: 18px; line-height: 26px; color: var(--tinta-2); }
+
+/* ---------- Observações ---------- */
+.obsCab { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-height: 44px; }
+.obsTitulo { composes: redonda from '../../estilo/comum.module.css'; margin-right: 12px; font-size: 26px; line-height: 32px; color: var(--tinta); }
+/* Confirmação sobre o campo: tinta, porque o Petróleo forte sobre o campo fica abaixo de 4,5 para 1 */
+.guardou { margin-left: 8px; font-size: var(--letra-controle); line-height: 22px; font-weight: 600; color: var(--tinta); }
+.obsLista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 10px; }
+.obsVazia { margin-top: 8px; font-size: 18px; line-height: 26px; color: var(--tinta-2); }
+.bomSaber { max-width: 920px; margin-top: 22px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+
+/* A observação: tema, quando e texto. Sem autor: a lista só traz as da própria conta. */
+.nota { padding: 12px 20px 14px; }
+.nota:focus-visible { outline-offset: 3px; }
+.notaCab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.notaTema { font-size: var(--letra-texto); line-height: 22px; font-weight: 600; color: var(--tinta); overflow-wrap: anywhere; }
+.notaQuando { flex: none; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); white-space: nowrap; }
+.notaTexto { margin-top: 4px; font-size: 18px; line-height: 26px; color: var(--tinta); white-space: pre-line; overflow-wrap: anywhere; }
+/* Na lista inteira, a coluna é mais estreita: um passo menor */
+.notaNaLista .notaTexto { font-size: 17px; line-height: 25px; }
+
+/* ---------- Falha ao buscar (a da moldura, 16 px abaixo do topo) e "não encontramos", dentro da casa ---------- */
+.antesDaFalha { padding-top: 16px; }
+.naoAchou { max-width: 640px; }
+.naoAchouTitulo { composes: redonda from '../../estilo/comum.module.css'; font-size: 36px; line-height: 44px; color: var(--tinta); }
+.naoAchouTexto { margin-top: 14px; font-size: 20px; line-height: 30px; color: var(--tinta); }
+.naoAchouApoio { margin-top: 10px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+.naoAchouAcao { margin-top: 24px; }
+
+/* ---------- Telefone ---------- */
+/* A linha recolhida: o que já foi visto cabe numa linha, com um botão que abre no lugar */
+.linhaVer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: var(--letra-texto); line-height: 22px; color: var(--tinta); }
+.linhaVer strong { font-weight: 600; }
+.ver { flex: none; padding: 0 14px; }
+.aberto { margin-top: 10px; }
+.aberto > * + * { margin-top: 12px; }
+
+@media (max-width: 719.98px) {
+  .pagina { padding: 16px 0 0; }
+  .item { padding-right: 16px; padding-left: 48px; }
+
+  .sobre { padding: 14px 16px 16px; }
+  .sobreCab { gap: 8px 10px; }
+  .sobreTitulo { width: 100%; margin-right: 0; font-size: 24px; line-height: 30px; }
+  .sobreCorpo { display: block; }
+  .sobre dt { font-size: var(--letra-apoio); line-height: 20px; }
+  .crise dd { margin-top: 2px; font-size: 20px; line-height: 28px; }
+  .crise + .resto { margin-top: 12px; }
+  .resto dd { margin-top: 2px; font-size: var(--letra-texto); line-height: 24px; }
+  .livre { font-size: var(--letra-texto); line-height: 24px; }
+  .sobreVazio { margin-top: 8px; font-size: 17px; line-height: 25px; }
+  .sobreVazioNota { margin-top: 8px; font-size: var(--letra-apoio); line-height: 20px; }
+
+  .aviso { display: block; padding: 14px 16px; }
+  .avisoDe { font-size: var(--letra-controle); line-height: 22px; }
+  .avisoMsg { margin-top: 4px; font-size: var(--letra-texto); line-height: 24px; }
+  .marcar { margin-top: 12px; }
+  .visto { padding: 14px 16px; }
+  .visto .avisoMsg { margin-top: 4px; font-size: var(--letra-texto); line-height: 24px; }
+  .ciente { width: auto; margin-top: 10px; text-align: left; font-size: var(--letra-texto); line-height: 24px; }
+  .ciente span { display: inline; }
+  .nenhum { display: block; min-height: 0; font-size: var(--letra-texto); line-height: 24px; }
+
+  .obsCab { min-height: 0; }
+  .obsTitulo { margin-right: 0; font-size: 22px; line-height: 28px; }
+  .guardou { margin-left: 0; font-size: var(--letra-texto); line-height: 22px; }
+  .obsLista { display: block; }
+  .obsLista > * + * { margin-top: 12px; }
+  .obsVazia { margin-top: 6px; font-size: var(--letra-texto); line-height: 24px; }
+  .bomSaber { margin-top: 16px; padding: 0 16px 0 48px; font-size: var(--letra-apoio); line-height: 20px; }
+
+  .nota { padding: 12px 16px 14px; }
+  .notaTexto, .notaNaLista .notaTexto { font-size: var(--letra-texto); line-height: 24px; }
+
+  .naoAchouTitulo { font-size: 26px; line-height: 32px; }
+  .naoAchouTexto { font-size: 17px; line-height: 25px; }
+}

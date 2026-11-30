@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O fio: as quatro telas de referência</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Telas de referência do fio, revistas em 28/11/2026. As peças comuns estão em fio.css; aqui fica só o arranjo de cada tela. */
+
+/* Título de registro é o link que abre o registro: cor de tinta, sublinhado só ao passar */
+.registro :is(h2, h3) a, .exames li a { color: inherit; text-decoration: none; }
+.registro :is(h2, h3) a:hover, .exames li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ---------- lt: linha do tempo, computador ---------- */
+/* Topo grande de 176 px (decisão do Arthur, 28/11): linha de cima com a marca, a navegação e a conta; pipa, nome,
+   idade e "Enviar documento" à esquerda; a constelação de 440 x 200 em escala 0,7 à direita, embaixo da conta.
+   Os rótulos da constelação vão a 20 e 19 px para chegarem a 14 e 13,3 px na tela. */
+.lt .topo { height: 176px; }
+.lt .marca-palavra { position: absolute; left: 48px; top: 22px; height: 18px; color: var(--luz); }
+.lt .nav { position: absolute; left: 200px; top: 14px; }
+.lt .conta { position: absolute; right: 48px; top: 16px; }
+.lt .topo .pipa { position: absolute; left: 60px; top: 52px; height: 92px; color: var(--luz); }
+.lt .topo-nome { position: absolute; left: 168px; top: 50px; }
+.lt .topo-nome h1 { font-size: 40px; line-height: 46px; white-space: nowrap; }
+.lt .topo-nome p { margin-top: 4px; font-size: 16px; line-height: 22px; color: var(--luz-2); }
+.lt .enviar { position: absolute; left: 168px; top: 130px; min-height: 36px; padding: 0 16px; }
+.lt .topo .cons { scale: .7; transform-origin: 0 0; }
+.lt .topo .cons-rot { font-size: 20px; line-height: 24px; }
+.lt .topo .cons-rot span { font-size: 19px; line-height: 22px; white-space: nowrap; }
+
+.lt-corpo { display: grid; grid-template-columns: 1008px 352px; column-gap: 32px; }
+/* A folha fica 84 px à direita do fio: no meio, a miniatura do laudo pendurada no ponto */
+.lt-cab { display: flex; align-items: baseline; gap: 16px; padding: 20px 0 0 252px; }
+.lt-cab h2 { font-size: 28px; line-height: 34px; }
+.lt-cab p { font-size: 15px; color: var(--tinta-2); }
+.lt .fio { margin-top: 16px; --fio-x: 168px; --entre: 12px; }
+.lt .fio-item { padding-left: 252px; }
+.lt .fio-item.grande { --py: 37px; }
+.lt .fio-data { left: 40px; width: 104px; }
+/* A primeira linha do fio diz o que espera por quem olha, já que a ordem é a da data do documento */
+.espera { --py: 12px; font-size: 15px; line-height: 24px; color: var(--tinta-2); }
+.espera strong { color: var(--tinta); font-weight: 600; }
+.espera a, .registro .meta a { color: var(--tinta); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+.lt .registro { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; padding: 14px 20px 14px 24px; }
+.lt .registro h3 { font-size: 21px; line-height: 26px; white-space: nowrap; }
+.lt .registro > div:first-child { flex: 1; min-width: 0; }
+.lt .registro .meta { margin-top: 4px; text-wrap: pretty; }
+.lt .registro .selos { flex: none; }
+.lt .registro.novo { align-items: flex-start; gap: 24px; padding: 20px 24px; }
+.lt .registro.novo > div { flex: 1; min-width: 0; }
+.lt .registro.novo h3 { font-size: 28px; line-height: 34px; }
+.lt .registro.novo .meta { margin-top: 6px; font-size: 15px; line-height: 22px; white-space: normal; }
+.lt .situacao { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 15px; line-height: 22px; }
+.lt .acoes { display: flex; gap: 12px; margin-top: 16px; }
+/* A miniatura da primeira página de cada laudo que quem olha pode abrir, pendurada no ponto: 48 x 68 px, papel com
+   linha de 1 px, nada marcado nela. Registro à mão fica só com o ponto. Clicar abre o registro, como o título. */
+.lt .pendurada { position: absolute; left: calc(var(--fio-x) + 18px); top: calc(var(--py) - 16px); z-index: 1; display: block; width: 48px; height: 68px; }
+.pendurada img, .lt-t .mini-t { display: block; width: 48px; height: 68px; border: 1px solid var(--linha-campo); border-radius: var(--raio-p); background: var(--branco); object-fit: cover; object-position: top; }
+
+.lt .sobre { margin-top: 20px; padding: 20px 24px 12px; }
+.lt .sobre h2 { font-size: 26px; line-height: 32px; }
+.lt .sobre .selo { margin-top: 10px; }
+.lt .sobre dl { margin: 14px 0 0; }
+.lt .sobre dl div { padding: 9px 0; border-top: 1px solid var(--linha-clara); }
+.lt .sobre dt { font-size: 14px; line-height: 20px; font-weight: 600; }
+.lt .sobre dd { margin: 2px 0 0; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.lt .exames { margin-top: 24px; }
+.lt .exames h2 { font-size: 22px; line-height: 28px; }
+.lt .exames ul { margin-top: 6px; }
+.lt .exames li { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 15px; }
+.lt .exames li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--forte); }
+.lt .exames li span { margin-left: auto; font-size: 14px; color: var(--tinta-2); }
+
+/* ---------- cf: enviar e conferir, computador ---------- */
+.cf .topo { height: 108px; }
+.cf .voltar { position: absolute; left: 40px; top: 32px; }
+.cf .topo .pipa { position: absolute; left: 717.7px; top: 18px; height: 64px; color: var(--luz); }
+.cf .doc { position: absolute; left: 772px; top: 14px; }
+.cf .doc h1 { font-size: 28px; line-height: 34px; }
+.cf .doc p { font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.cf .topo .ficticio { position: absolute; right: 40px; top: 24px; }
+.cf .visor { position: absolute; left: 40px; top: 128px; width: 660px; height: 752px; }
+.cf .papel img { width: 992px; }
+.cf-col { position: absolute; left: 772px; top: 124px; width: 628px; }
+.cf-col > h2 { font-size: 30px; line-height: 36px; }
+.cf-col > h2 + p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.cf .fio { margin-top: 20px; --fio-x: -36px; --py: 37px; --entre: 16px; }
+.cf .sem-duvida { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 8px 8px 24px; }
+.cf .sem-duvida p { font-size: 16px; line-height: 22px; }
+.cf .sem-duvida strong { font-weight: 600; }
+.cf .sem-duvida .meta { margin-left: 10px; }
+.cf .confirmar { display: flex; align-items: center; gap: 16px; --py: 22px; --antes: 20px; font-size: 15px; color: var(--tinta-2); }
+.cf .nota { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* ---------- lt-t: linha do tempo, telefone ---------- */
+/* Topo grande de 176 px: a marca e a conta em cima; a pipa, o nome (até duas linhas) e a idade, que fica ao lado do
+   nome se couber e na linha de baixo se não couber; a constelação numa linha de 64 px a partir de y = 108. */
+.lt-t .topo { height: 176px; }
+.lt-t .marca-palavra { position: absolute; left: 20px; top: 18px; height: 16px; color: var(--luz); }
+.lt-t .conta { position: absolute; right: 16px; top: 4px; gap: 12px; }
+.lt-t .conta a { display: inline-flex; align-items: center; min-height: 44px; }
+.lt-t .topo .pipa { position: absolute; left: 20px; top: 48px; height: 64px; color: var(--luz); }
+.lt-t .topo-nome { position: absolute; left: 72px; top: 44px; width: 302px; font-size: 15px; line-height: 20px; word-spacing: 4px; }
+.lt-t .topo-nome h1 { display: inline; font-size: 24px; line-height: 28px; word-spacing: normal; }
+.lt-t .topo-nome p { display: inline; white-space: nowrap; word-spacing: normal; color: var(--luz-2); }
+.lt-t .cons-rot { font-size: 13px; line-height: 18px; }
+.lt-t .fio { margin-top: 16px; --fio-x: 28px; --py: 12px; --entre: 16px; }
+.lt-t .fio-item { padding: 0 16px 0 48px; }
+.lt-t .espera a { display: inline-flex; align-items: center; min-height: 44px; }
+.lt-t .data { display: flex; align-items: baseline; gap: 8px; height: 24px; font-size: 14px; color: var(--tinta-2); }
+.lt-t .data .r { font-size: 20px; line-height: 24px; color: var(--tinta); }
+.lt-t .registro { margin-top: 8px; padding: 16px; }
+.lt-t .registro h2 { font-size: 20px; line-height: 26px; }
+.lt-t .registro.novo h2 { font-size: 22px; line-height: 28px; }
+.lt-t .registro .meta { margin-top: 4px; }
+.lt-t .registro .selos { margin-top: 12px; }
+.lt-t .registro .btn { margin-top: 14px; }
+/* Telefone: entre o fio e a folha não cabe a miniatura; ela vai dentro da folha, à esquerda do título */
+.lt-t .registro.com-mini { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+.lt-t .registro.com-mini > :is(.selos, .btn) { grid-column: 1 / -1; }
+.lt-t .doca { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 16px; background: var(--escuro); }
+.lt-t .doca .nav { gap: 16px; }
+.lt-t .doca .nav a { font-size: 14px; }
+.lt-t .doca .btn { flex: 1; min-height: 48px; padding: 0 12px; }
+
+/* ---------- cf-t: enviar e conferir, telefone ---------- */
+.cf-t .topo { height: 84px; }
+.cf-t .topo .pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.cf-t .doc { position: absolute; left: 56px; top: 12px; }
+.cf-t .doc h1 { font-size: 24px; line-height: 30px; }
+.cf-t .doc p { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--luz-2); }
+.cf-t .topo .voltar-t { position: absolute; right: 16px; top: 4px; }
+.cf-t .topo .ficticio { position: absolute; right: 16px; top: 50px; }
+.cf-t .fio { margin-top: 12px; --fio-x: 28px; --py: 27px; --entre: 10px; }
+.cf-t .fio > .fio-item { padding: 0 16px 0 48px; }
+/* O papel vai de lado a lado e passa por cima do fio, como folha presa nele. Página a 0,56: nome e resultado cabem na janela. */
+.cf-t .fio > .fio-item.lupa { padding: 0; }
+.cf-t .papel { flex: none; height: 170px; border-left: 0; border-right: 0; border-radius: 0; z-index: 1; }
+.cf-t .papel img { width: 694px; top: -168px; }
+.cf-t .visor-barra { padding: 6px 16px 0 48px; }
+.cf-t .visor-barra .pagina { font-size: 13px; }
+.cf-t .item { padding: 16px; }
+.cf-t .item-topo { justify-content: space-between; }
+.cf-t .item-topo { gap: 8px; }
+.cf-t .item-topo h2 { font-family: var(--texto); font-weight: 600; font-size: 16px; line-height: 22px; white-space: nowrap; }
+.cf-t .item-topo .item-n { font-size: 13px; }
+.cf-t .leu { gap: 32px; margin-top: 10px; }
+.cf-t .rotulo { font-size: 13px; line-height: 18px; }
+.cf-t .leu-num { font-size: 40px; line-height: 44px; }
+.cf-t .ref { margin-top: 2px; font-size: 16px; line-height: 22px; }
+.cf-t .motivo { margin-top: 8px; font-size: 15px; line-height: 21px; }
+.cf-t .rotulo-campo { margin-top: 12px; font-size: 13px; line-height: 18px; }
+.cf-t .decide { margin-top: 6px; gap: 8px; }
+.cf-t .decide .campo { flex: 1; width: auto; }
+.cf-t .nao-exame { margin-top: 8px; }
+.cf-t .item2 { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 16px; }
+.cf-t .item2 p { flex: 1; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.cf-t .item2 strong { display: block; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+.cf-t .sem-duvida { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 15px; }
+.cf-t .sem-duvida .btn { min-width: 64px; }
+.cf-t .fio > .fio-item:last-child { --depois: 200px; }
+.cf-t .doca { height: 76px; padding: 14px 16px 0 48px; background: var(--branco); border-top: 1px solid var(--linha-campo); --fio-x: 28px; --py: 38px; --antes: 0px; }
+.cf-t .doca .btn { justify-content: space-between; padding: 0 18px; }
+.cf-t .doca .btn span { font-weight: 400; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>O fio: as quatro telas de referência</h1><p>A ideia 1, com as decisões do Arthur de 28/11/2026: cantos pequenos no lugar das pílulas, campo Névoa, céu de estrelas pequenas com as três da constelação em destaque, e o selo com o ponto do fio (vazado em quem espera, cheio em quem foi conferido). O fio da pipa segue igual na linha do tempo e na conferência. No fim do dia o topo grande baixou para 176 px e a miniatura do laudo pendurada no ponto virou o padrão.</p></header>
+
+  <!-- ==================== Linha do tempo, computador ==================== -->
+  <section class="quadro" data-tela="inicio-c"><p class="legenda">Linha do tempo, computador, 1440 x 900. A ordem é a da data do documento, e a primeira linha diz o que espera por quem olha. Topo grande de 176 px. Cada laudo que quem olha pode abrir leva a miniatura da primeira página pendurada no ponto; o registro à mão fica só com o ponto. Hoje o back ordena pela entrada e não manda quem enviou, as pessoas da criança nem o nascimento; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c lt" data-fio-atraso=".9">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <nav class="nav" aria-label="Seções"><a href="#" aria-current="page">Linha do tempo</a><a href="#">Exames</a></nav>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome">
+        <h1 class="r em-foco">Benício Pedrassi Ervedal</h1>
+        <p>9 anos, nasceu em 31/08/2017</p>
+      </div>
+      <div class="cons" style="left:1040px;top:42px;width:440px;height:200px" aria-label="Quem cuida">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-60px;top:134px;width:200px">Família<span>A mãe, responsável</span></p>
+        <p class="cons-rot aceso" style="left:130px;top:62px;width:160px">Saúde<span>Você e Taíssa</span></p>
+        <p class="cons-rot" style="left:240px;top:134px;width:280px">Escola<span>Escola Girassol</span></p>
+      </div>
+      <button class="btn sec enviar">Enviar documento</button>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="lt-ce"><rect x="0" y="0" width="1440" height="176"/></clipPath>
+        <clipPath id="lt-cc"><rect x="0" y="176" width="1440" height="724"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lt-ce)" d="M86.3 144 C86.3 182 168 172 168 216 L168 246"/>
+      <path class="no-claro" clip-path="url(#lt-cc)" d="M86.3 144 C86.3 182 168 172 168 216 L168 246"/>
+    </svg>
+
+    <div class="lt-corpo">
+      <section>
+        <div class="lt-cab"><h2 class="r">Linha do tempo</h2><p>5 registros, pela data do documento</p></div>
+        <ol class="fio continua">
+          <li class="fio-item sem-ponto espera">
+            <p><strong>1 laudo espera você conferir:</strong> <a href="#">o que você enviou hoje, com coleta em 19/03/2024</a></p>
+          </li>
+          <li class="fio-item">
+            <span class="ponto"></span>
+            <p class="fio-data"><span class="r">05 set</span><span>2025</span></p>
+            <article class="folha registro">
+              <div><h3 class="r"><a href="#">Relatório de fonoaudiologia</a></h3>
+              <p class="meta">Sem leitura automática. Data informada por Taíssa Moreira Valente, <span class="nao-verificado">não verificado</span></p></div>
+              <div class="selos"><span class="selo manual">Registro à mão</span></div>
+            </article>
+          </li>
+          <li class="fio-item">
+            <span class="ponto"></span>
+            <p class="fio-data"><span class="r">12 ago</span><span>2024</span></p>
+            <a class="pendurada" href="#" tabindex="-1" aria-hidden="true"><img src="../duplo/acervo/laudo02-p1.png" alt=""></a>
+            <article class="folha registro">
+              <div><h3 class="r"><a href="#">Laudo de exames, Lumeral Medicina Diagnóstica</a></h3>
+              <p class="meta">Enviado em 26/11/2026 por você. Lido sem nenhuma dúvida.</p></div>
+              <div class="selos"><span class="selo conferido">Conferido</span></div>
+            </article>
+          </li>
+          <li class="fio-item aceso grande">
+            <span class="ponto pulsa"></span>
+            <p class="fio-data"><span class="r">19 mar</span><span>2024</span></p>
+            <a class="pendurada" href="#" tabindex="-1" aria-hidden="true"><img src="../duplo/acervo/laudo01-p1.png" alt=""></a>
+            <article class="folha nova registro novo">
+              <div>
+                <h3 class="r">Laudo de exames, Laboratório Quelvara</h3>
+                <p class="meta">Enviado hoje, 27/11/2026, por você, Dra. Iolanda Ferraz Quintal, <span class="verificado">verificado</span>.</p>
+                <p class="situacao"><span class="selo aconferir">Aguardando confirmação</span>O leitor deixou 2 valores para você conferir.</p>
+                <div class="acoes"><button class="btn">Conferir 2 valores</button><button class="btn sec">Ver o laudo</button></div>
+              </div>
+            </article>
+          </li>
+          <li class="fio-item">
+            <span class="ponto"></span>
+            <p class="fio-data"><span class="r">17 out</span><span>2023</span></p>
+            <a class="pendurada" href="#" tabindex="-1" aria-hidden="true"><img src="../duplo/acervo/antigo-2023-10.png" alt=""></a>
+            <article class="folha registro">
+              <div><h3 class="r"><a href="#">Laudo de exames, Laboratório Quelvara</a></h3>
+              <p class="meta">Enviado e conferido pela família em 18/10/2023, ainda sem conferência do médico. <a href="#">Conferir também</a></p></div>
+              <div class="selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+            </article>
+          </li>
+          <li class="fio-item">
+            <span class="ponto"></span>
+            <p class="fio-data"><span class="r">11 abr</span><span>2023</span></p>
+            <a class="pendurada" href="#" tabindex="-1" aria-hidden="true"><img src="../duplo/acervo/antigo-2023-04.png" alt=""></a>
+            <article class="folha registro">
+              <div><h3 class="r"><a href="#">Laudo de exames, Laboratório Quelvara</a></h3>
+              <p class="meta">Enviado pela família em 12/04/2023. Conferido pela família e por você.</p></div>
+              <div class="selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+            </article>
+          </li>
+        </ol>
+      </section>
+      <div>
+        <aside class="folha sobre">
+          <h2 class="r">Sobre a criança</h2>
+          <span class="selo familia">Informado pela família</span>
+          <dl>
+            <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+            <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+            <div><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></div>
+            <div><dt>Restrição alimentar</dt><dd>Nenhuma informada.</dd></div>
+          </dl>
+        </aside>
+        <section class="exames">
+          <h2 class="r">Exames</h2>
+          <ul>
+            <li><a href="#">Hemoglobina glicada (HbA1c)</a></li>
+            <li><a href="#">Glicose</a></li>
+            <li><a href="#">Colesterol total</a></li>
+            <li><a href="#">Hemoglobina</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ==================== Enviar e conferir, computador ==================== -->
+  <section class="quadro" data-tela="conferir-c"><p class="legenda">Enviar e conferir, computador, 1440 x 900. O papel abre em tamanho de leitura, no alto à esquerda; a pessoa arrasta para ver o resto.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="cf-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="cf-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#cf-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#cf-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <div class="visor">
+      <div class="papel">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Laudo de exames do Laboratório Quelvara, página 1, como foi enviado, em tamanho de leitura">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2. Arraste o papel para ver o resto.</span><button class="btn fraco">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+
+    <div class="cf-col">
+      <h2 class="r">2 valores para conferir</h2>
+      <p>O leitor leu 23 valores nas 2 páginas. Estes 2 ficaram em dúvida: confira com o papel ao lado.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r">Hemoglobina glicada (HbA1c)</h3><span class="item-n">1 de 2</span></header>
+            <div class="leu">
+              <div><p class="rotulo">O leitor leu</p><p class="r leu-num">51 %</p></div>
+              <div><p class="rotulo">Referência impressa no laudo</p><p class="ref">4,0 a 5,6 %</p></div>
+            </div>
+            <p class="motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+            <label class="rotulo-campo" for="cf-v" style="margin-top:16px">Valor que está no laudo</label>
+            <div class="decide">
+              <div class="campo em-uso"><input id="cf-v" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+              <button class="btn">Guardar</button>
+              <button class="btn fraco a-direita">Não é exame</button>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <article class="folha item">
+            <header class="item-topo"><h3 class="r">GAMA GT</h3><span class="item-n">2 de 2, o leitor leu <strong>12 UI/L</strong></span></header>
+            <p class="motivo">O leitor não reconheceu o nome deste exame. O valor fica guardado no laudo e não entra nos gráficos de exame.</p>
+            <div class="decide" style="margin-top:16px"><button class="btn sec">Guardar sem gráfico</button></div>
+          </article>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha sem-duvida">
+            <p><strong>21 valores lidos sem dúvida</strong><span class="meta">15 nesta página e 6 na página 2</span></p>
+            <button class="btn fraco">Ver</button>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" disabled>Confirmar laudo</button><span>Faltam 2 decisões</span>
+        </li>
+      </ol>
+      <p class="nota">Uma confirmação vale para o laudo inteiro: ele entra na linha do tempo e os valores conferidos vão para Exames.</p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Linha do tempo, telefone ==================== -->
+  <section class="quadro" data-tela="inicio-t"><p class="legenda">Linha do tempo, telefone, 390 x 844. Topo grande de 176 px; a miniatura do laudo fica dentro da folha, à esquerda do título.</p>
+  <div class="tela t lt-t" data-fio-atraso=".8">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome">
+        <h1 class="r em-foco">Benício Pedrassi Ervedal</h1>
+        <p>9 anos</p>
+      </div>
+      <div class="cons" style="left:92px;top:108px;width:282px;height:64px" aria-label="Quem cuida">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela acesa" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="cons-rot aceso" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="cons-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="cons-rot" style="left:198px;top:42px;width:80px">Escola</p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="ltt-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+        <clipPath id="ltt-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ltt-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      <path class="no-claro" clip-path="url(#ltt-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+    </svg>
+
+    <ol class="fio continua">
+      <li class="fio-item sem-ponto espera">
+        <p><strong>1 laudo espera você conferir.</strong> <a href="#">Ir até ele</a></p>
+      </li>
+      <li class="fio-item">
+        <span class="ponto"></span>
+        <p class="data"><span class="r">12 ago 2024</span></p>
+        <article class="folha registro com-mini">
+          <img class="mini-t" src="../duplo/acervo/laudo02-p1.png" alt="">
+          <div>
+            <h2 class="r"><a href="#">Laudo de exames, Lumeral Medicina Diagnóstica</a></h2>
+            <p class="meta">Enviado em 26/11/2026 por Dra. Iolanda Ferraz Quintal, <span class="verificado">verificado</span></p>
+          </div>
+          <div class="selos"><span class="selo conferido">Conferido</span></div>
+        </article>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <p class="data"><span class="r">19 mar 2024</span></p>
+        <article class="folha nova registro novo com-mini">
+          <img class="mini-t" src="../duplo/acervo/laudo01-p1.png" alt="">
+          <div>
+            <h2 class="r">Laudo de exames, Laboratório Quelvara</h2>
+            <p class="meta">Enviado hoje por você</p>
+          </div>
+          <div class="selos"><span class="selo aconferir">Aguardando confirmação</span><span class="selo familia">Enviado pela família</span></div>
+          <button class="btn cheio alto">Conferir 2 valores</button>
+        </article>
+      </li>
+    </ol>
+
+    <div class="doca escuro">
+      <nav class="nav" aria-label="Seções"><a href="#" aria-current="page">Linha do tempo</a><a href="#">Exames</a></nav>
+      <button class="btn">Enviar documento</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Enviar e conferir, telefone ==================== -->
+  <section class="quadro" data-tela="conferir-t"><p class="legenda">Enviar e conferir, telefone, 390 x 844. A pessoa já arrastou o papel até a tabela de exames; o sistema não move o papel nem marca nada nele.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Laudo Quelvara, 19/03/2024</p>
+      </div>
+      <a class="voltar-t" href="#">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="cft-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="cft-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#cft-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#cft-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, em tamanho de leitura, já arrastada até a tabela de exames">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco">Tela cheia</button></div>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <article class="folha nova item">
+          <header class="item-topo"><h2>Hemoglobina glicada (HbA1c)</h2><span class="item-n">1 de 2</span></header>
+          <div class="leu">
+            <div><p class="rotulo">O leitor leu</p><p class="r leu-num">51 %</p></div>
+            <div><p class="rotulo">Referência impressa</p><p class="ref">4,0 a 5,6 %</p></div>
+          </div>
+          <p class="motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+          <label class="rotulo-campo" for="cft-v">Valor que está no laudo</label>
+          <div class="decide">
+            <div class="campo em-uso"><input id="cft-v" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+            <button class="btn alto">Guardar</button>
+          </div>
+          <button class="btn fraco nao-exame">Não é exame</button>
+        </article>
+      </li>
+      <li class="fio-item" style="--py:28px">
+        <span class="ponto"></span>
+        <div class="folha item2">
+          <p><strong>GAMA GT</strong>Nome não reconhecido</p>
+          <button class="btn fraco">Abrir</button>
+        </div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="sem-duvida"><span>21 valores lidos sem dúvida</span><button class="btn fraco" aria-label="Ver os 21 valores lidos sem dúvida">Ver</button></div>
+      </li>
+    </ol>
+
+    <div class="doca fio-item futuro fim">
+      <span class="ponto"></span>
+      <button class="btn cheio alto desligado" disabled>Confirmar laudo<span>Faltam 2 decisões</span></button>
+    </div>
+  </div></section>
+</div>
+</body>
+</html>

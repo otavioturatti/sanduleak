@@ -1,0 +1,9 @@
+/* Letra Sanduleak Redonda, versão 0.2 (21/11/2026). Gerado por identidade/gerador/fonte.mjs.
+   Copie o arquivo .woff2 para junto deste CSS. A faixa de peso evita o negrito falso do navegador. */
+@font-face {
+  font-family: 'Sanduleak Redonda';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('SanduleakRedonda-Regular.woff2') format('woff2'), url('SanduleakRedonda-Regular.ttf') format('truetype');
+}

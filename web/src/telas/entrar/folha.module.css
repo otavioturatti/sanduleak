@@ -1,0 +1,51 @@
+/* O miolo das folhas das telas de céu inteiro (maquetes/60-entrar.html): campos, ações, a nota ao lado do botão,
+   a lista fina e o código do SMS. Vale para entrar, crianças, criar, aguardar e sair.
+   Os respiros encolhem com a janela baixa, como o alto do céu (--aperto, de ui/ceuInteiro.module.css). */
+
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: calc(20px - var(--aperto, 0px) * 0.0286); }
+
+.acoes { display: flex; align-items: center; gap: 12px; margin-top: calc(20px - var(--aperto, 0px) * 0.0286); }
+/* No computador, a nota ao lado do botão, separada por uma linha */
+.lado { flex: 1; margin: 0 0 0 4px; padding: 0 0 0 16px; border-left: 1px solid var(--linha-clara); font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); text-wrap: pretty; }
+.lado strong, .convite strong, .ajuda strong { font-weight: 600; color: var(--tinta); }
+.convite { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linha-clara); font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.ajuda { margin-top: 6px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); text-wrap: pretty; }
+
+.listaFina { margin-top: calc(12px - var(--aperto, 0px) * 0.0143); }
+.listaFina li { padding: calc(9px - var(--aperto, 0px) * 0.0107) 0; border-top: 1px solid var(--linha-clara); font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); text-wrap: pretty; }
+.listaFina li:last-child { border-bottom: 1px solid var(--linha-clara); }
+.listaFina li b { font-weight: 600; }
+
+/* A falha que vale para a folha inteira (muitos pedidos, o servidor não respondeu): o que houve em negrito,
+   o que fazer em texto de apoio. Colada aos campos quando vem logo depois deles. */
+.falha { margin-top: 16px; }
+.falha > span { color: var(--tinta-2); }
+.falha.colada { margin-top: 6px; }
+
+/* O que mudou sem interromper ("Pedimos outro link") */
+.feito { margin-top: 14px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta); }
+.feito:empty { margin-top: 0; }
+
+/* Código do SMS: o rótulo um pouco abaixo do texto, o botão da altura do campo grande */
+.codigo { margin-top: calc(18px - var(--aperto, 0px) * 0.0286); }
+.botaoDoCodigo.botaoDoCodigo { min-height: calc(64px - var(--aperto, 0px) * 0.043); padding: 0 28px; }
+/* Com erro, a mensagem vem antes do rótulo, colada ao campo (quadro codigo-erro-c); no leitor de tela ela
+   continua ligada ao campo e é lida na hora */
+.codigoComErro { display: flex; flex-direction: column; margin-top: 6px; }
+.codigoComErro > p[role='alert'] { order: -1; margin: 0 0 14px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.codigoComErro > p[role='alert'] strong { color: var(--tinta); }
+.prazo { margin-top: calc(12px - var(--aperto, 0px) * 0.0143); }
+.prazoComErro { margin-top: 14px; }
+.ajudaSeguida { margin-top: calc(8px - var(--aperto, 0px) * 0.0143); }
+.acoes.acoesDoCodigo { margin-top: calc(16px - var(--aperto, 0px) * 0.0214); }
+.acoes.acoesDoCodigoComErro { margin-top: 12px; }
+
+@media (max-width: 719.98px) {
+  .campos { grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+  .acoes { flex-direction: column; align-items: stretch; margin-top: 16px; }
+  .convite { margin-top: 14px; padding-top: 12px; }
+  .codigo { margin-top: 14px; }
+  .botaoDoCodigo.botaoDoCodigo { min-height: 48px; margin-top: 12px; }
+  .prazo { margin-top: 10px; }
+  .acoes.acoesDoCodigo { margin-top: 10px; }
+}

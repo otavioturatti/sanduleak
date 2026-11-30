@@ -1,0 +1,63 @@
+/* Folha: o registro como papel branco pousado no campo (maquetes/fio.css, .folha). Sem sombra: a linha separa. */
+.folha { background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); color: var(--tinta); }
+.nova { border-color: var(--forte); }
+
+/* ---------- Folha que abre (Folha com `abre`) ----------
+   A folha inteira leva a outra tela. O link que abre (o título) leva data-abre: o ::after dele cobre a folha, que é a
+   área do clique; botão dentro da folha fica por cima (position: relative e z-index: 1, na tela). No mouse, no foco e
+   no dedo: a borda escurece, o título sublinha, a miniatura do mesmo item responde junto e o ponto do fio acende
+   (ui/fio/fio.module.css). O foco leva o contorno de 2 px na folha, não no link. O fundo só muda no dedo. */
+.abre { position: relative; transition: border-color var(--rapido) var(--saida), background-color var(--rapido) var(--saida); }
+/* A folha nova já tem a borda Petróleo: ela fica. */
+.abre.nova { --borda-que-abre: var(--forte); }
+.abre [data-abre] { color: inherit; text-decoration-line: none; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.abre [data-abre]::after { content: ''; position: absolute; inset: 0; border-radius: var(--raio); }
+.abre [data-abre]:focus-visible { outline: none; }
+@media (hover: hover) and (pointer: fine) {
+  .abre:has([data-abre]:hover),
+  [data-fio-item]:has([data-abre]:hover) > .abre { border-color: var(--borda-que-abre); }
+  .abre [data-abre]:hover,
+  [data-fio-item]:has([data-abre]:hover) > .abre [data-abre] { text-decoration-line: underline; }
+  /* A miniatura pendurada no mesmo ponto é a mesma coisa: responde junto, venha o mouse por onde vier */
+  [data-fio-item]:has([data-abre]:hover) .miniatura { border-color: var(--borda-que-abre); }
+}
+.abre:has([data-abre]:focus-visible) { border-color: var(--borda-que-abre); outline: 2px solid var(--forte); outline-offset: 2px; }
+.abre [data-abre]:focus-visible { text-decoration-line: underline; }
+/* Apertado: o estado do mouse na hora (sem transição de entrada) e o fundo um tom abaixo; volta em --rapido */
+.abre:has([data-abre]:active),
+[data-fio-item]:has([data-abre]:active) > .abre { border-color: var(--borda-que-abre); background-color: var(--fundo-apertado); transition: none; }
+[data-fio-item]:has([data-abre]:active) .miniatura { border-color: var(--borda-que-abre); }
+
+/* Papel: a página do laudo, de canto menor. A imagem fica presa no alto à esquerda e não encolhe. */
+.papel { position: relative; overflow: hidden; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio-p); }
+
+/* Miniatura da primeira página, pendurada no ponto do fio (48 x 68) ou ao lado do registro novo (98 x 135) */
+.miniatura {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 68px;
+  border: 1px solid var(--linha-campo);
+  border-radius: var(--raio-p);
+  background: var(--branco);
+  object-fit: cover;
+  object-position: top;
+  transition: border-color var(--rapido) var(--saida);
+}
+.miniaturaGrande { width: 98px; height: 135px; }
+/* Enquanto a imagem não chega: o mesmo papel, vazio */
+.miniaturaVazia { background: var(--branco); }
+
+/* "Só dado fictício": toda tela leva. Contorno fino, nunca abaixo de 13 px. */
+.ficticio {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  border-radius: var(--raio-p);
+  font-size: var(--letra-minima);
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--tinta-2);
+}
+/* Sobre o escuro, ao lado dos controles do topo, ela é etiqueta chapada e menor: sem a borda que a faria parecer botão */
+:global(.escuro) .ficticio { padding: 3px 8px; border-color: transparent; background-color: var(--linha-escura); color: var(--luz-2); }

@@ -1,0 +1,227 @@
+/* A linha do tempo, a casa da criança (maquetes/30-linha-do-tempo.html, .lt e .lt-t). Os números são os da maquete,
+   no quadro de até 1440 px (moldura): a lista com o fio em x = 168 e as folhas em 252 (a miniatura do laudo fica
+   pendurada entre o fio e a folha), e a coluna da direita de 352 px, que termina a 40 px da borda do quadro, a mesma
+   borda da conta no topo. No telefone, o fio em x = 28 e as folhas em 48. */
+
+.tela { position: relative; }
+.sentinela { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.corpo { display: grid; grid-template-columns: minmax(0, 1fr) 352px; column-gap: 32px; align-items: start; padding-right: 40px; }
+/* O fio que continua para baixo do último registro para no fim da coluna, não no fim da página */
+.lista { min-width: 0; align-self: stretch; overflow: clip; overflow-clip-margin: 8px; }
+
+/* Cabeçalho da lista: o título e a frase que diz o que está valendo. Um arranjo só, com e sem filtro: na linha de cima
+   o título e, à direita, os botões ("Ver todos os registros", "Baixar"); na de baixo, a frase inteira. A lista começa
+   sempre no mesmo lugar, e o botão de baixar não muda de lugar a cada clique na constelação. */
+.cab { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 20px 0 0 252px; }
+.cab h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 28px; line-height: 34px; color: var(--tinta); }
+.cab p { order: 3; flex-basis: 100%; min-width: 0; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+/* Os botões ocupam a altura do título na linha (sobram 6 px em cima e 4 embaixo), como quando ficavam soltos */
+.aDireita { order: 2; display: flex; gap: 12px; align-self: flex-start; margin: -6px 0 -4px auto; }
+.fio { margin-top: 16px; }
+
+/* ---------- Itens do fio ---------- */
+.item { scroll-margin-top: 184px; }
+.item:focus { outline: none; }
+.data { left: 40px; width: 104px; }
+/* A miniatura do laudo, pendurada no ponto, entre o fio e a folha */
+.pendurada { position: absolute; left: calc(var(--fio-x) + 18px); top: calc(var(--py) - 16px); z-index: 1; display: block; }
+
+/* A linha do que espera: a primeira do fio, sem ponto */
+.espera { padding-bottom: 6px; scroll-margin-top: 184px; }
+.espera p { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+.espera strong { font-weight: 600; color: var(--tinta); }
+
+/* Separador de ano, no histórico longo */
+.anoItem { min-height: 40px; scroll-margin-top: 184px; }
+.anoItem:focus { outline: none; }
+.ano { font-family: var(--titulo); font-weight: 400; font-synthesis: none; position: absolute; left: 40px; top: 0; width: 104px; text-align: right; font-size: 30px; line-height: 40px; color: var(--tinta); }
+
+/* ---------- A folha de cada registro ---------- */
+.registro { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; padding: 14px 20px 14px 24px; }
+.registro > div:first-of-type { flex: 1; min-width: 0; }
+.titulo { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 21px; line-height: 26px; color: var(--tinta); text-wrap: balance; }
+/* O título é o link que abre o registro; a folha inteira é a área do clique, e ela responde ao mouse, ao teclado e ao
+   dedo junto com a miniatura e o ponto do fio (Folha abre e data-abre: src/ui/LEIA.md, "A linguagem de interação") */
+/* Botão dentro de um cartão clicável fica por cima da área do clique */
+.acima { position: relative; z-index: 1; }
+
+.meta { margin-top: 4px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); text-wrap: pretty; }
+.verificado { color: var(--forte); font-weight: 600; white-space: nowrap; }
+.naoVerificado { color: var(--tinta-2); font-weight: 600; white-space: nowrap; }
+.selos { flex: none; }
+/* Com "Conferir também" ao lado, o título ocupa a linha de cima inteira, e os selos e o botão descem para o pé da
+   folha, ao lado de quem enviou: o título longo não encosta neles */
+.lado { display: flex; align-items: center; gap: 12px; flex: none; }
+.comLado { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: end; }
+.comLado > .textoDoRegistro { display: contents; }
+.comLado .titulo { grid-column: 1 / -1; }
+.comLado .meta { grid-column: 1; }
+/* Até o pé da folha: no recusado, o motivo ocupa uma terceira linha, e o botão fica ao lado dele */
+.comLado > .lado { grid-column: 2; grid-row: 2 / span 2; }
+
+/* O registro da vez: folha grande, borda Petróleo, o único botão principal */
+.novo { align-items: flex-start; padding: 20px 24px; }
+.novo .titulo { font-size: 28px; line-height: 34px; }
+.novo .meta { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; }
+.situacao { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+/* O recusado, no lugar dele: o motivo e o que fazer, em texto, embaixo de quem enviou */
+.motivo { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); text-wrap: pretty; }
+.comLado .motivo { grid-column: 1; }
+
+/* Primeiro uso: o único ponto aceso ensina o que vai aparecer no fio */
+.comeco { padding: 24px 28px 26px; }
+.comeco h3 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 28px; line-height: 34px; color: var(--tinta); }
+.comeco > p { margin-top: 8px; max-width: 64ch; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); text-wrap: pretty; }
+.comeco > a { margin-top: 20px; }
+
+/* Carregando */
+.buscando { font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+
+/* Filtro sem nenhum registro do grupo */
+.nenhum { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+
+/* Mais antigos: o ponto do fim, com o botão que pede a página seguinte */
+.mais { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.mais .meta { margin: 0; }
+.mais > [role='alert'] { flex-basis: 100%; max-width: 640px; }
+
+/* Nota curta embaixo do fio e os avisos do nível essencial */
+.notaFio { margin-top: 16px; padding-left: 252px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+.avisos { margin-top: 40px; padding-left: 252px; }
+.avisos h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 24px; line-height: 30px; color: var(--tinta); }
+.avisos > p { margin-top: 6px; max-width: 60ch; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+.avisos ul { margin-top: 10px; }
+.avisos li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--linha-campo); }
+.avisos li > div { flex: 1; min-width: 0; }
+.avisoTexto { font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); text-wrap: pretty; }
+
+/* A barra de anos, presa embaixo do topo encolhido, só sobre a coluna da lista. Ela é fixa: soma a margem de fora do
+   quadro (estilo/tokens.css, --quadro) para ficar em cima da lista em qualquer largura. */
+.barraPresa { position: fixed; left: calc((100% - min(100%, var(--quadro))) / 2); top: 108px; z-index: calc(var(--camada-topo) - 1); width: calc(min(100%, var(--quadro)) - 424px); }
+
+/* ---------- Coluna da direita: acompanha a página, sem rolar por dentro ----------
+   Uma barra de rolagem por tela. Presa 20 px abaixo do topo encolhido (a folha de cima tem a margem) quando cabe na
+   janela; mais alta que a janela, rola com a página e para quando o pé dela aparece. O top vem medido da tela
+   (rolagem.ts, useColunaPresa); 108 é o valor antes da medida. */
+.direita { min-width: 0; position: sticky; top: 108px; }
+.direita[hidden] { display: none; }
+
+.sobre { position: relative; margin-top: 20px; padding: 20px 24px 12px; }
+.sobre > :is(h2, h3):first-child { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 26px; line-height: 32px; color: var(--tinta); }
+.seloDoSobre { margin-top: 10px; }
+/* Na volta de quem escreveu: "Guardado às 14h20.", no lugar onde aconteceu, sem cor de sucesso nem ícone */
+.guardou { margin-top: 8px; font-size: var(--letra-controle); line-height: 22px; font-weight: 600; color: var(--tinta); }
+.linhas { margin-top: 14px; }
+.linhas dl > div, .linhas > p { padding: 10px 0; border-top: 1px solid var(--linha-clara); }
+.linhas dt { font-size: var(--letra-apoio); line-height: 20px; font-weight: 600; color: var(--tinta-2); }
+.linhas dd { margin: 2px 0 0; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); text-wrap: pretty; }
+.linhas > p { font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); text-wrap: pretty; }
+.atualizar { position: absolute; right: 16px; top: 16px; }
+.semTexto { padding-bottom: 20px; }
+.vazio { margin-top: 10px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); }
+.vazio + .meta { margin-top: 8px; }
+.semTexto > a { margin-top: 16px; }
+
+.exames { margin-top: 24px; }
+.exames h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 22px; line-height: 28px; color: var(--tinta); }
+.exames ul { margin-top: 6px; }
+/* Cada exame é uma linha que abre o gráfico, sobre o campo: a linha do sistema (linhaQueAbre). A linha inteira é o
+   clique; no mouse, no foco e no dedo a folha branca aparece atrás dela e o nome sublinha. O marcador é um elemento
+   (o ::before da linha é a folha). */
+.exameNaColuna { composes: linhaQueAbre from '../../estilo/comum.module.css'; display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: var(--letra-controle); line-height: 20px; }
+.marcador { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--forte); }
+.exames > p { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+.exames > .todosOsExames { margin-top: 8px; }
+/* O link de texto do sistema (comum.link), com a altura de toque */
+.todosOsExames a { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* Observações da escola, para a família: as duas mais recentes, no alto da coluna */
+.obs { margin-top: 20px; padding: 18px 24px 16px; }
+.obs h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 22px; line-height: 28px; color: var(--tinta); }
+.obs h2 + .meta { margin-top: 2px; }
+.obs ol { margin-top: 10px; }
+.obs li { padding: 10px 0; border-top: 1px solid var(--linha-clara); }
+.tema { font-size: var(--letra-apoio); line-height: 20px; font-weight: 600; color: var(--tinta-2); }
+.obsTexto { margin-top: 2px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); text-wrap: pretty; }
+.obs > button { margin-top: 6px; }
+
+.baixar { margin-top: 24px; }
+.falhaPequena { margin-top: 20px; }
+
+/* Janela baixa do computador: o cabeçalho e o começo do fio apertam um pouco, para o registro que espera quem olha
+   (o único botão principal) aparecer inteiro na primeira tela de um notebook de 1366 x 650 */
+@media (min-width: 720px) and (max-height: 760px) {
+  .cab { padding-top: 12px; }
+  .fio { margin-top: 10px; }
+}
+
+/* Computador estreito: a coluna da direita desce para baixo da lista */
+@media (min-width: 720px) and (max-width: 1099.98px) {
+  .corpo { grid-template-columns: minmax(0, 1fr); }
+  .direita { position: static; padding-left: 252px; }
+  .barraPresa { width: 100%; }
+}
+
+/* ---------- Telefone ---------- */
+@media (max-width: 719.98px) {
+  .corpo { display: block; padding: 0; }
+  .lista { overflow: visible; }
+  .cab { display: block; padding: 0; }
+  .cabFiltrada { padding: 16px 16px 0 48px; }
+  .cab h2 { font-size: 22px; line-height: 28px; }
+  .cab p { margin-top: 4px; font-size: var(--letra-apoio); line-height: 20px; }
+  .aDireita { margin: 10px 0 0; }
+
+  .item { padding: 0 16px 0 48px; scroll-margin-top: 100px; }
+  .espera { padding: 0 16px 0 48px; scroll-margin-top: 100px; }
+  .esperaUm { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+  .espera a { display: inline-flex; align-items: center; min-height: 44px; }
+  .dataNoTelefone { display: flex; align-items: baseline; gap: 8px; height: 24px; font-size: var(--letra-apoio); color: var(--tinta-2); }
+  .dataNoTelefone span { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 20px; line-height: 24px; color: var(--tinta); }
+
+  .registro { display: block; min-height: 0; margin-top: 8px; padding: 16px; }
+  .titulo { font-size: 20px; line-height: 26px; white-space: normal; }
+  .novo .titulo { font-size: 22px; line-height: 28px; }
+  .novo .meta { margin-top: 4px; font-size: var(--letra-apoio); line-height: 20px; }
+  .registro .selos { margin-top: 12px; }
+  .registro .acima { margin-top: 14px; }
+  .motivo { font-size: var(--letra-apoio); line-height: 20px; }
+  /* Entre o fio e a folha não cabe: a miniatura vai dentro da folha, à esquerda do título */
+  .comMini { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; align-items: start; }
+  .comMini > * { grid-column: 1 / -1; }
+  .comMini > .miniNoTelefone { grid-column: 1; }
+  .comMini > .textoDoRegistro { grid-column: 2; }
+
+  .comeco { padding: 16px; }
+  .comeco h3 { font-size: 22px; line-height: 28px; }
+  .comeco > p { font-size: var(--letra-controle); line-height: 22px; }
+  .comeco > a { margin-top: 16px; }
+
+  .notaFio { margin: 14px 16px 0 48px; padding: 0; font-size: var(--letra-apoio); line-height: 20px; }
+  .avisos { margin: 32px 16px 0 48px; padding: 0; }
+  .avisos h2 { font-size: 22px; line-height: 28px; }
+  .avisos li { display: block; }
+  .avisos li > button { margin-top: 8px; }
+
+  .direita { position: static; }
+  /* Com o filtro, a coluna desce um respiro maior: as observações não parecem parte da lista filtrada */
+  .filtrada .direita { padding-top: 12px; }
+  /* "Atualizar" na linha do título, à direita; o selo desce para a linha de baixo, sem o botão por cima dele */
+  .sobre:has(> .atualizar) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+  .sobre:has(> .atualizar) > * { grid-column: 1 / -1; }
+  .sobre:has(> .atualizar) > :is(h2, h3):first-child { grid-column: 1; grid-row: 1; }
+  .sobre:has(> .atualizar) > .atualizar { position: static; grid-column: 2; grid-row: 1; }
+  /* Sem passar do mouse no toque: o nome do exame é sublinhado sempre, para se ver que abre */
+  .exames .exameNaColuna a[data-abre] { text-decoration-line: underline; text-underline-offset: 3px; }
+  .sobre, .obs, .exames, .baixar, .falhaPequena { margin: 20px 16px 0 48px; }
+  .sobre, .obs { padding: 16px; }
+  .sobre > :is(h2, h3):first-child { font-size: 22px; line-height: 28px; }
+  .linhas { margin-top: 10px; }
+  .linhas dl > div, .linhas > p { padding: 8px 0; }
+  .vazio { font-size: var(--letra-controle); line-height: 22px; }
+  .semTexto > a { margin-top: 14px; }
+  .exameNaColuna { min-height: 44px; }
+  .todosOsExames a { min-height: 44px; }
+}

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideia 1: O fio</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Ideia 1, O fio. Tudo escopado com i1-. Coordenadas fixas: cada tela é uma captura do aplicativo aberto. */
+
+/* ---------- Comum da ideia ---------- */
+.i1-r { font-family: var(--titulo); font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+.i1-escuro { position: absolute; left: 0; right: 0; top: 0; background-color: var(--escuro); color: var(--luz); }
+.i1-claro { position: absolute; left: 0; right: 0; bottom: 0; background-color: var(--claro); }
+.i1-abs { position: absolute; }
+
+/* O fio: um caminho só, em duas cópias recortadas (claro no campo escuro, Petróleo no campo claro) */
+.i1-fio { position: absolute; left: 0; top: 0; pointer-events: none; }
+.i1-fio path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.i1-fio .no-escuro { stroke: var(--luz-2); }
+.i1-fio .no-claro { stroke: var(--forte); }
+
+/* Os pontos pendurados no fio (marcador de lista é o ponto, nunca estrela) */
+.i1-ponto { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--escuro); color: var(--escuro); }
+.i1-ponto.aceso { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--forte); color: var(--forte); outline: 1px solid var(--forte); outline-offset: 4px; }
+.i1-ponto.ponto-aceso { position: absolute; }
+.i1-ponto.ponto-aceso::after { animation-delay: 2.5s; }
+
+/* Folha: o registro como papel branco */
+.i1-folha { position: absolute; background: var(--branco); border: 1px solid var(--linha); border-radius: 8px; }
+.i1-folha.nova { border-color: var(--forte); }
+.i1-meta { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.i1-ok { color: var(--forte); font-weight: 600; }
+.i1-nao { color: var(--tinta-2); font-weight: 600; }
+.i1-selos { display: flex; flex-wrap: wrap; gap: 8px; }
+.i1-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--forte); color: var(--branco); font-size: 14px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.i1-escuro .ficticio { color: var(--luz-2); }
+
+/* Campo com o valor já digitado, no estado de foco */
+.i1-foco { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+
+/* Movimento: um de cada vez. O nome entra em foco, depois o fio se desenha, depois o ponto acende. */
+.i1-ic .fio-desenha { animation-duration: 1.9s; animation-delay: .9s; }
+.i1-cc .fio-desenha, .i1-ct .fio-desenha { animation-duration: 1.7s; animation-delay: .3s; }
+.i1-cc .ponto-aceso::after, .i1-ct .ponto-aceso::after { animation-delay: 2s; }
+.i1-it .fio-desenha { animation-duration: 1.7s; animation-delay: .8s; }
+
+/* ---------- inicio-c: linha do tempo no computador ---------- */
+.i1-ic .i1-palavra { position: absolute; left: 48px; top: 30px; height: 18px; color: var(--luz); }
+.i1-ic .i1-topo-dir { position: absolute; right: 48px; top: 24px; display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--luz-2); }
+.i1-ic .i1-pipa { position: absolute; left: 60px; top: 70px; height: 132px; color: var(--luz); }
+.i1-ic .i1-nome { position: absolute; left: 168px; top: 86px; }
+.i1-ic .i1-nome h1 { font-size: 58px; line-height: 64px; color: var(--luz); white-space: nowrap; }
+.i1-ic .i1-nome p { margin-top: 10px; font-size: 18px; line-height: 24px; color: var(--luz-2); }
+
+.i1-cons { position: absolute; }
+.i1-cons svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.i1-cons line { stroke: var(--luz-3); stroke-width: 1; stroke-linecap: round; }
+.i1-cons .estrela { position: absolute; color: var(--luz-3); }
+.i1-cons .estrela.acesa { color: var(--luz); }
+.i1-rot { position: absolute; text-align: center; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--luz-2); }
+.i1-rot span { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--luz-3); }
+.i1-rot.aceso { color: var(--luz); }
+.i1-rot.aceso span { color: var(--luz-2); }
+.i1-ic .i1-enviar { position: absolute; left: 210px; top: 120px; transform: translateX(-50%); }
+
+.i1-ic .i1-cab { position: absolute; left: 196px; top: 300px; display: flex; align-items: baseline; gap: 16px; }
+.i1-ic .i1-cab h2 { font-size: 28px; line-height: 34px; }
+.i1-ic .i1-cab p { font-size: 15px; color: var(--tinta-2); }
+
+.i1-data { position: absolute; left: 40px; width: 104px; text-align: right; }
+.i1-data .i1-r { display: block; font-size: 24px; line-height: 30px; color: var(--tinta); }
+.i1-data span + span { display: block; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+
+.i1-ic .i1-c1 { left: 196px; top: 350px; width: 812px; height: 182px; padding: 20px 24px; display: flex; gap: 24px; }
+.i1-ic .i1-c1 > div { flex: 1; min-width: 0; }
+.i1-ic .i1-c1 h3 { font-size: 28px; line-height: 34px; }
+.i1-ic .i1-c1 .i1-meta { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.i1-ic .i1-sit { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 22px; color: var(--tinta); }
+.i1-ic .i1-acoes { margin-top: 16px; display: flex; gap: 12px; }
+.i1-ic .i1-mini { width: 98px; height: 135px; border: 1px solid var(--linha); border-radius: 2px; object-fit: cover; object-position: top; flex: none; }
+
+.i1-ic .i1-cp { left: 196px; width: 812px; height: 80px; padding: 0 20px 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.i1-ic .i1-cp h3 { font-size: 21px; line-height: 26px; white-space: nowrap; }
+.i1-ic .i1-cp .i1-meta { margin-top: 4px; white-space: nowrap; }
+.i1-ic .i1-cp .i1-selos { flex: none; }
+
+.i1-ic .i1-sobre { left: 1040px; top: 300px; width: 352px; padding: 20px 24px 12px; }
+.i1-ic .i1-sobre h2 { font-size: 26px; line-height: 32px; }
+.i1-ic .i1-sobre .selo { margin-top: 10px; }
+.i1-ic .i1-sobre dl { margin: 14px 0 0; }
+.i1-ic .i1-sobre dl div { padding: 9px 0; border-top: 1px solid var(--linha-clara); }
+.i1-ic .i1-sobre dt { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--tinta); }
+.i1-ic .i1-sobre dd { margin: 2px 0 0; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.i1-ic .i1-exames { position: absolute; left: 1040px; top: 716px; width: 352px; }
+.i1-ic .i1-exames h2 { font-size: 22px; line-height: 28px; }
+.i1-ic .i1-exames ul { margin-top: 6px; }
+.i1-ic .i1-exames li { display: flex; align-items: center; gap: 12px; min-height: 32px; font-size: 15px; color: var(--tinta); }
+.i1-ic .i1-exames li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--forte); }
+.i1-ic .i1-exames li span { margin-left: auto; font-size: 14px; color: var(--tinta-2); }
+
+/* ---------- conferir-c: enviar e conferir no computador ---------- */
+.i1-cc .i1-voltar { position: absolute; left: 40px; top: 32px; }
+.i1-cc .i1-pipa { position: absolute; left: 717.7px; top: 18px; height: 64px; color: var(--luz); }
+.i1-cc .i1-doc { position: absolute; left: 772px; top: 14px; }
+.i1-cc .i1-doc h1 { font-size: 28px; line-height: 34px; color: var(--luz); }
+.i1-cc .i1-doc p { font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.i1-cc .i1-fic { position: absolute; right: 40px; top: 24px; }
+
+.i1-papel { position: absolute; overflow: hidden; background: var(--branco); border: 1px solid var(--linha); border-radius: 4px; }
+.i1-papel img { position: absolute; max-width: none; }
+.i1-cc .i1-papel { left: 40px; top: 128px; width: 660px; height: 800px; }
+.i1-cc .i1-papel img { left: 0; top: 0; width: 660px; }
+.i1-cc .i1-zoom { position: absolute; left: 16px; top: 718px; display: flex; align-items: center; gap: 14px; padding-left: 16px;
+  background: var(--branco); border: 1px solid var(--linha); border-radius: 999px; font-size: 14px; color: var(--tinta-2); }
+.i1-cc .i1-zoom .btn { border-color: transparent; border-left-color: var(--linha); border-radius: 0 999px 999px 0; }
+
+.i1-cc .i1-col-cab { position: absolute; left: 772px; top: 124px; }
+.i1-cc .i1-col-cab h2 { font-size: 30px; line-height: 36px; }
+.i1-cc .i1-col-cab p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.i1-item { padding: 22px 24px; }
+.i1-item-topo { display: flex; align-items: center; gap: 12px; }
+.i1-item-topo h3 { font-size: 24px; line-height: 30px; }
+.i1-item-leu-txt { margin-left: auto; font-size: 16px; color: var(--tinta-2); }
+.i1-item-leu-txt strong { color: var(--tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+.i1-leu { display: flex; gap: 56px; margin-top: 14px; }
+.i1-rotulo { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.i1-leu-num { font-size: 52px; line-height: 58px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.i1-ref { font-size: 20px; line-height: 28px; margin-top: 4px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.i1-motivo { margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--tinta); }
+.i1-rotulo-campo { display: block; margin-top: 16px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.i1-decide { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.i1-decide .campo { width: 200px; }
+.i1-direita { margin-left: auto; }
+
+.i1-cc .i1-sem-duvida { left: 772px; top: 730px; width: 628px; height: 60px; padding: 0 8px 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.i1-cc .i1-sem-duvida p { font-size: 16px; line-height: 22px; }
+.i1-cc .i1-sem-duvida p strong { font-weight: 600; }
+.i1-cc .i1-sem-duvida .i1-meta { margin-left: 10px; }
+.i1-cc .i1-confirmar { position: absolute; left: 772px; top: 810px; display: flex; align-items: center; gap: 16px; font-size: 15px; color: var(--tinta-2); }
+.i1-cc .desligado { background: #CFE3DF; border-color: #CFE3DF; color: var(--tinta-2); }
+.i1-cc .i1-nota { position: absolute; left: 772px; top: 864px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* ---------- inicio-t: linha do tempo no telefone ---------- */
+.i1-it .i1-palavra { position: absolute; left: 20px; top: 24px; height: 16px; color: var(--luz); }
+.i1-it .i1-fic { position: absolute; right: 16px; top: 18px; }
+.i1-it .i1-pipa { position: absolute; left: 20px; top: 62px; height: 92px; color: var(--luz); }
+.i1-it .i1-nome { position: absolute; left: 92px; top: 64px; width: 282px; }
+.i1-it .i1-nome h1 { font-size: 30px; line-height: 34px; color: var(--luz); }
+.i1-it .i1-nome p { margin-top: 6px; font-size: 16px; line-height: 22px; color: var(--luz-2); }
+.i1-it .i1-rot { font-size: 13px; line-height: 18px; }
+
+.i1-data-t { position: absolute; left: 48px; display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--tinta-2); }
+.i1-data-t .i1-r { font-size: 20px; line-height: 24px; color: var(--tinta); }
+.i1-it .i1-c1 { left: 48px; top: 296px; width: 326px; padding: 16px; }
+.i1-it .i1-c1 h3 { font-size: 22px; line-height: 28px; }
+.i1-it .i1-c1 .i1-meta { margin-top: 4px; }
+.i1-it .i1-c1 .i1-selos { margin-top: 12px; }
+.i1-it .i1-c1 .btn { width: 100%; margin-top: 14px; min-height: 48px; }
+.i1-it .i1-c2 { left: 48px; top: 602px; width: 326px; padding: 14px 16px 16px; }
+.i1-it .i1-c2 h3 { font-size: 20px; line-height: 26px; }
+.i1-it .i1-c2 .i1-meta { margin-top: 4px; }
+.i1-it .i1-c2 .i1-selos { margin-top: 10px; }
+.i1-doca { position: absolute; left: 0; right: 0; bottom: 0; }
+.i1-it .i1-doca { height: 80px; background: var(--escuro); padding: 16px 20px; }
+.i1-it .i1-doca .btn { width: 100%; min-height: 48px; }
+
+/* ---------- conferir-t: enviar e conferir no telefone ---------- */
+.i1-ct .i1-pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.i1-ct .i1-doc { position: absolute; left: 56px; top: 12px; }
+.i1-ct .i1-doc h1 { font-size: 24px; line-height: 30px; color: var(--luz); }
+.i1-ct .i1-doc p { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--luz-2); }
+.i1-ct .i1-fic { position: absolute; right: 16px; top: 16px; }
+.i1-ct .i1-papel { left: 48px; top: 96px; width: 326px; height: 236px; }
+.i1-ct .i1-papel img { left: -11px; top: 0; width: 348px; }
+.i1-ct .i1-papel .btn { position: absolute; right: 8px; bottom: 8px; background: var(--branco); }
+.i1-ct .i1-item { left: 48px; top: 344px; width: 326px; height: 300px; padding: 16px; }
+.i1-ct .i1-item-topo { justify-content: space-between; }
+.i1-ct .i1-item-topo h3 { font-family: var(--texto); font-weight: 600; font-size: 17px; line-height: 22px; }
+.i1-ct .i1-item-topo span { font-size: 13px; color: var(--tinta-2); }
+.i1-ct .i1-leu { gap: 32px; margin-top: 10px; }
+.i1-ct .i1-rotulo { font-size: 13px; line-height: 18px; }
+.i1-ct .i1-leu-num { font-size: 40px; line-height: 44px; }
+.i1-ct .i1-ref { font-size: 16px; line-height: 22px; margin-top: 2px; }
+.i1-ct .i1-motivo { margin-top: 8px; font-size: 15px; line-height: 21px; }
+.i1-ct .i1-rotulo-campo { margin-top: 12px; font-size: 13px; line-height: 18px; }
+.i1-ct .i1-decide { margin-top: 6px; gap: 8px; }
+.i1-ct .i1-decide .campo { width: auto; flex: 1; }
+.i1-ct .i1-decide .btn { min-height: 48px; }
+.i1-ct .i1-nao-exame { margin-top: 8px; }
+.i1-ct .i1-item2 { left: 48px; top: 652px; width: 326px; height: 56px; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 12px; }
+.i1-ct .i1-item2 p { flex: 1; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.i1-ct .i1-item2 p strong { display: block; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+.i1-ct .i1-sem-duvida { position: absolute; left: 48px; top: 714px; width: 326px; height: 44px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; color: var(--tinta); }
+.i1-ct .i1-sem-duvida .btn { min-width: 64px; }
+.i1-ct .i1-doca { height: 76px; background: var(--branco); border-top: 1px solid var(--linha); padding: 14px 16px 0 48px; }
+.i1-ct .i1-doca .btn { width: 100%; min-height: 48px; justify-content: space-between; padding: 0 18px; }
+.i1-ct .i1-doca .btn span { font-weight: 400; font-size: 14px; }
+</style>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), t = p.get('tela'), h = document.documentElement;
+  if (t) h.classList.add('so');
+  if (p.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('parado');
+  document.addEventListener('DOMContentLoaded', function () {
+    if (t) { var q = document.querySelector('.quadro[data-tela="' + t + '"]'); if (q) q.classList.add('ativo'); }
+  });
+})();
+</script>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Ideia 1: O fio</h1><p>A linha do tempo é o fio da pipa: cada documento é um ponto pendurado nele, e conferir é ver o fio ligar o valor do laudo ao valor em dúvida.</p></header>
+
+  <!-- ==================== Linha do tempo, computador ==================== -->
+  <section class="quadro" data-tela="inicio-c"><p class="legenda">Linha do tempo, computador, 1440 x 900</p>
+  <div class="tela c i1-ic">
+    <div class="i1-escuro escuro ceu-fundo ceu-anda" style="height:280px">
+      <span class="marca-palavra i1-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="i1-topo-dir"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span></div>
+      <span class="pipa i1-pipa" aria-hidden="true"></span>
+      <div class="i1-nome">
+        <h1 class="i1-r em-foco">Benício Pedrassi Ervedal</h1>
+        <p>9 anos, nasceu em 31/08/2017</p>
+      </div>
+      <div class="i1-cons" style="left:960px;top:60px;width:440px;height:200px" aria-label="Quem cuida">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="i1-rot" style="left:-40px;top:134px;width:160px">Família<span>A mãe, responsável</span></p>
+        <p class="i1-rot aceso" style="left:150px;top:62px;width:120px">Saúde<span>Você e Taíssa</span></p>
+        <p class="i1-rot" style="left:320px;top:138px;width:120px">Escola<span>Escola Girassol</span></p>
+        <button class="btn i1-enviar">Enviar documento</button>
+      </div>
+    </div>
+    <div class="i1-claro" style="top:280px"></div>
+
+    <svg class="i1-fio" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <mask id="i1-ic-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+          <rect width="1440" height="900" fill="#fff"/>
+          <circle cx="168" cy="387" r="18" fill="#000"/>
+          <circle cx="168" cy="578" r="11" fill="#000"/>
+          <circle cx="168" cy="670" r="11" fill="#000"/>
+          <circle cx="168" cy="762" r="11" fill="#000"/>
+          <circle cx="168" cy="854" r="11" fill="#000"/>
+        </mask>
+        <clipPath id="i1-ic-ce"><rect x="0" y="0" width="1440" height="280"/></clipPath>
+        <clipPath id="i1-ic-cc"><rect x="0" y="280" width="1440" height="620"/></clipPath>
+      </defs>
+      <g mask="url(#i1-ic-m)">
+        <path class="fio-desenha no-escuro" clip-path="url(#i1-ic-ce)" style="--comprimento:760" d="M97.8 202 C97.8 246 168 236 168 296 L168 900"/>
+        <path class="fio-desenha no-claro" clip-path="url(#i1-ic-cc)" style="--comprimento:760" d="M97.8 202 C97.8 246 168 236 168 296 L168 900"/>
+      </g>
+    </svg>
+
+    <div class="i1-cab"><h2 class="i1-r">Linha do tempo</h2><p>5 registros, do mais novo ao mais antigo</p></div>
+
+    <p class="i1-data" style="top:372px"><span class="i1-r">27 nov</span><span>2026, hoje</span></p>
+    <article class="i1-folha nova i1-c1">
+      <div>
+        <h3 class="i1-r">Laudo de exames, Laboratório Quelvara</h3>
+        <p class="i1-meta">Coleta em 19/03/2024. Enviado hoje por você, Dra. Iolanda Ferraz Quintal, <span class="i1-ok">verificado</span>.</p>
+        <p class="i1-sit"><span class="selo aconferir">Aguardando confirmação</span>O leitor leu 17 valores: 15 sem dúvida e 2 para conferir.</p>
+        <div class="i1-acoes"><button class="btn">Conferir 2 valores</button><button class="btn sec">Ver o laudo</button></div>
+      </div>
+      <img class="i1-mini" src="../../duplo/acervo/laudo01-p1.png" alt="Primeira página do laudo enviado">
+    </article>
+
+    <p class="i1-data" style="top:563px"><span class="i1-r">26 nov</span><span>2026</span></p>
+    <article class="i1-folha i1-cp" style="top:548px">
+      <div><h3 class="i1-r">Hemograma, Lumeral Medicina Diagnóstica</h3>
+      <p class="i1-meta">Coleta em 12/08/2024. Conferido por Dra. Iolanda Ferraz Quintal, <span class="i1-ok">verificado</span></p></div>
+      <div class="i1-selos"><span class="selo conferido">Conferido</span></div>
+    </article>
+
+    <p class="i1-data" style="top:655px"><span class="i1-r">05 set</span><span>2025</span></p>
+    <article class="i1-folha i1-cp" style="top:640px">
+      <div><h3 class="i1-r">Relatório de fonoaudiologia</h3>
+      <p class="i1-meta">Sem leitura automática. Data e tipo informados por Taíssa Moreira Valente, <span class="i1-nao">não verificado</span></p></div>
+      <div class="i1-selos"><span class="selo manual">Registro à mão</span></div>
+    </article>
+
+    <p class="i1-data" style="top:747px"><span class="i1-r">18 out</span><span>2023</span></p>
+    <article class="i1-folha i1-cp" style="top:732px">
+      <div><h3 class="i1-r">Laudo de exames, Laboratório Quelvara</h3>
+      <p class="i1-meta">Coleta em 17/10/2023. Conferido pela família.</p></div>
+      <div class="i1-selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+    </article>
+
+    <p class="i1-data" style="top:839px"><span class="i1-r">12 abr</span><span>2023</span></p>
+    <article class="i1-folha i1-cp" style="top:824px">
+      <div><h3 class="i1-r">Laudo de exames, Laboratório Quelvara</h3>
+      <p class="i1-meta">Coleta em 11/04/2023. Conferido pela família.</p></div>
+      <div class="i1-selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+    </article>
+
+    <aside class="i1-folha i1-sobre">
+      <h2 class="i1-r">Sobre a criança</h2>
+      <span class="selo familia">Informado pela família</span>
+      <dl>
+        <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+        <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+        <div><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></div>
+        <div><dt>Restrição alimentar</dt><dd>Nenhuma informada.</dd></div>
+      </dl>
+    </aside>
+
+    <section class="i1-exames">
+      <h2 class="i1-r">Exames com mais de um ponto</h2>
+      <ul>
+        <li>Hemoglobina glicada (HbA1c)<span>3 conferidos</span></li>
+        <li>Glicose<span>3 conferidos</span></li>
+        <li>Colesterol total<span>3 conferidos</span></li>
+        <li>Hemoglobina<span>3 conferidos</span></li>
+      </ul>
+    </section>
+
+    <span class="i1-ponto aceso ponto-aceso" style="left:168px;top:387px"></span>
+    <span class="i1-ponto" style="left:168px;top:578px"></span>
+    <span class="i1-ponto" style="left:168px;top:670px"></span>
+    <span class="i1-ponto" style="left:168px;top:762px"></span>
+    <span class="i1-ponto" style="left:168px;top:854px"></span>
+  </div></section>
+
+  <!-- ==================== Enviar e conferir, computador ==================== -->
+  <section class="quadro" data-tela="conferir-c"><p class="legenda">Enviar e conferir, computador, 1440 x 900</p>
+  <div class="tela c i1-cc">
+    <div class="i1-escuro escuro ceu-fundo" style="height:108px">
+      <button class="btn sec i1-voltar">Voltar à linha do tempo</button>
+      <span class="pipa i1-pipa" aria-hidden="true"></span>
+      <div class="i1-doc">
+        <h1 class="i1-r">Benício Pedrassi Ervedal</h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>Página 1 de 1, 17 valores lidos</p>
+      </div>
+      <span class="ficticio i1-fic">Só dado fictício</span>
+    </div>
+    <div class="i1-claro" style="top:108px"></div>
+
+    <div class="i1-papel">
+      <img src="../../duplo/acervo/laudo01-p1.png" alt="Laudo de exames do Laboratório Quelvara, página 1, como foi enviado">
+      <div class="i1-zoom">Página 1 de 1<button class="btn fraco">Ampliar</button></div>
+    </div>
+
+    <svg class="i1-fio" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <mask id="i1-cc-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+          <rect width="1440" height="900" fill="#fff"/>
+          <circle cx="736" cy="245" r="18" fill="#000"/>
+          <circle cx="736" cy="561" r="11" fill="#000"/>
+          <circle cx="736" cy="832" r="18" fill="#000"/>
+        </mask>
+        <clipPath id="i1-cc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="i1-cc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <g mask="url(#i1-cc-m)">
+        <path class="fio-desenha no-escuro" clip-path="url(#i1-cc-ce)" style="--comprimento:752" d="M736 82 L736 832"/>
+        <path class="fio-desenha no-claro" clip-path="url(#i1-cc-cc)" style="--comprimento:752" d="M736 82 L736 832"/>
+      </g>
+    </svg>
+
+    <div class="i1-col-cab">
+      <h2 class="i1-r">2 valores para conferir</h2>
+      <p>O leitor leu 17 valores. Estes 2 ficaram em dúvida: confira com o papel ao lado.</p>
+    </div>
+
+    <article class="i1-folha nova i1-item" style="left:772px;top:208px;width:628px;height:300px">
+      <header class="i1-item-topo"><span class="i1-num">1</span><h3 class="i1-r">Hemoglobina glicada (HbA1c)</h3></header>
+      <div class="i1-leu">
+        <div><p class="i1-rotulo">O leitor leu</p><p class="i1-r i1-leu-num">51 %</p></div>
+        <div><p class="i1-rotulo">Referência impressa no laudo</p><p class="i1-ref">4,0 a 5,6 %</p></div>
+      </div>
+      <p class="i1-motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+      <label class="i1-rotulo-campo" for="i1-cc-v">Valor que está no laudo</label>
+      <div class="i1-decide">
+        <div class="campo i1-foco"><input id="i1-cc-v" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+        <button class="btn">Guardar</button>
+        <button class="btn fraco i1-direita">Não é exame</button>
+      </div>
+    </article>
+
+    <article class="i1-folha i1-item" style="left:772px;top:524px;width:628px;height:190px">
+      <header class="i1-item-topo"><span class="i1-num">2</span><h3 class="i1-r">GAMA GT</h3><p class="i1-item-leu-txt">O leitor leu <strong>12 UI/L</strong></p></header>
+      <p class="i1-motivo">O leitor não reconheceu o nome deste exame. Este valor fica guardado no laudo e não entra no gráfico.</p>
+      <div class="i1-decide" style="margin-top:16px"><button class="btn sec">Guardar sem gráfico</button></div>
+    </article>
+
+    <div class="i1-folha i1-sem-duvida">
+      <p><strong>15 valores lidos sem dúvida</strong><span class="i1-meta">Glicose, colesterol total, TSH e mais 12</span></p>
+      <button class="btn fraco">Ver</button>
+    </div>
+
+    <div class="i1-confirmar"><button class="btn desligado" disabled>Confirmar página</button><span>Faltam 2 decisões</span></div>
+    <p class="i1-nota">Ao confirmar, a página entra na linha do tempo com o seu nome.</p>
+
+    <span class="i1-ponto aceso ponto-aceso" style="left:736px;top:245px"></span>
+    <span class="i1-ponto" style="left:736px;top:561px"></span>
+    <span class="i1-ponto aceso" style="left:736px;top:832px"></span>
+  </div></section>
+
+  <!-- ==================== Linha do tempo, telefone ==================== -->
+  <section class="quadro" data-tela="inicio-t"><p class="legenda">Linha do tempo, telefone, 390 x 844</p>
+  <div class="tela t i1-it">
+    <div class="i1-escuro escuro ceu-fundo ceu-anda" style="height:248px">
+      <span class="marca-palavra i1-palavra" role="img" aria-label="Sanduleak"></span>
+      <span class="ficticio i1-fic">Só dado fictício</span>
+      <span class="pipa i1-pipa" aria-hidden="true"></span>
+      <div class="i1-nome">
+        <h1 class="i1-r em-foco">Benício Pedrassi Ervedal</h1>
+        <p>9 anos</p>
+      </div>
+      <div class="i1-cons" style="left:92px;top:174px;width:282px;height:64px" aria-label="Quem cuida">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela acesa" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="i1-rot aceso" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="i1-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="i1-rot" style="left:198px;top:42px;width:80px">Escola</p>
+      </div>
+    </div>
+    <div class="i1-claro" style="top:248px"></div>
+
+    <svg class="i1-fio" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <mask id="i1-it-m" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="844">
+          <rect width="390" height="844" fill="#fff"/>
+          <circle cx="28" cy="276" r="18" fill="#000"/>
+          <circle cx="28" cy="582" r="11" fill="#000"/>
+        </mask>
+        <clipPath id="i1-it-ce"><rect x="0" y="0" width="390" height="248"/></clipPath>
+        <clipPath id="i1-it-cc"><rect x="0" y="248" width="390" height="596"/></clipPath>
+      </defs>
+      <g mask="url(#i1-it-m)">
+        <path class="fio-desenha no-escuro" clip-path="url(#i1-it-ce)" style="--comprimento:700" d="M46.4 153 C46.4 200 28 196 28 252 L28 844"/>
+        <path class="fio-desenha no-claro" clip-path="url(#i1-it-cc)" style="--comprimento:700" d="M46.4 153 C46.4 200 28 196 28 252 L28 844"/>
+      </g>
+    </svg>
+
+    <p class="i1-data-t" style="top:264px"><span class="i1-r">27 nov 2026</span>hoje</p>
+    <article class="i1-folha nova i1-c1">
+      <h3 class="i1-r">Laudo de exames, Laboratório Quelvara</h3>
+      <p class="i1-meta">Coleta em 19/03/2024</p>
+      <div class="i1-selos"><span class="selo aconferir">Aguardando confirmação</span><span class="selo familia">Enviado pela família</span></div>
+      <button class="btn">Conferir 2 valores</button>
+    </article>
+
+    <p class="i1-data-t" style="top:570px"><span class="i1-r">26 nov 2026</span></p>
+    <article class="i1-folha i1-c2">
+      <h3 class="i1-r">Hemograma, Lumeral Medicina Diagnóstica</h3>
+      <p class="i1-meta">Coleta em 12/08/2024. Conferido por Dra. Iolanda Ferraz Quintal, <span class="i1-ok">verificado</span></p>
+      <div class="i1-selos"><span class="selo conferido">Conferido</span></div>
+    </article>
+
+    <span class="i1-ponto aceso ponto-aceso" style="left:28px;top:276px"></span>
+    <span class="i1-ponto" style="left:28px;top:582px"></span>
+
+    <div class="i1-doca escuro"><button class="btn">Enviar documento</button></div>
+  </div></section>
+
+  <!-- ==================== Enviar e conferir, telefone ==================== -->
+  <section class="quadro" data-tela="conferir-t"><p class="legenda">Enviar e conferir, telefone, 390 x 844</p>
+  <div class="tela t i1-ct">
+    <div class="i1-escuro escuro ceu-fundo" style="height:84px">
+      <span class="pipa i1-pipa" aria-hidden="true"></span>
+      <div class="i1-doc">
+        <h1 class="i1-r">Benício</h1>
+        <p>Laudo Quelvara, coleta 19/03/2024, página 1 de 1</p>
+      </div>
+      <span class="ficticio i1-fic">Só dado fictício</span>
+    </div>
+    <div class="i1-claro" style="top:84px"></div>
+
+    <div class="i1-papel">
+      <img src="../../duplo/acervo/laudo01-p1.png" alt="Alto da página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      <button class="btn fraco">Ampliar</button>
+    </div>
+
+    <article class="i1-folha nova i1-item">
+      <header class="i1-item-topo"><h3>Hemoglobina glicada (HbA1c)</h3><span>1 de 2</span></header>
+      <div class="i1-leu">
+        <div><p class="i1-rotulo">O leitor leu</p><p class="i1-r i1-leu-num">51 %</p></div>
+        <div><p class="i1-rotulo">Referência impressa</p><p class="i1-ref">4,0 a 5,6 %</p></div>
+      </div>
+      <p class="i1-motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+      <label class="i1-rotulo-campo" for="i1-ct-v">Valor que está no laudo</label>
+      <div class="i1-decide">
+        <div class="campo i1-foco"><input id="i1-ct-v" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+        <button class="btn">Guardar</button>
+      </div>
+      <button class="btn fraco i1-nao-exame">Não é exame</button>
+    </article>
+
+    <div class="i1-folha i1-item2">
+      <p><strong>GAMA GT</strong>Nome não reconhecido</p>
+      <button class="btn fraco">Abrir</button>
+    </div>
+
+    <div class="i1-sem-duvida"><span>15 valores lidos sem dúvida</span><button class="btn fraco">Ver</button></div>
+
+    <div class="i1-doca"><button class="btn desligado" disabled>Confirmar página<span>Faltam 2 decisões</span></button></div>
+
+    <svg class="i1-fio" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <mask id="i1-ct-m" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="844">
+          <rect width="390" height="844" fill="#fff"/>
+          <circle cx="28" cy="371" r="18" fill="#000"/>
+          <circle cx="28" cy="680" r="11" fill="#000"/>
+          <circle cx="28" cy="806" r="18" fill="#000"/>
+        </mask>
+        <clipPath id="i1-ct-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="i1-ct-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <g mask="url(#i1-ct-m)">
+        <path class="fio-desenha no-escuro" clip-path="url(#i1-ct-ce)" style="--comprimento:742" d="M28 66 L28 806"/>
+        <path class="fio-desenha no-claro" clip-path="url(#i1-ct-cc)" style="--comprimento:742" d="M28 66 L28 806"/>
+      </g>
+    </svg>
+
+    <span class="i1-ponto aceso ponto-aceso" style="left:28px;top:371px"></span>
+    <span class="i1-ponto" style="left:28px;top:680px"></span>
+    <span class="i1-ponto aceso" style="left:28px;top:806px"></span>
+  </div></section>
+</div>
+<script>
+/* Ajusta o comprimento de cada fio ao caminho de verdade, para o desenho terminar junto com a animação */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.i1-fio path.fio-desenha').forEach(function (p) {
+    try { var c = p.getTotalLength(); if (c > 0) p.style.setProperty('--comprimento', Math.ceil(c + 2)); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* O fio (maquetes/fio.css): a espinha de toda tela. Sai da ponta da pipa e desce ligando o que a tela tem.
+   Cada item desenha o próprio trecho, um antes do ponto e um depois, parando antes de tocar no ponto; assim a
+   lista cresce em fluxo, com item de qualquer altura.
+     --fio-x   distância do fio até a borda esquerda da lista (pode ser negativa)
+     --py      altura do ponto dentro do item (o meio da linha do título)
+     --entre   vão entre itens; --antes muda o vão de um item só
+     --depois  quanto o fio segue abaixo do último item
+   O desenho (a ponta descendo de uma vez) é medido por CenaDoFio, que marca a cena com as classes globais
+   fio-espera (ainda não medido), fio-ok (animando) e fio-inteiro (menos movimento: tudo inteiro e parado). */
+
+.cena { position: relative; }
+
+.fio { position: relative; margin: 0; padding: 0; list-style: none; --fio-x: 0px; --py: 30px; --entre: 14px; }
+:global(.escuro) .fio, :global(.escuro).fio { --cor-fio: var(--luz-2); }
+
+.item { position: relative; margin-top: var(--antes, var(--entre)); --vao: 11px; }
+.fio > .item:first-child { --antes: 0px; }
+.continua > .item:last-child { --depois: 400px; }
+.aceso { --vao: 18px; }
+.semPonto { --vao: 0px; }
+
+.item::before, .item::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--fio-x) - .75px);
+  width: 1.5px;
+  background: var(--cor-fio);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.item::before { top: calc(-1 * var(--antes, var(--entre))); height: calc(var(--antes, var(--entre)) + var(--py) - var(--vao)); }
+.item::after { top: calc(var(--py) + var(--vao)); bottom: calc(-1 * var(--depois, 0px)); }
+.fim::after { display: none; }
+
+/* O ponto pendurado no fio: marcador é o ponto, nunca estrela */
+.ponto {
+  position: absolute;
+  left: var(--fio-x);
+  top: var(--py);
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--escuro);
+  color: var(--escuro);
+}
+/* Aceso: o item que pede atenção. Um só por tela. */
+.aceso > .ponto { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--forte); color: var(--forte); outline: 1px solid var(--forte); outline-offset: 4px; }
+/* Vazado: o que ainda vai acontecer (passo futuro, ação ainda desligada). Miolo na cor de onde o fio passa. */
+.futuro { --vao: 11px; }
+.futuro > .ponto { background: var(--fundo-do-fio, var(--campo)); border: 1.5px solid var(--tinta-2); }
+/* Fiando: "lendo" é o fio sendo fiado até o ponto da página em leitura. O ponto só acende quando termina. */
+.fiando { --vao: 11px; }
+.fiando > .ponto { background: var(--fundo-do-fio, var(--campo)); border: 1.5px solid var(--forte); }
+
+/* Sobre o céu (entrar, escolher a criança, a doca escura): traço e ponto claros */
+:global(.escuro) .ponto { background: var(--luz-2); color: var(--luz-2); }
+:global(.escuro) .aceso > .ponto { background: var(--luz); color: var(--luz); outline-color: var(--luz); }
+:global(.escuro) .futuro { --cor-fio: var(--luz-3); }
+:global(.escuro) .futuro > .ponto, :global(.escuro) .fiando > .ponto { background: var(--fundo-ceu, var(--escuro)); border-color: var(--luz-3); }
+
+/* A coisa que abre (Folha com `abre`, linha que abre, qualquer link com data-abre) acende o ponto do item dela no
+   mouse, no foco e no dedo: de --escuro a --forte (no escuro, de --luz-2 a --luz), sem crescer e sem anel (crescer e
+   anel são do aceso). Só o item mais de dentro acende. */
+.ponto { transition: background-color var(--rapido) var(--saida); }
+@media (hover: hover) and (pointer: fine) {
+  .item:not(.futuro, .fiando):has([data-abre]:hover):not(:has(.item [data-abre]:hover)) > .ponto { background: var(--forte); }
+  :global(.escuro) .item:not(.futuro, .fiando):has([data-abre]:hover):not(:has(.item [data-abre]:hover)) > .ponto { background: var(--luz); }
+}
+.item:not(.futuro, .fiando):has([data-abre]:focus-visible):not(:has(.item [data-abre]:focus-visible)) > .ponto { background: var(--forte); }
+:global(.escuro) .item:not(.futuro, .fiando):has([data-abre]:focus-visible):not(:has(.item [data-abre]:focus-visible)) > .ponto { background: var(--luz); }
+.item:not(.futuro, .fiando):has([data-abre]:active):not(:has(.item [data-abre]:active)) > .ponto { background: var(--forte); transition: none; }
+:global(.escuro) .item:not(.futuro, .fiando):has([data-abre]:active):not(:has(.item [data-abre]:active)) > .ponto { background: var(--luz); }
+
+/* O ponto aceso pulsa três vezes quando o fio chega nele, e para. Uma vez por ponto: quando o pulso termina, o FioItem
+   marca data-pulsou, e a lista que muda depois (abrir "Ver", filtrar, pedir mais) não faz o mesmo ponto pulsar de
+   novo. Ponto novo é outro elemento e pulsa. */
+.pulsa::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid currentColor; opacity: 0; }
+:global(.fio-ok) .pulsa:not([data-pulsou])::after { animation: aceso 2.4s var(--saida) var(--chega, 2s) 3; }
+@keyframes aceso { 0% { transform: scale(1); opacity: .7; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
+
+/* Desenho: antes da medida, o fio não aparece; medido, cada trecho cresce no seu instante */
+:global(.fio-espera) .item::before, :global(.fio-espera) .item::after { visibility: hidden; }
+:global(html:not(.parado)) :global(.fio-ok) .item::before { transform: scaleY(0); animation: cresce var(--t1, 0s) linear var(--d1, 0s) forwards; }
+:global(html:not(.parado)) :global(.fio-ok) .item::after { transform: scaleY(0); animation: cresce var(--t2, 0s) linear var(--d2, 0s) forwards; }
+/* Fiando: o trecho até o ponto se desenha devagar, para e recomeça; nove voltas (uns 30 s) e fica inteiro */
+:global(html:not(.parado)) :global(.fio-ok) .fiando:not(.jaFiado)::before { transform: scaleY(0); animation: fia 3.4s cubic-bezier(.3, 0, .2, 1) var(--d1, .5s) 9 forwards; }
+@keyframes cresce { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes fia { 0% { transform: scaleY(0); } 70%, 100% { transform: scaleY(1); } }
+
+/* Fecho: ao confirmar, o ponto do fim fecha (e a pipa do topo é puxada: ui/marca.module.css) */
+:global(.fecho) .fim > .ponto { animation: fecha .3s var(--saida) 1 both; }
+@keyframes fecha { from { scale: .4; } to { scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .item::before, .item::after { transform: none !important; visibility: visible !important; }
+}
+
+/* Data ao lado do fio, alinhada com o ponto (linha do tempo, lista de observações) */
+.data { position: absolute; top: calc(var(--py) - 15px); text-align: right; }
+.dataPrincipal { display: block; font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 24px; line-height: 30px; color: var(--tinta); }
+.dataApoio { display: block; font-size: var(--letra-minima); line-height: 18px; color: var(--tinta-2); }
+
+/* Passo: etapa já feita ou que ainda vem, uma linha só no fio, sem cartão */
+.passo { --py: 11px; --vao: 7px; }
+.passoTitulo { display: block; font-size: var(--letra-texto); line-height: 22px; font-weight: 600; color: var(--tinta); }
+.passoDetalhe { display: block; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+:global(.escuro) .passoTitulo { color: var(--luz); }
+:global(.escuro) .passoDetalhe, :global(.escuro) .futuro .passoTitulo { color: var(--luz-2); }
+
+/* O fio de entrada: da ponta da pipa até o alto da lista, no escuro e no claro */
+.entrada { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.entrada path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.noEscuro { stroke: var(--luz-2); }
+.noClaro { stroke: var(--cor-fio); }
+:global(.fio-espera) .entrada path { visibility: hidden; }
+:global(html:not(.parado)) :global(.fio-ok) .entrada path { stroke-dasharray: var(--comprimento); stroke-dashoffset: var(--comprimento); animation: traca var(--t0, 0s) linear var(--d0, 0s) forwards; }
+@keyframes traca { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .entrada path { stroke-dashoffset: 0 !important; visibility: visible !important; }
+}

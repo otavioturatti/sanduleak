@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-27T14:32:16.231Z",
+        "reason": "Marca: identidade/manual-de-marca.html (seção 8) e identidade/marca/tokens/tipografia.css fixam Inter no texto corrido, ao lado da Redonda própria nos títulos (manual 0.2, fechado pelo Arthur em 21/11/2026)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquetes/07-o-fio.html"
+        ],
+        "createdAt": "2026-11-28T04:09:31.041Z",
+        "reason": "Falso positivo conferido por elemento em 28/11/2026: os avisos restantes sao o quadro .tela (desenho de um aparelho, conteudo vai ate a borda de proposito) e o .papel (imagem do laudo). As folhas com texto ja tem respiro proprio."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquetes/10-enviar.html"
+        ],
+        "createdAt": "2026-11-28T05:14:51.684Z",
+        "reason": "Falso positivo conferido em 28/11/2026: os 11 avisos sao todos o quadro .tela, que desenha um aparelho e leva o conteudo ate a borda de proposito. Nenhuma folha ou controle com texto foi acusado neste arquivo."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "maquetes/00-sistema.html"
+        ],
+        "createdAt": "2026-11-28T16:12:55.755Z",
+        "reason": "Falso positivo conferido em 28/11/2026: o unico aviso e o bloco .ss-ceu, a amostra do ceu. O que encosta nas bordas sao as camadas de estrelas do fundo (pseudo-elementos com inset 0), nao texto; a constelacao e os rotulos ficam a mais de 40 px das bordas, visto na captura."
+      }
+    ]
+  }
+}

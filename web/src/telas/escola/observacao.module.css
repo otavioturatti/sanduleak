@@ -1,0 +1,52 @@
+/* Nova observação e a lista inteira (maquetes/50-escola.html, quadros ob e ob-t: observacao, limite, falhou,
+   todas, inativa). Tela de tarefa: o fio passa em x = 364 no computador, a coluna começa em 400; no telefone o fio
+   passa em 28 e termina no botão da doca. A coluna tem até 800 px (a maquete tinha 720): "Quem lê..." cabe numa
+   linha num notebook de 1366, e o campo e "Guardar observação" cabem sem rolar em 1366 x 650. */
+.coluna { width: min(800px, calc(100% - 440px)); margin: 16px 0 0 400px; }
+.titulo { composes: redonda from '../../estilo/comum.module.css'; font-size: 30px; line-height: 36px; color: var(--tinta); }
+.quem { margin-top: 6px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); }
+.fio { margin-top: 20px; }
+
+.formulario { padding: 22px 24px 20px; }
+.campoDoTexto { margin-top: 20px; }
+/* O campo de texto começa menor na janela baixa (cresce com o texto, como sempre): o botão fica à vista */
+@media (min-width: 720px) { .campoDoTexto textarea { min-height: clamp(72px, calc(100dvh - 560px), 135px); } }
+.notaDoFormulario { margin-top: 12px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+
+/* O botão no fio, com a frase ao lado: o que acontece depois de guardar, ou o que falta cortar */
+.confirmar { display: flex; align-items: center; gap: 20px; }
+.confirmar > p { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.confirmar > :global(button) { flex: none; }
+.depoisDaFalha { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+
+/* A lista inteira: a data ao lado do fio, como na linha do tempo */
+.data { left: -158px; width: 100px; }
+.vazia { font-size: 18px; line-height: 26px; color: var(--tinta-2); }
+.falha { padding: 22px 24px 24px; }
+.falhaTitulo { composes: redonda from '../../estilo/comum.module.css'; font-size: 26px; line-height: 32px; color: var(--tinta); }
+.falhaTexto { margin-top: 8px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+.falhaAcoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+@media (max-width: 719.98px) {
+  .coluna { width: auto; margin: 0; }
+  .cabecalho { padding: 16px 16px 0 48px; }
+  .titulo { font-size: 22px; line-height: 28px; }
+  .fio { margin-top: 12px; }
+  .item { padding-right: 16px; padding-left: 48px; }
+
+  .formulario { padding: 16px; }
+  .quem { margin-top: 6px; }
+  .formulario > .quem + * { margin-top: 16px; }
+  .campoDoTexto { margin-top: 16px; }
+  /* O campo toma a sobra da tela, para a folha acabar perto da doca em vez de deixar vazio embaixo */
+  .campoDoTexto textarea { min-height: clamp(120px, calc(100dvh - 588px), 320px); }
+  .vazia { font-size: var(--letra-texto); line-height: 24px; }
+  .falha { padding: 16px; }
+  .falhaTitulo { font-size: 22px; line-height: 28px; }
+
+  /* Na doca, o botão desligado diz o que falta, à direita */
+  .botaoDaDoca { justify-content: space-between; padding: 0 18px; }
+  .botaoDaDoca span { font-size: var(--letra-apoio); font-weight: 400; }
+  /* Sem o que falta ao lado, o texto do botão fica no meio, como nos outros botões da doca */
+  .botaoDaDoca:not(:has(span)) { justify-content: center; }
+}

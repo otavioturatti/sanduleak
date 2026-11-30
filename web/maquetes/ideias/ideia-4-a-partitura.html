@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideia 4: A partitura</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Ideia 4: A partitura. Tudo escopado em .i4 */
+.i4 { font-variant-numeric: tabular-nums; }
+.i4 .abs { position: absolute; }
+.i4 .ficticio { padding: 8px 12px; }
+.i4 .selo { padding: 8px 10px; }
+.i4 a { text-decoration: none; }
+.i4 svg { overflow: visible; }
+.i4 svg text { font-family: var(--texto); font-variant-numeric: tabular-nums; }
+.i4-noite { background-color: var(--escuro); }
+.i4-folha { background: var(--branco); }
+.i4-nome { color: var(--luz); font-weight: 400; line-height: 1.1; letter-spacing: 0; white-space: nowrap; font-synthesis: none; }
+.i4-idade { color: var(--luz-2); font-size: 16px; line-height: 22px; white-space: nowrap; }
+.i4-topo-dir { display: flex; align-items: center; gap: 16px; color: var(--luz); font-size: 14px; line-height: 20px; }
+.i4-topo-dir .ficticio, .i4t-fic { color: var(--luz-2); }
+.i4-btn-branco { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--branco); color: var(--escuro); font-weight: 600; font-size: 15px; white-space: nowrap; }
+
+/* Sobre a criança, no topo */
+.i4-sobre h3 { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--luz); display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.i4-selo-e { font-size: 12px; line-height: 1; font-weight: 400; color: var(--luz-2); border: 1px solid var(--luz-3); border-radius: 999px; padding: 8px 10px; }
+.i4-sobre li { position: relative; padding-left: 14px; font-size: 13px; line-height: 19px; color: var(--luz-2); }
+.i4-sobre li + li { margin-top: 2px; }
+.i4-sobre li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--luz-2); }
+.i4-sobre b { color: var(--luz); font-weight: 500; }
+
+/* Constelação de quem cuida */
+.i4-conste { height: auto; }
+.i4-cl { transform: translateX(-50%); font-size: 12px; line-height: 15px; color: var(--luz-2); white-space: nowrap; text-align: center; }
+.i4-cl-acesa { color: var(--luz); font-weight: 600; }
+
+/* Rótulos dos documentos pendurados no fio */
+.i4-doc { display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; color: var(--luz); }
+.i4-doc b { font-size: 13px; line-height: 17px; font-weight: 600; }
+.i4-doc span { font-size: 12px; line-height: 16px; color: var(--luz-2); }
+.i4-conferir { margin-top: 4px; display: inline-flex; align-items: center; padding: 8px 12px; line-height: 16px; border-radius: 999px;
+  background: var(--branco); color: var(--escuro); font-size: 12px; font-weight: 600; }
+.i4-regua { font-size: 12px; }
+.i4-aceso { width: 12px; height: 12px; border-radius: 50%; background: var(--branco); color: var(--branco); }
+.i4-aceso::after { animation-delay: 2s; }
+
+/* Pautas */
+.i4-ptit { font-size: 22px; line-height: 28px; color: var(--tinta); }
+.i4-nota { font-size: 13px; line-height: 18px; color: var(--tinta-2); white-space: nowrap; }
+.i4-pnome { display: flex; flex-direction: column; width: 186px; }
+.i4-pnome b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.i4-pnome span { font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.i4-pnome .i4-escala { font-size: 12px; margin-top: 4px; }
+.i4-pult { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 6px; width: 108px; }
+.i4-pult-n { font-size: 34px; line-height: 40px; color: var(--tinta); }
+.i4-pult-u { font-size: 14px; color: var(--tinta-2); }
+.i4-pult-d { grid-column: 1 / -1; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.i4-val { font-size: 12px; font-weight: 500; fill: var(--tinta); paint-order: stroke; stroke: var(--branco); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Movimento: o título entra em foco, o fio se desenha, depois as curvas; o ponto do laudo novo fica aceso */
+@keyframes i4-aparece { from { opacity: 0; } to { opacity: 1; } }
+.i4 .em-foco { animation-delay: .1s; animation-duration: .9s; }
+.i4-fio { animation-timing-function: linear !important; }
+.i4-fiot { animation-delay: .6s; animation-duration: 1s; animation-timing-function: linear; }
+.i4-curva { animation-duration: .6s; }
+.i4-ap { animation: i4-aparece .45s ease both; }
+.i4-fixo { opacity: 1; }
+
+/* Gaveta de conferir (computador) */
+.i4-gaveta { background: var(--claro); border-top: 1px solid var(--linha); color: var(--tinta); animation: sl-sobe .6s var(--saida) both; }
+.i4-gaveta h2 { color: var(--tinta); line-height: 34px; }
+.i4-gsub { font-size: 14px; line-height: 20px; color: var(--tinta-2); white-space: nowrap; }
+.i4-papel { background: var(--branco); border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+.i4-conf .i4-papel { animation: i4-aparece .5s ease .3s both; }
+.i4-ampliar { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--branco);
+  border: 1px solid var(--tinta-2); color: var(--forte); font-weight: 600; font-size: 14px; }
+.i4-itens { display: flex; flex-direction: column; gap: 12px; }
+.i4-item { background: var(--branco); border: 1px solid var(--linha); border-radius: 14px; padding: 18px 20px; }
+.i4-item1 { border-color: var(--forte); }
+.i4-item header { display: flex; align-items: center; gap: 10px; }
+.i4-item h3 { font-size: 17px; line-height: 24px; font-weight: 600; }
+.i4-ref { margin-left: auto; font-size: 13px; color: var(--tinta-2); white-space: nowrap; }
+.i4-motivo { margin-top: 8px; font-size: 15px; line-height: 21px; color: var(--tinta); }
+.i4-compara { display: flex; align-items: flex-end; gap: 28px; margin-top: 12px; }
+.i4-leu { display: flex; flex-direction: column; min-width: 128px; }
+.i4-leu span { font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.i4-leu b { font-size: 56px; line-height: 60px; font-weight: 400; color: var(--tinta); white-space: nowrap; }
+.i4-leu small { font-size: 26px; }
+.i4-corrige label, .i4t-item1 label { display: block; font-size: 13px; line-height: 18px; font-weight: 600; margin-bottom: 6px; }
+.i4-linha { display: flex; align-items: center; gap: 8px; }
+.i4-linha .campo { width: 150px; }
+.i4-foco { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+.i4-item2 { display: flex; align-items: center; gap: 20px; }
+.i4-item2-texto { flex: 1; }
+.i4-item2 header .i4-ref { margin-left: 4px; }
+.i4-item2 p { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--tinta); }
+.i4-quinze { display: flex; align-items: center; gap: 16px; background: var(--branco); border: 1px solid var(--linha); border-radius: 14px; padding: 10px 12px 10px 20px; }
+.i4-quinze > div { flex: 1; display: flex; flex-direction: column; }
+.i4-quinze b { font-size: 15px; line-height: 21px; font-weight: 600; }
+.i4-quinze span { font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.i4-gaveta .btn[disabled], .i4t-rodape .btn[disabled] { background: var(--branco); border: 1px dashed var(--tinta-2); color: var(--tinta-2); }
+.i4t-rodape .btn[disabled] { background: var(--claro); border-color: var(--tinta-2); }
+.i4-confirma { display: flex; align-items: center; justify-content: flex-end; gap: 14px; font-size: 14px; color: var(--tinta-2); margin-top: 4px; }
+.i4-entra { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--forte); white-space: nowrap; }
+
+/* Telefone */
+.i4t-nome { font-size: 30px; line-height: 34px; color: var(--luz); font-weight: 400; width: 270px; font-synthesis: none; }
+.i4t-ano { left: 14px; width: 28px; text-align: right; font-size: 12px; line-height: 18px; color: var(--tinta-2); }
+.i4t-lista li { display: flex; flex-direction: column; align-items: flex-start; }
+.i4t-lista b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.i4t-lista li:first-child { display: block; }
+.i4t-lista li:first-child b { display: inline; }
+.i4t-lista .selo { font-size: 12px; padding: 8px 10px; vertical-align: 1px; }
+.i4t-sub { display: block; font-size: 13px; line-height: 18px; color: var(--tinta-2); margin-top: 2px; }
+.i4t-sub .selo { margin-left: 6px; }
+.i4t-conf { margin-top: 10px; min-height: 44px; }
+.i4t-aceso { width: 12px; height: 12px; border-radius: 50%; background: var(--forte); color: var(--forte); }
+.i4t-aceso::after { animation-delay: 1.7s; }
+.i4t-claro { background: var(--claro); }
+.i4t-ptit { font-size: 22px; line-height: 28px; }
+.i4t-pnota { font-size: 12px; line-height: 18px; color: var(--tinta-2); }
+.i4t-card { position: relative; height: 128px; background: var(--branco); border-radius: 12px; margin-bottom: 10px; }
+.i4t-card h3 { position: absolute; left: 14px; top: 12px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.i4t-card h3 span { font-weight: 400; color: var(--tinta-2); font-size: 13px; }
+.i4t-ult { position: absolute; left: 256px; top: 40px; width: 92px; }
+.i4t-ult .redonda { font-size: 28px; line-height: 32px; }
+.i4t-ult small { font-size: 13px; color: var(--tinta-2); }
+.i4t-ult em { display: block; font-style: normal; font-size: 12px; line-height: 16px; color: var(--tinta-2); margin-top: 2px; }
+.i4t-barra { left: 0; top: 776px; width: 390px; height: 68px; background: var(--escuro); padding: 10px 16px; }
+.i4t-enviar { width: 100%; min-height: 48px; font-size: 16px; }
+
+.i4t-coleta { transform: translateX(-50%); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--luz); white-space: nowrap; }
+.i4t-aceso2 { width: 10px; height: 10px; border-radius: 50%; background: var(--branco); color: var(--branco); }
+.i4t-item1 { padding: 14px 16px; }
+.i4t-item1 h3, .i4t-item2 h3 { font-size: 16px; }
+.i4t-leu { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.i4t-leu .i4-leu { min-width: 92px; }
+.i4t-leu .i4-leu b { font-size: 44px; line-height: 48px; }
+.i4t-leu .i4-leu small { font-size: 20px; }
+.i4t-leu .i4-motivo { margin-top: 0; font-size: 14px; line-height: 20px; }
+.i4t-item1 .i4-ref { display: block; margin: 6px 0 10px; font-size: 13px; }
+.i4t-item1 .i4-linha { gap: 6px; }
+.i4t-item1 .i4-linha .campo { width: auto; flex: 1; min-width: 0; }
+.i4t-item1 .i4-linha .campo input { padding: 0 6px 0 12px; }
+.i4t-item1 .i4-linha .campo .unidade { padding: 0 12px 0 2px; }
+.i4t-item1 .i4-linha .btn { padding: 0 14px; min-height: 48px; }
+.i4t-item2 { padding: 12px 16px; }
+.i4t-item2 p { margin-top: 4px; font-size: 13px; line-height: 18px; }
+.i4t-item2 .btn { margin-top: 8px; width: 100%; }
+.i4t-quinze { padding: 8px 8px 8px 16px; }
+.i4t-rodape { left: 0; top: 776px; width: 390px; height: 68px; background: var(--branco); border-top: 1px solid var(--linha);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; font-size: 14px; color: var(--tinta-2); }
+.i4t-rodape .btn { min-height: 48px; }
+</style>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), t = p.get('tela'), h = document.documentElement;
+  if (t) h.classList.add('so');
+  if (p.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('parado');
+  document.addEventListener('DOMContentLoaded', function () {
+    if (t) { var q = document.querySelector('.quadro[data-tela="' + t + '"]'); if (q) q.classList.add('ativo'); }
+  });
+})();
+</script>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Ideia 4: A partitura</h1><p>O fio da pipa estica na horizontal e vira a régua do tempo: os documentos penduram nele na data em que aconteceram e as curvas de exame se alinham embaixo, no mesmo tempo, como uma partitura que o médico lê de uma vez.</p></header>
+  <section class="quadro" data-tela="inicio-c"><p class="legenda">Linha do tempo, computador, 1440 x 900</p>
+  <div class="tela c i4 i4c">
+    <div class="abs i4-noite ceu-fundo ceu-anda" style="left:0;top:0;width:1440px;height:380px">
+    <span class="marca-h abs" style="left:40px;top:20px;height:24px;color:#fff" role="img" aria-label="Sanduleak"></span>
+    <div class="abs i4-topo-dir" style="right:40px;top:16px"><span>Dra. Iolanda Ferraz Quintal</span><span class="ficticio">Só dado fictício</span></div>
+    <span class="pipa abs" style="left:52px;top:72px;height:120px;color:#fff" role="img" aria-label="Pipa: a criança"></span>
+    <h2 class="abs redonda em-foco i4-nome" style="left:160px;top:64px;font-size:52px">Benício Pedrassi Ervedal</h2>
+    <p class="abs i4-idade" style="left:161px;top:134px">9 anos, nasceu em 31/08/2017</p>
+    <section class="abs i4-sobre" style="left:786px;top:70px;width:350px">
+      <h3>Sobre a criança <span class="i4-selo-e">informado pela família</span></h3>
+      <ul>
+        <li><b>Comunicação:</b> frases curtas, com apoio visual.</li>
+        <li><b>O que acalma:</b> fone abafador e um canto calmo.</li>
+        <li><b>Numa crise:</b> lugar calmo e falar baixo. Não segurar pelo braço.</li>
+        <li><b>Restrição alimentar:</b> nenhuma informada.</li>
+      </ul>
+    </section>
+    <a class="abs i4-btn-branco" href="#" style="right:40px;top:68px">Enviar documento</a>
+    <div class="abs i4-conste" style="left:1252px;top:140px;width:132px"><span class="constelacao" style="width:132px;display:block;color:var(--luz-3)"></span><span class="estrela abs" style="left:53px;top:0px;width:20px;color:#fff"></span><span class="abs i4-cl" style="left:13px;top:48px">Família</span><span class="abs i4-cl i4-cl-acesa" style="left:63px;top:25px">Saúde<br>você</span><span class="abs i4-cl" style="left:113px;top:52.8px">Escola</span></div>
+    <svg class="abs" style="left:0;top:0" width="1440" height="380" viewBox="0 0 1440 380" aria-hidden="true"><mask id="i4m-c1" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="380"><rect width="1440" height="380" fill="#fff"/><circle cx="243.7" cy="334" r="10" fill="#000"/><circle cx="390" cy="334" r="10" fill="#000"/><circle cx="509.2" cy="334" r="11" fill="#000"/><circle cx="622.2" cy="334" r="10" fill="#000"/><circle cx="923.3" cy="334" r="10" fill="#000"/></mask><path class="fio-desenha i4-fio" d="M86.7 194 V304 A30 30 0 0 0 116.7 334 H1270" mask="url(#i4m-c1)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" style="--comprimento:1311;animation-delay:0.7s;animation-duration:1.2s"/><line class="i4-ap" x1="1270" y1="327" x2="1270" y2="341" stroke="#fff" stroke-width="1.5" style="animation-delay:1.85s"/><text class="i4-regua i4-ap" x="1270" y="360" text-anchor="middle" fill="#fff" style="animation-delay:1.85s;font-weight:600">Hoje</text><line x1="448.8" y1="339" x2="448.8" y2="348" stroke="var(--luz-3)" stroke-width="1"/><text class="i4-regua" x="452.8" y="360" fill="var(--luz-2)">2024</text><line x1="732.1" y1="339" x2="732.1" y2="348" stroke="var(--luz-3)" stroke-width="1"/><text class="i4-regua" x="736.1" y="360" fill="var(--luz-2)">2025</text><line x1="1014.6" y1="339" x2="1014.6" y2="348" stroke="var(--luz-3)" stroke-width="1"/><text class="i4-regua" x="1018.6" y="360" fill="var(--luz-2)">2026</text><line x1="306.4" y1="339" x2="306.4" y2="344" stroke="var(--luz-3)" stroke-width="1"/><line x1="589.7" y1="339" x2="589.7" y2="344" stroke="var(--luz-3)" stroke-width="1"/><line x1="872.2" y1="339" x2="872.2" y2="344" stroke="var(--luz-3)" stroke-width="1"/><line x1="1154.7" y1="339" x2="1154.7" y2="344" stroke="var(--luz-3)" stroke-width="1"/><line class="i4-ap" x1="243.7" y1="343" x2="243.7" y2="380" stroke="var(--linha-escura)" stroke-width="1" style="animation-delay:1.85s"/><line class="i4-ap" x1="390" y1="343" x2="390" y2="380" stroke="var(--linha-escura)" stroke-width="1" style="animation-delay:1.85s"/><line class="i4-ap" x1="622.2" y1="343" x2="622.2" y2="380" stroke="var(--linha-escura)" stroke-width="1" style="animation-delay:1.85s"/><line class="i4-ap" x1="243.7" y1="231" x2="243.7" y2="325" stroke="var(--luz-3)" stroke-width="1" style="animation-delay:0.96s"/><circle class="i4-ap" cx="243.7" cy="334" r="5" fill="#fff" style="animation-delay:0.96s"/><line class="i4-ap" x1="390" y1="305" x2="390" y2="325" stroke="var(--luz-3)" stroke-width="1" style="animation-delay:1.09s"/><circle class="i4-ap" cx="390" cy="334" r="5" fill="#fff" style="animation-delay:1.09s"/><line class="i4-ap" x1="509.2" y1="252" x2="509.2" y2="324" stroke="var(--luz-3)" stroke-width="1" style="animation-delay:1.2s"/><line class="i4-ap" x1="622.2" y1="305" x2="622.2" y2="325" stroke="var(--luz-3)" stroke-width="1" style="animation-delay:1.31s"/><circle class="i4-ap" cx="622.2" cy="334" r="5" fill="#fff" style="animation-delay:1.31s"/><line class="i4-ap" x1="923.3" y1="305" x2="923.3" y2="325" stroke="var(--luz-3)" stroke-width="1" style="animation-delay:1.58s"/><circle class="i4-ap" cx="923.3" cy="334" r="4.5" fill="var(--escuro)" stroke="#fff" stroke-width="1.5" style="animation-delay:1.58s"/></svg>
+    <span class="abs i4-aceso ponto-aceso" style="left:503.2px;top:328px"></span>
+    <div class="abs i4-doc i4-ap" style="left:243.7px;top:178px;animation-delay:0.96s"><b>Laudo Quelvara</b><span>11/04/2023</span><span>Enviado pela família</span></div><div class="abs i4-doc i4-ap" style="left:390px;top:252px;animation-delay:1.09s"><b>Laudo Quelvara</b><span>17/10/2023</span><span>Enviado pela família</span></div><div class="abs i4-doc i4-ap" style="left:509.2px;top:178px;animation-delay:1.2s"><b>Laudo Quelvara</b><span>19/03/2024, enviado hoje</span><a class="i4-conferir" href="#">Conferir 2 valores</a></div><div class="abs i4-doc i4-ap" style="left:622.2px;top:252px;animation-delay:1.31s"><b>Hemograma Lumeral</b><span>12/08/2024</span><span>Conferido por você</span></div><div class="abs i4-doc i4-ap" style="left:923.3px;top:252px;animation-delay:1.58s"><b>Fonoaudiologia, à mão</b><span>05/09/2025, data informada</span><span>Taíssa Moreira Valente, não verificado</span></div>
+    </div>
+    <div class="abs i4-folha" style="left:0;top:380px;width:1440px;height:520px"></div>
+    <h3 class="abs redonda i4-ptit" style="left:40px;top:392px">Exames conferidos</h3>
+    <p class="abs i4-nota" style="right:40px;top:398px">Fio e pautas no mesmo tempo: exame na data da coleta, registro à mão na data informada (não na data do envio).</p>
+    <svg class="abs" style="left:0;top:380px" width="1440" height="520" viewBox="0 0 1440 520" aria-label="Pautas dos exames conferidos"><line x1="40" y1="44" x2="1400" y2="44" stroke="var(--linha-clara)" stroke-width="1"/><line x1="40" y1="160" x2="1400" y2="160" stroke="var(--linha-clara)" stroke-width="1"/><line x1="40" y1="276" x2="1400" y2="276" stroke="var(--linha-clara)" stroke-width="1"/><line x1="40" y1="392" x2="1400" y2="392" stroke="var(--linha-clara)" stroke-width="1"/><line x1="40" y1="508" x2="1400" y2="508" stroke="var(--linha-clara)" stroke-width="1"/><line class="i4-ap" x1="243.7" y1="0" x2="243.7" y2="508" stroke="var(--linha-clara)" stroke-width="1" style="animation-delay:1.85s"/><line class="i4-ap" x1="390" y1="0" x2="390" y2="508" stroke="var(--linha-clara)" stroke-width="1" style="animation-delay:1.85s"/><line class="i4-ap" x1="622.2" y1="0" x2="622.2" y2="508" stroke="var(--linha-clara)" stroke-width="1" style="animation-delay:1.85s"/><path class="fio-desenha i4-curva" d="M243.7 103 L390 123.7 L622.2 82.3" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:384;animation-delay:1.9s"/><circle class="i4-ap" cx="243.7" cy="103" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.25s"/><text class="i4-val i4-ap" x="243.7" y="94" text-anchor="middle" style="animation-delay:2.35s">5,2</text><circle class="i4-ap" cx="390" cy="123.7" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.25s"/><text class="i4-val i4-ap" x="390" y="140.7" text-anchor="middle" style="animation-delay:2.35s">5,0</text><circle class="i4-ap" cx="622.2" cy="82.3" r="4" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.25s"/><text class="i4-val i4-ap" x="622.2" y="73.3" text-anchor="middle" style="animation-delay:2.35s">5,4</text><path class="fio-desenha i4-curva" d="M243.7 223.4 L390 241.1 L622.2 201.3" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:383;animation-delay:1.98s"/><circle class="i4-ap" cx="243.7" cy="223.4" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.33s"/><text class="i4-val i4-ap" x="243.7" y="214.4" text-anchor="middle" style="animation-delay:2.43s">84</text><circle class="i4-ap" cx="390" cy="241.1" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.33s"/><text class="i4-val i4-ap" x="390" y="258.1" text-anchor="middle" style="animation-delay:2.43s">80</text><circle class="i4-ap" cx="622.2" cy="201.3" r="4" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.33s"/><text class="i4-val i4-ap" x="622.2" y="192.3" text-anchor="middle" style="animation-delay:2.43s">89</text><path class="fio-desenha i4-curva" d="M243.7 340.6 L390 315.3 L622.2 354.7" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:384;animation-delay:2.06s"/><circle class="i4-ap" cx="243.7" cy="340.6" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.41s"/><text class="i4-val i4-ap" x="243.7" y="357.6" text-anchor="middle" style="animation-delay:2.51s">151</text><circle class="i4-ap" cx="390" cy="315.3" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.41s"/><text class="i4-val i4-ap" x="390" y="306.3" text-anchor="middle" style="animation-delay:2.51s">160</text><circle class="i4-ap" cx="622.2" cy="354.7" r="4" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.41s"/><text class="i4-val i4-ap" x="622.2" y="371.7" text-anchor="middle" style="animation-delay:2.51s">146</text><path class="fio-desenha i4-curva" d="M243.7 469.6 L390 457.2 L622.2 432.4" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:381;animation-delay:2.14s"/><circle class="i4-ap" cx="243.7" cy="469.6" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.49s"/><text class="i4-val i4-ap" x="243.7" y="486.6" text-anchor="middle" style="animation-delay:2.59s">12,9</text><circle class="i4-ap" cx="390" cy="457.2" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.49s"/><text class="i4-val i4-ap" x="390" y="448.2" text-anchor="middle" style="animation-delay:2.59s">13,0</text><circle class="i4-ap" cx="622.2" cy="432.4" r="4" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.49s"/><text class="i4-val i4-ap" x="622.2" y="423.4" text-anchor="middle" style="animation-delay:2.59s">13,2</text></svg>
+    <div class="abs i4-pnome" style="left:40px;top:440px"><b>Hemoglobina glicada</b><span>(HbA1c), em %</span><span class="i4-escala">escala de 4,9 a 5,5</span></div><div class="abs i4-pult" style="left:1292px;top:438px"><span class="redonda i4-pult-n">5,4</span><span class="i4-pult-u">%</span><span class="i4-pult-d">12/08/2024</span><span class="i4-pult-d">Lumeral</span></div><div class="abs i4-pnome" style="left:40px;top:556px"><b>Glicose</b><span>em mg/dL</span><span class="i4-escala">escala de 78 a 92</span></div><div class="abs i4-pult" style="left:1292px;top:554px"><span class="redonda i4-pult-n">89</span><span class="i4-pult-u">mg/dL</span><span class="i4-pult-d">12/08/2024</span><span class="i4-pult-d">Lumeral</span></div><div class="abs i4-pnome" style="left:40px;top:672px"><b>Colesterol total</b><span>em mg/dL</span><span class="i4-escala">escala de 142 a 164</span></div><div class="abs i4-pult" style="left:1292px;top:670px"><span class="redonda i4-pult-n">146</span><span class="i4-pult-u">mg/dL</span><span class="i4-pult-d">12/08/2024</span><span class="i4-pult-d">Lumeral</span></div><div class="abs i4-pnome" style="left:40px;top:788px"><b>Hemoglobina</b><span>em g/dL</span><span class="i4-escala">escala de 12,8 a 13,3</span></div><div class="abs i4-pult" style="left:1292px;top:786px"><span class="redonda i4-pult-n">13,2</span><span class="i4-pult-u">g/dL</span><span class="i4-pult-d">12/08/2024</span><span class="i4-pult-d">Lumeral</span></div>
+  </div>
+  </section>
+  <section class="quadro" data-tela="conferir-c"><p class="legenda">Enviar e conferir, computador, 1440 x 900</p>
+  <div class="tela c i4 i4c i4-conf">
+    <div class="abs i4-noite ceu-fundo" style="left:0;top:0;width:1440px;height:200px">
+    <span class="pipa abs" style="left:40px;top:18px;height:46px;color:#fff" role="img" aria-label="Pipa: a criança"></span>
+    <h2 class="abs redonda i4-nome" style="left:82px;top:22px;font-size:28px">Benício Pedrassi Ervedal</h2>
+    <p class="abs i4-idade" style="left:402px;top:30px;font-size:15px">9 anos</p>
+    <div class="abs i4-topo-dir" style="right:40px;top:22px"><span>Dra. Iolanda Ferraz Quintal</span><span class="ficticio">Só dado fictício</span></div>
+    <svg class="abs" style="left:0;top:0" width="1440" height="200" viewBox="0 0 1440 200" aria-hidden="true"><mask id="i4m-c2" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="200"><rect width="1440" height="200" fill="#fff"/><circle cx="243.7" cy="156" r="10" fill="#000"/><circle cx="390" cy="156" r="10" fill="#000"/><circle cx="509.2" cy="156" r="11" fill="#000"/><circle cx="622.2" cy="156" r="10" fill="#000"/><circle cx="923.3" cy="156" r="10" fill="#000"/></mask><path class="fio-desenha i4-fio2" d="M53.3 66 V136 A20 20 0 0 0 73.3 156 H1270" mask="url(#i4m-c2)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" style="--comprimento:1299;animation-delay:0.0s;animation-duration:0.01s"/><line x1="1270" y1="149" x2="1270" y2="163" stroke="#fff" stroke-width="1.5"/><text class="i4-regua" x="1270" y="182" text-anchor="middle" fill="#fff" style="font-weight:600">Hoje</text><line x1="448.8" y1="161" x2="448.8" y2="170" stroke="var(--luz-3)" stroke-width="1"/><text class="i4-regua" x="452.8" y="182" fill="var(--luz-2)">2024</text><line x1="732.1" y1="161" x2="732.1" y2="170" stroke="var(--luz-3)" stroke-width="1"/><text class="i4-regua" x="736.1" y="182" fill="var(--luz-2)">2025</text><line x1="1014.6" y1="161" x2="1014.6" y2="170" stroke="var(--luz-3)" stroke-width="1"/><text class="i4-regua" x="1018.6" y="182" fill="var(--luz-2)">2026</text><line x1="306.4" y1="161" x2="306.4" y2="166" stroke="var(--luz-3)" stroke-width="1"/><line x1="589.7" y1="161" x2="589.7" y2="166" stroke="var(--luz-3)" stroke-width="1"/><line x1="872.2" y1="161" x2="872.2" y2="166" stroke="var(--luz-3)" stroke-width="1"/><line x1="1154.7" y1="161" x2="1154.7" y2="166" stroke="var(--luz-3)" stroke-width="1"/><line x1="243.7" y1="165" x2="243.7" y2="200" stroke="var(--linha-escura)" stroke-width="1"/><line x1="390" y1="165" x2="390" y2="200" stroke="var(--linha-escura)" stroke-width="1"/><line x1="622.2" y1="165" x2="622.2" y2="200" stroke="var(--linha-escura)" stroke-width="1"/><line x1="509.2" y1="168" x2="509.2" y2="200" stroke="var(--luz-2)" stroke-width="1" stroke-dasharray="4 4"/><line x1="243.7" y1="138" x2="243.7" y2="147" stroke="var(--luz-3)" stroke-width="1"/><circle cx="243.7" cy="156" r="5" fill="#fff"/><line x1="390" y1="138" x2="390" y2="147" stroke="var(--luz-3)" stroke-width="1"/><circle cx="390" cy="156" r="5" fill="#fff"/><line x1="509.2" y1="106" x2="509.2" y2="146" stroke="var(--luz-3)" stroke-width="1"/><line x1="622.2" y1="138" x2="622.2" y2="147" stroke="var(--luz-3)" stroke-width="1"/><circle cx="622.2" cy="156" r="5" fill="#fff"/><line x1="923.3" y1="138" x2="923.3" y2="147" stroke="var(--luz-3)" stroke-width="1"/><circle cx="923.3" cy="156" r="4.5" fill="var(--escuro)" stroke="#fff" stroke-width="1.5"/></svg>
+    <span class="abs i4-aceso ponto-aceso" style="left:503.2px;top:150px"></span>
+    <div class="abs i4-doc i4-doc1" style="left:243.7px;top:118px"><b>Quelvara</b></div><div class="abs i4-doc i4-doc1" style="left:390px;top:118px"><b>Quelvara</b></div><div class="abs i4-doc" style="left:509.2px;top:68px"><b>Laudo Quelvara, coleta 19/03/2024</b><span>Conferindo agora: 2 valores</span></div><div class="abs i4-doc i4-doc1" style="left:622.2px;top:118px"><b>Lumeral</b></div><div class="abs i4-doc i4-doc1" style="left:923.3px;top:118px"><b>Fonoaudiologia, à mão</b></div>
+    </div>
+    <div class="abs i4-folha" style="left:0;top:200px;width:1440px;height:700px"></div>
+    <svg class="abs" style="left:0;top:200px" width="1440" height="132" viewBox="0 0 1440 132" aria-label="Pauta da hemoglobina glicada"><line x1="40" y1="4" x2="1400" y2="4" stroke="var(--linha-clara)" stroke-width="1"/><line x1="40" y1="120" x2="1400" y2="120" stroke="var(--linha-clara)" stroke-width="1"/><line x1="243.7" y1="0" x2="243.7" y2="132" stroke="var(--linha-clara)" stroke-width="1"/><line x1="390" y1="0" x2="390" y2="132" stroke="var(--linha-clara)" stroke-width="1"/><line x1="622.2" y1="0" x2="622.2" y2="94" stroke="var(--linha-clara)" stroke-width="1"/><line x1="622.2" y1="118" x2="622.2" y2="132" stroke="var(--linha-clara)" stroke-width="1"/><line x1="509.2" y1="0" x2="509.2" y2="132" stroke="var(--forte)" stroke-width="1" stroke-dasharray="4 4"/><path class="i4-curva" d="M243.7 63 L390 83.7 L622.2 42.3" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:384;animation-delay:0.0s"/><circle class="i4-fixo" cx="243.7" cy="63" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:0.35s"/><text class="i4-val i4-fixo" x="243.7" y="54" text-anchor="middle" style="animation-delay:0.45s">5,2</text><circle class="i4-fixo" cx="390" cy="83.7" r="4" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:0.35s"/><text class="i4-val i4-fixo" x="390" y="100.7" text-anchor="middle" style="animation-delay:0.45s">5,0</text><circle class="i4-fixo" cx="622.2" cy="42.3" r="4" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:0.35s"/><text class="i4-val i4-fixo" x="622.2" y="33.3" text-anchor="middle" style="animation-delay:0.45s">5,4</text></svg>
+    <div class="abs i4-pnome" style="left:40px;top:220px"><b>Hemoglobina glicada</b><span>(HbA1c), em %</span><span class="i4-escala">escala de 4,9 a 5,5</span></div><div class="abs i4-pult" style="left:1292px;top:218px"><span class="redonda i4-pult-n">5,4</span><span class="i4-pult-u">%</span><span class="i4-pult-d">12/08/2024</span><span class="i4-pult-d">Lumeral</span></div>
+    <p class="abs i4-entra" style="left:517.2px;top:296px">Entra aqui depois de conferir</p>
+
+    <section class="abs i4-gaveta" style="left:0;top:332px;width:1440px;height:568px" aria-label="Conferir a leitura">
+      <h2 class="abs redonda em-foco" style="left:40px;top:14px;font-size:28px">Conferir a leitura</h2>
+      <p class="abs i4-gsub" style="left:300px;top:22px">Laudo Quelvara, coleta 19/03/2024, página 1, 17 valores lidos</p>
+      <a class="abs btn fraco" href="#" style="right:40px;top:10px">Conferir depois</a>
+
+      <div class="abs i4-papel" style="left:40px;top:64px;width:620px;height:506px">
+        <img src="../../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo fictício do Laboratório Quelvara, coleta 19/03/2024" style="position:absolute;left:-26.5px;top:0px;width:657.2px;max-width:none">
+        <a class="abs i4-ampliar" href="#" style="right:12px;top:12px">Ampliar</a>
+      </div>
+
+      <div class="abs i4-itens" style="left:690px;top:64px;width:710px">
+        <article class="i4-item i4-item1">
+          <header><h3>Hemoglobina glicada (HbA1c)</h3><span class="i4-ref">Referência impressa: 4,0 a 5,6 %</span></header>
+          <p class="i4-motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+          <div class="i4-compara">
+            <div class="i4-leu"><span>O leitor leu</span><b class="redonda">51 <small>%</small></b></div>
+            <div class="i4-corrige">
+              <label for="i4-v1">Valor que está no laudo</label>
+              <div class="i4-linha">
+                <div class="campo i4-foco"><input id="i4-v1" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+                <button class="btn">Guardar</button>
+                <button class="btn fraco">Não é exame</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="i4-item i4-item2">
+          <div class="i4-item2-texto">
+            <header><h3>GAMA GT</h3><span class="i4-ref">O leitor leu 12 UI/L</span></header>
+            <p>O leitor não reconheceu o nome deste exame. Este valor fica guardado no laudo e não entra no gráfico.</p>
+          </div>
+          <button class="btn sec">Guardar sem gráfico</button>
+        </article>
+        <div class="i4-quinze">
+          <div><b>15 valores lidos sem dúvida</b><span>Glicose 82 mg/dL, Colesterol total 156 mg/dL, TSH 1,94 uUI/mL, Prolactina 5,4 ng/mL e mais 11</span></div>
+          <button class="btn fraco">Ver</button>
+        </div>
+        <div class="i4-confirma"><span>Faltam 2 decisões</span><button class="btn" disabled>Confirmar página</button></div>
+      </div>
+    </section>
+  </div>
+  </section>
+  <section class="quadro" data-tela="inicio-t"><p class="legenda">Linha do tempo, telefone, 390 x 844</p>
+  <div class="tela t i4 i4t">
+    <div class="abs i4-noite ceu-fundo ceu-anda" style="left:0;top:0;width:390px;height:236px">
+    <span class="marca-h abs" style="left:20px;top:20px;height:22px;color:#fff" role="img" aria-label="Sanduleak"></span>
+    <span class="abs ficticio i4t-fic" style="right:20px;top:16px">Só dado fictício</span>
+    <span class="pipa abs" style="left:24px;top:62px;height:96px;color:#fff" role="img" aria-label="Pipa: a criança"></span>
+    <h2 class="abs redonda em-foco i4t-nome" style="left:94px;top:58px">Benício Pedrassi Ervedal</h2>
+    <p class="abs i4-idade" style="left:95px;top:130px;font-size:14px">9 anos, nasceu em 31/08/2017</p>
+    <div class="abs i4-conste" style="left:104px;top:160px;width:132px"><span class="constelacao" style="width:132px;display:block;color:var(--luz-3)"></span><span class="estrela abs" style="left:0px;top:17px;width:26px;color:#fff"></span><span class="abs i4-cl i4-cl-acesa" style="left:13px;top:48px">Família</span><span class="abs i4-cl" style="left:63px;top:25px">Saúde</span><span class="abs i4-cl" style="left:113px;top:52.8px">Escola</span></div>
+    </div>
+    <div class="abs i4-folha" style="left:0;top:236px;width:390px;height:360px"></div>
+    <svg class="abs" style="left:0;top:0" width="390" height="600" viewBox="0 0 390 600" aria-hidden="true"><mask id="i4m-t1" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="600"><rect width="390" height="600" fill="#fff"/><circle cx="51.7" cy="266" r="10" fill="#000"/><circle cx="51.7" cy="334" r="10" fill="#000"/><circle cx="51.7" cy="386" r="11" fill="#000"/><circle cx="51.7" cy="492" r="10" fill="#000"/><circle cx="51.7" cy="550" r="10" fill="#000"/></mask><clipPath id="i4k-t1a"><rect x="0" y="0" width="390" height="236"/></clipPath><clipPath id="i4k-t1b"><rect x="0" y="236" width="390" height="400"/></clipPath><g mask="url(#i4m-t1)"><path class="fio-desenha i4-fiot" clip-path="url(#i4k-t1a)" d="M51.7 158.0 V550" stroke="#fff" stroke-width="1.5" fill="none" style="--comprimento:392"/><path class="fio-desenha i4-fiot" clip-path="url(#i4k-t1b)" d="M51.7 158.0 V550" stroke="var(--escuro)" stroke-width="1.5" fill="none" style="--comprimento:392"/></g><circle class="i4-ap" cx="51.7" cy="266" r="4.5" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:0.88s"/><circle class="i4-ap" cx="51.7" cy="334" r="5" fill="var(--escuro)" style="animation-delay:1.05s"/><circle class="i4-ap" cx="51.7" cy="492" r="5" fill="var(--escuro)" style="animation-delay:1.45s"/><circle class="i4-ap" cx="51.7" cy="550" r="5" fill="var(--escuro)" style="animation-delay:1.6s"/></svg>
+    <span class="abs i4t-aceso ponto-aceso" style="left:45.7px;top:380px"></span>
+    <span class="abs i4t-ano" style="top:257px">2025</span><span class="abs i4t-ano" style="top:325px">2024</span><span class="abs i4t-ano" style="top:483px">2023</span>
+    <ol class="abs i4t-lista" style="left:76px;top:252px;width:296px">
+      <li style="height:72px"><b>Relatório de fonoaudiologia</b> <span class="selo manual">à mão</span><span class="i4t-sub">05/09/2025, data informada por Taíssa Moreira Valente, não verificado</span></li>
+      <li style="height:52px"><b>Hemograma, Lumeral</b><span class="i4t-sub">coleta 12/08/2024, conferido por Dra. Iolanda</span></li>
+      <li style="height:106px"><b>Laudo de exames, Quelvara</b><span class="i4t-sub">coleta 19/03/2024, enviado hoje por você</span><a class="btn i4t-conf" href="#">Conferir 2 valores</a></li>
+      <li style="height:58px"><b>Laudo de exames, Quelvara</b><span class="i4t-sub">coleta 17/10/2023 <span class="selo familia">Enviado pela família</span></span></li>
+      <li style="height:56px"><b>Laudo de exames, Quelvara</b><span class="i4t-sub">coleta 11/04/2023 <span class="selo familia">Enviado pela família</span></span></li>
+    </ol>
+    <div class="abs i4t-claro" style="left:0;top:596px;width:390px;height:248px">
+      <h3 class="abs redonda i4t-ptit" style="left:16px;top:10px">Exames conferidos</h3>
+      <p class="abs i4t-pnota" style="right:16px;top:16px">no mesmo tempo do fio</p>
+      <div class="abs" style="left:16px;top:44px;width:358px"><article class="i4t-card"><h3>Hemoglobina glicada (HbA1c) <span>%</span></h3><svg class="abs" style="left:0;top:0" width="358" height="128" viewBox="0 0 358 128" aria-label="Curva de Hemoglobina glicada (HbA1c)"><line x1="22.0" y1="100" x2="236.0" y2="100" stroke="var(--linha-clara)" stroke-width="1"/><line x1="66" y1="97" x2="66" y2="103" stroke="var(--linha)" stroke-width="1"/><text class="i4-regua" x="66" y="116" text-anchor="middle" fill="var(--tinta-2)">2024</text><line x1="124.7" y1="97" x2="124.7" y2="103" stroke="var(--linha)" stroke-width="1"/><text class="i4-regua" x="124.7" y="116" text-anchor="middle" fill="var(--tinta-2)">2025</text><line x1="183.1" y1="97" x2="183.1" y2="103" stroke="var(--linha)" stroke-width="1"/><text class="i4-regua" x="183.1" y="116" text-anchor="middle" fill="var(--tinta-2)">2026</text><path class="fio-desenha i4-curva" d="M23.6 62.5 L53.9 72.2 L101.9 52.8" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:84;animation-delay:1.7s"/><circle class="i4-ap" cx="23.6" cy="62.5" r="3.5" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.05s"/><text class="i4-val i4-ap" x="23.6" y="54.5" text-anchor="middle" style="animation-delay:2.15s">5,2</text><circle class="i4-ap" cx="53.9" cy="72.2" r="3.5" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.05s"/><text class="i4-val i4-ap" x="53.9" y="88.2" text-anchor="middle" style="animation-delay:2.15s">5,0</text><circle class="i4-ap" cx="101.9" cy="52.8" r="3.5" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.05s"/><text class="i4-val i4-ap" x="101.9" y="44.8" text-anchor="middle" style="animation-delay:2.15s">5,4</text></svg><div class="i4t-ult"><span class="redonda">5,4</span> <small>%</small><em>12/08/2024</em></div></article><article class="i4t-card"><h3>Glicose <span>mg/dL</span></h3><svg class="abs" style="left:0;top:0" width="358" height="128" viewBox="0 0 358 128" aria-label="Curva de Glicose"><line x1="22.0" y1="100" x2="236.0" y2="100" stroke="var(--linha-clara)" stroke-width="1"/><line x1="66" y1="97" x2="66" y2="103" stroke="var(--linha)" stroke-width="1"/><text class="i4-regua" x="66" y="116" text-anchor="middle" fill="var(--tinta-2)">2024</text><line x1="124.7" y1="97" x2="124.7" y2="103" stroke="var(--linha)" stroke-width="1"/><text class="i4-regua" x="124.7" y="116" text-anchor="middle" fill="var(--tinta-2)">2025</text><line x1="183.1" y1="97" x2="183.1" y2="103" stroke="var(--linha)" stroke-width="1"/><text class="i4-regua" x="183.1" y="116" text-anchor="middle" fill="var(--tinta-2)">2026</text><path class="fio-desenha i4-curva" d="M23.6 64.6 L53.9 72.9 L101.9 54.2" fill="none" stroke="var(--escuro)" stroke-width="1.5" stroke-linejoin="round" style="--comprimento:83;animation-delay:1.8s"/><circle class="i4-ap" cx="23.6" cy="64.6" r="3.5" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.15s"/><text class="i4-val i4-ap" x="23.6" y="56.6" text-anchor="middle" style="animation-delay:2.25s">84</text><circle class="i4-ap" cx="53.9" cy="72.9" r="3.5" fill="#fff" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.15s"/><text class="i4-val i4-ap" x="53.9" y="88.9" text-anchor="middle" style="animation-delay:2.25s">80</text><circle class="i4-ap" cx="101.9" cy="54.2" r="3.5" fill="var(--escuro)" stroke="var(--escuro)" stroke-width="1.5" style="animation-delay:2.15s"/><text class="i4-val i4-ap" x="101.9" y="46.2" text-anchor="middle" style="animation-delay:2.25s">89</text></svg><div class="i4t-ult"><span class="redonda">89</span> <small>mg/dL</small><em>12/08/2024</em></div></article></div>
+    </div>
+    <div class="abs i4t-barra"><a class="i4-btn-branco i4t-enviar" href="#">Enviar documento</a></div>
+  </div>
+  </section>
+  <section class="quadro" data-tela="conferir-t"><p class="legenda">Enviar e conferir, telefone, 390 x 844</p>
+  <div class="tela t i4 i4t i4-conf">
+    <div class="abs i4-noite" style="left:0;top:0;width:390px;height:56px">
+    <svg class="abs" style="left:0;top:0" width="390" height="56" viewBox="0 0 390 56" aria-hidden="true"><mask id="i4m-t2" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="56"><rect width="390" height="56" fill="#fff"/><circle cx="22.6" cy="42.0" r="7.5" fill="#000"/><circle cx="72.1" cy="42.0" r="7.5" fill="#000"/><circle cx="112.5" cy="42.0" r="9" fill="#000"/><circle cx="150.7" cy="42.0" r="7.5" fill="#000"/><circle cx="252.6" cy="42.0" r="7.5" fill="#000"/></mask><path d="M20 42.0 H370" stroke="#fff" stroke-width="1.5" mask="url(#i4m-t2)"/><line x1="370" y1="37.0" x2="370" y2="47.0" stroke="#fff" stroke-width="1.5"/><circle cx="22.6" cy="42.0" r="3.5" fill="#fff"/><circle cx="72.1" cy="42.0" r="3.5" fill="#fff"/><circle cx="150.7" cy="42.0" r="3.5" fill="#fff"/><circle cx="252.6" cy="42.0" r="3.2" fill="var(--escuro)" stroke="#fff" stroke-width="1.3"/></svg>
+    <span class="abs i4t-aceso2 ponto-aceso" style="left:107.5px;top:37.0px"></span>
+    <span class="abs i4t-coleta" style="left:112.5px;top:10px">coleta 19/03/2024</span>
+    <span class="abs ficticio i4t-fic" style="right:16px;top:8px">Só dado fictício</span>
+    </div>
+
+    <section class="abs i4-gaveta" style="left:0;top:56px;width:390px;height:720px" aria-label="Conferir a leitura">
+      <h2 class="abs redonda em-foco" style="left:16px;top:10px;font-size:24px;line-height:28px">Conferir a leitura</h2>
+      <p class="abs i4-gsub" style="left:16px;top:38px;font-size:13px">Laudo Quelvara, página 1, 17 valores lidos</p>
+      <a class="abs btn fraco" href="#" style="right:16px;top:8px;padding:0 16px">Fechar</a>
+    </section>
+    <div class="abs i4-papel" style="left:16px;top:114px;width:358px;height:218px">
+      <img src="../../duplo/acervo/laudo01-p1.png" alt="Alto da página 1 do laudo fictício do Laboratório Quelvara" style="position:absolute;left:-15.7px;top:0px;width:389.4px;max-width:none">
+      <a class="abs i4-ampliar" href="#" style="right:10px;bottom:10px;min-height:44px">Ampliar</a>
+    </div>
+
+    <article class="abs i4-item i4-item1 i4t-item1" style="left:16px;top:340px;width:358px">
+      <header><h3>Hemoglobina glicada (HbA1c)</h3></header>
+      <div class="i4t-leu">
+        <div class="i4-leu"><span>O leitor leu</span><b class="redonda">51 <small>%</small></b></div>
+        <p class="i4-motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+      </div>
+      <p class="i4-ref">Referência impressa: 4,0 a 5,6 %</p>
+      <label for="i4-v2">Valor que está no laudo</label>
+      <div class="i4-linha">
+        <div class="campo i4-foco"><input id="i4-v2" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+        <button class="btn">Guardar</button>
+        <button class="btn fraco">Não é exame</button>
+      </div>
+    </article>
+    <article class="abs i4-item i4t-item2" style="left:16px;top:588px;width:358px">
+      <header><h3>GAMA GT</h3><span class="i4-ref">leu 12 UI/L</span></header>
+      <p>O leitor não reconheceu o nome deste exame.</p>
+      <button class="btn sec">Guardar sem gráfico</button>
+    </article>
+    <div class="abs i4-quinze i4t-quinze" style="left:16px;top:716px;width:358px">
+      <div><b>15 valores lidos sem dúvida</b></div>
+      <button class="btn fraco">Ver</button>
+    </div>
+    <div class="abs i4t-rodape"><span>Faltam 2 decisões</span><button class="btn" disabled>Confirmar página</button></div>
+  </div>
+  </section>
+</div>
+</body>
+</html>

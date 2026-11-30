@@ -1,0 +1,14 @@
+/* A folha da falha de busca (maquetes/30-linha-do-tempo.html, erro-c): papel branco no fio, sem cor de erro. */
+.folha { max-width: 760px; padding: 22px 24px 24px; }
+.titulo { composes: redonda from '../estilo/comum.module.css'; font-size: 26px; line-height: 32px; color: var(--tinta); }
+.texto { margin-top: 8px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); text-wrap: pretty; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.meta { font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); text-wrap: pretty; }
+
+@media (max-width: 719.98px) {
+  .folha { padding: 16px; }
+  .titulo { font-size: 22px; line-height: 28px; }
+  .texto { font-size: var(--letra-controle); line-height: 22px; }
+  .acoes { flex-direction: column; align-items: stretch; }
+  .meta { font-size: var(--letra-controle); line-height: 22px; }
+}

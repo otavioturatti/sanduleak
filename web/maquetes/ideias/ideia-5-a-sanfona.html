@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideia 5: A sanfona</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Ideia 5, a sanfona: uma página só por criança. Enviar e conferir abrem dentro da própria linha do tempo.
+   Tudo escopado em .i5 para não vazar entre quadros. Só dado fictício. */
+
+/* ---------- Comum às quatro telas ---------- */
+.i5 { --i5-dobra: #B4CFC9; --i5-borda-clara: rgba(227, 242, 239, .45); font-family: var(--texto); color: var(--tinta); }
+.i5 .rd { font-family: var(--titulo); font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+.i5 a { color: var(--forte); text-decoration: none; }
+
+/* Campo cheio de Petróleo forte, com o céu branco bem suave por cima */
+.i5-cartaz, .i5-barra { position: relative; overflow: hidden; background-color: var(--forte); color: var(--branco); }
+.i5-ceu { position: absolute; inset: 0; opacity: .1; pointer-events: none; }
+.i5-cartaz > :not(.i5-ceu), .i5-barra > :not(.i5-ceu) { position: relative; }
+.i5-logo { color: var(--branco); }
+.i5-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.i5-topo-dir { display: flex; align-items: center; gap: 16px; font-size: 14px; color: var(--claro); }
+
+/* A constelação de quem cuida: o desenho da marca em Petróleo claro e a estrela de quem usa acesa em branco */
+.i5-const { display: inline-flex; flex-direction: column; gap: 6px; }
+.i5-const-des { position: relative; display: block; width: 200px; aspect-ratio: 528 / 191; }
+.i5-const-des .constelacao { display: block; width: 100%; color: var(--claro); opacity: .45; }
+.i5-const-des .estrela { position: absolute; color: var(--branco); }
+/* Posições medidas no desenho da marca; a estrela acesa fica 8% maior, no mesmo centro, para cobrir a borda da de baixo */
+.i5-e-fam { left: -0.79%; top: 33.42%; width: 21.28%; }
+.i5-e-sau { left: 39.54%; top: -1.68%; width: 16.36%; }
+.i5-e-esc { left: 70.06%; top: 17.24%; width: 31.09%; }
+.i5-const-nomes { display: flex; justify-content: space-between; width: 200px; font-size: 13px; line-height: 1.2; color: var(--claro); }
+.i5-const-nomes .eu { color: var(--branco); font-weight: 600; }
+
+/* O campo Petróleo claro onde corre a linha do tempo */
+.i5-campo { position: relative; overflow: hidden; background-color: var(--claro); }
+.i5-fio { position: absolute; left: 0; top: 0; overflow: visible; }
+.i5-fio path { fill: none; stroke: var(--escuro); stroke-width: 1; stroke-linecap: round; }
+.i5-pipa { position: absolute; color: var(--escuro); }
+.i5-linhas { position: relative; }
+
+/* Pontos do fio: o halo em Petróleo claro faz o fio parar antes de tocar no ponto */
+.i5 .i5-ponto { position: absolute; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box;
+  background: var(--escuro); border: 4px solid var(--claro); color: var(--escuro); }
+.i5 .i5-ponto.ponto-aceso { width: 24px; height: 24px; border-width: 7px; background: var(--forte); color: var(--forte);
+  outline: 1px solid var(--forte); outline-offset: -4px; }
+
+/* Selos sobre o campo claro */
+.i5 .selo.conferido { background: var(--branco); color: var(--escuro); }
+.i5-selo-fam { border: 1px solid var(--claro); color: var(--claro); }
+
+/* A dobra da sanfona: altura animada ao carregar, só na linha do laudo novo */
+@keyframes i5-abre { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+.i5-abre { display: grid; grid-template-rows: 1fr; }
+.i5-abre > div { min-height: 0; overflow: hidden; }
+
+/* Datas, títulos e quem enviou */
+.i5-data { display: flex; flex-direction: column; line-height: 1.1; }
+.i5-data .rd { line-height: 1; color: var(--tinta); }
+.i5-data span + span { color: var(--tinta-2); margin-top: 5px; }
+.i5-titulo h3 { line-height: 1.15; }
+.i5-titulo p { color: var(--tinta-2); margin-top: 3px; }
+.i5-por p { line-height: 1.35; }
+.i5-por .i5-verif { color: var(--tinta-2); }
+.i5-abrir { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; justify-self: end; }
+
+/* Peças da conferência */
+.i5-item { border-radius: 16px; background: var(--branco); }
+.i5-item.ativo { border: 1px solid var(--forte); }
+.i5-item.espera { border: 1px solid var(--linha); }
+.i5-item-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.i5-item-cab h4 { font-weight: 600; line-height: 1.25; }
+.i5-item-cab span { color: var(--tinta-2); font-size: 14px; white-space: nowrap; }
+.i5-leu { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; align-items: end; }
+.i5-rot { font-size: 14px; color: var(--tinta-2); }
+.i5-grande { line-height: 1; color: var(--tinta); }
+.i5-ref { color: var(--tinta); }
+.i5-motivo { color: var(--tinta); }
+.i5-rot-campo { display: block; font-weight: 600; color: var(--tinta); }
+.i5-acao { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.i5 .campo.i5-foco { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+.i5-sair { border: 0; background: transparent; color: var(--forte); font-weight: 600; font-size: 15px; min-height: 44px; padding: 0 8px; }
+.i5-semduvida { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--linha); border-radius: 14px; background: var(--papel); }
+.i5-semduvida a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-weight: 600; }
+.i5-laudo { position: relative; overflow: hidden; border: 1px solid var(--linha); border-radius: 12px; background: var(--branco); }
+.i5-laudo img { position: absolute; max-width: none; }
+
+/* ---------- inicio-c: linha do tempo, computador ---------- */
+.i5c .i5-cartaz { height: 300px; padding: 18px 48px 0 56px; display: grid; grid-template-columns: minmax(0, 1fr) 788px; grid-template-rows: 32px auto auto; column-gap: 40px; }
+.i5c .i5-topo { grid-column: 1 / -1; }
+.i5c .i5-logo { height: 30px; }
+.i5c .i5-linha-nome { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.i5c .i5-nome { font-size: 88px; line-height: 1.02; white-space: nowrap; }
+.i5-ini .i5-nome.em-foco { animation-duration: 1s; animation-delay: .1s; }
+.i5c .i5-linha-nome .i5-const { margin-right: 8px; }
+.i5c .i5-sub { align-self: end; padding-bottom: 20px; }
+.i5c .i5-idade { font-size: 20px; color: var(--claro); }
+.i5c .i5-voce { font-size: 15px; color: var(--claro); margin-top: 6px; }
+.i5c .i5-sobre { margin-top: 10px; align-self: start; border: 1px solid var(--i5-borda-clara); border-radius: 18px; padding: 12px 22px 14px; }
+.i5-sobre-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.i5-sobre h2 { font-size: 24px; line-height: 1.1; }
+.i5-sobre dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 4px; font-size: 14px; line-height: 1.45; }
+.i5-sobre dt { display: inline; color: var(--claro); }
+.i5-sobre dt::after { content: ': '; }
+.i5-sobre dd { display: inline; margin: 0; color: var(--branco); }
+
+.i5c .i5-linhas { margin: 0 48px 0 128px; padding-top: 14px; }
+.i5c .i5-grade { display: grid; grid-template-columns: 132px minmax(0, 1fr) 340px 186px 48px; column-gap: 24px; align-items: center; padding: 0 24px; }
+.i5c .i5-data .rd { font-size: 30px; }
+.i5c .i5-data span + span { font-size: 13px; }
+.i5c .i5-titulo h3 { font-size: 22px; }
+.i5c .i5-titulo p { font-size: 15px; }
+.i5c .i5-por p { font-size: 15px; }
+.i5c .i5-por .i5-verif { font-size: 13px; }
+.i5c .i5-linha { position: relative; height: 92px; border-bottom: 1px solid var(--i5-dobra); }
+.i5c .i5-linha .i5-ponto { left: -48.5px; top: 28px; }
+
+.i5c .i5-envio { height: 80px; margin-bottom: 12px; border: 1px dashed var(--tinta-2); border-radius: 16px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+.i5c .i5-envio h2 { font-size: 26px; line-height: 1.1; }
+.i5c .i5-envio p { font-size: 15px; color: var(--tinta-2); margin-top: 4px; }
+.i5-envio-acoes { display: flex; gap: 12px; }
+
+.i5c .i5-novo { position: relative; margin-bottom: 10px; background: var(--branco); border-radius: 18px; }
+.i5c .i5-novo .i5-cab { height: 88px; }
+.i5c .i5-novo .i5-ponto { left: -51.5px; top: 23px; }
+.i5-ini .i5-abre { animation: i5-abre .8s var(--saida) 1.1s both; }
+.i5-ini .fio-desenha { animation-delay: 1.8s; animation-duration: 1.3s; }
+.i5-ini .ponto-aceso::after { animation-delay: 3s; }
+.i5c .i5-meio { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; column-gap: 24px; align-items: center; padding: 14px 24px 16px; border-top: 1px solid var(--linha-clara); }
+.i5-mini { width: 58px; border: 1px solid var(--linha); border-radius: 4px; }
+.i5c .i5-lido { font-size: 18px; font-weight: 600; color: var(--tinta); }
+.i5c .i5-lido-sub { font-size: 15px; color: var(--tinta-2); margin-top: 2px; }
+
+/* ---------- conferir-c: a mesma página, com a linha do laudo aberta ---------- */
+.i5c .i5-barra { height: 60px; display: flex; align-items: center; gap: 18px; padding: 0 48px 0 56px; }
+.i5c .i5-barra .i5-logo { height: 24px; }
+.i5-barra-sep { width: 1px; height: 28px; background: var(--i5-borda-clara); }
+.i5c .i5-barra .i5-nome-b { font-size: 26px; line-height: 1; }
+.i5-barra .i5-idade-b { font-size: 15px; color: var(--claro); }
+.i5-barra .i5-const-des { width: 64px; }
+.i5-barra .i5-esp { flex: 1; }
+
+.i5c.i5-conf .i5-linhas { padding-top: 10px; }
+.i5c .i5-envio.fechado { height: 48px; margin-bottom: 10px; padding: 0 16px 0 24px; }
+.i5c .i5-envio.fechado p { margin: 0; }
+.i5-envio-curto { display: flex; align-items: baseline; gap: 14px; }
+.i5-envio-curto strong { font-size: 16px; font-weight: 600; color: var(--tinta); }
+.i5-envio-curto span { font-size: 15px; color: var(--tinta-2); }
+.i5-envio.fechado .i5-envio-acoes a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; font-weight: 600; font-size: 15px; }
+
+.i5c .i5-aberta { position: relative; margin-bottom: 10px; background: var(--branco); border-radius: 18px; }
+.i5c .i5-aberta .i5-cab { height: 80px; }
+.i5c .i5-aberta .i5-titulo h3 { font-size: 22px; white-space: nowrap; }
+.i5c .i5-aberta .i5-ponto { left: -51.5px; top: 19px; }
+.i5-conf .i5-abre { animation: i5-abre .8s var(--saida); }
+.i5-conf .ponto-aceso::after { animation-delay: 1s; }
+.i5c .i5-corpo { height: 548px; display: grid; grid-template-columns: 600px minmax(0, 1fr); column-gap: 40px; padding: 20px 24px; border-top: 1px solid var(--linha-clara); }
+.i5c .i5-laudo-col { display: flex; flex-direction: column; }
+.i5c .i5-laudo { width: 600px; height: 464px; }
+.i5c .i5-laudo img { width: 640px; left: -20px; top: 0; }
+.i5-laudo-pe { display: flex; align-items: center; justify-content: space-between; height: 44px; padding-top: 6px; }
+.i5-laudo-pe span { font-size: 14px; color: var(--tinta-2); }
+.i5-laudo-pe .btn { min-height: 36px; padding: 0 16px; font-size: 14px; }
+.i5c .i5-itens { overflow: hidden; }
+.i5c .i5-itens h3 { font-size: 24px; line-height: 1.2; margin-bottom: 12px; }
+.i5c .i5-item.ativo { padding: 16px 22px 18px; }
+.i5c .i5-item-cab h4 { font-size: 18px; }
+.i5c .i5-leu { margin-top: 10px; }
+.i5c .i5-grande { font-size: 52px; margin-top: 4px; }
+.i5c .i5-ref { font-size: 18px; margin-top: 4px; padding-bottom: 6px; }
+.i5c .i5-motivo { font-size: 15px; margin-top: 10px; }
+.i5c .i5-rot-campo { font-size: 14px; margin-top: 12px; margin-bottom: 6px; }
+.i5c .i5-acao .campo { width: 176px; }
+.i5c .i5-item.espera { margin-top: 12px; padding: 14px 22px 16px; }
+.i5c .i5-item2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: center; margin-top: 6px; }
+.i5c .i5-item2 p { font-size: 15px; line-height: 1.4; }
+.i5c .i5-semduvida { margin-top: 12px; height: 52px; padding: 0 16px 0 22px; font-size: 16px; }
+.i5c .i5-pe { height: 60px; display: flex; align-items: center; gap: 14px; padding: 0 24px; border-top: 1px solid var(--linha-clara); }
+.i5-pe .i5-nota { flex: 1; font-size: 15px; color: var(--tinta-2); }
+.i5-pe .i5-faltam { font-size: 15px; font-weight: 600; color: var(--tinta); }
+
+/* ---------- inicio-t: linha do tempo, telefone ---------- */
+.i5t .i5-cartaz { height: 228px; padding: 14px 20px 0; }
+.i5t .i5-logo { height: 24px; }
+.i5t .i5-nome { font-size: 42px; line-height: 1.04; margin-top: 18px; }
+.i5-tini .i5-nome.em-foco { animation-duration: 1s; animation-delay: .1s; }
+.i5t .i5-idade { font-size: 16px; color: var(--claro); margin-top: 12px; }
+.i5t .i5-const { position: absolute; right: 20px; bottom: 16px; }
+.i5t .i5-const-des, .i5t .i5-const-nomes { width: 150px; }
+.i5t .i5-linhas { margin: 0 12px 0 40px; padding-top: 12px; }
+.i5t .i5-envio { margin-bottom: 10px; border: 1px dashed var(--tinta-2); border-radius: 16px; padding: 14px 14px 14px; }
+.i5t .i5-envio h2 { font-size: 22px; line-height: 1.15; }
+.i5t .i5-envio p { font-size: 14px; color: var(--tinta-2); margin-top: 2px; line-height: 1.4; }
+.i5t .i5-envio-acoes { margin-top: 12px; gap: 10px; }
+.i5t .i5-envio-acoes .btn { flex: 1; min-height: 48px; padding: 0 12px; }
+.i5t .i5-grade { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 0 14px; }
+.i5t .i5-data .rd { font-size: 24px; }
+.i5t .i5-data span + span { font-size: 12px; }
+.i5t .i5-titulo h3 { font-size: 16px; font-weight: 600; font-family: var(--texto); }
+.i5t .i5-titulo p { font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.i5t .i5-titulo .i5-por { font-size: 13px; line-height: 1.35; color: var(--tinta); margin-top: 4px; }
+.i5t .i5-titulo .selo { margin-top: 6px; font-size: 12px; padding: 5px 9px; }
+.i5t .i5-linha { position: relative; padding: 14px 0; border-bottom: 1px solid var(--i5-dobra); }
+.i5t .i5-linha .i5-ponto { left: -28.5px; top: 18px; }
+.i5t .i5-novo { position: relative; margin-bottom: 4px; background: var(--branco); border-radius: 16px; }
+.i5t .i5-novo .i5-cab { padding-top: 14px; padding-bottom: 12px; }
+.i5t .i5-novo .i5-ponto { left: -31.5px; top: 15px; }
+.i5-tini .i5-abre { animation: i5-abre .8s var(--saida) 1.1s both; }
+.i5-tini .fio-desenha { animation-delay: 1.8s; animation-duration: 1.3s; }
+.i5-tini .ponto-aceso::after { animation-delay: 3s; }
+.i5t .i5-meio { padding: 12px 14px 14px; border-top: 1px solid var(--linha-clara); }
+.i5t .i5-lido { font-size: 15px; font-weight: 600; line-height: 1.4; }
+.i5t .i5-meio .btn { width: 100%; min-height: 48px; margin-top: 10px; }
+
+/* ---------- conferir-t: a linha aberta ocupa quase a tela ---------- */
+.i5t .i5-barra { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 16px; }
+.i5-barra-nome { display: flex; flex-direction: column; gap: 3px; }
+.i5t .i5-barra .i5-nome-b { font-size: 20px; line-height: 1; white-space: nowrap; }
+.i5t .i5-barra .i5-idade-b { font-size: 12px; line-height: 1; white-space: nowrap; }
+.i5t .i5-barra .ficticio { font-size: 11px; padding: 5px 8px; }
+.i5t .i5-envio.fechado { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 4px 0 14px; margin-bottom: 6px; }
+.i5t .i5-envio.fechado strong { font-size: 15px; font-weight: 600; }
+.i5t .i5-envio.fechado a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 600; font-size: 15px; }
+.i5t .i5-aberta { position: relative; background: var(--branco); border-radius: 16px; }
+.i5t .i5-aberta .i5-ponto { left: -31.5px; top: 12px; }
+.i5-tconf .i5-abre { animation: i5-abre .8s var(--saida); }
+.i5-tconf .ponto-aceso::after { animation-delay: 1s; }
+.i5t .i5-cab-t { padding: 10px 14px 0; }
+.i5-cab-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.i5-cab-linha .i5-quando { font-size: 13px; color: var(--tinta-2); }
+.i5-cab-linha .selo { font-size: 12px; padding: 5px 9px; }
+.i5t .i5-cab-t h3 { font-size: 22px; line-height: 1.1; margin-top: 2px; }
+.i5t .i5-cab-t .i5-meta { font-size: 13px; color: var(--tinta-2); margin-top: 3px; line-height: 1.35; }
+.i5t .i5-corpo-t { padding: 8px 14px 10px; }
+.i5t .i5-laudo { height: 200px; }
+.i5t .i5-laudo img { width: 496px; left: -26px; top: 0; }
+.i5t .i5-laudo .i5-ampliar { position: absolute; right: 8px; top: 8px; min-height: 44px; padding: 0 16px; font-size: 14px; background: var(--branco); }
+.i5t .i5-item.ativo { margin-top: 8px; padding: 10px 12px 2px 14px; }
+.i5t .i5-item-cab h4 { font-size: 16px; }
+.i5t .i5-item-cab span { font-size: 13px; }
+.i5t .i5-leu { margin-top: 4px; column-gap: 22px; }
+.i5t .i5-rot { font-size: 13px; }
+.i5t .i5-grande { font-size: 40px; margin-top: 2px; }
+.i5t .i5-ref { font-size: 16px; padding-bottom: 4px; }
+.i5t .i5-motivo { font-size: 14px; line-height: 1.35; margin-top: 2px; }
+.i5t .i5-rot-campo { font-size: 13px; margin-top: 6px; margin-bottom: 4px; }
+.i5t .i5-acao { gap: 8px; flex-wrap: nowrap; }
+.i5t .i5-acao .campo { flex: 1; min-width: 0; }
+.i5t .i5-acao .campo input { padding: 0 8px 0 12px; }
+.i5t .i5-acao .campo .unidade { padding: 0 12px 0 0; }
+.i5t .i5-acao .btn { padding: 0 16px; }
+.i5t .i5-acao .i5-sair { padding: 0 4px; font-size: 14px; white-space: nowrap; }
+.i5t .i5-item.espera { margin-top: 6px; padding: 8px 12px 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.i5t .i5-item.espera p { font-size: 13px; line-height: 1.3; color: var(--tinta-2); }
+.i5t .i5-item.espera p strong { display: block; font-size: 15px; font-weight: 600; color: var(--tinta); }
+.i5t .i5-item.espera .btn { min-height: 44px; padding: 0 12px; font-size: 13px; }
+.i5t .i5-semduvida { margin-top: 6px; height: 44px; padding: 0 8px 0 14px; font-size: 14px; }
+.i5t .i5-confirma { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.i5t .i5-confirma span { font-size: 14px; font-weight: 600; }
+.i5t .i5-confirma .btn { min-height: 48px; }
+</style>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), t = p.get('tela'), h = document.documentElement;
+  if (t) h.classList.add('so');
+  if (p.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('parado');
+  document.addEventListener('DOMContentLoaded', function () {
+    if (t) { var q = document.querySelector('.quadro[data-tela="' + t + '"]'); if (q) q.classList.add('ativo'); }
+  });
+})();
+</script>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Ideia 5: A sanfona</h1><p>Uma página só por criança. Enviar e conferir acontecem dentro da própria linha do tempo, que abre no lugar como uma sanfona; ninguém troca de tela.</p></header>
+
+  <!-- ===================== inicio-c ===================== -->
+  <section class="quadro" data-tela="inicio-c"><p class="legenda">Linha do tempo, computador, 1440 x 900</p>
+  <div class="tela c i5 i5c i5-ini">
+    <header class="i5-cartaz">
+      <div class="i5-ceu ceu-branco" aria-hidden="true"></div>
+      <div class="i5-topo">
+        <span class="marca-h i5-logo" role="img" aria-label="Sanduleak"></span>
+        <div class="i5-topo-dir"><span>Dra. Iolanda Ferraz Quintal</span><span class="ficticio">Só dado fictício</span></div>
+      </div>
+      <div class="i5-linha-nome">
+        <h1 class="rd i5-nome em-foco">Benício Pedrassi Ervedal</h1>
+        <div class="i5-const" role="img" aria-label="Quem cuida: família, saúde e escola. A estrela da saúde está acesa.">
+          <span class="i5-const-des"><span class="constelacao"></span><span class="estrela i5-e-sau"></span></span>
+          <span class="i5-const-nomes"><span>Família</span><span class="eu">Saúde</span><span>Escola</span></span>
+        </div>
+      </div>
+      <div class="i5-sub">
+        <p class="i5-idade">9 anos, nasceu em 31/08/2017</p>
+        <p class="i5-voce">Você entra como saúde, com acesso a tudo.</p>
+      </div>
+      <aside class="i5-sobre">
+        <div class="i5-sobre-topo"><h2 class="rd">Sobre a criança</h2><span class="selo i5-selo-fam">informado pela família</span></div>
+        <dl>
+          <div><dt>Comunicação</dt><dd>frases curtas, com apoio visual.</dd></div>
+          <div><dt>O que acalma</dt><dd>fone abafador e um canto calmo.</dd></div>
+          <div><dt>Numa crise</dt><dd>levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></div>
+          <div><dt>Restrição alimentar</dt><dd>nenhuma informada.</dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <div class="i5-campo" style="height:604px">
+      <svg class="i5-fio" width="128" height="604" viewBox="0 0 128 604" aria-hidden="true">
+        <path class="fio-desenha" style="--comprimento:640" d="M88.5 80 C 81 94, 96 108, 88.5 124 L 88.5 640"/>
+      </svg>
+      <span class="pipa i5-pipa" style="left:71.75px; top:18px; height:58px" aria-hidden="true"></span>
+      <ol class="i5-linhas">
+        <li class="i5-envio">
+          <div><h2 class="rd">Solte o laudo aqui</h2><p>PDF ou foto. A página aparece antes de enviar, e a conferência abre nesta mesma linha.</p></div>
+          <div class="i5-envio-acoes"><button class="btn" type="button">Escolher PDF</button><button class="btn sec" type="button">Fotografar</button></div>
+        </li>
+
+        <li class="i5-novo">
+          <span class="i5-ponto ponto-aceso" aria-hidden="true"></span>
+          <div class="i5-cab i5-grade">
+            <div class="i5-data"><span class="rd">Hoje</span><span>27/11/2026</span></div>
+            <div class="i5-titulo"><h3 class="rd">Laudo de exames</h3><p>Laboratório Quelvara, coleta em 19/03/2024</p></div>
+            <div class="i5-por"><p>Enviado por você, agora</p><p class="i5-verif">Dra. Iolanda Ferraz Quintal, verificado</p></div>
+            <div><span class="selo aconferir">Aguardando confirmação</span></div>
+            <span></span>
+          </div>
+          <div class="i5-abre"><div>
+            <div class="i5-meio">
+              <img class="i5-mini" src="../../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo enviado">
+              <div><p class="i5-lido">Lido agora: página 1 de 1, 2 valores para conferir.</p><p class="i5-lido-sub">Os outros 15 valores foram lidos sem dúvida e ficam recolhidos.</p></div>
+              <button class="btn" type="button">Conferir 2 valores</button>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="i5-linha i5-grade">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-data"><span class="rd">26 nov</span><span>2026</span></div>
+          <div class="i5-titulo"><h3 class="rd">Hemograma</h3><p>Lumeral Medicina Diagnóstica, coleta em 12/08/2024</p></div>
+          <div class="i5-por"><p>Conferido por Dra. Iolanda Ferraz Quintal</p><p class="i5-verif">verificado</p></div>
+          <div><span class="selo conferido">Conferido</span></div>
+          <a class="i5-abrir" href="#">Abrir</a>
+        </li>
+
+        <li class="i5-linha i5-grade">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-data"><span class="rd">05 set</span><span>2025</span></div>
+          <div class="i5-titulo"><h3 class="rd">Relatório de fonoaudiologia</h3><p>Sem leitura automática. Data e tipo informados à mão.</p></div>
+          <div class="i5-por"><p>Registrado por Taíssa Moreira Valente</p><p class="i5-verif">não verificado</p></div>
+          <div><span class="selo manual">Registrado à mão</span></div>
+          <a class="i5-abrir" href="#">Abrir</a>
+        </li>
+
+        <li class="i5-linha i5-grade">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-data"><span class="rd">18 out</span><span>2023</span></div>
+          <div class="i5-titulo"><h3 class="rd">Laudo de exames</h3><p>Laboratório Quelvara, coleta em 17/10/2023</p></div>
+          <div class="i5-por"><p><span class="selo familia">Enviado pela família</span></p><p class="i5-verif" style="margin-top:4px">conferido pela família</p></div>
+          <div><span class="selo conferido">Conferido</span></div>
+          <a class="i5-abrir" href="#">Abrir</a>
+        </li>
+
+        <li class="i5-linha i5-grade">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-data"><span class="rd">12 abr</span><span>2023</span></div>
+          <div class="i5-titulo"><h3 class="rd">Laudo de exames</h3><p>Laboratório Quelvara, coleta em 11/04/2023</p></div>
+          <div class="i5-por"><p><span class="selo familia">Enviado pela família</span></p><p class="i5-verif" style="margin-top:4px">conferido pela família</p></div>
+          <div><span class="selo conferido">Conferido</span></div>
+          <a class="i5-abrir" href="#">Abrir</a>
+        </li>
+      </ol>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===================== conferir-c ===================== -->
+  <section class="quadro" data-tela="conferir-c"><p class="legenda">Enviar e conferir, computador, 1440 x 900</p>
+  <div class="tela c i5 i5c i5-conf">
+    <header class="i5-barra">
+      <div class="i5-ceu ceu-branco" aria-hidden="true"></div>
+      <span class="marca-h i5-logo" role="img" aria-label="Sanduleak"></span>
+      <span class="i5-barra-sep" aria-hidden="true"></span>
+      <h1 class="rd i5-nome-b">Benício Pedrassi Ervedal</h1>
+      <span class="i5-idade-b">9 anos</span>
+      <span class="i5-const-des" role="img" aria-label="Quem cuida: a estrela da saúde está acesa."><span class="constelacao"></span><span class="estrela i5-e-sau"></span></span>
+      <span class="i5-esp"></span>
+      <span class="i5-topo-dir"><span>Dra. Iolanda Ferraz Quintal</span><span class="ficticio">Só dado fictício</span></span>
+    </header>
+
+    <div class="i5-campo" style="height:840px">
+      <svg class="i5-fio" width="128" height="840" viewBox="0 0 128 840" aria-hidden="true">
+        <path d="M88.5 56 C 83 66, 94 74, 88.5 86 L 88.5 860"/>
+      </svg>
+      <span class="pipa i5-pipa" style="left:76.95px; top:12px; height:40px" aria-hidden="true"></span>
+      <ol class="i5-linhas">
+        <li class="i5-envio fechado">
+          <p class="i5-envio-curto"><strong>Enviar outro documento</strong><span>Solte o arquivo aqui ou escolha:</span></p>
+          <div class="i5-envio-acoes"><a href="#">Escolher PDF</a><a href="#">Fotografar</a></div>
+        </li>
+
+        <li class="i5-aberta">
+          <span class="i5-ponto ponto-aceso" aria-hidden="true"></span>
+          <div class="i5-cab i5-grade">
+            <div class="i5-data"><span class="rd">Hoje</span><span>27/11/2026</span></div>
+            <div class="i5-titulo"><h3 class="rd">Laudo de exames, Laboratório Quelvara</h3><p>Coleta em 19/03/2024, página 1 de 1, 17 valores lidos</p></div>
+            <div class="i5-por"><p>Enviado por você, agora</p><p class="i5-verif">Dra. Iolanda Ferraz Quintal, verificado</p></div>
+            <div><span class="selo aconferir">Aguardando confirmação</span></div>
+            <span></span>
+          </div>
+          <div class="i5-abre"><div>
+            <div class="i5-corpo">
+              <div class="i5-laudo-col">
+                <div class="i5-laudo">
+                  <img src="../../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, metade de cima">
+                </div>
+                <div class="i5-laudo-pe"><span>Página 1 de 1. Ampliar mostra a página inteira.</span><button class="btn fraco" type="button">Ampliar</button></div>
+              </div>
+
+              <div class="i5-itens">
+                <h3 class="rd">2 valores para conferir</h3>
+                <div class="i5-item ativo">
+                  <div class="i5-item-cab"><h4>Hemoglobina glicada (HbA1c)</h4><span>1 de 2</span></div>
+                  <div class="i5-leu">
+                    <div><p class="i5-rot">O leitor leu</p><p class="rd i5-grande">51 %</p></div>
+                    <div><p class="i5-rot">Referência impressa no laudo</p><p class="i5-ref">4,0 a 5,6 %</p></div>
+                  </div>
+                  <p class="i5-motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+                  <label class="i5-rot-campo" for="i5c-valor">Valor que está no laudo</label>
+                  <div class="i5-acao">
+                    <div class="campo i5-foco"><input id="i5c-valor" value="5,1"><span class="unidade">%</span></div>
+                    <button class="btn" type="button">Guardar</button>
+                    <button class="i5-sair" type="button">Não é exame</button>
+                  </div>
+                </div>
+
+                <div class="i5-item espera">
+                  <div class="i5-item-cab"><h4>GAMA GT</h4><span>2 de 2, o leitor leu 12 UI/L</span></div>
+                  <div class="i5-item2">
+                    <p>O leitor não reconheceu o nome deste exame. Este valor fica guardado no laudo e não entra no gráfico.</p>
+                    <button class="btn sec" type="button">Guardar sem gráfico</button>
+                  </div>
+                </div>
+
+                <div class="i5-semduvida"><span>15 valores lidos sem dúvida</span><a href="#">Ver</a></div>
+              </div>
+            </div>
+            <div class="i5-pe">
+              <p class="i5-nota">Ao confirmar, a linha fecha e entra na linha do tempo como conferido.</p>
+              <span class="i5-faltam">Faltam 2 decisões</span>
+              <button class="btn fraco" type="button">Fechar</button>
+              <button class="btn desligado" type="button" disabled>Confirmar página</button>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="i5-linha i5-grade">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-data"><span class="rd">26 nov</span><span>2026</span></div>
+          <div class="i5-titulo"><h3 class="rd">Hemograma</h3><p>Lumeral Medicina Diagnóstica, coleta em 12/08/2024</p></div>
+          <div class="i5-por"><p>Conferido por Dra. Iolanda Ferraz Quintal</p><p class="i5-verif">verificado</p></div>
+          <div><span class="selo conferido">Conferido</span></div>
+          <a class="i5-abrir" href="#">Abrir</a>
+        </li>
+      </ol>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===================== inicio-t ===================== -->
+  <section class="quadro" data-tela="inicio-t"><p class="legenda">Linha do tempo, telefone, 390 x 844</p>
+  <div class="tela t i5 i5t i5-tini">
+    <header class="i5-cartaz">
+      <div class="i5-ceu ceu-branco" aria-hidden="true"></div>
+      <div class="i5-topo"><span class="marca-h i5-logo" role="img" aria-label="Sanduleak"></span><span class="ficticio">Só dado fictício</span></div>
+      <h1 class="rd i5-nome em-foco">Benício Pedrassi Ervedal</h1>
+      <p class="i5-idade">9 anos</p>
+      <div class="i5-const" role="img" aria-label="Quem cuida: família, saúde e escola. A estrela da família está acesa.">
+        <span class="i5-const-des"><span class="constelacao"></span><span class="estrela i5-e-fam"></span></span>
+        <span class="i5-const-nomes"><span class="eu">Família</span><span>Saúde</span><span>Escola</span></span>
+      </div>
+    </header>
+
+    <div class="i5-campo" style="height:616px">
+      <svg class="i5-fio" width="40" height="616" viewBox="0 0 40 616" aria-hidden="true">
+        <path class="fio-desenha" style="--comprimento:640" d="M20.5 52 C 15 64, 26 74, 20.5 88 L 20.5 640"/>
+      </svg>
+      <span class="pipa i5-pipa" style="left:10.1px; top:12px; height:36px" aria-hidden="true"></span>
+      <ol class="i5-linhas">
+        <li class="i5-envio">
+          <h2 class="rd">Enviar um documento</h2>
+          <p>Foto ou PDF. A página aparece antes de enviar.</p>
+          <div class="i5-envio-acoes"><button class="btn" type="button">Fotografar</button><button class="btn sec" type="button">Escolher PDF</button></div>
+        </li>
+
+        <li class="i5-novo">
+          <span class="i5-ponto ponto-aceso" aria-hidden="true"></span>
+          <div class="i5-cab i5-grade">
+            <div class="i5-data"><span class="rd">Hoje</span><span>27/11/2026</span></div>
+            <div class="i5-titulo"><h3>Laudo de exames</h3><p>Laboratório Quelvara, coleta em 19/03/2024</p><span class="selo familia">Enviado pela família</span></div>
+          </div>
+          <div class="i5-abre"><div>
+            <div class="i5-meio">
+              <p class="i5-lido">Lido agora: página 1 de 1, 2 valores para conferir.</p>
+              <button class="btn" type="button">Conferir 2 valores</button>
+            </div>
+          </div></div>
+        </li>
+
+        <li class="i5-linha">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-grade">
+            <div class="i5-data"><span class="rd">26</span><span>nov 2026</span></div>
+            <div class="i5-titulo"><h3>Hemograma</h3><p>Lumeral Medicina Diagnóstica</p><p class="i5-por">Conferido por Dra. Iolanda Ferraz Quintal, verificado</p></div>
+          </div>
+        </li>
+
+        <li class="i5-linha">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-grade">
+            <div class="i5-data"><span class="rd">05</span><span>set 2025</span></div>
+            <div class="i5-titulo"><h3>Relatório de fonoaudiologia</h3><p class="i5-por">Registrado à mão por Taíssa Moreira Valente, não verificado</p></div>
+          </div>
+        </li>
+
+        <li class="i5-linha">
+          <span class="i5-ponto" aria-hidden="true"></span>
+          <div class="i5-grade">
+            <div class="i5-data"><span class="rd">18</span><span>out 2023</span></div>
+            <div class="i5-titulo"><h3>Laudo de exames</h3><p>Laboratório Quelvara</p><span class="selo familia">Enviado pela família</span></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===================== conferir-t ===================== -->
+  <section class="quadro" data-tela="conferir-t"><p class="legenda">Enviar e conferir, telefone, 390 x 844</p>
+  <div class="tela t i5 i5t i5-tconf">
+    <header class="i5-barra">
+      <div class="i5-ceu ceu-branco" aria-hidden="true"></div>
+      <div class="i5-barra-nome"><h1 class="rd i5-nome-b">Benício Pedrassi Ervedal</h1><span class="i5-idade-b">9 anos</span></div>
+      <span class="i5-esp"></span>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <div class="i5-campo" style="height:792px">
+      <svg class="i5-fio" width="40" height="792" viewBox="0 0 40 792" aria-hidden="true">
+        <path d="M20.5 44 C 15 54, 26 62, 20.5 74 L 20.5 800"/>
+      </svg>
+      <span class="pipa i5-pipa" style="left:11.85px; top:8px; height:30px" aria-hidden="true"></span>
+      <ol class="i5-linhas" style="padding-top:8px">
+        <li class="i5-envio fechado"><strong>Enviar outro documento</strong><a href="#">Fotografar</a></li>
+
+        <li class="i5-aberta">
+          <span class="i5-ponto ponto-aceso" aria-hidden="true"></span>
+          <div class="i5-cab-t">
+            <div class="i5-cab-linha"><span class="i5-quando">Hoje, 27/11/2026</span><span class="selo familia">Enviado pela família</span></div>
+            <h3 class="rd">Laudo de exames</h3>
+            <p class="i5-meta">Laboratório Quelvara, coleta em 19/03/2024<br>Página 1 de 1, 17 valores lidos</p>
+          </div>
+          <div class="i5-abre"><div>
+            <div class="i5-corpo-t">
+              <div class="i5-laudo">
+                <img src="../../duplo/acervo/laudo01-p1.png" alt="Alto da página 1 do laudo do Laboratório Quelvara">
+                <button class="btn fraco i5-ampliar" type="button">Ampliar</button>
+              </div>
+
+              <div class="i5-item ativo">
+                <div class="i5-item-cab"><h4>Hemoglobina glicada (HbA1c)</h4><span>1 de 2</span></div>
+                <div class="i5-leu">
+                  <div><p class="i5-rot">O leitor leu</p><p class="rd i5-grande">51 %</p></div>
+                  <div><p class="i5-rot">Referência impressa</p><p class="i5-ref">4,0 a 5,6 %</p></div>
+                </div>
+                <p class="i5-motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+                <label class="i5-rot-campo" for="i5t-valor">Valor que está no laudo</label>
+                <div class="i5-acao">
+                  <div class="campo i5-foco"><input id="i5t-valor" value="5,1"><span class="unidade">%</span></div>
+                  <button class="btn" type="button">Guardar</button>
+                  <button class="i5-sair" type="button">Não é exame</button>
+                </div>
+              </div>
+
+              <div class="i5-item espera">
+                <p><strong>GAMA GT</strong>Nome não reconhecido</p>
+                <button class="btn sec" type="button">Guardar sem gráfico</button>
+              </div>
+
+              <div class="i5-semduvida"><span>15 valores lidos sem dúvida</span><a href="#">Ver</a></div>
+
+              <div class="i5-confirma"><span>Faltam 2 decisões</span><button class="btn desligado" type="button" disabled>Confirmar página</button></div>
+            </div>
+          </div></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+  </section>
+</div>
+</body>
+</html>

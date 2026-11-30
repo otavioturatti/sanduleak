@@ -1,0 +1,130 @@
+/* Base comum às cinco ideias de layout (web/maquetes/ideias). Gerada; não editar à mão.
+   Cada ideia muda o que quiser no próprio <style>, depois desta folha.
+   Cores, letra e elementos vêm de identidade/marca (manual de marca 0.2). Só dado fictício. */
+
+@font-face {
+  font-family: 'Sanduleak Redonda';
+  font-weight: 400;
+  font-display: block;
+  src: url('../../../identidade/marca/fonte/SanduleakRedonda-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  /* Marca */
+  --escuro: #0E2F33;        /* Petróleo escuro: tinta e campo escuro */
+  --petroleo: #17877A;      /* Petróleo: destaque, nunca texto pequeno (4,4 sobre branco) */
+  --forte: #147A6E;         /* Petróleo forte: botão, link, texto de destaque sobre claro */
+  --claro: #E3F2EF;         /* Petróleo claro: campo suave */
+  --branco: #FFFFFF;
+  /* Derivados (os mesmos do site) */
+  --noite: #071D20;         /* mais fundo que o escuro */
+  --papel: #F3F9F7;         /* quase branco, para campo de leitura */
+  /* Texto sobre claro (branco, papel, claro) */
+  --tinta: #0E2F33;         /* 14,3 sobre branco */
+  --tinta-2: #40595C;       /* apoio: 7,5 sobre branco, 6,5 sobre claro */
+  --tinta-3: #5E7477;       /* terciário: 4,9 sobre branco; NÃO usar sobre claro */
+  /* Texto sobre escuro */
+  --luz: #FFFFFF;           /* 14,3 sobre escuro */
+  --luz-2: #A9CFC8;         /* apoio: 8,4 sobre escuro */
+  --luz-3: #7FB0A8;         /* terciário: 5,9 sobre escuro */
+  /* Linhas de 1 px */
+  --linha: #C9DBD7;         /* sobre branco e papel */
+  --linha-clara: #DAE8E5;   /* sobre branco, mais leve */
+  --linha-escura: #2C5257;  /* sobre escuro */
+  /* Letra */
+  --titulo: 'Sanduleak Redonda', Inter, system-ui, sans-serif;
+  --texto: Inter, system-ui, sans-serif;
+  /* Movimento */
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body { margin: 0; font-family: var(--texto); color: var(--tinta); background: var(--papel); font-size: 16px; line-height: 1.5; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+.num, td, .tab { font-variant-numeric: tabular-nums; }
+::selection { background: var(--forte); color: var(--branco); }
+:focus-visible { outline: 2px solid var(--forte); outline-offset: 2px; }
+.escuro :focus-visible { outline-color: var(--claro); }
+input { caret-color: var(--forte); }
+
+/* A Redonda tem um peso só: nunca negrito nem itálico falsos */
+.redonda { font-family: var(--titulo); font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+
+/* ---------- Marca e elementos (o desenho é o arquivo da marca, usado como máscara na cor do texto) ---------- */
+/*MASCARAS*/
+
+/* ---------- Céu: o padrão de estrelas da marca ---------- */
+/*CEUS*/
+
+/* ---------- Quadros: cada arquivo de ideia tem 4 quadros, cada um com o tamanho exato da tela ---------- */
+.folha-da-ideia { max-width: 1520px; margin: 0 auto; padding: 32px 24px 96px; }
+.folha-da-ideia > header h1 { font-family: var(--titulo); font-weight: 400; font-size: 36px; line-height: 1.15; }
+.folha-da-ideia > header p { color: var(--tinta-2); margin-top: 8px; max-width: 72ch; }
+.quadro { margin-top: 40px; }
+.quadro > .legenda { font-size: 14px; color: var(--tinta-2); margin-bottom: 8px; }
+.tela { position: relative; overflow: hidden; background-color: var(--branco); color: var(--tinta); }
+.tela.c { width: 1440px; height: 900px; }
+.tela.t { width: 390px; height: 844px; }
+.folha-da-ideia .tela { border: 1px solid var(--escuro); }
+html.so, html.so body { margin: 0; padding: 0; background: var(--branco); overflow: hidden; }
+html.so .folha-da-ideia { max-width: none; padding: 0; margin: 0; }
+html.so .folha-da-ideia > header, html.so .quadro > .legenda { display: none; }
+html.so .quadro { display: none; margin: 0; }
+html.so .quadro.ativo { display: block; }
+html.so .folha-da-ideia .tela { border: 0; }
+
+/* Aviso fixo de dado fictício: toda tela leva */
+.ficticio { font-size: 12px; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+
+/* ---------- Peças neutras (cada ideia pode refazer no próprio estilo) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  border: 1px solid var(--forte); background: var(--forte); color: var(--branco); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.btn.sec { background: transparent; color: var(--forte); }
+.btn.fraco { background: transparent; border-color: var(--linha); color: var(--tinta); }
+.btn[disabled], .btn.desligado { background: var(--claro); border-color: var(--claro); color: var(--tinta-2); cursor: default; }
+.escuro .btn { background: var(--branco); border-color: var(--branco); color: var(--escuro); }
+.escuro .btn.sec { background: transparent; color: var(--branco); border-color: var(--luz-2); }
+
+.campo { display: flex; align-items: center; min-height: 48px; border: 1px solid var(--tinta-2); border-radius: 10px; background: var(--branco); overflow: hidden; }
+.campo input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0 14px; height: 46px; font-size: 18px; font-variant-numeric: tabular-nums; background: transparent; }
+.campo .unidade { padding: 0 14px; color: var(--tinta-2); font-size: 15px; }
+.campo:focus-within { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+
+.selo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.selo.conferido { background: var(--claro); color: var(--escuro); }
+.selo.aconferir { background: var(--forte); color: var(--branco); }
+.selo.lendo { border: 1px solid var(--forte); color: var(--forte); }
+.selo.familia { border: 1px solid var(--tinta-2); color: var(--tinta-2); }
+.selo.manual { border: 1px dashed var(--tinta-2); color: var(--tinta-2); }
+
+/* ---------- Movimento (uma coisa de cada vez; tudo parado com ?still=1 ou menos movimento no sistema) ---------- */
+@keyframes sl-foco { from { filter: blur(10px); opacity: .35; } to { filter: blur(0); opacity: 1; } }
+@keyframes sl-fio { to { stroke-dashoffset: 0; } }
+@keyframes sl-aceso { 0% { transform: scale(1); opacity: .7; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes sl-deriva { from { background-position: 0 0; } to { background-position: -240px 120px; } }
+@keyframes sl-sobe { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sl-carimbo { 0% { transform: rotate(-4deg) scale(1.6); opacity: 0; } 60% { transform: rotate(-4deg) scale(.96); opacity: 1; } 100% { transform: rotate(-4deg) scale(1); opacity: 1; } }
+
+.em-foco { animation: sl-foco 1.1s var(--saida) .2s both; }
+.ceu-anda { animation: sl-deriva 90s linear infinite; }
+.fio-desenha { stroke-dasharray: var(--comprimento, 2000); stroke-dashoffset: var(--comprimento, 2000); animation: sl-fio 1.6s var(--saida) .3s forwards; }
+.ponto-aceso { position: relative; }
+.ponto-aceso::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid currentColor; animation: sl-aceso 2.4s var(--saida) infinite; }
+
+html.parado *, html.parado *::before, html.parado *::after { animation: none !important; transition: none !important; }
+html.parado .fio-desenha { stroke-dashoffset: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fio-desenha { stroke-dashoffset: 0 !important; }
+}

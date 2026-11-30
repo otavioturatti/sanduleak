@@ -1,0 +1,78 @@
+/* Peças que as maquetes repetiam no próprio arquivo e viraram do sistema: o item da conferência, a barra de anos e
+   a criança na lista do fio. */
+
+/* ---------- Item da conferência (maquetes/fio.css, .item) ---------- */
+.item { padding: 22px 24px; }
+.itemTopo { display: flex; align-items: baseline; gap: 12px; }
+.itemTitulo { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 24px; line-height: 30px; color: var(--tinta); }
+.itemContagem { margin-left: auto; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.itemContagem strong { color: var(--tinta); font-weight: 600; }
+.leu { display: flex; gap: 56px; margin-top: 14px; }
+.leu > div:first-child { flex: none; }
+.leu > div + div { min-width: 0; }
+.rotulo { font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.numero { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 52px; line-height: 58px; color: var(--tinta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.referencia { margin-top: 4px; font-size: 20px; line-height: 28px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.motivo { margin-top: 10px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); }
+.itemCorpo { margin-top: 16px; }
+.itemCorpo:empty { display: none; }
+
+/* ---------- Barra de anos: os anos já carregados, presos no alto da lista ---------- */
+.anos { position: sticky; top: var(--alto-da-barra-de-anos, 108px); z-index: calc(var(--camada-topo) - 1); background: var(--campo); }
+.anosDentro { display: flex; align-items: center; flex-wrap: wrap; column-gap: 24px; min-height: 60px; border-bottom: 1px solid var(--linha-campo); }
+.anosRotulo { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.anos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--tinta);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+/* Link de texto: sublinha no mouse, no foco e no dedo; o ano atual fica sublinhado mais grosso */
+@media (hover: hover) and (pointer: fine) { .anos a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; } }
+.anos a:focus-visible, .anos a:active { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.anos a[aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+
+/* ---------- A criança na lista do fio (maquetes/60-entrar.html, criancas-c): a linha inteira é o link ----------
+   É a linha que abre sobre o escuro (estilo/comum.module.css, .linhaQueAbre): no mouse, no foco e no dedo, a folha
+   aparece atrás da linha num tom acima (--fundo-que-abre-no-escuro), o nome sublinha e o ponto do fio acende. A folha
+   passa 12 px de cada lado sem mexer no texto. */
+.criancaLink { composes: linhaQueAbre from '../estilo/comum.module.css'; }
+.crianca a { display: flex; align-items: baseline; gap: 16px; min-height: 56px; padding: 10px 0; border-bottom: 1px solid var(--linha-escura); color: var(--luz); text-decoration: none; }
+.criancaNome { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 26px; line-height: 34px; white-space: nowrap; }
+.criancaPendencia { font-size: var(--letra-controle); line-height: 22px; font-weight: 600; color: var(--luz); white-space: nowrap; }
+.criancaPapel { margin-left: auto; font-size: var(--letra-controle); line-height: 22px; color: var(--luz-2); white-space: nowrap; }
+.crianca a .criancaNome { text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+
+@media (max-width: 719.98px) {
+  .item { padding: 16px; }
+  .itemTopo { justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .itemTitulo { font-family: var(--texto); font-weight: 600; font-size: var(--letra-texto); line-height: 22px; }
+  .itemContagem { margin-left: 0; line-height: 22px; }
+  .leu { gap: 32px; margin-top: 10px; }
+  .numero { font-size: 40px; line-height: 44px; }
+  .referencia { margin-top: 2px; font-size: var(--letra-texto); line-height: 22px; }
+  .motivo { margin-top: 8px; font-size: var(--letra-controle); line-height: 21px; }
+  .itemCorpo { margin-top: 12px; }
+
+  /* No telefone a folha passa 8 px de cada lado: à esquerda fica o ponto do fio */
+  .crianca a { display: block; min-height: 44px; padding: 8px 0 9px; --folga-da-linha: 8px; }
+  .crianca a > span { display: block; margin: 0; white-space: normal; }
+  .criancaNome { font-size: 20px; line-height: 26px; }
+  .criancaPendencia, .criancaPapel { font-size: var(--letra-apoio); line-height: 20px; }
+}
+
+/* Telefone baixo (até 700 px de altura): o item da vez aperta os respiros, para o campo ficar acima da doca */
+@media (max-width: 719.98px) and (max-height: 700px) {
+  .item { padding: 12px 16px; }
+  .leu { margin-top: 6px; }
+  .numero { font-size: 32px; line-height: 36px; }
+  .motivo { margin-top: 4px; }
+  .itemCorpo { margin-top: 8px; }
+}

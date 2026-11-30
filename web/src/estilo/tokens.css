@@ -1,0 +1,36 @@
+/* Tokens que o aplicativo acrescenta aos copiados do sistema (gerado/tokens.css): letra, movimento e camadas.
+   Cor e canto só vêm de lá. O arranjo muda em 720 px: abaixo disso é o telefone (ver estilo/arranjo.ts);
+   variável não entra em @media, então cada CSS Module escreve (max-width: 719.98px). */
+:root {
+  /* Letra: os tamanhos que o sistema repete. Redonda só com 20 px ou mais. */
+  --letra-minima: 13px;     /* selo, rótulo da constelação, "Só dado fictício" */
+  --letra-apoio: 14px;      /* rótulo de campo, meta, ajuda */
+  --letra-controle: 15px;   /* botão, navegação, texto de apoio maior */
+  --letra-texto: 16px;      /* texto corrido */
+  --letra-campo: 18px;      /* o que se digita no campo */
+
+  /* Movimento: uma coisa de cada vez. A saída (--saida) vem do sistema. */
+  --rapido: .15s;           /* a resposta ao mouse, ao foco e ao dedo; o que entra no lugar (classe "entra") */
+  --folha-sobe: .22s;       /* a folha que sobe do pé no telefone (Diálogo e qualquer folha presa ao pé) */
+  --foco-tempo: 1.1s;       /* o nome da criança entrando em foco */
+
+  /* A resposta da coisa que abre outra tela (src/ui/LEIA.md, "A linguagem de interação"). Só nomes para cores que
+     já existem: quem monta tela usa estes, e a resposta fica igual em todo lugar. */
+  --borda-que-abre: var(--tinta-2);                 /* folha que abre, no mouse, no foco e no dedo: a borda escurece */
+  --fundo-que-abre: var(--branco);                  /* linha que abre, sobre o campo: a folha aparece */
+  --fundo-que-abre-no-escuro: var(--linha-escura);  /* linha, aba e botão de texto sobre o escuro: o fundo acende um tom */
+  --fundo-apertado: var(--campo);                   /* folha branca (ou linha sobre branco) sob o dedo */
+
+  /* Camadas: o topo encolhido fica sobre a lista; a doca, sobre tudo da tela; o diálogo, sobre a doca. */
+  --camada-topo: 20;
+  --camada-doca: 30;
+  --camada-dialogo: 40;
+
+  /* Altura da doca do telefone: o pé da página rola até acima dela. */
+  --altura-doca: 80px;
+
+  /* O quadro: tudo o que não é fundo (o conteúdo do topo e o corpo) fica num quadro de até 1440 px, centrado. O céu e
+     o campo continuam de ponta a ponta; numa janela mais larga crescem só as margens de fora, iguais dos dois lados.
+     Dentro do quadro, toda conta é a das maquetes (desenhadas em 1440). */
+  --quadro: 1440px;
+}

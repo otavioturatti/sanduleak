@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O sistema do fio</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Folha do sistema: mostra as peças de verdade (as mesmas classes das telas), não desenhos delas. */
+body { background: var(--campo); }
+.ss-topo { background-color: var(--escuro); color: var(--luz); padding: 56px 0 64px; }
+.ss-dentro { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.ss-topo .pipa { height: 88px; color: var(--luz); }
+.ss-topo h1 { margin-top: 20px; font-size: 56px; line-height: 1.1; }
+.ss-topo p { margin-top: 16px; max-width: 68ch; font-size: 18px; line-height: 1.55; color: var(--luz-2); }
+.ss-topo .ficticio { display: inline-block; margin-top: 24px; }
+
+.ss-sec { padding: 64px 0 0; }
+.ss-sec:last-of-type { padding-bottom: 96px; }
+.ss-sec > .ss-dentro > h2 { font-size: 36px; line-height: 1.15; }
+.ss-sec > .ss-dentro > h2 + p { margin-top: 10px; max-width: 72ch; color: var(--tinta-2); }
+.ss-grade { display: grid; gap: 24px; margin-top: 28px; }
+.ss-duas { grid-template-columns: 1fr 1fr; }
+.ss-tres { grid-template-columns: repeat(3, 1fr); }
+.ss-bloco { padding: 24px; }
+.ss-bloco h3 { font-size: 22px; line-height: 28px; }
+.ss-bloco > p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ss-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.ss-nota { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* Opções de campo: a tela de verdade, em miniatura */
+.ss-fundos { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+.ss-fundo figcaption { display: flex; align-items: baseline; gap: 12px; margin-top: 10px; }
+.ss-fundo figcaption b { font-family: var(--titulo); font-weight: 400; font-size: 22px; }
+.ss-fundo figcaption code { font: 14px/1 var(--texto); font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.ss-fundo figcaption .selo { margin-left: auto; }
+.ss-fundo p { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ss-caixa { position: relative; width: 580px; height: 362.5px; overflow: hidden; border: 1px solid var(--escuro); border-radius: var(--raio-p); background: var(--branco); }
+.ss-caixa iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform: scale(.40278); transform-origin: 0 0; pointer-events: none; }
+
+/* Antes e depois */
+.ss-antes .btn, .ss-antes .selo, .ss-antes .ficticio { border-radius: 999px; }
+.ss-antes .campo { border-radius: 10px; }
+.ss-antes .folha { border-radius: 8px; }
+.ss-mini { padding: 14px 16px; }
+
+/* O céu, ao vivo */
+.ss-ceu { position: relative; height: 300px; overflow: hidden; background-color: var(--escuro); border-radius: var(--raio); }
+.ss-ceu .cons { left: 50%; top: 60px; width: 440px; height: 200px; margin-left: -220px; }
+.ss-estados { display: flex; gap: 40px; margin-top: 18px; }
+.ss-estados figure { display: flex; align-items: center; gap: 14px; margin: 0; }
+.ss-estados .ss-fundo-escuro { display: grid; place-items: center; width: 72px; height: 72px; background: var(--escuro); border-radius: var(--raio-p); }
+.ss-estados .estrela { height: 44px; color: var(--luz-3); }
+.ss-estados .estrela.acesa { color: var(--luz); }
+.ss-estados figcaption { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ss-estados figcaption b { display: block; color: var(--tinta); font-weight: 600; }
+/* Ideias de símbolo do selo */
+.ss-ideias { grid-template-columns: repeat(3, 1fr); }
+.ss-ideias .ss-linha { min-height: 40px; }
+.selo .ponto-s { flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.selo .ponto-s.vazado { background: transparent; border: 1.5px solid currentColor; }
+.selo.aconferir.contorno { --fundo-ceu: var(--forte); }
+.selo.aconferir.contorno .estrela { background-image: none; background-color: var(--branco); animation: none; }
+.selo.conferido .estrela { color: var(--forte); }
+
+/* Selo grande, para ver o brilho */
+.ss-lupa { display: inline-block; zoom: 3; }
+
+/* Cores */
+.ss-cores { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.ss-cor { border: 1px solid var(--linha-campo); border-radius: var(--raio-p); overflow: hidden; background: var(--branco); }
+.ss-cor i { display: block; height: 64px; }
+.ss-cor div { padding: 10px 12px 12px; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.ss-cor b { display: block; font-size: 14px; color: var(--tinta); }
+.ss-cor code { font: inherit; font-variant-numeric: tabular-nums; }
+.ss-tab { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 15px; background: var(--branco); border: 1px solid var(--linha-campo); }
+.ss-tab th, .ss-tab td { padding: 10px 14px; text-align: left; border-top: 1px solid var(--linha-clara); }
+.ss-tab th { font-weight: 600; border-top: 0; }
+.ss-tab.ss-num td:last-child, .ss-tab.ss-num th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Fio de exemplo */
+.ss-fio { margin-top: 12px; --fio-x: 12px; --entre: 0px; }
+.ss-fio .fio-item { padding: 12px 0 12px 44px; --py: 24px; font-size: 16px; line-height: 24px; }
+.ss-fio .fio-item b { font-weight: 600; }
+.ss-fio .fio-item span.ss-nota { display: block; }
+
+/* Letras */
+.ss-letra { display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-top: 1px solid var(--linha-clara); }
+.ss-letra:first-of-type { border-top: 0; }
+.ss-letra small { flex: none; width: 190px; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+
+.ss-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.ss-links a { display: block; padding: 18px 20px; color: var(--tinta); text-decoration: none; }
+.ss-links a:hover { border-color: var(--forte); }
+.ss-links b { display: block; font-family: var(--titulo); font-weight: 400; font-size: 22px; line-height: 28px; }
+.ss-links span { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+</style>
+</head>
+<body>
+
+<header class="ss-topo escuro ceu-fundo">
+  <div class="ss-dentro">
+    <span class="pipa" aria-hidden="true"></span>
+    <h1 class="r">O sistema do fio</h1>
+    <p>A ideia 1, "O fio", virou a base das telas. Esta folha mostra as peças de verdade, com o que mudou a pedido do Arthur em 28/11/2026: cantos pequenos no lugar das pílulas, campo Névoa, céu de estrelas pequenas com as três da constelação em destaque e o selo com o ponto do fio. O fio da pipa, na linha do tempo e na conferência, ficou como estava.</p>
+    <span class="ficticio">Só dado fictício</span>
+  </div>
+</header>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">As telas</h2>
+    <p>Cada arquivo mostra um fluxo com todos os estados, no computador e no telefone. Nenhuma tela recebe código antes de a maquete dela ser aprovada.</p>
+    <div class="ss-links">
+      <a class="folha" href="07-o-fio.html"><b>As quatro de referência</b><span>Linha do tempo e conferência, computador e telefone</span></a>
+      <a class="folha" href="10-enviar.html"><b>Enviar</b><span>Escolher, ver antes de enviar, leitura, recusas</span></a>
+      <a class="folha" href="20-conferir.html"><b>Conferir</b><span>A cena do vídeo e todos os estados da conferência</span></a>
+      <a class="folha" href="30-linha-do-tempo.html"><b>Linha do tempo</b><span>Cheia, vazia, registro aberto, cada perfil</span></a>
+      <a class="folha" href="40-exames.html"><b>Exames em curva</b><span>A curva é o próprio fio</span></a>
+      <a class="folha" href="50-escola.html"><b>Escola</b><span>Sobre a criança, alertas, observação</span></a>
+      <a class="folha" href="60-entrar.html"><b>Entrar e crianças</b><span>Link e código, escolher a criança, criar o histórico</span></a>
+      <a class="folha" href="09-revisao.html"><b>A revisão</b><span>O que os revisores acharam, o que foi corrigido e o que você decide</span></a>
+      <a class="folha" href="06-cinco-ideias.html"><b>As cinco ideias</b><span>De onde o fio veio</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">O campo de trabalho</h2>
+    <p>É a cor em que as folhas brancas ficam pousadas. O Petróleo claro da marca, em tela cheia, deixava tudo esverdeado. Abaixo, a mesma tela com cinco campos. O Arthur escolheu a Névoa em 28/11/2026. As outras ficam aqui só como registro.</p>
+    <div class="ss-grade ss-fundos">
+      <figure class="ss-fundo">
+        <div class="ss-caixa"><iframe data-src="07-o-fio.html?tela=inicio-c&still=1" title="Linha do tempo com o campo Névoa" tabindex="-1" loading="lazy"></iframe></div>
+        <figcaption><b>Névoa</b><code>#E5EBEB</code><span class="selo conferido">Escolhida</span></figcaption>
+        <p>O Petróleo quase sem cor. O branco passa a ler como papel e o verde fica só onde há ação.</p>
+      </figure>
+      <figure class="ss-fundo">
+        <div class="ss-caixa"><iframe data-src="07-o-fio.html?tela=inicio-c&still=1&fundo=nevoa-petroleo" title="Linha do tempo com o campo Névoa Petróleo" tabindex="-1" loading="lazy"></iframe></div>
+        <figcaption><b>Névoa Petróleo</b><code>#E2ECEA</code></figcaption>
+        <p>Sugestão da revisão de design: os mesmos contrastes da Névoa, com o matiz do Petróleo no lugar do cinza.</p>
+      </figure>
+      <figure class="ss-fundo">
+        <div class="ss-caixa"><iframe data-src="07-o-fio.html?tela=inicio-c&still=1&fundo=papel" title="Linha do tempo com o campo Papel" tabindex="-1" loading="lazy"></iframe></div>
+        <figcaption><b>Papel</b><code>#F3F9F7</code></figcaption>
+        <p>O quase branco do site. Mais leve, mas as folhas se separam do fundo só pela linha.</p>
+      </figure>
+      <figure class="ss-fundo">
+        <div class="ss-caixa"><iframe data-src="07-o-fio.html?tela=inicio-c&still=1&fundo=claro" title="Linha do tempo com o campo Petróleo claro" tabindex="-1" loading="lazy"></iframe></div>
+        <figcaption><b>Petróleo claro</b><code>#E3F2EF</code></figcaption>
+        <p>O de antes, da paleta da marca. Fica aqui para comparar.</p>
+      </figure>
+      <figure class="ss-fundo">
+        <div class="ss-caixa"><iframe data-src="07-o-fio.html?tela=inicio-c&still=1&fundo=areia" title="Linha do tempo com o campo Areia" tabindex="-1" loading="lazy"></iframe></div>
+        <figcaption><b>Areia</b><code>#EFEDE7</code></figcaption>
+        <p>Um tom quente, fora da paleta fechada da marca. Só entra se a marca ganhar essa cor.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">O céu e as três estrelas</h2>
+    <p>No padrão da marca, as estrelas do fundo tinham o tamanho e o tom das três da constelação, e tudo se confundia. Agora o fundo é céu de verdade: estrelas pequenas e apagadas, em três profundidades que andam em velocidades diferentes, e algumas cintilam devagar. Família, saúde e escola são as únicas grandes e claras, e o céu abre uma clareira em volta delas.</p>
+    <div class="ss-grade">
+      <div class="ss-ceu escuro ceu-fundo ceu-anda">
+        <div class="cons" aria-label="Exemplo da constelação de quem cuida">
+          <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+            <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+            <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+          </svg>
+          <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+          <span class="estrela acesa" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+          <span class="estrela apagada" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+          <p class="cons-rot" style="left:-40px;top:134px;width:160px">Família<span>já cuida</span></p>
+          <p class="cons-rot aceso" style="left:150px;top:62px;width:120px">Saúde<span>Você</span></p>
+          <p class="cons-rot" style="left:320px;top:138px;width:120px">Escola<span>ainda ninguém</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ss-estados">
+      <figure><span class="ss-fundo-escuro"><span class="estrela acesa" aria-hidden="true"></span></span><figcaption><b>Acesa</b>Quem está usando.</figcaption></figure>
+      <figure><span class="ss-fundo-escuro"><span class="estrela" aria-hidden="true"></span></span><figcaption><b>Presente</b>Alguém desse grupo já cuida.</figcaption></figure>
+      <figure><span class="ss-fundo-escuro"><span class="estrela apagada" aria-hidden="true"></span></span><figcaption><b>Apagada</b>Ninguém desse grupo ainda.</figcaption></figure>
+    </div>
+    <p class="ss-nota" style="margin-top:14px">O céu só anda e cintila no topo grande e nas telas de entrar. Com "menos movimento" ligado, fica parado.</p>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">Cantos</h2>
+    <p>Dois valores e mais nenhum: 4 px em controle e folha, 2 px em selo e papel de laudo. Círculo só no ponto do fio.</p>
+    <div class="ss-grade ss-duas">
+      <div class="folha ss-bloco ss-antes">
+        <h3 class="r">Antes</h3>
+        <div class="ss-linha"><button class="btn">Conferir 2 valores</button><button class="btn sec">Ver o laudo</button><button class="btn fraco">Não é exame</button></div>
+        <div class="ss-linha"><div class="campo" style="width:200px"><input value="5,1" aria-label="Valor"><span class="unidade">%</span></div><span class="selo aconferir">Aguardando confirmação</span><span class="selo conferido">Conferido</span><span class="selo familia">Enviado pela família</span></div>
+      </div>
+      <div class="folha ss-bloco">
+        <h3 class="r">Agora</h3>
+        <div class="ss-linha"><button class="btn">Conferir 2 valores</button><button class="btn sec">Ver o laudo</button><button class="btn fraco">Não é exame</button></div>
+        <div class="ss-linha"><div class="campo" style="width:200px"><input value="5,1" aria-label="Valor"><span class="unidade">%</span></div><span class="selo aconferir">Aguardando confirmação</span><span class="selo conferido">Conferido</span><span class="selo familia">Enviado pela família</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">Selos</h2>
+    <p>Etiquetas de canto pequeno, como carimbo de documento. O selo leva o ponto do fio, como o resto da tela: vazado em quem espera, cheio em quem foi conferido. Foi a escolha do Arthur em 28/11/2026, no lugar da estrela com brilho; a estrela fica só no céu e na constelação.</p>
+    <div class="ss-grade ss-duas">
+      <div class="folha ss-bloco">
+        <h3 class="r">O ponto, de perto</h3>
+        <p>O mesmo ponto que marca cada registro no fio. Não se move.</p>
+        <div class="ss-linha" style="min-height:120px;gap:28px"><span class="ss-lupa"><span class="selo aconferir">Aguardando confirmação</span></span></div>
+        <div class="ss-linha" style="min-height:90px"><span class="ss-lupa"><span class="selo conferido">Conferido</span></span></div>
+      </div>
+      <div class="folha ss-bloco">
+        <h3 class="r">Todos</h3>
+        <table class="ss-tab" style="border:0;margin-top:14px">
+          <tr><td><span class="selo aconferir">Aguardando confirmação</span></td><td>Lido, com valor em dúvida para quem enviou conferir</td></tr>
+          <tr><td><span class="selo conferido">Conferido</span></td><td>Laudo confirmado por quem enviou, ou lido sem nenhuma dúvida</td></tr>
+          <tr><td><span class="selo lendo">Lendo</span></td><td>O leitor ainda trabalha no documento</td></tr>
+          <tr><td><span class="selo familia">Enviado pela família</span></td><td>Origem do registro</td></tr>
+          <tr><td><span class="selo manual">Registro à mão</span></td><td>Sem leitura automática: tipo e data informados</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">Botões e campo</h2>
+    <p>Um botão principal por tela. Passe o mouse e use Tab para ver os estados.</p>
+    <div class="ss-grade ss-tres">
+      <div class="folha ss-bloco">
+        <h3 class="r">Sobre folha</h3>
+        <div class="ss-linha"><button class="btn">Guardar</button><button class="btn sec">Guardar sem gráfico</button></div>
+        <div class="ss-linha"><button class="btn fraco">Não é exame</button><button class="btn desligado" disabled>Confirmar laudo</button></div>
+      </div>
+      <div class="ss-bloco" style="border:1px solid var(--linha-campo);border-radius:var(--raio)">
+        <h3 class="r">Sobre o campo</h3>
+        <div class="ss-linha"><button class="btn">Guardar</button><button class="btn sec">Ver o laudo</button></div>
+        <div class="ss-linha"><button class="btn fraco">Ver</button><button class="btn desligado" disabled>Confirmar laudo</button></div>
+      </div>
+      <div class="ss-bloco escuro" style="background:var(--escuro);border-radius:var(--raio)">
+        <h3 class="r" style="color:var(--luz)">Sobre o escuro</h3>
+        <div class="ss-linha"><button class="btn">Enviar documento</button><button class="btn sec">Voltar</button></div>
+        <div class="ss-linha"><nav class="nav" aria-label="Exemplo de navegação"><a href="#" aria-current="page">Linha do tempo</a><a href="#">Exames</a></nav></div>
+      </div>
+    </div>
+    <div class="ss-grade ss-duas">
+      <div class="folha ss-bloco">
+        <h3 class="r">Campo</h3>
+        <label class="rotulo-campo" for="ss-a" style="margin-top:16px">Valor que está no laudo</label>
+        <div class="ss-linha" style="margin-top:8px"><div class="campo" style="width:200px"><input id="ss-a" placeholder="0,0" inputmode="decimal"><span class="unidade">%</span></div><div class="campo em-uso" style="width:200px"><input value="5,1" aria-label="Valor, em uso" inputmode="decimal"><span class="unidade">%</span></div></div>
+        <p class="ss-nota" style="margin-top:10px">Rótulo sempre em cima. À esquerda, vazio; à direita, em uso.</p>
+      </div>
+      <div class="folha ss-bloco">
+        <h3 class="r">Aviso de dado fictício</h3>
+        <p>Toda tela leva. No topo escuro e sobre folha.</p>
+        <div class="ss-linha"><span class="escuro" style="background:var(--escuro);padding:12px;border-radius:var(--raio-p)"><span class="ficticio">Só dado fictício</span></span><span class="ficticio">Só dado fictício</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">O fio</h2>
+    <p>Sai da ponta da pipa e liga o que a tela tem. Para antes de tocar em cada ponto, como na constelação da marca. O ponto aceso é o que pede atenção, um só por tela; o ponto vazado é o que ainda vai acontecer. Na curva de exame, a linha da curva é o próprio fio.</p>
+    <div class="ss-grade ss-duas">
+      <div class="folha ss-bloco tela" style="width:auto;height:auto;background:var(--branco)">
+        <h3 class="r">As partes</h3>
+        <ol class="fio ss-fio">
+          <li class="fio-item aceso"><span class="ponto pulsa"></span><b>Ponto aceso</b><span class="ss-nota">O registro que espera por quem está na tela.</span></li>
+          <li class="fio-item"><span class="ponto"></span><b>Ponto</b><span class="ss-nota">Cada registro, cada item, cada passo.</span></li>
+          <li class="fio-item sem-ponto"><b>Sem ponto</b><span class="ss-nota">O fio passa direto por algo que não pede decisão.</span></li>
+          <li class="fio-item futuro fim"><span class="ponto"></span><b>Vazado, no fim</b><span class="ss-nota">O que ainda vai acontecer: a ação que fecha a tarefa, enquanto está desligada.</span></li>
+        </ol>
+      </div>
+      <div class="folha ss-bloco">
+        <h3 class="r">Movimento</h3>
+        <p>Uma coisa de cada vez, nesta ordem:</p>
+        <table class="ss-tab ss-num" style="border:0;margin-top:10px">
+          <tr><td>1</td><td>O nome da criança entra em foco</td><td>1,1 s</td></tr>
+          <tr><td>2</td><td>O fio desce de uma vez, desacelerando</td><td>1,8 s</td></tr>
+          <tr><td>3</td><td>O ponto aceso pulsa três vezes quando o fio chega, e para</td><td>2,4 s cada</td></tr>
+          <tr><td>4</td><td>Ao confirmar o laudo, o fio puxa a pipa</td><td>uma vez, menos de 1 s</td></tr>
+          <tr><td>5</td><td>Enquanto o leitor lê, o fio é fiado até a página</td><td>até 30 s</td></tr>
+          <tr><td>6</td><td>O céu anda e algumas estrelas cintilam</td><td>só no topo grande e ao entrar</td></tr>
+          <tr><td>7</td><td>Na entrada, as três estrelas nascem uma a uma e depois respiram</td><td>devagar, cada uma no seu tempo</td></tr>
+        </table>
+        <p class="ss-nota" style="margin-top:10px">Com <code>?still=1</code> ou "menos movimento" no sistema, tudo aparece parado e completo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">Letras</h2>
+    <p>Sanduleak Redonda em título e número grande, com 20 px ou mais e um peso só. Inter no resto.</p>
+    <div class="folha ss-bloco" style="margin-top:28px">
+      <div class="ss-letra"><small>Redonda 58, nome no topo grande</small><span class="r" style="font-size:58px;line-height:64px">Benício Pedrassi Ervedal</span></div>
+      <div class="ss-letra"><small>Redonda 52, número lido</small><span class="r" style="font-size:52px;line-height:58px;font-variant-numeric:tabular-nums">51 %</span></div>
+      <div class="ss-letra"><small>Redonda 28, título de seção e de registro novo</small><span class="r" style="font-size:28px;line-height:34px">Laudo de exames, Laboratório Quelvara</span></div>
+      <div class="ss-letra"><small>Redonda 21, título de registro</small><span class="r" style="font-size:21px;line-height:26px">Hemograma, Lumeral Medicina Diagnóstica</span></div>
+      <div class="ss-letra"><small>Inter 16, texto</small><span style="font-size:16px;line-height:24px">O leitor não tem certeza deste número. Confira no laudo.</span></div>
+      <div class="ss-letra"><small>Inter 15 e 14, apoio</small><span class="meta" style="font-size:15px;line-height:22px">Coleta em 19/03/2024. Enviado hoje por você.</span></div>
+      <div class="ss-letra"><small>Inter 600 15, botão e navegação</small><span style="font-size:15px;font-weight:600">Conferir 2 valores</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="ss-sec">
+  <div class="ss-dentro">
+    <h2 class="r">Cores</h2>
+    <p>As cinco da marca, mais o campo e as tintas derivadas. Contraste calculado pela fórmula da WCAG 2.</p>
+    <div class="ss-grade ss-cores">
+      <div class="ss-cor"><i style="background:#0E2F33"></i><div><b>Petróleo escuro</b><code>#0E2F33</code><br>Topo, tinta</div></div>
+      <div class="ss-cor"><i style="background:#17877A"></i><div><b>Petróleo</b><code>#17877A</code><br>Só destaque grande</div></div>
+      <div class="ss-cor"><i style="background:#147A6E"></i><div><b>Petróleo forte</b><code>#147A6E</code><br>Botão, fio, link</div></div>
+      <div class="ss-cor"><i style="background:#E3F2EF"></i><div><b>Petróleo claro</b><code>#E3F2EF</code><br>Selo conferido</div></div>
+      <div class="ss-cor"><i style="background:#E5EBEB"></i><div><b>Névoa (campo)</b><code>#E5EBEB</code><br>Campo de trabalho</div></div>
+      <div class="ss-cor"><i style="background:#FFFFFF"></i><div><b>Branco</b><code>#FFFFFF</code><br>Folha, papel, controle</div></div>
+    </div>
+    <table class="ss-tab ss-num">
+      <tr><th>Par</th><th>Onde</th><th>Contraste</th></tr>
+      <tr><td>Tinta <code>#0E2F33</code> sobre o campo</td><td>Título e texto direto no campo</td><td>11,8</td></tr>
+      <tr><td>Tinta de apoio <code>#40595C</code> sobre o campo</td><td>Data, legenda, "Faltam 2 decisões"</td><td>6,2</td></tr>
+      <tr><td>Tinta de apoio sobre branco</td><td>Texto de apoio dentro da folha</td><td>7,5</td></tr>
+      <tr><td>Petróleo forte sobre branco</td><td>Botão de contorno, "verificado"</td><td>5,2</td></tr>
+      <tr><td>Branco sobre Petróleo forte</td><td>Botão principal, selo "Aguardando confirmação"</td><td>5,2</td></tr>
+      <tr><td>Petróleo forte sobre o campo</td><td>Não usar em texto: por isso o botão de contorno é branco</td><td>4,3</td></tr>
+      <tr><td>Luz de apoio <code>#A9CFC8</code> sobre o escuro</td><td>Texto de apoio no topo</td><td>8,4</td></tr>
+    </table>
+    <p class="ss-nota" style="margin-top:12px">A paleta não tem cor de erro. Nas telas, o erro é dito com texto, borda e posição; se a marca ganhar uma cor de erro, entra aqui.</p>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; });
+</script>
+</body>
+</html>

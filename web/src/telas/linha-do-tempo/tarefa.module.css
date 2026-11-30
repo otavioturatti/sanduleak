@@ -1,0 +1,97 @@
+/* O registro aberto e o cartão "Sobre a criança" (maquetes/30-linha-do-tempo.html, .rg, .rm, .ed, .rg-t, .ed-t).
+   Computador, no quadro de até 1440 px: o mesmo grid do laudo (telas/enviar/enviar.module.css, .tela), com o papel
+   (ou a prévia do cartão) à esquerda e a coluna à direita; o fio passa 36 px antes da coluna (em x = 736 no quadro de
+   1440) e a pipa do topo cai nele, medido (moldura/topoDaCasa.ts, useFioDaColuna). Ir do laudo ao registro não mexe
+   na pipa nem no papel. Os números do topo (108 px) já vêm da moldura. */
+
+.tarefa { position: relative; display: grid; grid-template-columns: minmax(300px, 660px) minmax(360px, 628px); column-gap: 72px; align-items: start; padding: 0 40px; }
+
+/* O visor: a página na largura da janela do visor, até 660 px, controles embaixo */
+.visor { grid-column: 1; }
+.coluna { grid-column: 2; min-width: 0; padding-top: 20px; }
+
+/* O registro aberto no computador: a tela tem a altura da janela e não rola; o papel ocupa a altura toda e a coluna
+   rola por dentro quando não cabe (a parte que rola começa 44 px antes dela, para o fio não ser cortado) */
+.naJanela { height: calc(100vh - 108px); height: calc(100dvh - 108px); min-height: 480px; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.naJanela .visor { min-height: 0; margin: 20px 0; }
+.naJanela .coluna { min-height: 0; margin-left: -44px; padding: 20px 0 24px 44px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.naJanela .coluna:focus-visible { outline: 2px solid var(--forte); outline-offset: -2px; }
+/* Registro que a página não abre para quem olha: o lugar do papel fica marcado, em cinza de controle desligado */
+.semPapel { grid-column: 1; justify-self: center; align-self: start; width: min(460px, 100%); height: min(650px, calc(100% - 40px)); margin-top: 20px; padding: 48px 44px; background: var(--campo-2); border: 1px solid var(--linha-campo); border-radius: var(--raio-p); }
+.semPapel h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 24px; line-height: 30px; color: var(--tinta); }
+
+/* A ficha do registro */
+.ficha { padding: 26px 28px 28px; }
+.ficha h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 30px; line-height: 36px; color: var(--tinta); text-wrap: balance; }
+.ficha .selos { margin-top: 14px; }
+.ficha p { margin-top: 14px; font-size: 17px; line-height: 26px; color: var(--tinta); text-wrap: pretty; }
+.ficha p + p { margin-top: 8px; color: var(--tinta-2); }
+/* Os passos: quando entrou e quem enviou, sem cartão */
+/* O primeiro span do item é o ponto do fio; depois vêm o título e o detalhe do passo */
+.passo > span:nth-of-type(2) { font-size: 17px; line-height: 26px; }
+.passo > span:nth-of-type(3) { margin-top: 2px; }
+/* O passo de quem enviou fica sobre o campo: ali Petróleo forte dá 4,3 para 1, então "verificado" vai na cor do texto */
+.verificado { color: var(--tinta); font-weight: 600; white-space: nowrap; }
+.naoVerificado { color: var(--tinta-2); font-weight: 600; white-space: nowrap; }
+.depois { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.depois .meta { margin-left: 4px; }
+.meta { font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+
+/* Buscando e falha */
+.buscando { font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+.falha { padding: 22px 24px 24px; }
+.falha h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 26px; line-height: 32px; color: var(--tinta); }
+.falha p { margin-top: 8px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); text-wrap: pretty; }
+.falha .acoesDaFalha { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+/* Baixar com o código do dia */
+.baixarNaFila { display: contents; }
+
+/* ---------- Escrever o cartão: à esquerda, como fica; à direita, o campo ----------
+   A prévia tem a largura do cartão da linha do tempo (420 px) e encosta no fio, com a mesma borda direita do papel do
+   laudo: nada de vão entre ela e a coluna. */
+.previa { grid-column: 1; justify-self: end; width: min(100%, 420px); padding-top: 20px; }
+.previaTitulo { font-size: var(--letra-apoio); line-height: 20px; font-weight: 600; color: var(--tinta-2); }
+.previaCartao { margin-top: 10px; }
+.previaVazia { margin-top: 10px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.colunaDoCartao { grid-column: 2; min-width: 0; padding-top: 16px; }
+.colunaDoCartao > h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 30px; line-height: 36px; color: var(--tinta); }
+.colunaDoCartao > p { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.escrever { padding: 22px 24px 20px; }
+/* O campo começa menor na janela baixa (e cresce com o texto, como sempre): "Guardar" fica à vista */
+.escrever textarea { min-height: clamp(90px, calc(100dvh - 500px), 170px); }
+.guardar { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.guardar > [role='alert'] { flex-basis: 100%; }
+
+/* ---------- Telefone ----------
+   A tela ocupa ao menos a janela embaixo do topo: a sobra de altura vai para o papel (a janela dele cresce de 256 até
+   480 px) ou para o campo do cartão, nunca para vazio embaixo. */
+@media (max-width: 719.98px) {
+  .tarefa { display: flex; flex-direction: column; min-height: calc(100dvh - 84px - 16px); padding: 0; }
+  .fioNoTelefone { flex: 1 0 auto; display: flex; flex-direction: column; margin-top: 12px; }
+  .item, .passo { padding: 0 16px 0 48px; }
+  /* O visor vai de lado a lado e passa por cima do fio; abre no alto à esquerda */
+  .lupa { padding: 0; z-index: 1; }
+  .lupa:has(> .visor) { flex: 1 0 auto; display: flex; flex-direction: column; max-height: 480px; }
+  .lupa > .visor { flex: 1 1 auto; width: auto; height: auto; min-height: 256px; }
+  .semPapel { width: auto; height: auto; margin: 0 16px 0 48px; padding: 16px; }
+  .semPapel h2 { font-size: 20px; line-height: 26px; }
+
+  .ficha { padding: 16px; }
+  .ficha h2 { font-size: 22px; line-height: 28px; }
+  .ficha .selos { margin-top: 10px; }
+  .ficha p { margin-top: 10px; font-size: var(--letra-controle); line-height: 22px; }
+  .passo > span:nth-of-type(2) { font-size: var(--letra-texto); line-height: 22px; }
+  .passo > span:nth-of-type(3) { margin-top: 0; }
+  .depois { display: grid; gap: 10px; margin: 18px 16px 0 48px; }
+  .depois .meta { margin-left: 0; font-size: var(--letra-minima); line-height: 18px; }
+
+  .falha { padding: 16px; }
+  .falha h2 { font-size: 22px; line-height: 28px; }
+
+  .escrever { padding: 16px; }
+  .escrever h2 { font-family: var(--titulo); font-weight: 400; font-synthesis: none; font-size: 22px; line-height: 28px; color: var(--tinta); }
+  .escrever > p { margin-top: 6px; margin-bottom: 14px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+  /* O campo toma a sobra da tela (a folha acaba logo acima da doca), entre 150 e 400 px */
+  .escrever textarea { min-height: clamp(150px, calc(100dvh - 472px), 400px); max-height: 400px; }
+}

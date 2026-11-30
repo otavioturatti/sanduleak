@@ -1,0 +1,17 @@
+/* As duas letras do aplicativo, servidas de public/fontes (copiadas por scripts/copiar-marca.mjs).
+   A faixa de peso da Redonda evita o negrito falso do navegador: ela tem um peso só.
+   "swap" mostra o texto logo; o fio só é medido depois que as duas carregam (ui/fio/desenho.ts). */
+@font-face {
+  font-family: 'Sanduleak Redonda';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fontes/SanduleakRedonda-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fontes/inter-latin-wght-normal.woff2') format('woff2');
+}

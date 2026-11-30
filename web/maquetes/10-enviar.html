@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enviar documento: os estados antes da conferência</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Fluxo 1, a parte de enviar: da linha do tempo até o documento lido, à espera da conferência.
+   A conferência em si está em 20-conferir.html. Peças comuns em fio.css; aqui só o arranjo destas telas.
+   Revisto em 28/11/2026 com os relatórios v1, v4, d1, d2 e d3: visor do sistema, ponto vazado, "Voltar" no telefone.
+   Rodada 2 (28/11/2026): "lendo" é o fio sendo fiado (.fiando do sistema), laudo lido sem dúvida entra conferido
+   (com o fecho), uma confirmação por laudo, e a tela desenhada para o back com os pedidos enviados ao Kristen.
+   Peças locais, candidatas ao sistema: .soltar (onde se solta o arquivo), .passo (etapa já feita, uma linha no fio),
+   .limites (o que o envio aceita, numa frase), .ficar (o que acontece se a pessoa sair), .so-leitor (texto só para
+   leitor de tela), .em-leitura (a página em leitura, uma linha no fio, sem cartão), .ja-fiado (o fio da página em
+   leitura depois dos 30 s: inteiro, sem voltar a se mexer). Só dado fictício. */
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Link com cara de botão ("Ver em Exames" leva a outra tela): sem o sublinhado do link */
+.ev a.btn, .ev-t a.btn { text-decoration: none; }
+.ev .campo input::placeholder, .ev-t .campo input::placeholder { color: var(--tinta-3); opacity: 1; }
+
+/* ---------- ev: enviar, computador ---------- */
+.ev .topo { height: 108px; }
+.ev .voltar { position: absolute; left: 40px; top: 32px; }
+.ev .topo .pipa { position: absolute; left: 717.7px; top: 18px; height: 64px; color: var(--luz); }
+.ev .doc { position: absolute; left: 772px; top: 14px; }
+.ev .doc.uma { top: 26px; }
+.ev .doc h1 { font-size: 28px; line-height: 34px; }
+.ev .doc p { font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.ev .topo .ficticio { position: absolute; right: 40px; top: 24px; }
+
+/* O papel no visor do sistema: página em tamanho de leitura, aberta no alto à esquerda; controles na barra de baixo */
+.ev .visor { position: absolute; left: 40px; top: 128px; width: 660px; height: 752px; }
+.ev .papel img { width: 992px; }
+
+/* Onde o arquivo é solto, no lugar em que o papel vai aparecer. Clicar também abre a janela de arquivos. */
+.ev .soltar { position: absolute; left: 40px; top: 128px; width: 660px; height: 752px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px dashed var(--tinta-3); border-radius: var(--raio); background: transparent; color: var(--tinta); text-align: center; }
+.ev .soltar span { display: block; }
+.ev .soltar .r { font-size: 30px; line-height: 36px; }
+.ev .soltar span + span { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.ev-col { position: absolute; left: 772px; top: 124px; width: 628px; }
+.ev-col > h2 { font-size: 30px; line-height: 36px; }
+.ev-col > h2 + p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ev .fio { margin-top: 20px; --fio-x: -36px; --py: 37px; --entre: 16px; }
+
+/* Etapa já feita: uma linha só, o ponto no meio dela; passos mais espaçados para o fio não parecer tracejado */
+.ev .passo, .ev-t .passo { --py: 11px; --vao: 7px; --antes: 20px; display: flex; align-items: baseline; gap: 10px; font-size: 16px; line-height: 22px; }
+.ev .passo strong, .ev-t .passo strong { font-weight: 600; }
+.ev .passo .meta { font-size: 15px; }
+
+.ev .etapa { padding: 22px 24px 24px; }
+.ev .etapa-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ev .etapa h3 { font-size: 24px; line-height: 30px; }
+.ev .etapa .texto { margin-top: 8px; font-size: 16px; line-height: 24px; }
+.ev .etapa .texto + .meta { margin-top: 6px; }
+.ev .etapa .texto + .texto { margin-top: 4px; }
+.ev .com-botao { --py: 44px; }
+.ev .acoes { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.ev .com-botao .acoes { margin-top: 0; }
+.ev .acoes .meta { margin-left: 4px; }
+.ev .arquivo { font-size: 18px; line-height: 26px; font-weight: 600; }
+.ev .arquivo + .meta { margin-top: 2px; }
+.ev .tem-arquivo { --py: 35px; }
+
+/* O que o envio aceita, numa frase */
+.ev .limites { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linha-clara); font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+
+/* O passo que ainda vai acontecer, com ponto vazado */
+.ev .depois-fio { --py: 11px; }
+.ev .depois-fio p { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.ev .campos { display: grid; gap: 18px; margin-top: 20px; }
+.ev .campos .campo { margin-top: 6px; }
+.ev .campos .dica { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.ev .campo.largo { width: 100%; }
+.ev .campo.curto { width: 200px; }
+
+/* O que acontece se a pessoa sair: frase de instrução, nunca letra miúda */
+.ev .ficar { margin-top: 28px; max-width: 600px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ev .ficar strong { display: block; font-size: 16px; font-weight: 600; color: var(--tinta); }
+.ev .ficar strong + span { display: block; margin-top: 2px; }
+
+/* Leitura terminada sem dúvida: as mesmas peças da conferência (07-o-fio.html) */
+.ev .sem-duvida { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 8px 8px 24px; }
+.ev .sem-duvida p { font-size: 16px; line-height: 22px; }
+.ev .sem-duvida strong { font-weight: 600; }
+.ev .sem-duvida .meta { margin-left: 10px; }
+.ev .confirmar { display: flex; align-items: center; gap: 16px; --py: 22px; --antes: 20px; font-size: 15px; color: var(--tinta-2); }
+.ev .nota { margin-top: 12px; max-width: 600px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+/* A página em leitura: o fio é fiado até o ponto dela (.fiando do sistema). Uma linha, sem cartão e sem selo:
+   o texto diz "Lendo a página 2" e o fio mostra. O trecho que se desenha tem 60 px de corpo. */
+.ev .em-leitura { --py: 15px; --antes: 56px; }
+.ev .em-leitura h3 { font-size: 24px; line-height: 30px; }
+.ev .em-leitura .meta { margin-top: 4px; max-width: 560px; font-size: 15px; line-height: 22px; }
+/* Depois de uns 30 s o fio fica inteiro e não volta a se mexer: no quadro "Ainda lendo" ele desce uma vez só, como o resto */
+html:not(.parado) .tela.fio-ok .fio-item.fiando.ja-fiado::before { animation: sl-cresce var(--t1, 0s) linear var(--d1, 0s) forwards; }
+
+/* O laudo que entrou: o registro como fica na linha do tempo, no fim do fio */
+.ev .com-registro { --py: 35px; }
+.ev .registro { padding: 20px 24px 22px; }
+.ev .registro h3 { font-size: 24px; line-height: 30px; }
+.ev .registro .meta { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.ev .registro .selos { margin-top: 12px; }
+.ev .registro .acoes { margin-top: 18px; }
+
+/* ---------- ev-t: enviar, telefone ---------- */
+.ev-t .topo { height: 84px; }
+.ev-t .topo .pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.ev-t .doc { position: absolute; left: 56px; top: 12px; }
+.ev-t .doc h1 { font-size: 24px; line-height: 30px; }
+.ev-t .doc p { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--luz-2); white-space: nowrap; }
+.ev-t .topo .voltar-t { position: absolute; right: 16px; top: 4px; }
+.ev-t .topo .ficticio { position: absolute; right: 16px; top: 50px; }
+
+.ev-t .fio { margin-top: 12px; --fio-x: 28px; --py: 27px; --entre: 12px; }
+.ev-t .fio > .fio-item { padding: 0 16px 0 48px; }
+.ev-t .fio.ate-doca > .fio-item:last-child { --depois: 800px; }
+.ev-t .titulo { --py: 15px; }
+.ev-t .titulo h2 { font-size: 24px; line-height: 30px; }
+.ev-t .titulo p { margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ev-t .passo { font-size: 15px; }
+.ev-t .passo .meta { font-size: 14px; }
+.ev-t .etapa { padding: 16px; }
+.ev-t .etapa :is(h2, h3) { font-size: 16px; line-height: 22px; font-weight: 600; }
+.ev-t .etapa .texto { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.ev-t .etapa .meta { margin-top: 6px; }
+.ev-t .etapa .selo { margin-top: 8px; }
+.ev-t .etapa .bytes { margin-top: 6px; font-size: 20px; line-height: 26px; font-variant-numeric: tabular-nums; }
+
+/* O papel no visor do sistema: vai de lado a lado e passa por cima do fio (o papel fica na frente da linha) */
+.ev-t .fio > .fio-item.lupa { padding: 0; z-index: 1; }
+.ev-t .lupa .papel { flex: none; z-index: 1; height: 190px; border-left: 0; border-right: 0; border-radius: 0; }
+.ev-t .lupa .papel.alto { height: 400px; }
+.ev-t .lupa .papel.medio { height: 320px; }
+.ev-t .papel img { width: 694px; }
+.ev-t .visor-barra { padding: 6px 16px 0 48px; }
+.ev-t .visor-barra .pagina { font-size: 13px; }
+
+.ev-t .arquivo { display: flex; align-items: center; gap: 12px; --py: 11px; }
+.ev-t .arquivo div { flex: 1; min-width: 0; }
+.ev-t .arquivo strong { display: block; font-size: 15px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev-t .arquivo .meta { display: block; }
+
+.ev-t .depois-fio { --py: 11px; }
+.ev-t .depois-fio p { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.ev-t .campos { display: grid; gap: 12px; }
+.ev-t .campos .rotulo-campo { font-size: 14px; }
+.ev-t .campos .campo { margin-top: 6px; }
+.ev-t .campos .dica { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.ev-t .registrar { display: flex; align-items: center; gap: 12px; --py: 24px; font-size: 14px; color: var(--tinta-2); }
+.ev-t .registrar .btn { flex: none; }
+
+.ev-t .sem-duvida { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 15px; }
+.ev-t .sem-duvida .btn { min-width: 64px; }
+
+.ev-t .em-leitura { --py: 13px; --antes: 52px; }
+.ev-t .em-leitura h3 { font-size: 20px; line-height: 26px; }
+.ev-t .em-leitura .meta { margin-top: 4px; }
+
+.ev-t .com-registro { --py: 29px; }
+.ev-t .registro { padding: 16px; }
+.ev-t .registro h3 { font-size: 20px; line-height: 26px; }
+.ev-t .registro .meta { margin-top: 4px; }
+.ev-t .registro .selos { margin-top: 12px; }
+.ev-t .registro .btn { margin-top: 14px; }
+
+.ev-t .depois { margin: 16px 16px 0 48px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ev-t .depois strong { display: block; font-size: 16px; color: var(--tinta); font-weight: 600; }
+.ev-t .depois strong + span { display: block; margin-top: 2px; }
+
+.ev-t .doca { padding: 14px 16px 16px 48px; background: var(--branco); border-top: 1px solid var(--linha-campo); --fio-x: 28px; --py: 38px; --antes: 0px; }
+
+/* ---------- Textos de cada situação, depois dos quadros ---------- */
+.textos { margin-top: 56px; max-width: 1100px; }
+.textos h2 { font-family: var(--titulo); font-weight: 400; font-size: 28px; line-height: 34px; }
+.textos > p { margin-top: 8px; max-width: 80ch; color: var(--tinta-2); }
+.textos h3 { margin-top: 28px; font-size: 17px; line-height: 24px; font-weight: 600; }
+.textos table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.textos th, .textos td { padding: 8px 12px 8px 0; border-top: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.textos th { font-weight: 600; color: var(--tinta-2); }
+.textos td:first-child { width: 230px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.textos td:nth-child(2) { width: 300px; font-weight: 600; }
+.textos .listas { margin-top: 8px; padding-left: 20px; list-style: disc; max-width: 90ch; color: var(--tinta-2); }
+.textos .listas li + li { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Enviar documento: os estados antes da conferência</h1><p>Fluxo 1, do toque em "Enviar documento" na linha do tempo até o documento lido. Para a pessoa, enviar e conferir são uma tela só; a conferência está em 20-conferir.html. Cada quadro é um estado do back ou da máquina do envio (src/dominio/envio/maquina.ts). Desde 28/11 a tela é desenhada contando que os pedidos enviados ao Kristen foram atendidos; onde o back de hoje (origin/kristina, 608967d, o mesmo de web/contrato) ainda faz diferente, a legenda diz, e o quadro que mostra o jeito de hoje leva "Como é com o back de hoje". O laudo da cena é o do Laboratório Quelvara, coleta em 19/03/2024, com 2 páginas.</p></header>
+
+  <!-- ==================== Escolher, computador ==================== -->
+  <section class="quadro" data-tela="escolher-c"><p class="legenda">Escolher o arquivo, computador. Dra. Iolanda Ferraz Quintal. Caminho curto: "Enviar documento", na linha do tempo, já abre a janela de arquivos do sistema e, escolhido o PDF, a tela abre direto na prévia (previa-c). Este quadro só aparece quando a pessoa fecha a janela sem escolher. Limites: 50 MB é o 413 do back (EnviarDocumento.cs, MaxBytes); o back não confere o tipo, quem recusa o que não é PDF é o leitor (tipo_nao_aceito), e a tela confere antes, pelo tipo e pela extensão (maquina.ts); 100 páginas é recusa do leitor (paginas_demais). Hoje o back pede uma confirmação por página; a tela conta com o pedido enviado ao Kristen em 28/11 (uma confirmação por laudo, e nenhuma quando nada fica em dúvida).</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc uma">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="esc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="esc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#esc-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#esc-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <button type="button" class="soltar" aria-label="Escolher PDF no computador"><span class="r">Solte o PDF aqui</span><span>ou clique para escolher no computador</span></button>
+
+      <div class="ev-col">
+        <h2 class="r">Escolha o documento em PDF</h2>
+        <p>Nenhum arquivo escolhido. Você vê o arquivo antes de enviar.</p>
+        <ol class="fio">
+          <li class="fio-item aceso com-botao">
+            <span class="ponto pulsa"></span>
+            <article class="folha nova etapa">
+              <div class="acoes"><button class="btn">Escolher PDF</button><span class="meta">ou solte o arquivo no quadro ao lado</span></div>
+              <p class="limites">PDF de até 50 MB e até 100 páginas.</p>
+            </article>
+          </li>
+          <li class="fio-item futuro fim depois-fio">
+            <span class="ponto"></span>
+            <p>Depois, o leitor lê o documento. Se algum valor ficar em dúvida, você confere e confirma uma vez.</p>
+          </li>
+        </ol>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Escolher, telefone ==================== -->
+  <section class="quadro" data-tela="escolher-t"><p class="legenda">Escolher o arquivo, telefone. A mãe. "Fotografar" saiu da tela: hoje só PDF entra (maquina.ts, problemaDoArquivo: "foto vira PDF no aparelho numa etapa futura"), e o simulador recusaria o PDF de uma foto (fora_da_lista_de_ficticios). No lugar de um botão que não funciona, uma linha diz que a foto ainda não entra. Caminho curto: "Enviar documento" já abre o seletor de arquivos do telefone; este quadro só aparece quando a pessoa volta sem escolher. Hoje o back pede uma confirmação por página; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="esct-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="esct-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#esct-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#esct-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio ate-doca">
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">Enviar documento</h2>
+          <p>Escolha o PDF no telefone. Você vê o arquivo antes de enviar.</p>
+        </li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <div class="folha etapa">
+            <h3>O que entra</h3>
+            <p class="texto">PDF de até 50 MB e até 100 páginas.</p>
+            <p class="meta">Foto do papel ainda não entra: por enquanto, só PDF.</p>
+            <p class="meta">O PDF chegou pelo WhatsApp? Salve no telefone antes de escolher.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="depois">Depois de enviar, o leitor lê o documento. Se algum valor ficar em dúvida, você confere e confirma uma vez.</p>
+    </main>
+
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa"></span>
+      <button class="btn cheio alto">Escolher PDF</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Prévia, computador ==================== -->
+  <section class="quadro" data-tela="previa-c"><p class="legenda">Prévia antes de enviar, computador. Dra. Iolanda Ferraz Quintal. O PDF aparece no aparelho, antes de sair dele (regra do Arthur): o papel vem do arquivo escolhido, sem chamada ao back. Visor do sistema: página em tamanho de leitura, aberta no alto à esquerda; a pessoa arrasta. Nada foi enviado ainda. Hoje o back pede uma confirmação por página; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc uma">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="pre-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="pre-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#pre-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#pre-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do PDF escolhido. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do PDF escolhido: laudo do Laboratório Quelvara, ainda não enviado, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button><button class="btn fraco" aria-label="Ver a página 2 do PDF">Próxima página</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">Confira antes de enviar</h2>
+        <p>Veja se é o documento certo, de Benício.</p>
+        <ol class="fio">
+          <li class="fio-item aceso tem-arquivo">
+            <span class="ponto pulsa"></span>
+            <article class="folha nova etapa">
+              <p class="arquivo">laudo-quelvara-2024-03.pdf</p>
+              <p class="meta">PDF, 2 páginas, 412 KB</p>
+              <div class="acoes"><button class="btn">Enviar</button><button class="btn fraco">Trocar o arquivo</button></div>
+            </article>
+          </li>
+          <li class="fio-item futuro fim depois-fio">
+            <span class="ponto"></span>
+            <p>Depois, o leitor lê o documento. Se algum valor ficar em dúvida, você confere e confirma uma vez.</p>
+          </li>
+        </ol>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Prévia, telefone ==================== -->
+  <section class="quadro" data-tela="previa-t"><p class="legenda">Prévia antes de enviar, telefone. A mãe escolheu um PDF. Visor do sistema: a página em tamanho de leitura, aberta no alto à esquerda, onde o laudo traz o nome do paciente; a pessoa arrasta, usa a pinça ou "Tela cheia". Os controles ficam embaixo do papel; "Página 2" troca de página. O papel vem do arquivo escolhido, sem chamada ao back. Nada foi enviado ainda.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="pret-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="pret-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#pret-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#pret-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio ate-doca">
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">Confira antes de enviar</h2>
+          <p>Veja se é o documento certo, de Benício.</p>
+        </li>
+        <li class="fio-item sem-ponto lupa visor">
+          <div class="papel alto" role="region" tabindex="0" aria-label="Página 1 do PDF escolhido. Arraste para ler.">
+            <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do PDF escolhido: laudo do Laboratório Quelvara, ainda não enviado, em tamanho de leitura">
+          </div>
+          <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do PDF">Página 2</button><button class="btn fraco" aria-label="Ver o PDF em tela cheia">Tela cheia</button></div>
+        </li>
+        <li class="fio-item arquivo">
+          <span class="ponto"></span>
+          <div><strong>laudo-quelvara-2024-03.pdf</strong><span class="meta">PDF, 2 páginas, 412 KB</span></div>
+          <button class="btn fraco" aria-label="Trocar o arquivo">Trocar</button>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa"></span>
+      <button class="btn cheio alto">Enviar</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Enviando, telefone (novo) ==================== -->
+  <section class="quadro" data-tela="enviando-t"><p class="legenda">Enviando, telefone (quadro novo, v1 23 e v4 20). A mãe tocou "Enviar". Fase "enviando" da máquina (maquina.ts): o PDF sobe cru e a tela espera o leitor aceitar, até 3 minutos (Program.cs, HttpClient.Timeout). O número é o que o navegador conta de bytes enviados, sem porcentagem inventada. Envio cortado no meio: o leitor descarta o corpo incompleto (comandante.py) e o back não cria documento (EnviarDocumento.cs). Decisão do Arthur: o que "Voltar" faz no meio do envio; hoje a máquina não cancela um envio que já saiu.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="envt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="envt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#envt-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#envt-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio">
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">Enviando o documento</h2>
+          <p>Fique nesta tela até o envio terminar.</p>
+        </li>
+        <li class="fio-item arquivo">
+          <span class="ponto"></span>
+          <div><strong>laudo-quelvara-2024-03.pdf</strong><span class="meta">PDF, 2 páginas, 412 KB</span></div>
+        </li>
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <div class="folha nova etapa" role="status">
+            <h3>Enviando</h3>
+            <p class="bytes">208 de 412 KB</p>
+            <p class="meta">Se fechar o aplicativo agora, o envio para e nada é guardado.</p>
+          </div>
+        </li>
+        <li class="fio-item futuro fim depois-fio">
+          <span class="ponto"></span>
+          <p>Depois, o leitor lê página por página.</p>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Lendo, computador ==================== -->
+  <section class="quadro" data-tela="lendo-c"><p class="legenda">Lendo, computador. Dra. Iolanda Ferraz Quintal. Documento em "lendo": página 1 lida, página 2 sendo lida (GET /documents/{id}, paginas[].estado). "Lendo" é o fio sendo fiado: o trecho que chega ao ponto da página 2 se desenha, para e recomeça, sem número e sem dizer quanto falta; o ponto fica vazado até a página terminar, e o fio acaba nele. Depois de uns 30 s o fio fica inteiro e a linha diz "Ainda lendo" (demorando-c). Parado, ou com menos movimento no aparelho, o fio aparece inteiro e o texto diz o estado. A pessoa pode sair: o documento já está na linha do tempo, e se for recusado, o motivo aparece lá. Hoje o back tira da linha do tempo o documento recusado (LinhaDoTempo.cs), e quem saísse não veria o motivo; a tela conta com o pedido enviado ao Kristen em 28/11. O papel vem do arquivo que ainda está no aparelho, sem chamada ao back; quem sai e volta vê cada página por GET /documents/{id}/pages/{n}, que fica no registro de acessos da família, uma linha por página. Cada consulta do andamento também fica lá (acompanhar.ts espaça de 2 a 8 s). "Alguns minutos": na leitura gravada mais lenta, uma página levou cerca de 300 s (acompanhar.ts, estimativa de 26/11). A recusa chega antes de "Preparado para a leitura" (DocumentStateMachine.cs; com as correções de 38faaf8, também em "Aguardando leitura" e "Lendo"). Documento indisponível no leitor ainda sai da linha do tempo: não estava na lista de 28/11.</p>
+  <div class="tela c ev" data-fio-atraso=".3">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: leitura do documento</span></h1>
+        <p>Documento enviado hoje às 14:32</p>
+        <p>2 páginas</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="len-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="len-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#len-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#len-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do documento enviado. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do documento enviado, laudo do Laboratório Quelvara, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button><button class="btn fraco" aria-label="Ver a página 2 do documento">Próxima página</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">Lendo o documento</h2>
+        <p>O leitor lê uma página de cada vez. Cada uma pode levar alguns minutos.</p>
+        <ol class="fio">
+          <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">hoje às 14:32</span></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Preparado para a leitura</strong></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Página 1 de 2</strong><span class="meta">lida</span></li>
+          <li class="fio-item fiando fim em-leitura">
+            <span class="ponto"></span>
+            <div role="status">
+              <h3 class="r">Lendo a página 2 de 2</h3>
+              <p class="meta">Ao terminar, a conferência abre aqui se algum valor ficar em dúvida.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="ficar"><strong>Pode sair desta tela.</strong><span>A leitura continua sem você, e o documento já está na linha do tempo. Se algum valor ficar em dúvida, você confere por lá. Se o arquivo for recusado, o motivo também aparece lá.</span></p>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Lendo, telefone ==================== -->
+  <section class="quadro" data-tela="lendo-t"><p class="legenda">Lendo, telefone. A mãe. Os mesmos estados e o mesmo texto do computador: o fio é fiado até o ponto da página 2 e acaba nele; sem selo "Lendo". Hoje o back tira da linha do tempo o documento recusado (LinhaDoTempo.cs); a tela conta com o pedido enviado ao Kristen em 28/11. Sem miniatura das páginas: cada miniatura seria um GET /documents/{id}/pages/{n}, uma linha por página no registro de acessos da família; o andamento vem só de GET /documents/{id}. "Voltar" no alto, como em toda tela de tarefa.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: leitura do documento</span></h1>
+        <p>Enviado hoje às 14:32</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="lent-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="lent-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lent-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#lent-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio">
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">Lendo o documento</h2>
+          <p>O leitor lê uma página de cada vez. Cada uma pode levar alguns minutos.</p>
+        </li>
+        <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">às 14:32</span></li>
+        <li class="fio-item passo"><span class="ponto"></span><strong>Preparado para a leitura</strong></li>
+        <li class="fio-item passo"><span class="ponto"></span><strong>Página 1 de 2</strong><span class="meta">lida</span></li>
+        <li class="fio-item fiando fim em-leitura">
+          <span class="ponto"></span>
+          <div role="status">
+            <h3 class="r">Lendo a página 2 de 2</h3>
+            <p class="meta">Ao terminar, a conferência abre aqui se algum valor ficar em dúvida.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="depois"><strong>Pode sair desta tela.</strong><span>A leitura continua sem você, e o documento já está na linha do tempo. Se algum valor ficar em dúvida, você confere por lá. Se o arquivo for recusado, o motivo também aparece lá.</span></p>
+    </main>
+  </div></section>
+
+  <!-- ==================== Ainda lendo, computador ==================== -->
+  <section class="quadro" data-tela="demorando-c"><p class="legenda">Ainda lendo, computador. Dra. Iolanda Ferraz Quintal. O mesmo estado de lendo-c, uns 30 s depois: o fio parou de ser fiado e ficou inteiro, o ponto da página 2 continua vazado (só acende quando a página termina) e a linha diz "Ainda lendo". O fio não volta a se mexer, para não virar um aviso de carregamento sem fim. Se nada mudar em 6 minutos, a tela para de consultar e diz isso, como em espera-c (acompanhar.ts vale para "lendo" também). Hoje o back tira da linha do tempo o documento recusado (LinhaDoTempo.cs); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ev" data-fio-atraso=".3">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: leitura do documento</span></h1>
+        <p>Documento enviado hoje às 14:32</p>
+        <p>2 páginas</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="dem-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="dem-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#dem-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#dem-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do documento enviado. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do documento enviado, laudo do Laboratório Quelvara, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button><button class="btn fraco" aria-label="Ver a página 2 do documento">Próxima página</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">Lendo o documento</h2>
+        <p>O leitor lê uma página de cada vez. Cada uma pode levar alguns minutos.</p>
+        <ol class="fio">
+          <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">hoje às 14:32</span></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Preparado para a leitura</strong></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Página 1 de 2</strong><span class="meta">lida</span></li>
+          <li class="fio-item fiando ja-fiado fim em-leitura">
+            <span class="ponto"></span>
+            <div role="status">
+              <h3 class="r">Ainda lendo a página 2 de 2</h3>
+              <p class="meta">Ao terminar, a conferência abre aqui se algum valor ficar em dúvida.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="ficar"><strong>Pode sair desta tela.</strong><span>A leitura continua sem você, e o documento já está na linha do tempo. Se algum valor ficar em dúvida, você confere por lá. Se o arquivo for recusado, o motivo também aparece lá.</span></p>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== A leitura não começou, computador (novo) ==================== -->
+  <section class="quadro" data-tela="espera-c"><p class="legenda">A leitura não começou em 6 minutos, computador (quadro novo nesta rodada: até a rodada 1 era demorando-c, que agora é "Ainda lendo"). Dra. Iolanda Ferraz Quintal. Documento em "aguardando_leitura" e nada mudou em 6 minutos (limite do front, acompanhar.ts): a tela para de consultar e explica. O front não sabe por que a leitura não começou e não diz. "Ver se a leitura começou" consulta de novo e volta a acompanhar por mais 6 minutos (maquina.ts, esperar_mais). Depois de aberto, o leitor não recusa mais (comandante.py:352): quem sai aqui encontra o documento na linha do tempo, aguardando; só some de lá se o leitor perder o documento (indisponivel_no_motor). Aqui não há fio sendo fiado: nenhuma página está em leitura.</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: leitura do documento</span></h1>
+        <p>Documento enviado hoje às 14:32</p>
+        <p>2 páginas</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="esp-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="esp-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#esp-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#esp-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do documento enviado. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do documento enviado, laudo do Laboratório Quelvara, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button><button class="btn fraco" aria-label="Ver a página 2 do documento">Próxima página</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">A leitura ainda não começou</h2>
+        <p>O documento foi recebido e está guardado.</p>
+        <ol class="fio">
+          <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">hoje às 14:32</span></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Preparado para a leitura</strong></li>
+          <li class="fio-item aceso fim">
+            <span class="ponto pulsa"></span>
+            <article class="folha nova etapa">
+              <div class="etapa-topo"><h3 class="r">Esperando o leitor</h3><span class="selo lendo">Aguardando leitura</span></div>
+              <p class="texto">Nada mudou nos últimos 6 minutos. As 2 páginas ainda esperam a vez.</p>
+              <p class="meta">Não há previsão de quando a leitura começa. Esta tela parou de consultar.</p>
+              <div class="acoes"><button class="btn">Ver se a leitura começou</button></div>
+            </article>
+          </li>
+        </ol>
+        <p class="ficar"><strong>Pode voltar depois.</strong><span>Se sair, o documento fica na linha do tempo, aguardando, e a leitura segue sem você nesta tela. Se algum valor ficar em dúvida, você confere por lá.</span></p>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Recusa, computador ==================== -->
+  <section class="quadro" data-tela="recusa-c"><p class="legenda">Arquivo recusado antes de enviar, computador. Dra. Iolanda Ferraz Quintal. A tela confere o tamanho com o mesmo limite do back (maquina.ts, problemaDoArquivo; o back devolveria 413 grande_demais, EnviarDocumento.cs). O nome e o tamanho vêm do arquivo escolhido. Nada sai do computador.</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc uma">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="rec-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="rec-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#rec-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#rec-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <button type="button" class="soltar" aria-label="Escolher outro PDF no computador"><span class="r">Solte o PDF aqui</span><span>ou clique para escolher no computador</span></button>
+
+      <div class="ev-col">
+        <h2 class="r">Escolha o documento em PDF</h2>
+        <p>Você vê o arquivo antes de enviar.</p>
+        <ol class="fio">
+          <li class="fio-item aceso fim">
+            <span class="ponto pulsa"></span>
+            <article class="folha nova etapa">
+              <h3 class="r">Este arquivo passa de 50 MB</h3>
+              <p class="texto">laudo-quelvara-completo.pdf tem 63 MB. Nada foi enviado.</p>
+              <p class="texto">Salve o PDF em tamanho menor, ou só com as páginas do documento, e escolha de novo.</p>
+              <div class="acoes"><button class="btn">Escolher outro PDF</button><span class="meta">ou solte no quadro ao lado</span></div>
+              <p class="limites">PDF de até 50 MB e até 100 páginas.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Recusa, telefone ==================== -->
+  <section class="quadro" data-tela="recusa-t"><p class="legenda">Arquivo recusado pelo leitor, telefone. A mãe. Recusa nao_abriu, depois do envio, quando o leitor tenta abrir o PDF. Quem apaga é o leitor: a recusa apaga o original e tudo o que ele gerou (comandante.py); o back nunca guarda o arquivo, só repassa (EnviarDocumento.cs). O recusado fica na linha do tempo para quem enviou, com o motivo; os outros não o veem. Hoje o back tira da linha do tempo o documento recusado (LinhaDoTempo.cs), e o aviso só existiria nesta tela; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: enviar documento</span></h1>
+        <p>Enviado hoje às 14:32</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="rect-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="rect-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#rect-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#rect-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio ate-doca">
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">O arquivo não foi aceito</h2>
+          <p>Ele fica na linha do tempo só para você, com o motivo.</p>
+        </li>
+        <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">às 14:32</span></li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <div class="folha etapa">
+            <h3>O leitor não conseguiu abrir este PDF</h3>
+            <p class="texto">O arquivo pode estar danificado. Baixe o PDF de novo, ou peça outro ao laboratório, e envie.</p>
+            <p class="meta">A cópia que chegou ao leitor foi apagada. O arquivo no seu telefone continua com você.</p>
+          </div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa"></span>
+      <button class="btn cheio alto">Escolher outro PDF</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Falha do leitor, computador ==================== -->
+  <section class="quadro" data-tela="falha-c"><p class="legenda">O leitor não recebeu o envio, computador. Dra. Iolanda Ferraz Quintal. 503 motor_indisponivel: o leitor recusou a conexão ou o envio passou de 3 minutos (IngestionClient.cs; Program.cs, HttpClient.Timeout). motor_ocupado e motor_falhou usam esta tela com outro título (tabela abaixo). Nenhum documento nasce no back (EnviarDocumento.cs): o arquivo continua só na tela, e dá para tentar de novo. Suspeita sem prova (v1, S2): passados os 3 minutos, o leitor pode ter recebido tudo, e tentar de novo contaria dois envios na cota do dia.</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc uma">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="fal-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="fal-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#fal-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#fal-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do PDF escolhido. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do PDF escolhido: laudo do Laboratório Quelvara, ainda não enviado, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button><button class="btn fraco" aria-label="Ver a página 2 do PDF">Próxima página</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">O envio não foi feito</h2>
+        <p>Nenhum documento foi criado. O arquivo continua escolhido nesta tela.</p>
+        <ol class="fio">
+          <li class="fio-item passo"><span class="ponto"></span><strong>laudo-quelvara-2024-03.pdf</strong><span class="meta">PDF, 2 páginas, 412 KB</span></li>
+          <li class="fio-item aceso fim">
+            <span class="ponto pulsa"></span>
+            <article class="folha nova etapa">
+              <h3 class="r">O leitor de laudos não respondeu</h3>
+              <p class="texto">Tente agora. Se falhar de novo, espere uns minutos.</p>
+              <p class="meta">O arquivo fica escolhido enquanto esta tela estiver aberta.</p>
+              <div class="acoes"><button class="btn">Tentar de novo</button><button class="btn fraco">Trocar o arquivo</button></div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Sem internet, telefone (novo) ==================== -->
+  <section class="quadro" data-tela="sem-rede-t"><p class="legenda">A conexão caiu no envio, telefone (quadro novo, v4 20 e passo 1.3 do mapa). A mãe. Falha "rede" da máquina do envio (maquina.ts): o pedido caiu antes da resposta. Se caiu com o arquivo subindo, nada ficou (o leitor descarta o envio incompleto, comandante.py; o back não cria documento). Se caiu depois de o back gravar o documento, ele existe e aparece na linha do tempo, aguardando: por isso o aviso antes de tentar de novo. Decisão do Arthur: o mapa pede "Sem internet, o app avisa e espera" (tentar sozinho quando a conexão voltar); hoje a tela pede o toque. Pedido ao back: uma chave de envio, para o mesmo arquivo não virar dois documentos.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: enviar documento</span></h1>
+        <p>Novo documento</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="redt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="redt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#redt-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#redt-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio ate-doca">
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">O envio não terminou</h2>
+          <p>A conexão caiu no meio do envio.</p>
+        </li>
+        <li class="fio-item arquivo">
+          <span class="ponto"></span>
+          <div><strong>laudo-quelvara-2024-03.pdf</strong><span class="meta">PDF, 2 páginas, 412 KB</span></div>
+        </li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <div class="folha etapa">
+            <h3>Sem internet</h3>
+            <p class="texto">Confira a internet e tente de novo. O arquivo fica escolhido enquanto esta tela estiver aberta.</p>
+            <p class="meta">Se o documento já aparecer na linha do tempo, ele chegou: não envie de novo.</p>
+          </div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa"></span>
+      <button class="btn cheio alto">Tentar de novo</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Sem leitura automática, computador ==================== -->
+  <section class="quadro" data-tela="sem-leitura-c"><p class="legenda">Sem leitura automática, computador. Dra. Iolanda Ferraz Quintal. Status sem_leitura_automatica: o leitor abriu o PDF, mas nenhuma das 2 páginas foi lida (DocumentStateMachine.cs). O documento já está na linha do tempo, com esse status (LinhaDoTempo.cs). Só quem enviou informa tipo (até 100 caracteres) e data (até hoje, no dia de Brasília), uma vez (RegistrarManual.cs). Nenhum valor de exame entra. O campo de data põe as barras sozinho. Ver a página aqui é um GET /documents/{id}/pages/{n}, registrado.</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: registrar tipo e data</span></h1>
+        <p>Documento enviado hoje às 14:32</p>
+        <p>2 páginas, nenhuma lida</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="sem-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="sem-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#sem-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#sem-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do documento enviado. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do documento enviado, como foi enviado, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button><button class="btn fraco" aria-label="Ver a página 2 do documento">Próxima página</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">O leitor não conseguiu ler</h2>
+        <p>O documento fica guardado como está, sem valores de exame.</p>
+        <ol class="fio">
+          <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">hoje às 14:32</span></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Páginas 1 e 2</strong><span class="meta">não foram lidas</span></li>
+          <li class="fio-item aceso fim">
+            <span class="ponto pulsa"></span>
+            <article class="folha nova etapa">
+              <div class="etapa-topo"><h3 class="r">Tipo e data, à mão</h3><span class="selo manual">Registro à mão</span></div>
+              <p class="texto">Ele já está na linha do tempo, sem tipo nem data. Preencha com o que está no papel ao lado.</p>
+              <div class="campos">
+                <div>
+                  <label class="rotulo-campo" for="sem-tipo">Tipo do documento</label>
+                  <div class="campo largo"><input id="sem-tipo" value="Laudo de exames, Laboratório Quelvara" maxlength="100" autocomplete="off"></div>
+                </div>
+                <div>
+                  <label class="rotulo-campo" for="sem-data">Data do documento</label>
+                  <div class="campo curto"><input id="sem-data" value="19/03/2024" inputmode="numeric" autocomplete="off" aria-describedby="sem-data-dica"></div>
+                  <p class="dica" id="sem-data-dica">Só os números: o campo põe as barras. Num laudo, a data da coleta.</p>
+                </div>
+              </div>
+              <div class="acoes"><button class="btn">Registrar tipo e data</button><span class="meta">Depois de registrado, não muda.</span></div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Sem leitura automática, telefone ==================== -->
+  <section class="quadro" data-tela="sem-leitura-t"><p class="legenda">Sem leitura automática, telefone. A mãe já escreveu o tipo e está na data (o teclado numérico, aberto, não está desenhado). "Registrar tipo e data" fica logo abaixo do campo, e não na doca, para não sumir atrás do teclado; fica desligado, com ponto vazado, até os dois campos estarem preenchidos. O campo põe as barras: o teclado numérico do telefone não tem barra.</p>
+  <div class="tela t ev-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: registrar tipo e data</span></h1>
+        <p>Enviado hoje às 14:32</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="semt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="semt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#semt-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#semt-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio">
+        <li class="fio-item sem-ponto lupa visor">
+          <div class="papel" role="region" tabindex="0" aria-label="Página 1 do documento enviado. Arraste para ler.">
+            <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do documento enviado, em tamanho de leitura, aberta no alto à esquerda">
+          </div>
+          <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do documento">Página 2</button><button class="btn fraco" aria-label="Ver o documento em tela cheia">Tela cheia</button></div>
+        </li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <div class="folha etapa">
+            <h2>O leitor não conseguiu ler</h2>
+            <span class="selo manual">Registro à mão</span>
+            <p class="texto">O documento fica guardado, sem valores de exame. Para ele aparecer com tipo e data, preencha.</p>
+          </div>
+        </li>
+        <li class="fio-item aceso" style="--py:10px">
+          <span class="ponto pulsa"></span>
+          <div class="campos">
+            <div>
+              <label class="rotulo-campo" for="semt-tipo">Tipo do documento</label>
+              <div class="campo"><input id="semt-tipo" value="Laudo de exames" maxlength="100" autocomplete="off"></div>
+            </div>
+            <div>
+              <label class="rotulo-campo" for="semt-data">Data do documento</label>
+              <div class="campo em-uso"><input id="semt-data" placeholder="dd/mm/aaaa" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-describedby="semt-data-dica"></div>
+              <p class="dica" id="semt-data-dica">Só os números: o campo põe as barras. Num laudo, a data da coleta.</p>
+            </div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim registrar">
+          <span class="ponto"></span>
+          <button class="btn alto desligado" disabled>Registrar tipo e data</button><span>Falta a data</span>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Lido sem dúvida, computador ==================== -->
+  <section class="quadro" data-tela="lido-c"><p class="legenda">Leitura terminada sem nenhuma dúvida, computador. Dra. Iolanda Ferraz Quintal, com o laudo que ela enviou (Lumeral, coleta em 12/08/2024, 1 página, 14 valores). Pela decisão do Arthur, laudo lido sem dúvida não pede conferência: os 14 valores entram em Exames como o leitor leu e o laudo aparece como conferido, sem toque. A tela diz o que entrou e para onde ir; o fio chega ao registro e puxa a pipa, uma vez (fecho). "Ver em Exames" é o principal, porque o topo já leva à linha do tempo. Hoje o back não confirma sozinho e exige "Confirmar página" mesmo sem dúvida (ConfirmarPagina.cs; ver lido-hoje-c); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ev fecho" data-fio-atraso=".6">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: laudo lido</span></h1>
+        <p>Laudo de exames, Lumeral Medicina Diagnóstica</p>
+        <p>Coleta em 12/08/2024, 1 página, 14 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="lid-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="lid-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lid-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#lid-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo da Lumeral. Arraste para ler.">
+          <img src="../duplo/acervo/laudo02-p1.png" alt="Laudo de exames da Lumeral Medicina Diagnóstica, página 1, como foi enviado, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 1. Arraste o papel para ver o resto.</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">Nenhum valor em dúvida</h2>
+        <p>O leitor leu os 14 valores sem dúvida. Eles já estão em Exames, sem você precisar confirmar.</p>
+        <ol class="fio">
+          <li class="fio-item passo"><span class="ponto"></span><strong>Recebido</strong><span class="meta">hoje às 14:32</span></li>
+          <li class="fio-item passo"><span class="ponto"></span><strong>Página 1 de 1</strong><span class="meta">lida</span></li>
+          <li class="fio-item sem-ponto">
+            <div class="folha sem-duvida">
+              <p><strong>14 valores lidos sem dúvida</strong><span class="meta">Hemoglobina, hematócrito e mais 12</span></p>
+              <button class="btn fraco" aria-label="Ver os 14 valores lidos sem dúvida">Ver</button>
+            </div>
+          </li>
+          <li class="fio-item aceso fim com-registro">
+            <span class="ponto"></span>
+            <article class="folha nova registro">
+              <h3 class="r">Laudo de exames, Lumeral Medicina Diagnóstica</h3>
+              <p class="meta">Coleta em 12/08/2024. Enviado hoje por você.</p>
+              <div class="selos"><span class="selo conferido">Conferido</span></div>
+              <div class="acoes"><a class="btn" href="#">Ver em Exames</a></div>
+            </article>
+          </li>
+        </ol>
+        <p class="nota">O laudo já está na linha do tempo, como conferido. Um exame com uma coleta só aparece em Exames sem gráfico; o gráfico surge quando chega a segunda.</p>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Lido sem dúvida, como é hoje, computador (novo) ==================== -->
+  <section class="quadro" data-tela="lido-hoje-c"><p class="legenda">Como é com o back de hoje: leitura terminada sem nenhuma dúvida, computador (quadro novo nesta rodada: até a rodada 1 era lido-c). Dra. Iolanda Ferraz Quintal, com o laudo que ela enviou. Status aguardando_conferencia com todos os itens em "aceitar". O back de hoje não confirma sozinho (ConfirmarPagina.cs; no servidor falso, cenário tudo-certo) e confirma página por página: a tela pede um toque só, "Confirmar página". Os 14 valores ficam recolhidos e entram como o leitor leu. Quando o pedido enviado ao Kristen em 28/11 for atendido, este quadro sai e vale lido-c.</p>
+  <div class="tela c ev">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à linha do tempo</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: confirmar a página</span></h1>
+        <p>Laudo de exames, Lumeral Medicina Diagnóstica</p>
+        <p>Coleta em 12/08/2024, 1 página, 14 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="lidh-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="lidh-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lidh-ce)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#lidh-cc)" d="M736 82 L736 208"/>
+    </svg>
+
+    <main>
+      <div class="visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo da Lumeral. Arraste para ler.">
+          <img src="../duplo/acervo/laudo02-p1.png" alt="Laudo de exames da Lumeral Medicina Diagnóstica, página 1, como foi enviado, em tamanho de leitura">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 1. Arraste o papel para ver o resto.</span><button class="btn fraco" aria-label="Afastar o papel">Mais longe</button><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver a página inteira">Página inteira</button></div>
+      </div>
+
+      <div class="ev-col">
+        <h2 class="r">Nenhum valor em dúvida</h2>
+        <p>O leitor leu os 14 valores sem dúvida. Confirme a página para eles entrarem em Exames.</p>
+        <ol class="fio">
+          <li class="fio-item sem-ponto">
+            <div class="folha sem-duvida">
+              <p><strong>14 valores lidos sem dúvida</strong><span class="meta">Hemoglobina, hematócrito e mais 12</span></p>
+              <button class="btn fraco" aria-label="Ver os 14 valores lidos sem dúvida">Ver</button>
+            </div>
+          </li>
+          <li class="fio-item aceso fim confirmar">
+            <span class="ponto pulsa"></span>
+            <button class="btn">Confirmar página</button><span>Nenhum valor para decidir</span>
+          </li>
+        </ol>
+        <p class="nota">Ao confirmar, os 14 valores entram em Exames como o leitor leu, e o laudo aparece como conferido na linha do tempo.</p>
+      </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Lido sem dúvida, telefone ==================== -->
+  <section class="quadro" data-tela="lido-t"><p class="legenda">Leitura terminada sem nenhuma dúvida, telefone. A mãe, com um laudo que ela enviou: Laboratório Quelvara, coleta em 17/10/2023, 1 página, 4 valores. Como em lido-c, os valores entram em Exames sem toque, e o fio chega ao registro e puxa a pipa (fecho). Como foi a família que enviou, o registro leva o selo "Enviado pela família" e diz "ainda sem conferência do médico" até a médica conferir também (decisão 3 da rodada 2); para a mãe, "por você". Hoje o back exige "Confirmar página" mesmo sem dúvida (ConfirmarPagina.cs) e não diz a origem do registro; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t ev-t fecho" data-fio-atraso=".6">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: laudo lido</span></h1>
+        <p>Laudo Quelvara, 17/10/2023</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="lidt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="lidt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lidt-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#lidt-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio">
+        <li class="fio-item sem-ponto lupa visor">
+          <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo. Arraste para ler.">
+            <img src="../duplo/acervo/antigo-2023-10.png" alt="Página 1 do laudo do Laboratório Quelvara de 17/10/2023, como foi enviado, em tamanho de leitura">
+          </div>
+          <div class="visor-barra"><span class="pagina">Página 1 de 1</span><button class="btn fraco" aria-label="Aproximar o papel">Mais perto</button><button class="btn fraco" aria-label="Ver o laudo em tela cheia">Tela cheia</button></div>
+        </li>
+        <li class="fio-item sem-ponto titulo">
+          <h2 class="r">Nenhum valor em dúvida</h2>
+          <p>Os 4 valores já estão em Exames, como o leitor leu.</p>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="sem-duvida"><span>4 valores lidos sem dúvida</span><button class="btn fraco" aria-label="Ver os 4 valores lidos sem dúvida">Ver</button></div>
+        </li>
+        <li class="fio-item aceso fim com-registro">
+          <span class="ponto"></span>
+          <article class="folha nova registro">
+            <h3 class="r">Laudo de exames, Laboratório Quelvara</h3>
+            <p class="meta">Coleta em 17/10/2023. Enviado por você, ainda sem conferência do médico.</p>
+            <div class="selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+            <a class="btn cheio alto" href="#">Ver em Exames</a>
+          </article>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Textos ==================== -->
+  <section class="textos">
+    <h2>Texto de cada situação</h2>
+    <p>Proposta para src/textos. Cada código vem de contrato/codigos.ts, conferido contra o back de hoje (origin/kristina, 608967d); onde o texto conta com um pedido enviado ao Kristen em 28/11, a linha diz. O texto diz o problema e o que fazer; nunca diz a causa quando o back não diz. Em toda recusa do leitor, a cópia que chegou a ele foi apagada (comandante.py); o arquivo no aparelho continua com a pessoa.</p>
+
+    <h3>Antes de o documento existir (fases da tela)</h3>
+    <table>
+      <tr><th>Fase</th><th>Na tela</th><th>Detalhe</th></tr>
+      <tr><td>escolher</td><td>Escolha o documento em PDF</td><td>Só aparece se a janela de arquivos for fechada sem escolha, ou depois de uma recusa local.</td></tr>
+      <tr><td>pronto</td><td>Confira antes de enviar</td><td>Prévia no aparelho. Nada foi enviado.</td></tr>
+      <tr><td>enviando</td><td>Enviando: 208 de 412 KB</td><td>"Fique nesta tela até o envio terminar. Se fechar o aplicativo agora, o envio para e nada é guardado."</td></tr>
+      <tr><td>espera_esgotada</td><td>A leitura ainda não começou</td><td>Depois de 6 minutos sem mudança (espera-c). Botão "Ver se a leitura começou".</td></tr>
+    </table>
+
+    <h3>Documento</h3>
+    <table>
+      <tr><th>Código</th><th>Na tela</th><th>Detalhe</th></tr>
+      <tr><td>recebido</td><td>Recebido</td><td>Com a hora do envio.</td></tr>
+      <tr><td>limpando</td><td>Preparando para a leitura</td><td>Ao terminar: "Preparado para a leitura". A recusa do leitor chega até aqui.</td></tr>
+      <tr><td>aguardando_leitura</td><td>Aguardando leitura</td><td>Depois de 6 minutos sem mudança: "A leitura ainda não começou".</td></tr>
+      <tr><td>lendo</td><td>Lendo</td><td>Na linha do tempo, selo "Lendo". Na tela do envio, o fio sendo fiado até a página em leitura, sem selo.</td></tr>
+      <tr><td>aguardando_conferencia</td><td>Aguardando confirmação</td><td>Só quando algum valor ficou em dúvida (pedido de 28/11; hoje também sem dúvida). Selo com o ponto vazado; a conferência abre na mesma tela e pede uma confirmação para o laudo inteiro.</td></tr>
+      <tr><td>sem_leitura_automatica</td><td>Sem leitura automática</td><td>Já aparece na linha do tempo. Pede tipo e data; vira "Registro à mão".</td></tr>
+      <tr><td>conferido</td><td>Conferido</td><td>O laudo confirmado, ou lido sem nenhuma dúvida, sem toque (pedido de 28/11; hoje o back pede "Confirmar página"). A linha do tempo mostra quem enviou; o da família segue "ainda sem conferência do médico" até a médica conferir.</td></tr>
+      <tr><td>nao_confirmado</td><td>Não confirmado</td><td>Quem enviou perdeu o acesso há mais de 7 dias sem confirmar (NaoConfirmado.cs). Nenhum valor entra em Exames.</td></tr>
+      <tr><td>indisponivel_no_motor</td><td>Documento indisponível</td><td>"O leitor não tem mais este documento. Envie de novo." Sai da linha do tempo: o aviso só aparece na tela do envio.</td></tr>
+    </table>
+
+    <h3>Página</h3>
+    <table>
+      <tr><th>Código</th><th>Na tela</th><th>Detalhe</th></tr>
+      <tr><td>aguardando</td><td>Esperando</td><td></td></tr>
+      <tr><td>lendo</td><td>Lendo a página 2 de 2</td><td>O fio sendo fiado até o ponto vazado da página. Depois de uns 30 s, o fio fica inteiro e a linha diz "Ainda lendo a página 2 de 2" (demorando-c).</td></tr>
+      <tr><td>pronta</td><td>Lida</td><td></td></tr>
+      <tr><td>falhou</td><td>Não foi lida</td><td>Fica guardada, e nenhum valor dela entra. Não trava as outras páginas.</td></tr>
+    </table>
+
+    <h3>Recusas do leitor (o documento fica na linha do tempo só para quem enviou, com o motivo, pelo pedido de 28/11; hoje sai de lá. grande_demais e tipo_nao_aceito a tela pega antes de enviar)</h3>
+    <table>
+      <tr><th>Código</th><th>Problema</th><th>O que fazer</th></tr>
+      <tr><td>grande_demais</td><td>Este arquivo passa de 50 MB.</td><td>Com o nome e o tamanho do arquivo. Salve o PDF em tamanho menor, ou só com as páginas do documento, e escolha de novo.</td></tr>
+      <tr><td>tipo_nao_aceito</td><td>Este arquivo não é PDF.</td><td>Por enquanto só PDF entra. Salve como PDF e escolha de novo.</td></tr>
+      <tr><td>senha_de_abertura</td><td>Este PDF pede senha para abrir.</td><td>Salve uma cópia sem senha e envie de novo.</td></tr>
+      <tr><td>paginas_demais</td><td>Este PDF tem mais de 100 páginas.</td><td>Envie só as páginas do documento.</td></tr>
+      <tr><td>pagina_grande_demais</td><td>Uma página passa do tamanho que o leitor aceita.</td><td>Gere o PDF de novo e envie.</td></tr>
+      <tr><td>nao_abriu</td><td>O leitor não conseguiu abrir este PDF.</td><td>O arquivo pode estar danificado. Baixe o PDF de novo, ou peça outro ao laboratório, e envie.</td></tr>
+      <tr><td>tempo_esgotado</td><td>O leitor levou tempo demais para abrir este PDF.</td><td>Tente de novo. Se repetir, envie só as páginas do documento.</td></tr>
+      <tr><td>memoria_esgotada</td><td>Este PDF é pesado demais para o leitor abrir.</td><td>Tente de novo. Se repetir, envie só as páginas do documento.</td></tr>
+      <tr><td>limite_diario</td><td>Você chegou ao limite do dia: 50 envios ou 300 páginas.</td><td>Envie de novo amanhã. O dia conta no horário de Brasília (limites.py do leitor).</td></tr>
+      <tr><td>fora_da_lista_de_ficticios</td><td>Este laudo não está na lista de laudos fictícios.</td><td>Nesta fase de teste, só entram os laudos de exemplo.</td></tr>
+    </table>
+
+    <h3>Falhas do envio (nenhum documento nasce; o arquivo continua escolhido)</h3>
+    <table>
+      <tr><th>Código</th><th>Título</th><th>O que fazer</th></tr>
+      <tr><td>503 motor_indisponivel</td><td>O leitor de laudos não respondeu</td><td>Tente agora. Se falhar de novo, espere uns minutos. Também quando o envio passa de 3 minutos.</td></tr>
+      <tr><td>503 motor_ocupado</td><td>O leitor de laudos está ocupado</td><td>Tente de novo em instantes.</td></tr>
+      <tr><td>502 motor_falhou</td><td>O leitor de laudos não aceitou o envio</td><td>Tente de novo. Se repetir, avise o time: pode ser falha de configuração, que tentar de novo não resolve.</td></tr>
+      <tr><td>413 grande_demais</td><td>Este arquivo passa de 50 MB.</td><td>A tela confere antes de enviar; o 413 só chega se a conferência falhar.</td></tr>
+      <tr><td>411 tamanho_ausente</td><td>O envio não deu certo</td><td>Tente de novo. É falha do aparelho ou do front, não da pessoa.</td></tr>
+      <tr><td>401</td><td>Sua entrada venceu</td><td>Entre de novo e escolha o arquivo outra vez.</td></tr>
+      <tr><td>404</td><td>Você não pode enviar documentos para esta criança</td><td>Escola e acesso encerrado não enviam (PermissionMatrix.cs).</td></tr>
+      <tr><td>rede</td><td>O envio não terminou</td><td>Confira a internet e tente de novo. Se o documento já aparecer na linha do tempo, ele chegou: não envie de novo.</td></tr>
+    </table>
+
+    <h3>Registro à mão (POST /documents/{id}/manual)</h3>
+    <table>
+      <tr><th>Código</th><th>Título</th><th>O que fazer</th></tr>
+      <tr><td>400 dados_invalidos</td><td>Confira o tipo e a data</td><td>A data vai até hoje; o tipo tem até 100 caracteres.</td></tr>
+      <tr><td>409 documento_com_leitura</td><td>Este documento já tem tipo e data</td><td>O registro à mão vale uma vez só.</td></tr>
+      <tr><td>404</td><td>Só quem enviou registra tipo e data</td><td>Os outros veem o documento sem tipo nem data.</td></tr>
+    </table>
+
+    <h3>Decisão do Arthur</h3>
+    <ul class="listas">
+      <li>O que "Voltar" faz no meio do envio (enviando-t): o envio segue sem a tela, ou para.</li>
+      <li>Sem internet: avisar e esperar sozinho, como pede o mapa, ou pedir o toque em "Tentar de novo", como hoje (sem-rede-t).</li>
+      <li>Foto do papel: fora da tela até a foto virar PDF no aparelho e o simulador aceitar.</li>
+    </ul>
+
+    <h3>Pedidos enviados ao Kristen em 28/11 (a tela já conta com eles)</h3>
+    <ul class="listas">
+      <li>Documento recusado aparecer na linha do tempo para quem enviou, com o motivo (hoje some: LinhaDoTempo.cs). Quadros: lendo-c, lendo-t, demorando-c, recusa-t.</li>
+      <li>Laudo lido sem nenhuma dúvida entrar conferido, sem toque (hoje o back exige "Confirmar página": ConfirmarPagina.cs). Quadros: lido-c, lido-t; o jeito de hoje fica em lido-hoje-c.</li>
+      <li>Uma confirmação por laudo, não por página (hoje: POST /documents/{id}/pages/{n}/confirm). Textos de escolher-c, escolher-t, previa-c.</li>
+      <li>A origem do registro, para o laudo da família aparecer "ainda sem conferência do médico" (lido-t).</li>
+    </ul>
+
+    <h3>Pedido ao back, fora da lista de 28/11</h3>
+    <ul class="listas">
+      <li>Documento indisponível no leitor (indisponivel_no_motor) aparecer para quem enviou, como o recusado.</li>
+      <li>Uma chave de envio, para o mesmo arquivo mandado duas vezes não virar dois documentos nem contar duas vezes na cota.</li>
+      <li>Não registrar no histórico de acessos cada consulta de andamento do próprio autor, e tirar a chamada ao leitor de dentro da transação na imagem da página (PaginaDoDocumento.cs).</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

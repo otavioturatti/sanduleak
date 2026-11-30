@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar, crianças e criar histórico</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Fluxos 5, 6 e 11: entrar, escolher a criança, criar o histórico, aguardar o vínculo e sair.
+   Aqui ainda não há criança aberta: o céu ocupa a tela toda e a pipa aparece grande.
+   O trabalho fica numa folha branca pousada no céu, só no passo em que a pessoa está.
+   Revisto em 28/11/2026 contra os relatórios v3, v4, d1, d2 e d3. Rodada 2 (28/11/2026): desenhado para o back
+   corrigido (revisao/rodada-2.md); o céu e as três estrelas são os do sistema (ceu.css e fio.css), sem cor local.
+   Peças locais, candidatas ao sistema: o fio sobre o céu (com a versão escura do ponto vazado), o passo de texto
+   no céu, o campo de código, o erro colado ao campo, o seletor de arquivo, a constelação grande da entrada,
+   a lista de crianças com a pendência e a folha da conta no telefone. Só dado fictício. */
+
+/* ---------- en: a tela inteira é céu ---------- */
+.tela.en { background-color: var(--escuro); color: var(--luz); --cor-fio: var(--luz-2); }
+.en .folha { color: var(--tinta); }
+.en .r { text-wrap: balance; }
+.en p, .en .passo span { text-wrap: pretty; }
+a.btn { text-decoration: none; }
+/* "Só dado fictício" com 13 px: nada abaixo de 13 px sobre o céu (base.css ainda traz 12 px).
+   Sobre o céu, o selo é chapado no escuro: estrela do fundo não aparece dentro dele, colada ao texto. */
+.tela .ficticio { font-size: 13px; line-height: 16px; }
+.en .en-dir .ficticio, .lt-t .topo .ficticio { background: var(--escuro); }
+
+/* Topo: a palavra da marca à esquerda; à direita, o aviso, quem usa e as saídas (Sair, Voltar) */
+.en-topo .marca-palavra { position: absolute; color: var(--luz); }
+.en-dir { position: absolute; display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.en-dir a:not(.voltar-t) { color: var(--luz); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* A palavra da marca começa na mesma vertical da pipa (96 px), como no telefone (20 px) */
+.c .en-topo .marca-palavra { left: 96px; top: 31px; height: 18px; }
+.c .en-dir { right: 48px; top: 22px; min-height: 30px; }
+.t .en-topo .marca-palavra { left: 20px; top: 24px; height: 16px; }
+.t .en-dir { right: 16px; top: 9px; gap: 12px; }
+.t .en-dir a:not(.voltar-t) { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; font-size: 15px; }
+.t .en-dir .voltar-t { min-width: 56px; }
+
+/* A pipa grande e o título ao lado, como o nome no topo da linha do tempo.
+   No computador, o título fica na coluna da folha (264 a 824 px): à direita, na mesma altura, vem a constelação. */
+.en .pipa-grande { position: absolute; color: var(--luz); }
+.c .pipa-grande { left: 96px; top: 96px; height: 216px; }
+.t .pipa-grande { left: 20px; top: 60px; height: 112px; }
+.en-titulo { position: absolute; }
+.c .en-titulo { left: 264px; top: 106px; width: 560px; }
+.c .en-titulo :is(h1, .slogan) { font-size: 52px; line-height: 58px; }
+.c .en-titulo .slogan + p, .c .en-titulo h1 + p { margin-top: 14px; font-size: 18px; line-height: 26px; color: var(--luz-2); }
+.t .en-titulo { left: 100px; top: 62px; width: 274px; }
+.t .en-titulo :is(h1, .slogan) { font-size: 26px; line-height: 31px; }
+.t .en-titulo h1 + p { margin-top: 6px; font-size: 15px; line-height: 21px; color: var(--luz-2); }
+
+/* O corpo: a lista do fio começa onde o fio de entrada termina */
+.c .en-corpo { padding: 380px 0 0 232px; }
+.c .en-corpo .fio { width: 632px; --entre: 18px; }
+.c .en-corpo .fio-item { padding-left: 32px; }
+.t .en-corpo { padding: 212px 16px 0 28px; }
+.t .en-corpo .fio { --entre: 14px; }
+.t .en-corpo .fio-item { padding-left: 20px; }
+
+/* O fio sobre o céu: traço e ponto claros. O passo que ainda não chegou tem o ponto vazado do sistema
+   (.fio-item.futuro), na versão escura de fio.css, e o fio mais apagado. */
+.en .ponto { background: var(--luz-2); color: var(--luz-2); }
+.en .fio-item.aceso > .ponto { background: var(--luz); color: var(--luz); outline-color: var(--luz); }
+.en .fio-item.futuro { --cor-fio: var(--luz-3); }
+.en .fio-item.futuro > .ponto { background: var(--escuro); border: 1.5px solid var(--luz-3); }
+
+/* Passo de texto no céu: o que já foi feito e o que vem depois */
+.en .passo { --py: 12px; --vao: 7px; }
+.passo b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--luz); }
+.passo span { display: block; font-size: 15px; line-height: 22px; color: var(--luz-2); }
+/* Texto pequeno no céu fica em luz ou luz-2: luz-3 sobre uma estrela do padrão cai para 4,3 para 1 */
+.futuro.passo b { color: var(--luz-2); }
+.en .cons-rot span { color: var(--luz-2); }
+.t .passo b { font-size: 16px; }
+.t .passo span { font-size: 14px; line-height: 20px; }
+
+/* A folha do passo atual */
+.tarefa { padding: 24px 28px 26px; }
+.c .tarefa-item { --py: 41px; }
+.tarefa :is(h1, h2) { font-size: 28px; line-height: 34px; }
+.tarefa > p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.tarefa > p + p { margin-top: 10px; }
+.tarefa > p strong { font-weight: 600; color: var(--tinta); }
+.t .tarefa { padding: 18px 16px 18px; }
+.t .tarefa-item { --py: 32px; }
+.t .tarefa :is(h1, h2) { font-size: 22px; line-height: 28px; }
+.t .tarefa > p { font-size: 15px; line-height: 21px; }
+
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.campos .campo { margin-top: 6px; }
+.t .campos { grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+.t .campo input { font-size: 16px; }
+.ajuda { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.ajuda strong { font-weight: 600; color: var(--tinta); }
+.en .acoes { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.t .acoes { flex-direction: column; align-items: stretch; margin-top: 16px; }
+.convite { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linha-clara); font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.convite strong, .lado strong { font-weight: 600; color: var(--tinta); }
+.t .convite { margin-top: 14px; padding-top: 12px; }
+/* No computador, a nota ao lado do botão, separada por uma linha */
+.c .acoes .lado { flex: 1; margin: 0 0 0 4px; padding: 0 0 0 16px; border: 0; border-left: 1px solid var(--linha-clara); font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.lista-fina { margin-top: 12px; }
+.lista-fina li { padding: 9px 0; border-top: 1px solid var(--linha-clara); font-size: 15px; line-height: 22px; }
+.lista-fina li:last-child { border-bottom: 1px solid var(--linha-clara); }
+.lista-fina li b { font-weight: 600; }
+
+/* Campo de código: números grandes, um campo só (colar funciona) */
+.campo.codigo { width: 232px; min-height: 64px; }
+.campo.codigo input { height: 62px; padding: 0 18px; font-size: 32px; font-weight: 500; letter-spacing: .3em; font-variant-numeric: tabular-nums; }
+.t .campo.codigo { width: auto; }
+.linha-codigo { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.linha-codigo .btn { min-height: 64px; padding: 0 28px; }
+.t .linha-codigo { flex-direction: column; align-items: stretch; }
+.t .linha-codigo .btn { min-height: 48px; }
+/* Erro sem cor de erro: o texto diz o que houve, a borda engrossa, a posição é colada ao campo */
+.campo.com-erro { border: 2px solid var(--escuro); }
+.erro { margin-top: 16px; font-size: 15px; line-height: 22px; color: var(--tinta); }
+.erro strong { display: block; font-weight: 600; }
+.erro.geral { padding: 12px 14px; background: var(--claro); border-left: 2px solid var(--escuro); border-radius: var(--raio-p); }
+
+/* Constelação da entrada, no computador: o desenho que explica o produto. Fica à direita, na altura da pipa e do
+   título, 1,2 vez a do topo grande, com rótulos maiores. Cor, tamanho relativo e estados das estrelas são os do
+   sistema (fio.css): .estrela presente, .estrela.acesa quem usa, .estrela.apagada ninguém desse grupo ainda.
+   Antes de entrar, as três aparecem presentes (é o retrato do produto); depois, o estado é o da conta. O estado
+   também está escrito no rótulo, nunca só no desenho. */
+/* Rodada 4: o Arthur preferiu a constelação como no quadro de criar: no alto, à direita, na altura do título,
+   no tamanho do topo grande (440 x 200). Vale para todos os quadros de computador. Continua viva (.cons.viva). */
+.c .en-cons { left: 964px; top: 72px; width: 440px; height: 200px; }
+.en-cons > svg { width: 440px; height: 200px; }
+.en-cons .e-fam { left: 14px; top: 74px; height: 52px; }
+.en-cons .e-sau { left: 190px; top: 14px; height: 40px; }
+.en-cons .e-esc { left: 342px; top: 54px; height: 76px; }
+.en-cons .r-fam { left: -40px; top: 134px; width: 160px; }
+.en-cons .r-sau { left: 140px; top: 62px; width: 140px; }
+.en-cons .r-esc { left: 310px; top: 138px; width: 140px; }
+
+/* ---------- Escolher a criança: a lista no fio (decisão do Arthur, 28/11/2026) ----------
+   Uma pipa e um fio só; cada criança é um ponto do fio, e a linha inteira é o link. Quem tem laudo esperando vem
+   primeiro, e o ponto aceso é o primeiro da fila. */
+.lista-fio .en-corpo .fio { --entre: 0px; }
+.c.lista-fio .en-corpo .fio { width: 900px; --py: 27px; }
+.linha-crianca a { display: flex; align-items: baseline; gap: 16px; min-height: 56px; padding: 10px 0; border-bottom: 1px solid var(--linha-escura); color: var(--luz); text-decoration: none; }
+.linha-crianca .r { font-size: 26px; line-height: 34px; white-space: nowrap; }
+.linha-crianca .pend { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--luz); white-space: nowrap; }
+.linha-crianca .papel-c { margin-left: auto; font-size: 15px; line-height: 22px; color: var(--luz-2); white-space: nowrap; }
+.linha-crianca a:hover .r { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+.linha-crianca a:focus-visible { outline: 2px solid var(--claro); outline-offset: 2px; border-radius: var(--raio-p); }
+.nota-lista { margin-top: 20px; padding-left: 32px; font-size: 15px; line-height: 22px; color: var(--luz-2); }
+/* Muitas crianças: o alto (pipa, título e o campo que filtra pelo nome) fica preso; a lista rola embaixo da linha fina */
+.c.muitas .en-titulo .rotulo-campo { margin-top: 18px; }
+.c.muitas .en-titulo .campo { width: 400px; margin-top: 6px; }
+.c.muitas .rola { position: absolute; left: 0; right: 0; top: 372px; bottom: 0; overflow: hidden; }
+.c.muitas .rola::before { content: ''; position: absolute; left: 264px; top: 0; z-index: 1; width: 868px; height: 1px; background: var(--linha-escura); }
+.c.muitas .rola .en-corpo { padding-top: 0; translate: 0 -336px; }
+/* Telefone: a mesma lista, com o nome, a pendência e o perfil um embaixo do outro; cada linha tem 64 px ou mais */
+.t.lista-fio .en-corpo .fio { --py: 21px; }
+.t .linha-crianca a { display: block; min-height: 44px; padding: 8px 0 9px; }
+.t .linha-crianca :is(.r, .pend, .papel-c) { display: block; margin: 0; white-space: normal; }
+.t .linha-crianca .r { font-size: 20px; line-height: 26px; }
+.t .linha-crianca :is(.pend, .papel-c) { font-size: 14px; line-height: 20px; }
+.t .nota-lista { margin-top: 14px; padding-left: 20px; font-size: 14px; line-height: 20px; }
+
+/* ---------- Criar o histórico ---------- */
+.criar .pipa-grande { top: 92px; height: 150px; }
+.criar .en-titulo { left: 232px; top: 100px; }
+.c.criar .en-titulo { width: 690px; }
+.c.criar .en-titulo h1 { font-size: 48px; line-height: 56px; }
+.c.criar .en-titulo h1 + p { margin-top: 10px; max-width: none; }
+.c.criar .en-corpo { padding: 290px 0 0 200px; }
+.c.criar .en-corpo .fio { width: 932px; }
+.criar .tarefa { padding: 20px 24px 22px; }
+.criar .tarefa-item { --py: 34px; }
+.criar .tarefa h2 { font-size: 24px; line-height: 28px; }
+.campos.nome-data { grid-template-columns: 1fr 300px; margin-top: 14px; }
+.provas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+.prova .rotulo-campo { font-size: 15px; }
+.prova .ajuda { margin-top: 2px; }
+.arquivo { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 10px; padding: 0 6px 0 14px; border: 1px solid var(--linha-campo); border-radius: var(--raio); background: var(--branco); }
+.arquivo span { flex: 1; min-width: 0; font-size: 15px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arquivo small { display: block; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.arquivo.vazio { border-style: dashed; border-color: var(--tinta-2); }
+.arquivo.vazio span { color: var(--tinta-2); }
+.formatos { margin-top: 14px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.formatos strong { font-weight: 600; color: var(--tinta); }
+.enviar-item { --py: 22px; --antes: 20px; display: flex; align-items: center; gap: 16px; font-size: 15px; line-height: 22px; color: var(--luz-2); }
+
+.t.criar .pipa-grande { top: 58px; height: 72px; }
+.t.criar .en-titulo { left: 76px; top: 66px; width: 240px; }
+.t.criar .en-titulo h1 { font-size: 26px; line-height: 31px; }
+.t.criar .en-corpo { padding-top: 150px; }
+.t.criar .tarefa { padding: 14px 16px; }
+.t.criar .tarefa-item { --py: 28px; }
+.t.criar .campos { margin-top: 12px; gap: 12px; }
+.t.criar .tarefa > p { margin-top: 4px; }
+.t.criar .provas { gap: 12px; margin-top: 12px; }
+.t.criar .arquivo { margin-top: 8px; min-height: 52px; }
+.t.criar .tarefa h2 { font-size: 22px; line-height: 28px; }
+.t .campos.nome-data { grid-template-columns: 1fr; }
+.t .provas { grid-template-columns: 1fr; }
+.criar-doca { height: 80px; padding: 14px 16px 0 48px; background: var(--escuro); border-top: 1px solid var(--linha-escura); --fio-x: 28px; --py: 38px; --antes: 0px; }
+.criar-doca .btn { justify-content: space-between; padding: 0 16px; }
+.criar-doca .btn span { font-weight: 400; font-size: 14px; }
+/* A doca é ela mesma o item do fio: o ponto vazado na versão escura */
+.criar-doca.futuro > .ponto { background: var(--escuro); border: 1.5px solid var(--luz-3); }
+
+/* ---------- Aguardando, aprovado e recusado: a criança já tem nome ---------- */
+.c.espera .en-titulo h1 { white-space: nowrap; font-size: 48px; line-height: 56px; }
+
+/* ---------- Conta no telefone: a folha que "Conta" abre por cima da tela da criança ---------- */
+/* O topo recorta a clareira da constelação: sem isso ela passa 8 px da borda e aparece como mancha escura no campo */
+/* Topo grande de 176 px, o mesmo de 30-linha-do-tempo.html (decisão do Arthur, 28/11) */
+.lt-t .topo { height: 176px; overflow: hidden; }
+.lt-t .marca-palavra { position: absolute; left: 20px; top: 18px; height: 16px; color: var(--luz); }
+.lt-t .conta { position: absolute; right: 16px; top: 4px; gap: 12px; }
+.lt-t .conta a { display: inline-flex; align-items: center; min-height: 44px; }
+.lt-t .topo .pipa { position: absolute; left: 20px; top: 48px; height: 64px; color: var(--luz); }
+.lt-t .topo-nome { position: absolute; left: 72px; top: 44px; width: 302px; }
+.lt-t .topo-nome h1 { font-size: 24px; line-height: 28px; text-wrap: balance; }
+.lt-t .cons-rot { font-size: 13px; line-height: 18px; }
+.lt-t .fio { margin-top: 16px; --fio-x: 28px; --py: 12px; --entre: 16px; }
+.lt-t .fio-item { padding: 0 16px 0 48px; }
+.lt-t .data { display: flex; align-items: baseline; gap: 8px; height: 24px; font-size: 14px; color: var(--tinta-2); }
+.lt-t .data .r { font-size: 20px; line-height: 24px; color: var(--tinta); }
+.lt-t .registro { margin-top: 8px; padding: 16px; }
+.lt-t .registro h2 { font-size: 20px; line-height: 26px; }
+.lt-t .registro h2 a { color: inherit; text-decoration: none; }
+.lt-t .registro .meta { margin-top: 4px; }
+.lt-t .registro .selos { margin-top: 12px; }
+/* A miniatura do laudo, dentro da folha, à esquerda do título (como em 30-linha-do-tempo.html) */
+.lt-t .registro.com-mini { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+.lt-t .registro.com-mini > .selos { grid-column: 1 / -1; }
+.lt-t .mini-t { display: block; width: 48px; height: 68px; border: 1px solid var(--linha-campo); border-radius: var(--raio-p); background: var(--branco); object-fit: cover; object-position: top; }
+.lt-t .doca { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 16px; background: var(--escuro); }
+.lt-t .doca .nav { gap: 16px; }
+.lt-t .doca .nav a { font-size: 15px; }
+.lt-t .doca .btn { flex: 1; min-height: 48px; padding: 0 12px; }
+/* Véu: a tela de baixo fica escurecida e sem toque enquanto a folha está aberta (cor chapada, sem desfoque) */
+.veu { position: absolute; inset: 0; background: color-mix(in srgb, var(--escuro) 74%, transparent); }
+.folha-conta { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 16px 24px; border-radius: var(--raio) var(--raio) 0 0; border-bottom: 0; }
+.folha-conta-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.folha-conta h2 { font-size: 26px; line-height: 32px; }
+.folha-conta .ficticio { color: var(--tinta-2); }
+.folha-conta .quem { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.folha-conta .quem b { font-weight: 600; color: var(--tinta); }
+.saidas { margin-top: 14px; border-bottom: 1px solid var(--linha-clara); }
+.saidas a { display: block; min-height: 64px; padding: 10px 0; border-top: 1px solid var(--linha-clara); color: var(--tinta); text-decoration: none; }
+.saidas a b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.saidas a span { display: block; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.folha-conta .btn { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Entrar, escolher a criança, criar o histórico e aguardar</h1><p>Fluxos 5, 6 e 11 do mapa do Arthur, no sistema do fio. Sem criança aberta, o céu ocupa a tela inteira, a pipa aparece grande e o fio desce até o passo em que a pessoa está. Só o passo atual é papel branco. No computador, a constelação fica à direita, na altura da pipa e do título, e é o desenho que explica o produto: antes de entrar, as três estrelas aparecem presentes; depois, mostram a conta de quem usa (apagadas enquanto não há vínculo, a da família apagada com "aguardando o time" enquanto o time confere, acesa para quem usa). O céu anda em toda tela de céu inteiro, menos em criar o histórico. Textos, tempos e limites conferidos com o back de origin/kristina (608967d) em 28/11/2026. Rodada 2, 28/11/2026: a tela conta com os pedidos enviados ao Kristen (quem sou eu, e-mail e SMS saindo de verdade, aviso da decisão do vínculo, pendência na lista de crianças), e a legenda de cada quadro diz o que o back de hoje ainda não faz.</p></header>
+
+  <!-- ==================== Entrar: pedir o link, computador ==================== -->
+  <section class="quadro" data-tela="entrar-c"><p class="legenda">Entrar, pedir o link. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. O link vale 15 minutos (PedirLink.cs:17). O celular é obrigatório no pedido (PedirLink.cs:26-31), mas o código vai para o celular gravado na conta; o digitado só vale na primeira entrada (ConfirmarLink.cs:40). A tela tira a máscara do celular antes de mandar: o back aceita só algarismos, com + opcional. Quem entra por aqui pela primeira vez vira conta de família (SessionIssuer.cs:48-50); um profissional ou escola que fizer isso antes de abrir o convite fica preso, porque o convite responde 409 conta_de_outro_tipo (Convites.cs:176-179): por isso a linha do convite. Hoje, nesta prova de conceito, não sai e-mail nem SMS: a API e o Worker gravam cada aviso na caixa de saída do servidor (FileNotificationSender; Api/Program.cs:73-74, Worker/Program.cs:23-24); a tela conta com o pedido enviado ao Kristen em 28/11. A constelação fica na altura da pipa e do título, com as três estrelas presentes: antes de haver conta, ela é o retrato do produto.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <p class="r slogan em-foco">O histórico de saúde da criança, guardado pela família.</p>
+      <p>Quem cuida envia o documento que já tem.<br>A família decide quem vê.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <form class="folha tarefa" onsubmit="return false">
+            <h1 class="r">Entrar no Sanduleak</h1>
+            <p>Não há senha. O link chega no seu e-mail e vale por 15 minutos.</p>
+            <div class="campos">
+              <div>
+                <label class="rotulo-campo" for="ec-email">E-mail</label>
+                <div class="campo"><input id="ec-email" type="email" autocomplete="email" value="iolanda@quintal.example"></div>
+                <p class="ajuda">O link de entrada chega aqui.</p>
+              </div>
+              <div>
+                <label class="rotulo-campo" for="ec-cel">Celular, com DDD</label>
+                <div class="campo em-uso"><input id="ec-cel" type="tel" autocomplete="tel" inputmode="tel" value="(00) 90000-0001" aria-describedby="ec-cel-ajuda"></div>
+                <p class="ajuda" id="ec-cel-ajuda">Na primeira entrada, o código vai para este número. Depois, para o celular da sua conta.</p>
+              </div>
+            </div>
+            <div class="acoes"><button class="btn">Pedir o link</button><p class="convite lado"><strong>Recebeu um convite da família?</strong> Na primeira vez, entre pelo link do convite, não por aqui.</p></div>
+          </form>
+        </li>
+        <li class="fio-item futuro passo">
+          <span class="ponto"></span>
+          <b>Abrir o link no e-mail</b>
+          <span>No navegador em que você quer entrar. Lá, clique em Entrar.</span>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Só na primeira vez em cada navegador.</span>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>guarda o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>envia e confere</span></p>
+      <p class="cons-rot r-esc">Escola<span>vê o essencial</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Entrar: pedir o link, telefone ==================== -->
+  <section class="quadro" data-tela="entrar-t"><p class="legenda">Entrar, pedir o link. A mãe, telefone, 390 x 844. Mesmas regras de entrar-c. Hoje, nesta prova de conceito, o link e o código são lidos na caixa de saída do servidor, não no e-mail nem no celular; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda" data-fio-atraso=".8">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><p class="r slogan em-foco">O histórico de saúde da criança, guardado pela família.</p></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <form class="folha tarefa" onsubmit="return false">
+            <h1 class="r">Entrar no Sanduleak</h1>
+            <p>Não há senha. O link chega no seu e-mail e vale por 15 minutos.</p>
+            <div class="campos">
+              <div>
+                <label class="rotulo-campo" for="et-email">E-mail</label>
+                <div class="campo"><input id="et-email" type="email" autocomplete="email" value="ervedal@familia.example"></div>
+              </div>
+              <div>
+                <label class="rotulo-campo" for="et-cel">Celular, com DDD</label>
+                <div class="campo em-uso"><input id="et-cel" type="tel" autocomplete="tel" inputmode="tel" value="(00) 90000-0002" aria-describedby="et-cel-ajuda"></div>
+                <p class="ajuda" id="et-cel-ajuda">Na primeira entrada, o código vai para este número. Depois, para o celular da conta.</p>
+              </div>
+            </div>
+            <div class="acoes"><button class="btn cheio alto">Pedir o link</button></div>
+            <p class="convite"><strong>Recebeu convite da família?</strong> Na primeira vez, entre pelo link do convite.</p>
+          </form>
+        </li>
+        <li class="fio-item futuro passo">
+          <span class="ponto"></span>
+          <b>Abrir o link no e-mail</b>
+          <span>No navegador em que você quer entrar.</span>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Só na primeira vez neste navegador.</span>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Muitos pedidos (429), computador ==================== -->
+  <section class="quadro" data-tela="muitos-pedidos-c"><p class="legenda">Muitos pedidos (429). Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. O back limita a 5 pedidos por minuto por endereço de rede, numa janela fixa de 1 minuto, somando pedir o link, abrir o link, o código do aparelho, o código do dia, aceitar convite e abrir link de visita (Api/Program.cs:80-87; IdentityEndpoints.cs:16-19; AccessEndpoints.cs:24,32). Um código errado mais "Pedir outro link" já pode passar do limite; numa escola, quem usa a mesma rede divide os 5. O 429 vem do framework, sem código e sem Retry-After: a tela só sabe que a janela é de 1 minuto. A mesma mensagem aparece colada ao campo no passo do código. Com as correções do back, a troca de contato também entra nessa soma. O limite de 5 links por minuto para o mesmo e-mail é outro e não avisa nada: o back responde igual e não manda (PedirLink.cs:39-42).</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <p class="r slogan">O histórico de saúde da criança, guardado pela família.</p>
+      <p>Quem cuida envia o documento que já tem.<br>A família decide quem vê.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto"></span>
+          <form class="folha tarefa" onsubmit="return false">
+            <h1 class="r">Entrar no Sanduleak</h1>
+            <div class="campos">
+              <div>
+                <label class="rotulo-campo" for="mp-email">E-mail</label>
+                <div class="campo"><input id="mp-email" type="email" autocomplete="email" value="iolanda@quintal.example"></div>
+              </div>
+              <div>
+                <label class="rotulo-campo" for="mp-cel">Celular, com DDD</label>
+                <div class="campo"><input id="mp-cel" type="tel" autocomplete="tel" inputmode="tel" value="(00) 90000-0001"></div>
+              </div>
+            </div>
+            <p class="erro geral" id="mp-erro" role="alert"><strong>Muitos pedidos desta rede em pouco tempo.</strong>Espere 1 minuto e peça de novo. O limite é de 5 pedidos por minuto e soma os pedidos de link e as tentativas de código feitos da mesma rede, como a de uma escola ou de uma clínica.</p>
+            <div class="acoes"><button class="btn" aria-describedby="mp-erro">Pedir o link</button><p class="convite lado"><strong>Recebeu um convite da família?</strong> Na primeira vez, entre pelo link do convite, não por aqui.</p></div>
+          </form>
+        </li>
+        <li class="fio-item futuro passo">
+          <span class="ponto"></span>
+          <b>Abrir o link no e-mail</b>
+          <span>No navegador em que você quer entrar. Lá, clique em Entrar.</span>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Só na primeira vez em cada navegador.</span>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>guarda o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>envia e confere</span></p>
+      <p class="cons-rot r-esc">Escola<span>vê o essencial</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Link pedido, computador ==================== -->
+  <section class="quadro" data-tela="enviado-c"><p class="legenda">Link pedido: o que fazer agora. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. O pedido responde igual exista ou não a conta (PedirLink.cs:11-14). O link vale 15 minutos e serve uma vez; pedir outro não invalida os anteriores. O "aparelho" que fica com a entrada é o navegador: o app de e-mail que abre o link por dentro conta como outro navegador. Hoje, nesta prova de conceito, o e-mail não sai: o link é lido na caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Agora, o seu e-mail.</h1>
+      <p>Procure a mensagem que começa com “Para entrar no Sanduleak”. O navegador em que você clicar em Entrar fica com a entrada.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo">
+          <span class="ponto"></span>
+          <b>Link pedido</b>
+          <span>Para iolanda@quintal.example</span>
+        </li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Abra o link no seu e-mail</h2>
+            <p>Se o endereço estiver certo, ele chega em alguns minutos.</p>
+            <ul class="lista-fina">
+              <li><b>Vale por 15 minutos</b> e serve uma vez só.</li>
+              <li><b>Abra no navegador em que quer entrar.</b> É ele que fica com a entrada.</li>
+              <li><b>Não chegou?</b> Confira o spam e o endereço acima. Se ainda não chegar, fale com o time do Sanduleak.</li>
+            </ul>
+            <div class="acoes"><button class="btn sec">Pedir outro link</button><button class="btn fraco">Trocar o e-mail</button></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Só na primeira vez em cada navegador.</span>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>guarda o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>envia e confere</span></p>
+      <p class="cons-rot r-esc">Escola<span>vê o essencial</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Link pedido, telefone ==================== -->
+  <section class="quadro" data-tela="enviado-t"><p class="legenda">Link pedido: o que fazer agora. A mãe, telefone, 390 x 844. Mesmas regras de enviado-c. Hoje, nesta prova de conceito, o link é lido na caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r">Agora, o seu e-mail.</h1><p>O navegador em que você tocar em Entrar fica com a entrada.</p></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo">
+          <span class="ponto"></span>
+          <b>Link pedido</b>
+          <span>Para ervedal@familia.example</span>
+        </li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Abra o link no seu e-mail</h2>
+            <p>Se o endereço estiver certo, ele chega em alguns minutos.</p>
+            <ul class="lista-fina">
+              <li><b>Vale por 15 minutos</b> e serve uma vez só.</li>
+              <li><b>Abra neste celular</b> se é nele que você quer entrar.</li>
+              <li><b>Não chegou?</b> Confira o spam. Se não vier, fale com o time do Sanduleak.</li>
+            </ul>
+            <div class="acoes"><button class="btn sec alto">Pedir outro link</button><button class="btn fraco alto">Trocar o e-mail</button></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Só na primeira vez neste navegador.</span>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== O link aberto: o clique que vale, computador ==================== -->
+  <section class="quadro" data-tela="link-c"><p class="legenda">O link aberto no computador. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. Só o clique em Entrar vale: o token vem no fragmento do endereço e a entrada só abre com o pedido que o clique manda (ConfirmarLink.cs), então programas que abrem os links do e-mail sozinhos, como o filtro de e-mail de uma clínica, não entram. Navegador já reconhecido entra direto na lista de crianças (criancas-c); navegador novo vai ao código (codigo-c), e o SMS sai nesse momento. Hoje, nesta prova de conceito, o link é aberto a partir da caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11. A constelação continua o retrato do produto: ainda não há conta aberta neste navegador.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Você abriu o link de entrada.</h1>
+      <p>Falta o seu clique: é ele que diz que foi você.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo">
+          <span class="ponto"></span>
+          <b>Link pedido</b>
+          <span>Chegou em iolanda@quintal.example.</span>
+        </li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Entrar neste computador</h2>
+            <p>Clique em Entrar. Este navegador fica com a entrada.</p>
+            <div class="acoes"><button class="btn">Entrar</button><p class="lado"><strong>Não pediu?</strong> Feche a página: sem o clique, ninguém entra.</p></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Se for a primeira vez neste navegador.</span>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>guarda o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>envia e confere</span></p>
+      <p class="cons-rot r-esc">Escola<span>vê o essencial</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== O link aberto: o toque que vale, telefone ==================== -->
+  <section class="quadro" data-tela="link-t"><p class="legenda">O link aberto. A mãe, telefone, 390 x 844. Só o toque em Entrar vale: o token vem no fragmento do endereço e a entrada só abre com o pedido que o toque manda (ConfirmarLink.cs), então programas que abrem os links do e-mail sozinhos não entram. Navegador já reconhecido entra direto; navegador novo vai ao código, e o SMS sai nesse momento. Hoje, nesta prova de conceito, o link é aberto a partir da caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r">Você abriu o link de entrada.</h1></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo">
+          <span class="ponto"></span>
+          <b>Link pedido</b>
+          <span>Chegou no seu e-mail.</span>
+        </li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Entrar neste celular</h2>
+            <p>Toque em Entrar para continuar neste celular.</p>
+            <div class="acoes"><button class="btn cheio alto">Entrar</button></div>
+            <p class="ajuda">Não pediu este link? Feche esta página. Sem o toque, ninguém entra.</p>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Se for a primeira vez neste navegador.</span>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Código do aparelho, computador ==================== -->
+  <section class="quadro" data-tela="codigo-c"><p class="legenda">Código do SMS em navegador novo. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. O código tem 6 números (Secrets.cs:17-18), aceita 5 tentativas (ConfirmarAparelho.cs:17) e vence junto com o link, 15 minutos depois do pedido (ConfirmarLink.cs:84). O SMS de hoje diz "Vale por 10 minutos" (Templates.cs:10): o texto do SMS é que está errado. Vai para o celular gravado na conta; trocar o celular exige entrar antes (IdentityEndpoints.cs:20), então quem perdeu o celular não tem saída hoje. Abrir o mesmo link de novo não manda outro código (ConfirmarLink.cs:70-91). Hoje, nesta prova de conceito, o código é lido na caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Falta um passo.</h1>
+      <p>Este navegador é novo para a sua conta. Por isso pedimos um código.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Link aberto neste computador</b><span>Você pediu o link e clicou em Entrar.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto pulsa"></span>
+          <form class="folha tarefa" onsubmit="return false">
+            <h2 class="r">Digite o código do SMS</h2>
+            <p>Mandamos 6 números por SMS para o celular da sua conta. Na primeira entrada, é o número que você digitou.</p>
+            <label class="rotulo-campo" for="cc-cod" style="margin-top:18px">Código</label>
+            <div class="linha-codigo">
+              <div class="campo codigo em-uso"><input id="cc-cod" value="482913" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="cc-prazo"></div>
+              <button class="btn">Entrar</button>
+            </div>
+            <p class="ajuda" id="cc-prazo" style="margin-top:12px">Vence junto com o link, 15 minutos depois do pedido, e aceita 5 tentativas.</p>
+            <p class="ajuda" style="margin-top:8px"><strong>Trocou de celular?</strong> O código vai para o número da sua conta, e hoje não há como trocá-lo sem entrar. Fale com o time do Sanduleak.</p>
+            <div class="acoes" style="margin-top:16px"><button class="btn fraco">Pedir outro link</button><p class="lado"><strong>Não chegou?</strong> Outro link recomeça pelo e-mail. Abrir este mesmo link de novo não manda outro código.</p></div>
+          </form>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>guarda o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>envia e confere</span></p>
+      <p class="cons-rot r-esc">Escola<span>vê o essencial</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Código do aparelho, telefone ==================== -->
+  <section class="quadro" data-tela="codigo-t"><p class="legenda">Código do SMS em navegador novo. A mãe, telefone, 390 x 844. Mesmos números de codigo-c: 6 algarismos, 5 tentativas, vence com o link 15 minutos depois do pedido. Hoje, nesta prova de conceito, o código é lido na caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r">Falta um passo.</h1><p>Este navegador é novo para a sua conta.</p></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Link aberto neste celular</b><span>Você pediu o link e tocou em Entrar.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto pulsa"></span>
+          <form class="folha tarefa" onsubmit="return false">
+            <h2 class="r">Digite o código do SMS</h2>
+            <p>Mandamos 6 números para o celular da sua conta.</p>
+            <label class="rotulo-campo" for="ct-cod" style="margin-top:14px">Código</label>
+            <div class="linha-codigo">
+              <div class="campo codigo em-uso"><input id="ct-cod" value="482913" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="ct-prazo"></div>
+              <button class="btn cheio alto">Entrar</button>
+            </div>
+            <p class="ajuda" id="ct-prazo" style="margin-top:10px">Vence com o link, 15 minutos depois do pedido. São 5 tentativas.</p>
+            <p class="ajuda" style="margin-top:8px"><strong>Não chegou?</strong> Peça outro link: recomeça pelo e-mail. <strong>Trocou de celular?</strong> Hoje não dá para trocar sem entrar: fale com o time.</p>
+            <div class="acoes" style="margin-top:10px"><button class="btn fraco alto">Pedir outro link</button></div>
+          </form>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Código errado ou vencido, computador ==================== -->
+  <section class="quadro" data-tela="codigo-erro-c"><p class="legenda">Código errado ou vencido (erro codigo_invalido: errado, 5 tentativas gastas ou passados os 15 minutos do pedido do link; ConfirmarAparelho.cs:43-61). Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. Cada tentativa conta também no limite de 5 pedidos por minuto da rede (muitos-pedidos-c). Hoje, nesta prova de conceito, o código é lido na caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Falta um passo.</h1>
+      <p>Este navegador é novo para a sua conta. Por isso pedimos um código.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Link aberto neste computador</b><span>Você pediu o link e clicou em Entrar.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto"></span>
+          <form class="folha tarefa" onsubmit="return false">
+            <h2 class="r">Digite o código do SMS</h2>
+            <p class="erro" id="ce-erro"><strong>Este código não confere ou já venceu.</strong>Confira os 6 números no SMS e digite de novo.</p>
+            <label class="rotulo-campo" for="ce-cod" style="margin-top:14px">Código</label>
+            <div class="linha-codigo">
+              <div class="campo codigo com-erro"><input id="ce-cod" value="482931" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-invalid="true" aria-describedby="ce-erro"></div>
+              <button class="btn">Entrar</button>
+            </div>
+            <p class="ajuda" style="margin-top:14px">Depois de 5 tentativas erradas, ou passados 15 minutos do pedido do link, este código deixa de valer. Aí, peça outro link: recomeça pelo e-mail.</p>
+            <div class="acoes" style="margin-top:12px"><button class="btn sec">Pedir outro link</button></div>
+          </form>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>guarda o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>envia e confere</span></p>
+      <p class="cons-rot r-esc">Escola<span>vê o essencial</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Link vencido ou usado, telefone ==================== -->
+  <section class="quadro" data-tela="vencido-t"><p class="legenda">Link vencido, usado ou incompleto (erro link_invalido). A mãe, telefone, 390 x 844. Pedir outro link não invalida os anteriores: vale qualquer link não usado e ainda dentro dos 15 minutos (PedirLink.cs:45-57; ConfirmarLink.cs:39-45). Hoje, nesta prova de conceito, o link é lido na caixa de saída do servidor; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r">Você abriu o link de entrada.</h1></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Link pedido</b><span>Chegou no seu e-mail.</span></li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Este link não vale mais</h2>
+            <p>Ele passou dos 15 minutos, já foi usado ou chegou incompleto. Peça outro.</p>
+            <div class="acoes"><button class="btn cheio alto">Pedir outro link</button></div>
+            <p class="ajuda">Qualquer link pedido nos últimos 15 minutos e ainda não usado serve.</p>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim">
+          <span class="ponto"></span>
+          <b>Digitar o código do SMS</b>
+          <span>Só na primeira vez neste navegador.</span>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Escolher a criança: a lista no fio, computador ==================== -->
+  <section class="quadro" data-tela="criancas-c"><p class="legenda">Escolher a criança, quem acompanha oito. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. Escolhido pelo Arthur em 28/11 (a lista no fio, no lugar das várias pipas). Uma pipa só e um fio só: cada criança é um ponto do fio, e a linha inteira abre a linha do tempo dela (para a escola, a tela da escola). Quem tem laudo esperando por quem usa vem primeiro, com mais laudos antes, e o ponto aceso é o primeiro da fila; o resto segue em ordem alfabética. As duas ordens são feitas na tela: o back manda pela data de criação do histórico, 50 por página (Cursor.cs:9). A lista vem de /me/children: nome, perfil, nível, vínculo e, quando há, a pendência de quem usa com cada criança ("1 laudo espera você conferir"); sem idade. O rótulo sai do perfil, nunca só do nível: "Saúde, nível tudo", "Saúde, nível essencial", "Escola", e para a família "Responsável", "Aguardando o time" ou "Não aprovado". Quem tem uma criança só vai direto a ela. Com muitas crianças, entra um campo no alto que filtra pelo nome (criancas-muitas-c). Hoje o back não tem quem sou eu (GET /me) e a lista traz só nome, perfil, nível e vínculo (MinhasCriancas.cs:9), sem a pendência; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en ceu-fundo ceu-anda lista-fio" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Escolha a criança</h1>
+      <p>Você acompanha 8 crianças. Quem tem laudo esperando por você vem primeiro.</p>
+    </div>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso linha-crianca"><span class="ponto pulsa"></span><a href="#"><span class="r">Leocádia Morvante Isquel</span><span class="pend">2 laudos esperam você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Benício Pedrassi Ervedal</span><span class="pend">1 laudo espera você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Cassiana Fervel Ostrino</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Eurico Malvesse Dornal</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Jacira Olvenda Damarel</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Odélia Brunsvik Taranel</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Teodoro Ambrisel Corvanha</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+        <li class="fio-item fim linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Vitório Anseles Purdan</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+      </ol>
+      <p class="nota-lista">Falta uma criança? O acesso a cada histórico vem da família.</p>
+    </main>
+  </div></section>
+
+  <!-- ==================== Escolher a criança: muitas crianças, computador ==================== -->
+  <section class="quadro" data-tela="criancas-muitas-c"><p class="legenda">Escolher a criança, quem acompanha 14. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900, depois de rolar a lista até o fim. Com mais crianças do que cabem na tela, o alto fica preso: a pipa, o título e o campo "Procurar pelo nome", que filtra a lista na própria tela a cada letra (o back não tem busca). A lista rola embaixo da linha fina, que só aparece quando a lista sai do começo, e o fio rola junto; aqui ficaram para cima as três crianças com laudo esperando (a primeira com o ponto aceso) e as três primeiras da ordem alfabética. Nada aqui pede ao back mais que /me/children: para ordenar e filtrar a lista inteira, a tela busca as páginas seguintes (50 por página, Cursor.cs:9) logo ao abrir. Filtro sem resultado: "Nenhuma criança com esse nome" no lugar da lista (não desenhado). Hoje o back não tem quem sou eu (GET /me) nem a pendência na lista; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en ceu-fundo ceu-anda lista-fio muitas" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Escolha a criança</h1>
+      <p>Você acompanha 14 crianças. Quem tem laudo esperando por você vem primeiro.</p>
+      <label class="rotulo-campo" for="cm-nome">Procurar pelo nome</label>
+      <div class="campo"><input id="cm-nome" type="search" autocomplete="off" aria-controls="cm-lista"></div>
+    </div>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 346 232 336 232 372"/>
+    </svg>
+    <div class="rola">
+      <main class="en-corpo">
+        <ol class="fio" id="cm-lista">
+          <li class="fio-item aceso linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Leocádia Morvante Isquel</span><span class="pend">2 laudos esperam você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Benício Pedrassi Ervedal</span><span class="pend">1 laudo espera você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Gaspar Ilvedo Montasso</span><span class="pend">1 laudo espera você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Augusta Prevelin Sorrade</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Cândido Belmar Ostrelo</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Cassiana Fervel Ostrino</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Eurico Malvesse Dornal</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Hortênsia Valquer Aminto</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Jacira Olvenda Damarel</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Matilde Crovane Esperim</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Odélia Brunsvik Taranel</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Raul Tessanor Bivaldi</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+          <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Teodoro Ambrisel Corvanha</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+          <li class="fio-item fim linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Vitório Anseles Purdan</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        </ol>
+        <p class="nota-lista">Falta uma criança? O acesso a cada histórico vem da família.</p>
+      </main>
+    </div>
+  </div></section>
+
+  <!-- ==================== Escolher a criança, telefone ==================== -->
+  <section class="quadro" data-tela="criancas-t"><p class="legenda">Escolher a criança no telefone, com o mesmo desenho do computador: uma pipa no alto, o fio pela margem e cada criança um ponto do fio, quem tem laudo esperando primeiro. Dra. Iolanda Ferraz Quintal, as mesmas oito de criancas-c, telefone, 390 x 844. A linha inteira é o link: o nome, a pendência quando há e o perfil com o nível, 64 px de altura (84 px com a pendência), acima do alvo de toque de 44 px. "Sair" no alto; esta tela é o destino de "Crianças" na conta (conta-t). Com muitas crianças, o campo "Procurar pelo nome" entra embaixo do título e fica preso no alto, como em criancas-muitas-c. Hoje o back não manda a pendência na lista; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda lista-fio" data-fio-atraso=".8">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Escolha a criança</h1>
+      <p>Você acompanha 8 crianças. Quem tem laudo esperando por você vem primeiro.</p>
+    </div>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso linha-crianca"><span class="ponto pulsa"></span><a href="#"><span class="r">Leocádia Morvante Isquel</span><span class="pend">2 laudos esperam você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Benício Pedrassi Ervedal</span><span class="pend">1 laudo espera você conferir</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Cassiana Fervel Ostrino</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Eurico Malvesse Dornal</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Jacira Olvenda Damarel</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Odélia Brunsvik Taranel</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+        <li class="fio-item linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Teodoro Ambrisel Corvanha</span><span class="papel-c">Saúde, nível essencial</span></a></li>
+        <li class="fio-item fim linha-crianca"><span class="ponto"></span><a href="#"><span class="r">Vitório Anseles Purdan</span><span class="papel-c">Saúde, nível tudo</span></a></li>
+      </ol>
+      <p class="nota-lista">Falta uma criança? O acesso a cada histórico vem da família.</p>
+    </main>
+  </div></section>
+
+  <!-- ==================== Conta sem nenhuma criança, computador ==================== -->
+  <section class="quadro" data-tela="uma-c"><p class="legenda">Conta de família sem nenhuma criança. A mãe, computador, 1440 x 900 (quem tem uma criança só vai direto a ela). Com quem sou eu, a tela sabe o tipo da conta e mostra só o caminho certo: para a família, "Criar o histórico"; para profissional e escola, o convite da família (uma-escola-c). Criar histórico só barra o revisor (CriarHistorico.cs:27-31). Hoje o back não tem quem sou eu (GET /me) e a tela não sabe o tipo da conta; a tela conta com o pedido enviado ao Kristen em 28/11. Continua valendo: toda primeira entrada sem convite cria conta de família (SessionIssuer.cs:48-50), e o convite responde 409 conta_de_outro_tipo a essa conta (Convites.cs:176-179); quem evita a armadilha é o aviso do convite em entrar-c. A constelação fica apagada: ninguém está ligado a criança nenhuma nesta conta.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><span>Conta de família</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Esta conta ainda não tem nenhuma criança.</h1>
+      <p>O histórico de cada criança começa pela família.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Crie o histórico da criança</h2>
+            <p>Tenha à mão o nome completo e a data de nascimento da criança, um documento dela com o nome dos pais e um documento seu.</p>
+            <p><strong>Nesta prova de conceito, use só documentos fictícios.</strong></p>
+            <div class="acoes"><button class="btn">Criar o histórico</button></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo"><span class="ponto"></span><b>O time confere o vínculo</b><span>Sem prazo definido. Avisamos por e-mail quando o time decidir.</span></li>
+        <li class="fio-item futuro passo fim"><span class="ponto"></span><b>O histórico abre</b><span>Você envia documentos e acompanha a linha do tempo.</span></li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela apagada e-fam" aria-hidden="true"></span>
+      <span class="estrela apagada e-sau" aria-hidden="true"></span>
+      <span class="estrela apagada e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>você cria o histórico</span></p>
+      <p class="cons-rot r-sau">Saúde<span>entra por convite</span></p>
+      <p class="cons-rot r-esc">Escola<span>entra por convite</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Conta sem nenhuma criança, telefone ==================== -->
+  <section class="quadro" data-tela="uma-t"><p class="legenda">Conta de família sem nenhuma criança: a primeira tela da mãe depois do código. Telefone, 390 x 844. Mesmas regras de uma-c: com quem sou eu, a tela sabe que a conta é de família e mostra só "Criar o histórico". Hoje o back não tem quem sou eu (GET /me); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en ceu-fundo ceu-anda" data-fio-atraso=".8">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r em-foco">Esta conta ainda não tem criança.</h1></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Crie o histórico da criança</h2>
+            <p>Tenha à mão o nome e a data de nascimento da criança, a certidão dela e um documento seu.</p>
+            <p><strong>Nesta prova, só documentos fictícios.</strong></p>
+            <div class="acoes"><button class="btn cheio alto">Criar o histórico</button></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo"><span class="ponto"></span><b>O time confere o vínculo</b><span>Avisamos por e-mail quando o time decidir.</span></li>
+        <li class="fio-item futuro passo fim"><span class="ponto"></span><b>O histórico abre</b><span>Você envia documentos e acompanha a linha do tempo.</span></li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Conta de escola sem nenhuma criança, computador ==================== -->
+  <section class="quadro" data-tela="uma-escola-c"><p class="legenda">Conta de escola sem nenhuma criança. Professora da Escola Girassol de Exemplo, computador, 1440 x 900. Chega-se aqui quando a família encerrou o único acesso da conta: é a lista de crianças vazia que sem-acesso-c, de 50-escola.html, abre. Com quem sou eu, a tela sabe que a conta é de escola e não oferece "Criar o histórico"; a conta de profissional sem criança vê a mesma tela, com "você, por convite" no rótulo da Saúde. O convite vai ao e-mail ou celular que a família informou, vale 7 dias e, para quem já tem conta, só abre com a conta aberta no navegador (Convites.cs:24, 65-67, 168). Hoje o back não tem quem sou eu (GET /me) e a tela não sabe o tipo da conta; a tela conta com o pedido enviado ao Kristen em 28/11. A constelação fica apagada: sem vínculo, nenhuma estrela acende, nem a de quem usa.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Esta conta não tem nenhuma criança agora.</h1>
+      <p>O acesso a cada criança vem da família.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">Você entra pelo convite da família</h2>
+            <p>A família manda o convite com link para o seu e-mail ou celular. Ele vale 7&nbsp;dias. Ao abrir o link, a criança aparece na sua lista.</p>
+            <p>Se a família encerrou o acesso, só ela pode convidar de novo.</p>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim"><span class="ponto"></span><b>Abrir o link do convite</b><span>Neste navegador, com esta conta aberta.</span></li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida de cada criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela apagada e-fam" aria-hidden="true"></span>
+      <span class="estrela apagada e-sau" aria-hidden="true"></span>
+      <span class="estrela apagada e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>manda o convite</span></p>
+      <p class="cons-rot r-sau">Saúde<span>entra por convite</span></p>
+      <p class="cons-rot r-esc">Escola<span>você, por convite</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Criar o histórico, computador ==================== -->
+  <section class="quadro" data-tela="criar-c"><p class="legenda">Criar o histórico, tudo preenchido. A mãe, computador, 1440 x 900. Vem de uma-c; "Voltar" leva de volta a ela. Nome de 1 a 200 letras; data não futura, de 1900 em diante; dois arquivos PDF, JPEG ou PNG, de até 10 MB cada (CriarHistorico.cs:38-53; BondProofs.cs:13-38). O campo de data aceita só algarismos e põe as barras. Quem confere vê só os dois documentos, não o nome nem a data digitados (FilaDoTime): o nome é declarado por quem cria. A constelação ainda está apagada: o vínculo só começa a ser conferido depois do envio. O céu fica parado: a folha é grande. Hoje o back não avisa a decisão do vínculo; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en criar ceu-fundo" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Voltar</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Criar o histórico da criança</h1>
+      <p>Tudo nesta tela. Depois, o time confere o vínculo e avisa você por e-mail.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M139 242 C139 270 200 262 200 290"/>
+    </svg>
+
+    <main class="en-corpo">
+      <form onsubmit="return false">
+        <ol class="fio">
+          <li class="fio-item tarefa-item">
+            <span class="ponto"></span>
+            <fieldset class="folha tarefa">
+              <h2 class="r">A criança</h2>
+              <div class="campos nome-data">
+                <div>
+                  <label class="rotulo-campo" for="cr-nome">Nome completo</label>
+                  <div class="campo"><input id="cr-nome" value="Benício Pedrassi Ervedal" maxlength="200" autocomplete="off"></div>
+                  <p class="ajuda">Como está no documento da criança.</p>
+                </div>
+                <div>
+                  <label class="rotulo-campo" for="cr-nasc">Data de nascimento</label>
+                  <div class="campo"><input id="cr-nasc" value="31/08/2017" inputmode="numeric" autocomplete="off" aria-describedby="cr-nasc-ajuda"></div>
+                  <p class="ajuda" id="cr-nasc-ajuda">Só os números: o campo põe as barras.</p>
+                </div>
+              </div>
+            </fieldset>
+          </li>
+          <li class="fio-item tarefa-item">
+            <span class="ponto"></span>
+            <fieldset class="folha tarefa">
+              <h2 class="r">Documentos do vínculo</h2>
+              <p>Com os dois, o time confere que você é responsável pela criança. Só o time vê, e eles são apagados depois.</p>
+              <div class="provas">
+                <div class="prova">
+                  <p class="rotulo-campo" id="cr-p1">Documento da criança</p>
+                  <p class="ajuda">Com o nome dos pais, como a certidão de nascimento.</p>
+                  <div class="arquivo"><span>certidao-ficticia.pdf<small>1,2 MB</small></span><button class="btn fraco" type="button" aria-label="Trocar o arquivo do documento da criança">Trocar</button></div>
+                </div>
+                <div class="prova">
+                  <p class="rotulo-campo" id="cr-p2">Documento seu</p>
+                  <p class="ajuda">Para conferir o seu nome no documento da criança.</p>
+                  <div class="arquivo"><span>documento-ficticio.jpg<small>840 KB</small></span><button class="btn fraco" type="button" aria-label="Trocar o arquivo do seu documento">Trocar</button></div>
+                </div>
+              </div>
+              <p class="formatos">PDF, JPG ou PNG, até 10 MB cada. <strong>Nesta prova de conceito, envie só documentos fictícios.</strong></p>
+            </fieldset>
+          </li>
+          <li class="fio-item aceso fim enviar-item escuro">
+            <span class="ponto pulsa"></span>
+            <button class="btn">Enviar para o time conferir</button><span>O histórico abre quando o time aprovar. Avisamos por e-mail.</span>
+          </li>
+        </ol>
+      </form>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida da criança">
+      <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+        <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+        <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+      </svg>
+      <span class="estrela apagada" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+      <span class="estrela apagada" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+      <span class="estrela apagada" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+      <p class="cons-rot" style="left:-40px;top:134px;width:160px">Família<span>você, ao enviar</span></p>
+      <p class="cons-rot" style="left:150px;top:62px;width:120px">Saúde<span>por convite</span></p>
+      <p class="cons-rot" style="left:310px;top:138px;width:140px">Escola<span>por convite</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Criar o histórico, telefone ==================== -->
+  <section class="quadro" data-tela="criar-t"><p class="legenda">Criar o histórico, faltando o documento da mãe. Telefone, 390 x 844. Vem de uma-t; "Voltar" leva de volta a ela. Mesmos limites de criar-c; a linha dos formatos fica no alto da folha, longe da doca. O campo de data aceita só algarismos e põe as barras. A doca é o fim do fio: ponto vazado enquanto o envio está desligado.</p>
+  <div class="tela t en criar ceu-fundo" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a class="voltar-t" href="#">Voltar</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r">Criar o histórico</h1></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M40.8 130 C40.8 142 28 138 28 150"/>
+    </svg>
+
+    <main class="en-corpo">
+      <form onsubmit="return false">
+        <ol class="fio continua">
+          <li class="fio-item tarefa-item">
+            <span class="ponto"></span>
+            <fieldset class="folha tarefa">
+              <h2 class="r">A criança</h2>
+              <div class="campos nome-data">
+                <div>
+                  <label class="rotulo-campo" for="crt-nome">Nome completo</label>
+                  <div class="campo"><input id="crt-nome" value="Benício Pedrassi Ervedal" maxlength="200" autocomplete="off"></div>
+                </div>
+                <div>
+                  <label class="rotulo-campo" for="crt-nasc">Data de nascimento</label>
+                  <div class="campo" style="width:180px"><input id="crt-nasc" value="31/08/2017" inputmode="numeric" autocomplete="off" aria-describedby="crt-nasc-ajuda"></div>
+                  <p class="ajuda" id="crt-nasc-ajuda">Só os números: o campo põe as barras.</p>
+                </div>
+              </div>
+            </fieldset>
+          </li>
+          <li class="fio-item aceso tarefa-item">
+            <span class="ponto pulsa"></span>
+            <fieldset class="folha tarefa">
+              <h2 class="r">Documentos do vínculo</h2>
+              <p><strong>Só documentos fictícios.</strong> PDF, JPG ou PNG, até 10 MB cada.</p>
+              <div class="provas">
+                <div class="prova">
+                  <p class="rotulo-campo">Documento da criança</p>
+                  <p class="ajuda">Com o nome dos pais, como a certidão.</p>
+                  <div class="arquivo"><span>certidao-ficticia.pdf<small>1,2 MB</small></span><button class="btn fraco" type="button" aria-label="Trocar o arquivo do documento da criança">Trocar</button></div>
+                </div>
+                <div class="prova">
+                  <p class="rotulo-campo">Documento seu</p>
+                  <p class="ajuda">Para conferir o seu nome.</p>
+                  <div class="arquivo vazio"><span>Nenhum arquivo</span><button class="btn sec" type="button" aria-label="Escolher o arquivo do seu documento">Escolher</button></div>
+                </div>
+              </div>
+            </fieldset>
+          </li>
+        </ol>
+      </form>
+    </main>
+
+    <div class="doca escuro criar-doca fio-item futuro fim">
+      <span class="ponto"></span>
+      <button class="btn cheio alto desligado" disabled>Enviar para conferir<span>Falta 1 documento</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Aguardando a aprovação, computador ==================== -->
+  <section class="quadro" data-tela="aguardando-c"><p class="legenda">Pedido enviado, vínculo pendente. A mãe, computador, 1440 x 900. Enquanto espera, toda rota da criança responde 404: o histórico não abre nem recebe documento (AccessPolicy.cs). O time avisa a decisão por e-mail; a entrada no navegador dura até 30 dias (SessionIssuer.cs:13), então o Sanduleak abre sem pedir link. Hoje o back não avisa quando o time decide: não há modelo de aviso para a decisão (Templates.cs) e DecidirItem.cs não manda nada; a tela conta com o pedido enviado ao Kristen em 28/11. A estrela da família fica apagada, com "aguardando o time" no rótulo: o pedido existe, o vínculo ainda não. Quando o time aprova, ela acende (aprovado-c). Os documentos são apagados depois da decisão; se o armazenamento falhar, esperam a próxima decisão.</p>
+  <div class="tela c en espera ceu-fundo ceu-anda" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Benício Pedrassi Ervedal</h1>
+      <p>Pedido enviado por você. O histórico abre quando o time aprovar o vínculo.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Pedido enviado</b><span>Com o nome, a data de nascimento e os dois documentos.</span></li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">O time está conferindo o vínculo</h2>
+            <p>Uma pessoa do time confere se os documentos mostram que você é responsável pela criança. Não há prazo definido.</p>
+            <ul class="lista-fina">
+              <li>Até a decisão, o histórico não abre e não recebe documentos.</li>
+              <li><b>Avisamos por e-mail quando o time decidir.</b> Neste computador, a entrada dura até 30 dias: o Sanduleak abre sem pedir link.</li>
+              <li>Os documentos do vínculo são apagados depois da decisão.</li>
+            </ul>
+            <div class="acoes"><button class="btn sec">Criar o histórico de outra criança</button></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim"><span class="ponto"></span><b>O histórico abre</b><span>Você envia documentos e acompanha a linha do tempo.</span></li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida do Benício">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela apagada e-fam" aria-hidden="true"></span>
+      <span class="estrela apagada e-sau" aria-hidden="true"></span>
+      <span class="estrela apagada e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>aguardando o time</span></p>
+      <p class="cons-rot r-sau">Saúde<span>por convite, depois</span></p>
+      <p class="cons-rot r-esc">Escola<span>por convite, depois</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Aguardando a aprovação, telefone ==================== -->
+  <section class="quadro" data-tela="aguardando-t"><p class="legenda">Pedido enviado, vínculo pendente. A mãe, telefone, 390 x 844. Mesmas regras de aguardando-c: o time avisa a decisão por e-mail, e a entrada neste celular dura até 30 dias. Hoje o back não manda esse aviso; a tela conta com o pedido enviado ao Kristen em 28/11. "Sair" fica no alto.</p>
+  <div class="tela t en espera ceu-fundo ceu-anda" data-fio-atraso=".8">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1><p>Pedido enviado por você.</p></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Pedido enviado</b><span>Com os dois documentos.</span></li>
+        <li class="fio-item aceso tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">O time está conferindo o vínculo</h2>
+            <p>Uma pessoa do time confere os documentos. Não há prazo definido.</p>
+            <ul class="lista-fina">
+              <li>Até a decisão, o histórico não abre.</li>
+              <li><b>Avisamos por e-mail quando o time decidir.</b> Neste celular, a entrada dura até 30 dias.</li>
+            </ul>
+            <div class="acoes"><button class="btn sec alto">Criar o histórico de outra criança</button></div>
+          </section>
+        </li>
+        <li class="fio-item futuro passo fim"><span class="ponto"></span><b>O histórico abre</b><span>Você envia documentos e acompanha a linha do tempo.</span></li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Vínculo aprovado, computador ==================== -->
+  <section class="quadro" data-tela="aprovado-c"><p class="legenda">Vínculo aprovado: a mãe entra depois da decisão. Computador, 1440 x 900. Ela abriu o Sanduleak pelo e-mail que avisou a decisão; neste computador a entrada ainda vale (até 30 dias), então não pede link. A estrela da família acende, uma vez, quando a tela abre: o vínculo existe e quem usa é a família. Saúde e Escola continuam apagadas até a família convidar alguém. A tela aparece uma vez, quando o aparelho vê que o vínculo que ele guardou como pendente agora vem aprovado (/me/children); depois, o Sanduleak abre direto na linha do tempo vazia (30 vazia-c). Hoje o back não avisa a decisão do vínculo (Templates.cs; DecidirItem.cs); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en espera ceu-fundo ceu-anda" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><span>Conta de família</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Benício Pedrassi Ervedal</h1>
+      <p>O time aprovou o vínculo. O histórico está aberto.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Pedido enviado</b><span>Com o nome, a data de nascimento e os dois documentos.</span></li>
+        <li class="fio-item passo"><span class="ponto"></span><b>O time aprovou o vínculo</b><span>Uma pessoa do time conferiu os documentos. Avisamos por e-mail.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">O histórico está aberto</h2>
+            <p>Agora você envia documentos e acompanha a linha do tempo do Benício. Comece por um laudo ou relatório que você já tem.</p>
+            <div class="acoes"><a class="btn" href="#">Abrir a linha do tempo</a><p class="lado">Nas próximas vezes, o Sanduleak abre direto na linha do tempo.</p></div>
+          </section>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida do Benício">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela acesa e-fam" aria-hidden="true"></span>
+      <span class="estrela apagada e-sau" aria-hidden="true"></span>
+      <span class="estrela apagada e-esc" aria-hidden="true"></span>
+      <p class="cons-rot aceso r-fam">Família<span>você, responsável</span></p>
+      <p class="cons-rot r-sau">Saúde<span>por convite</span></p>
+      <p class="cons-rot r-esc">Escola<span>por convite</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Vínculo aprovado, telefone ==================== -->
+  <section class="quadro" data-tela="aprovado-t"><p class="legenda">Vínculo aprovado: a mãe entra depois da decisão. Telefone, 390 x 844. Ela abriu o Sanduleak pelo e-mail que avisou a decisão. A tela aparece uma vez, quando o aparelho vê que o vínculo que ele guardou como pendente agora vem aprovado (/me/children); noutro aparelho, ou depois desta vez, ela cai direto na linha do tempo vazia (30 vazia-t). "Abrir a linha do tempo" leva a ela. Hoje o back não avisa a decisão do vínculo (Templates.cs; DecidirItem.cs); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en espera ceu-fundo ceu-anda" data-fio-atraso=".8">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1><p>Vínculo aprovado pelo time.</p></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Pedido enviado</b><span>Com os dois documentos.</span></li>
+        <li class="fio-item passo"><span class="ponto"></span><b>O time aprovou o vínculo</b><span>Uma pessoa do time conferiu os documentos. Avisamos por e-mail.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">O histórico está aberto</h2>
+            <p>Agora você envia documentos e acompanha a linha do tempo do Benício. Comece por um laudo ou relatório que você já tem.</p>
+            <div class="acoes"><a class="btn cheio alto" href="#">Abrir a linha do tempo</a></div>
+            <p class="ajuda">Nas próximas vezes, o Sanduleak abre direto na linha do tempo.</p>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Vínculo recusado, computador ==================== -->
+  <section class="quadro" data-tela="recusado-c"><p class="legenda">Vínculo recusado pelo time. A mãe, computador, 1440 x 900. O motivo não chega à família: a base da decisão fica só com o time (DecidirItem.cs). Não há rota para reenviar documentos do mesmo histórico: "Fazer um pedido novo" cria outra criança, e esta continua na lista como não aprovada (CriarHistorico.cs:56-75; MinhasCriancas.cs). A decisão chega por e-mail. Hoje o back não manda esse aviso; a tela conta com o pedido enviado ao Kristen em 28/11. A constelação fica apagada, com "vínculo não aprovado" no rótulo da família.</p>
+  <div class="tela c en espera ceu-fundo ceu-anda" data-fio-atraso=".9">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r em-foco">Benício Pedrassi Ervedal</h1>
+      <p>Pedido enviado por você. O time já decidiu o vínculo.</p>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Pedido enviado</b><span>Com o nome, a data de nascimento e os dois documentos.</span></li>
+        <li class="fio-item passo"><span class="ponto"></span><b>O time conferiu o vínculo</b><span>Uma pessoa do time olhou os documentos. Avisamos por e-mail.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto"></span>
+          <section class="folha tarefa">
+            <h2 class="r">O vínculo não foi aprovado</h2>
+            <p>O time não aprovou o pedido de vínculo com este histórico. Por isso, ele não abre.</p>
+            <p>Os documentos enviados são apagados depois da decisão. Um pedido novo cria outro histórico, com outros documentos; este continua na sua lista como não aprovado.</p>
+            <div class="acoes"><button class="btn">Fazer um pedido novo</button></div>
+          </section>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida do Benício">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela apagada e-fam" aria-hidden="true"></span>
+      <span class="estrela apagada e-sau" aria-hidden="true"></span>
+      <span class="estrela apagada e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família<span>vínculo não aprovado</span></p>
+      <p class="cons-rot r-sau">Saúde<span>ninguém ainda</span></p>
+      <p class="cons-rot r-esc">Escola<span>ninguém ainda</span></p>
+    </div>
+  </div></section>
+
+  <!-- ==================== Vínculo recusado, telefone ==================== -->
+  <section class="quadro" data-tela="recusado-t"><p class="legenda">Vínculo recusado pelo time. A mãe, telefone, 390 x 844. Ela abriu o Sanduleak pelo e-mail que avisou a decisão. Mesmas regras de recusado-c: o motivo fica só com o time (DecidirItem.cs), e "Fazer um pedido novo" cria outra criança; esta continua na lista como não aprovada (CriarHistorico.cs:56-75; MinhasCriancas.cs). Hoje o back não avisa a decisão do vínculo; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t en espera ceu-fundo ceu-anda" data-fio-atraso=".8">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><a href="#">Sair</a></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1><p>O time já decidiu o vínculo.</p></div>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <path class="no-escuro" d="M52.1 172 C52.1 194 28 188 28 212"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item passo"><span class="ponto"></span><b>Pedido enviado</b><span>Com os dois documentos.</span></li>
+        <li class="fio-item passo"><span class="ponto"></span><b>O time conferiu o vínculo</b><span>Avisamos por e-mail.</span></li>
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto"></span>
+          <section class="folha tarefa">
+            <h2 class="r">O vínculo não foi aprovado</h2>
+            <p>O time não aprovou o pedido de vínculo. Por isso, este histórico não abre.</p>
+            <p>Os documentos enviados são apagados. Um pedido novo cria outro histórico, com outros documentos; este fica na sua lista como não aprovado.</p>
+            <div class="acoes"><button class="btn cheio alto">Fazer um pedido novo</button></div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Conta, telefone ==================== -->
+  <section class="quadro" data-tela="conta-t"><p class="legenda">A folha que "Conta" abre no telefone, em toda tela com criança (aqui, por cima da linha do tempo do Benício). Dra. Iolanda Ferraz Quintal, telefone, 390 x 844. "Crianças" só aparece para quem acompanha mais de uma e leva a criancas-t; "Sair" leva à confirmação de sair (como sair-c); "Fechar" volta à tela de baixo, que fica sem toque enquanto a folha está aberta. Hoje o back não tem quem sou eu (GET /me) e a tela não sabe o nome; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t">
+    <div class="lt-t" inert>
+      <header class="topo escuro ceu-fundo ceu-anda">
+        <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+        <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+        <span class="pipa" aria-hidden="true"></span>
+        <div class="topo-nome"><h1 class="r">Benício Pedrassi Ervedal</h1></div>
+        <div class="cons" style="left:92px;top:108px;width:282px;height:64px" role="group" aria-label="Quem cuida">
+          <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+            <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+            <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+          </svg>
+          <span class="estrela" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+          <span class="estrela acesa" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+          <span class="estrela" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+          <p class="cons-rot" style="left:-26px;top:42px;width:80px">Família</p>
+          <p class="cons-rot aceso" style="left:86px;top:42px;width:80px">Saúde</p>
+          <p class="cons-rot" style="left:198px;top:42px;width:80px">Escola</p>
+        </div>
+      </header>
+      <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+        <defs>
+          <clipPath id="cot-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+          <clipPath id="cot-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+        </defs>
+        <path class="no-escuro" clip-path="url(#cot-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+        <path class="no-claro" clip-path="url(#cot-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      </svg>
+      <ol class="fio continua">
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <p class="data"><span class="r">26 nov 2026</span></p>
+          <article class="folha registro com-mini">
+            <img class="mini-t" src="../duplo/acervo/laudo02-p1.png" alt="">
+            <div>
+              <h2 class="r"><a href="#">Laudo de exames, Lumeral Medicina Diagnóstica</a></h2>
+              <p class="meta">Coleta em 12/08/2024</p>
+            </div>
+            <div class="selos"><span class="selo conferido">Conferido</span></div>
+          </article>
+        </li>
+      </ol>
+      <div class="doca escuro">
+        <nav class="nav" aria-label="Seções"><a href="#" aria-current="page">Linha do tempo</a><a href="#">Exames</a></nav>
+        <button class="btn">Enviar documento</button>
+      </div>
+    </div>
+    <div class="veu" aria-hidden="true"></div>
+    <section class="folha folha-conta" role="dialog" aria-modal="true" aria-labelledby="cot-titulo">
+      <div class="folha-conta-cab"><h2 class="r" id="cot-titulo">Conta</h2><span class="ficticio">Só dado fictício</span></div>
+      <p class="quem">Você entrou como <b>Dra. Iolanda Ferraz Quintal</b>.</p>
+      <ul class="saidas">
+        <li><a href="#"><b>Crianças</b><span>Escolher outra criança. Você acompanha 8.</span></a></li>
+        <li><a href="#"><b>Sair</b><span>Sai só deste celular.</span></a></li>
+      </ul>
+      <button class="btn fraco cheio alto" aria-label="Fechar a folha e voltar à linha do tempo">Fechar</button>
+    </section>
+  </div></section>
+
+  <!-- ==================== Sair deste aparelho, computador ==================== -->
+  <section class="quadro" data-tela="sair-c"><p class="legenda">Sair neste computador. Dra. Iolanda Ferraz Quintal, computador, 1440 x 900. Chega-se aqui por "Sair" na conta, no alto de toda tela com criança (no telefone, pela folha conta-t), e pelas telas de crianças. "Voltar" leva à tela de onde a pessoa veio; "Sair" derruba só a sessão deste navegador e abre entrar-c (Sair.cs:15-31). O navegador continua reconhecido, sem prazo (SessionIssuer.cs:23-26): a próxima entrada nele não pede código. Não há "sair de todos" nem "esquecer este computador". A estrela acesa é a de quem usa. Hoje o back não tem quem sou eu (GET /me) e a tela não sabe o nome; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c en ceu-fundo ceu-anda" data-fio-atraso=".3">
+    <header class="en-topo escuro">
+      <span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="en-dir"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span></div>
+    </header>
+    <span class="pipa pipa-grande" aria-hidden="true"></span>
+    <div class="en-titulo">
+      <h1 class="r">Sair neste computador?</h1>
+    </div>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="no-escuro" d="M157.9 312 C157.9 350 232 340 232 380"/>
+    </svg>
+
+    <main class="en-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso fim tarefa-item">
+          <span class="ponto pulsa"></span>
+          <section class="folha tarefa">
+            <h2 class="r">A sessão termina só aqui</h2>
+            <p>Nos outros aparelhos em que você entrou, ela continua aberta. Para voltar a este computador, peça um link de entrada.</p>
+            <p><strong>Este computador continua reconhecido:</strong> na próxima entrada aqui, basta o link do e-mail, sem o código do SMS. Por enquanto, não há como fazer o Sanduleak esquecer este computador.</p>
+            <div class="acoes"><button class="btn">Sair</button><button class="btn fraco">Voltar</button></div>
+          </section>
+        </li>
+      </ol>
+    </main>
+
+    <div class="cons viva en-cons" role="group" aria-label="Quem cuida da criança">
+      <svg width="528" height="240" viewBox="0 0 528 240" aria-hidden="true">
+        <line x1="74.9" y1="109.6" x2="229.7" y2="49.4"/>
+        <line x1="274.7" y1="48.6" x2="418.6" y2="97.6"/>
+      </svg>
+      <span class="estrela e-fam" aria-hidden="true"></span>
+      <span class="estrela acesa e-sau" aria-hidden="true"></span>
+      <span class="estrela e-esc" aria-hidden="true"></span>
+      <p class="cons-rot r-fam">Família</p>
+      <p class="cons-rot aceso r-sau">Saúde<span>você</span></p>
+      <p class="cons-rot r-esc">Escola</p>
+    </div>
+  </div></section>
+</div>
+</body>
+</html>

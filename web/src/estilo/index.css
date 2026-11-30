@@ -1,0 +1,7 @@
+/* Ordem: as cópias do sistema e da marca, os tokens do aplicativo, as letras, o céu e a base. */
+@import './gerado/tokens.css';
+@import './gerado/marca.css';
+@import './tokens.css';
+@import './fontes.css';
+@import './gerado/ceu.css';
+@import './base.css';

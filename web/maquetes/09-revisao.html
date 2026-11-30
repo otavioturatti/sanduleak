@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A revisão das telas</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+body { background: var(--campo); }
+.rv-topo { background-color: var(--escuro); color: var(--luz); padding: 56px 0 64px; }
+.rv-dentro { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
+.rv-topo .pipa { height: 88px; color: var(--luz); }
+.rv-topo h1 { margin-top: 20px; font-size: 56px; line-height: 1.1; }
+.rv-topo p { margin-top: 16px; max-width: 68ch; font-size: 18px; line-height: 1.55; color: var(--luz-2); }
+.rv-topo .ficticio { display: inline-block; margin-top: 24px; }
+.rv-sec { padding: 56px 0 0; }
+.rv-sec:last-of-type { padding-bottom: 96px; }
+.rv-sec h2 { font-size: 36px; line-height: 1.15; }
+.rv-sec h2 + p { margin-top: 10px; max-width: 72ch; color: var(--tinta-2); }
+.rv-sec h3 { margin-top: 32px; font-size: 24px; line-height: 30px; }
+.rv-num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.rv-num div { padding: 20px 24px; }
+.rv-num b { display: block; font-family: var(--titulo); font-weight: 400; font-size: 44px; line-height: 50px; font-variant-numeric: tabular-nums; }
+.rv-num span { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.rv-tab { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 15px; line-height: 22px; background: var(--branco); border: 1px solid var(--linha-campo); }
+.rv-tab th, .rv-tab td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--linha-clara); }
+.rv-tab th { font-weight: 600; border-top: 0; white-space: nowrap; }
+.rv-tab td:first-child { font-weight: 600; width: 26%; }
+.rv-tab.rv-tres td:first-child { width: 22%; }
+.rv-lista { margin-top: 16px; padding: 8px 24px; }
+.rv-lista li { padding: 12px 0; border-top: 1px solid var(--linha-clara); font-size: 16px; line-height: 24px; }
+.rv-lista li:first-child { border-top: 0; }
+.rv-lista b { font-weight: 600; }
+.rv-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.rv-nota { margin-top: 12px; max-width: 80ch; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+code { font: inherit; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<header class="rv-topo escuro ceu-fundo">
+  <div class="rv-dentro">
+    <span class="pipa" aria-hidden="true"></span>
+    <h1 class="r">A revisão das telas</h1>
+    <p>Em 28/11/2026, depois de as seis maquetes do fio ficarem de pé, sete revisores olharam tudo: quatro procurando onde a tela promete o que o back não entrega, e três de design e usabilidade. Esta página diz o que acharam, o que já foi corrigido, o que é decisão do Arthur e o que é pedido ao back.</p>
+    <span class="ficticio">Só dado fictício</span>
+  </div>
+</header>
+
+<section class="rv-sec">
+  <div class="rv-dentro">
+    <h2 class="r">Rodada 2: o que o Arthur decidiu e o que mudou</h2>
+    <p>Na manhã de 28/11/2026 o Arthur respondeu a esta página, e as seis maquetes foram refeitas em cima das respostas. Hoje são 133 quadros. O resto da página, daqui para baixo, é o registro da revisão como estava antes.</p>
+    <table class="rv-tab">
+      <tr><th>O que ele disse</th><th>O que foi feito</th></tr>
+      <tr><td>"Gostei de névoa mesmo"</td><td>Névoa é a cor do campo. As outras opções ficam em <a href="00-sistema.html">00-sistema.html</a> só como registro.</td></tr>
+      <tr><td>As estrelas do fundo se confundem com as três principais</td><td>O céu foi refeito: estrelas pequenas e apagadas, em três profundidades que andam em velocidades diferentes, com algumas cintilando devagar. Família, saúde e escola são as únicas grandes e claras, com uma clareira em volta, e têm três estados iguais em todo arquivo: acesa (quem usa), presente (alguém do grupo já cuida) e só o contorno (ninguém ainda). O texto do topo também abre o céu atrás de si. Vale para todos os fluxos.</td></tr>
+      <tr><td>O fio puxa a pipa ao confirmar</td><td>Nos quadros de confirmado de <a href="20-conferir.html">20-conferir.html</a>: o fio chega ao fim, o ponto fecha e a pipa sobe 6 px e volta, uma vez.</td></tr>
+      <tr><td>"Lendo" como o fio sendo fiado</td><td>Em <a href="10-enviar.html">10-enviar.html</a>, quadros lendo-c e lendo-t: o trecho do fio até a página em leitura se desenha, para e recomeça, sem número. Depois de uns 30 segundos fica inteiro e a tela diz "Ainda lendo".</td></tr>
+      <tr><td>O fio como eixo do tempo na lista de exames</td><td>Em <a href="40-exames.html">40-exames.html</a>, quadros lista-c e lista-t: o fio desce da pipa, dobra e vira o eixo, com os anos escritos; cada gráfico pequeno fica pendurado embaixo, nas mesmas datas.</td></tr>
+      <tr><td>O topo que encolhe ao rolar</td><td>Quadros rolada-c e rolada-t em <a href="30-linha-do-tempo.html">30-linha-do-tempo.html</a> e <a href="50-escola.html">50-escola.html</a>. Na escola, com o topo encolhido, "o que fazer numa crise" fica à vista no telefone.</td></tr>
+      <tr><td>A miniatura do laudo no ponto, "depende de quando apareceria"</td><td>Primeiro em quadros separados, para comparar com cheia-c e cheia-t. No fim do dia o Arthur aprovou: a miniatura virou o padrão de toda lista da linha do tempo, e os quadros de comparação saíram. Aparece em todo laudo que tem página guardada e que quem olha pode abrir; registro à mão fica só com o ponto.</td></tr>
+      <tr><td>(não citado, mas estava entre as seis)</td><td>O céu descendo pela coluna da direita também foi para um quadro separado, só para comparar. O Arthur não quis, e o quadro saiu.</td></tr>
+      <tr><td>A estrela do selo fica; "quero saber se tem outra ideia"</td><td>Foram mostrados três caminhos, e ele escolheu o ponto do fio (ver a rodada 3, logo abaixo).</td></tr>
+      <tr><td>Fluxo: "fazer no plano de que o back estaria correto"</td><td>As telas contam com os pedidos enviados ao Kristen, e a legenda de cada quadro afetado diz o que o back de hoje ainda não faz. Mudou: laudo sem dúvida entra sem conferência; uma confirmação por laudo, não por página; o laudo da família fica "ainda sem conferência do médico" até a médica conferir; a linha do tempo segue a data do documento, com uma linha no alto dizendo o que espera por quem olha; valor em outra unidade mostra o que será guardado; laudo recusado aparece para quem enviou; dá para descartar laudo de outra criança.</td></tr>
+      <tr><td>Entrada com e-mail e celular</td><td>Ficou como estava.</td></tr>
+    </table>
+    <h3 class="r">Rodada 3: respostas do Arthur, ainda em 28/11</h3>
+    <ul class="folha rv-lista">
+      <li><b>O selo usa o ponto do fio,</b> no lugar da estrela: vazado em "Aguardando confirmação", cheio em "Conferido". Aplicado em todos os arquivos. A estrela fica só no céu e na constelação.</li>
+      <li><b>O selo "Conferido" espera a médica só no laudo que a médica enviou.</b> O laudo que a família enviou e conferiu leva "Conferido", com o texto "ainda sem conferência do médico" enquanto a médica não conferir. Aplicado.</li>
+      <li><b>A médica pode mudar um valor que a família conferiu.</b> Fica como está desenhado em 20-conferir.html.</li>
+      <li><b>Na entrada,</b> a palavra da marca passou a começar na mesma vertical da pipa, e a constelação saiu do alto e ficou ao lado da folha, maior e viva: as estrelas nascem uma a uma, a linha se desenha de uma para a outra, e depois cada uma respira devagar.</li>
+    </ul>
+    <h3 class="r">Dúvidas que continuam abertas</h3>
+    <ul class="folha rv-lista">
+      <li><b>Miniatura e céu pela direita:</b> ficam ou saem, olhando os quadros de comparação.</li>
+      <li><b>Quando a médica muda um valor que a família conferiu,</b> a família é avisada?</li>
+      <li><b>O fio puxa a pipa</b> também quando o laudo entra sem toque (lido sem dúvida), ou só quando alguém confirma?</li>
+      <li><b>Conferir o nome antes dos valores</b>, quando o nome impresso não confere.</li>
+      <li><b>Na entrada, antes de entrar:</b> as três estrelas aparecem presentes, como retrato do produto, ou só em contorno?</li>
+      <li><b>No nível essencial,</b> a estrela da escola aparecer revela que a escola tem acesso. Fica igual às outras?</li>
+      <li><b>Na escola:</b> quantos minutos sem uso até a entrada fechar, e se o texto não guardado se perde nessa hora (desenhado: perde, porque o computador é compartilhado).</li>
+      <li><b>A médica baixa só o laudo que ela mesma enviou?</b></li>
+    </ul>
+    <p class="rv-nota">A especificação da rodada está em <code>revisao/rodada-2.md</code>. A cena do vídeo continua com a criança inventada e o laudo Quelvara, à espera da escolha do laudo com o João.</p>
+  </div>
+</section>
+
+<section class="rv-sec">
+  <div class="rv-dentro">
+    <h2 class="r">Em números</h2>
+    <p>Contagem dos próprios relatórios. Os revisores de back compararam as telas com a branch de correções (<code>origin/arthur-correcoes-back</code>, <code>38faaf8</code>); as telas foram acertadas para o back que o Kristen roda hoje (<code>origin/kristina</code>, <code>608967d</code>), com a diferença dita na legenda de cada quadro.</p>
+    <div class="rv-num">
+      <div class="folha"><b>113</b><span>quadros nas seis maquetes (eram 89 antes da revisão)</span></div>
+      <div class="folha"><b>306</b><span>apontamentos dos sete revisores</span></div>
+      <div class="folha"><b>14</b><span>marcados como "bloqueia" ou gravidade máxima</span></div>
+      <div class="folha"><b>24</b><span>quadros novos para fechar caminhos que faltavam</span></div>
+    </div>
+    <table class="rv-tab rv-tres">
+      <tr><th>Revisor</th><th>O que olhou</th><th>Apontamentos</th></tr>
+      <tr><td>Envio e conferência</td><td>10 e 20 contra o back</td><td>27 (2 bloqueiam)</td></tr>
+      <tr><td>Linha do tempo e exames</td><td>30 e 40 contra o back</td><td>35 (1 bloqueia)</td></tr>
+      <tr><td>Escola, entrada e acesso</td><td>50 e 60 contra o back, e vazamento nas seis</td><td>29 (1 bloqueia)</td></tr>
+      <tr><td>Fluxos de ponta a ponta</td><td>Cinco travessias, termos, a cena do vídeo</td><td>56 (7 bloqueiam)</td></tr>
+      <tr><td>Acabamento e marca</td><td>41 quadros em tamanho real</td><td>14 defeitos, 30 melhorias, 6 ideias</td></tr>
+      <tr><td>Usabilidade no computador</td><td>Todos os quadros de computador</td><td>63 (1 de gravidade 4)</td></tr>
+      <tr><td>Usabilidade no telefone e acesso</td><td>33 quadros medidos no navegador</td><td>46 (2 de gravidade 4)</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="rv-sec">
+  <div class="rv-dentro">
+    <h2 class="r">O que já foi corrigido</h2>
+    <p>Defeito entrou; ideia e mudança de back ficaram para decisão. A triagem está em <code>revisao/diretrizes.md</code>.</p>
+    <table class="rv-tab">
+      <tr><th>O problema</th><th>Como ficou</th></tr>
+      <tr><td>O papel do laudo era ilegível na conferência</td><td>Letra de uns 10 px no computador e 5 px no telefone. Agora o papel abre em tamanho de leitura, a pessoa arrasta, e os controles ficam embaixo dele, nunca em cima. No telefone há também o papel em tela cheia com o campo preso embaixo, e o quadro com o teclado aberto.</td></tr>
+      <tr><td>Telas sem saída</td><td>"Voltar" em toda tela de tarefa do telefone. "Crianças" e "Sair" em toda tela de seção, e uma folha de conta no telefone. Todo registro da linha do tempo abre pelo título.</td></tr>
+      <tr><td>Frases que o back desmente</td><td>"Conferido por" virou "Enviado por" (o back só guarda quem enviou). "Só a família vê este laudo" saiu (a médica vê as leituras). "Observações da escola" virou "As observações que você escreveu". "Pode sair desta tela" virou "Fique até a leitura terminar", porque um laudo recusado some da linha do tempo. "Fotografar" saiu, porque hoje só entra PDF.</td></tr>
+      <tr><td>"Fora da curva"</td><td>Lê-se como "fora do normal". Virou "Guardar sem gráfico", e a palavra de tela passou a ser "gráfico".</td></tr>
+      <tr><td>Laudo de duas páginas</td><td>O envio mostrava 2 páginas e a conferência dizia "1 de 1". Agora a conferência é página por página, com os quadros da página 2.</td></tr>
+      <tr><td>Valor com unidade diferente</td><td>O número digitado é gravado na unidade do catálogo, sem conversão. A tela mostra em que unidade o valor será guardado e avisa quando a do papel é outra. A correção de verdade é no back.</td></tr>
+      <tr><td>Digitar o mesmo número em dúvida</td><td>Se a pessoa digita o que o leitor leu ("51"), a tela pergunta "É 51 mesmo?" antes de guardar.</td></tr>
+      <tr><td>Laudo da família visto pela médica</td><td>Entra sinalizado ("ainda sem conferência do médico") e a médica pode conferir também, como o Arthur tinha decidido.</td></tr>
+      <tr><td>Nomes onde não deviam aparecer</td><td>Para o nível essencial e para a escola, a constelação mostra só Família, Saúde e Escola. A escola não vê exame, laudo nem gráfico em nenhum quadro, e isso foi conferido.</td></tr>
+      <tr><td>O gráfico do exame</td><td>O fio entrava no gráfico por um trecho que parecia um dado. Agora desce pela margem e vira o eixo do tempo. O gráfico tem 320 px de altura e uma regra de escala só, dita na tela.</td></tr>
+      <tr><td>A escola</td><td>"O que fazer numa crise" vem primeiro e em letra maior. O tema da observação é livre, como o back aceita.</td></tr>
+      <tr><td>Entrar</td><td>Aviso para quem recebeu convite (entrar por fora cria a conta errada), erro de muitos pedidos, lista com oito crianças, vínculo aprovado, e a constelação que acende com o acesso no lugar do céu vazio.</td></tr>
+      <tr><td>Movimento</td><td>O ponto pulsa três vezes e para. O brilho da estrela passa e descansa 8 segundos. Nenhum outro movimento em laço.</td></tr>
+      <tr><td>Acesso</td><td>Títulos em ordem, alvos de toque de 44 px, nenhum texto abaixo de 13 px, contorno de botão com contraste de 3 para 1, um botão principal e um ponto aceso por tela.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="rv-sec">
+  <div class="rv-dentro">
+    <h2 class="r">O que o Arthur decide</h2>
+    <p>Nada daqui foi aplicado. Em cada linha, o que está na tela hoje e a alternativa.</p>
+    <h3 class="r">Cara</h3>
+    <table class="rv-tab">
+      <tr><th>Decisão</th><th>O que pesa</th></tr>
+      <tr><td>A cor do campo</td><td>As telas estão em Névoa. O revisor de design ficou com ela e sugeriu a Névoa Petróleo (<code>#E2ECEA</code>), que tem os mesmos contrastes e o matiz da marca. As cinco opções estão lado a lado em <a href="00-sistema.html">00-sistema.html</a>.</td></tr>
+      <tr><td>A estrela com brilho no selo</td><td>Ficou, mais calma. Dois revisores avisam que estrela de quatro pontas brilhando em ciclo é hoje o ícone de "função de IA" em outros produtos. A alternativa é o brilho passar uma vez só, quando o fio chega.</td></tr>
+      <tr><td>Selo só para exceção</td><td>Tirar "Conferido" e "Enviado pela família" dos registros e deixar isso na linha de texto, ficando o selo só para o que pede ação. Limpa a linha do tempo, mas muda a tela que foi aprovada.</td></tr>
+      <tr><td>A escala do gráfico</td><td>Hoje: de um quarto abaixo do menor valor a um quarto acima do maior. É honesta e deixa a curva mais achatada (5,0 a 5,4 ocupa 13% da altura).</td></tr>
+      <tr><td>Seis ideias mais ousadas</td><td>O fio puxa a pipa ao confirmar a página; a miniatura do laudo pendurada em cada ponto; o céu descendo pela coluna da direita; o fio como eixo do tempo na lista de exames; "lendo" como o fio sendo fiado; o topo que encolhe ao rolar. Estão descritas, com o risco de cada uma, em <code>revisao/d1-acabamento-e-marca.md</code>.</td></tr>
+    </table>
+    <h3 class="r">Fluxo</h3>
+    <table class="rv-tab">
+      <tr><th>Decisão</th><th>O que pesa</th></tr>
+      <tr><td>A cena do vídeo</td><td>Como está desenhada, ela não acontece: no servidor falso o GAMA GT é reconhecido, e no back real nem o laudo nem o nome Benício batem com o acervo de laudos fictícios. Precisa escolher o laudo da cena (pendente com o João) e trocar o nome da criança para o do acervo. A revisão sugere gravar com um valor só em dúvida.</td></tr>
+      <tr><td>Laudo sem nenhuma dúvida</td><td>Você decidiu que a conferência só aparece quando há valor incerto, mas o back exige confirmar a página. Hoje fica um toque em "Confirmar página".</td></tr>
+      <tr><td>Quem confere o laudo da família</td><td>Hoje, no back, quem confirma primeiro fecha a página: o médico não confere depois da família.</td></tr>
+      <tr><td>Valor em unidade diferente</td><td>Pedir o número já convertido, ou travar até o back converter.</td></tr>
+      <tr><td>Confirmar página por página ou as duas de uma vez</td><td>O back confirma por página.</td></tr>
+      <tr><td>A ordem da linha do tempo</td><td>O back ordena pelo dia em que o registro entrou, não pela data do documento. Um laudo de 2024 enviado hoje aparece acima de um relatório de 2025.</td></tr>
+      <tr><td>Entrar só com e-mail</td><td>O back pede e-mail e celular; o seu Fluxo 5 pede só e-mail.</td></tr>
+      <tr><td>Foto do laudo</td><td>Fica fora até o aparelho transformar a foto em PDF.</td></tr>
+      <tr><td>Na escola</td><td>Tema livre ou lista fechada; a convenção "Título: texto" no cartão; onde a família lê as observações; se a escola também escreve avisos.</td></tr>
+      <tr><td>Quem vê o nome de quem cuida</td><td>Nível essencial e escola veem os nomes da constelação? Hoje, não.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="rv-sec">
+  <div class="rv-dentro">
+    <h2 class="r">Pedidos ao back</h2>
+    <p>Para levar ao Kristen. As telas já funcionam sem eles, com o que falta dito na legenda. Os que bloqueiam vêm primeiro.</p>
+    <ul class="folha rv-lista">
+      <li><b>Unidade da correção.</b> Mandar a unidade padrão também no valor em dúvida e converter a unidade impressa, ou recusar o valor. Hoje dá para gravar um número mil vezes menor sem aviso.</li>
+      <li><b>Quem sou eu e as pessoas da criança.</b> Sem isso a tela não sabe dizer "por você", nem quando mostrar "Conferir", nem o tipo da conta de quem acabou de entrar.</li>
+      <li><b>Documento que se explica.</b> Origem, quem pode conferir, valores a conferir, laboratório e coleta no item da linha do tempo e no documento.</li>
+      <li><b>Entrar sem convite não criar conta de responsável</b>, ou o convite aceitar uma conta de família ainda vazia. Hoje a médica que entra antes do convite fica presa.</li>
+      <li><b>Laudo recusado aparecer para quem enviou.</b> Hoje some da linha do tempo.</li>
+      <li><b>Descartar um laudo não confirmado</b> (de outra criança, por exemplo). Hoje ele fica para sempre.</li>
+      <li><b>Os pontos de todos os exames numa leitura só.</b> Hoje a lista com os gráficos pequenos custa uma leitura registrada por exame, e a família vê todas no histórico de acessos.</li>
+      <li><b>Conferir quem pode baixar antes de pedir o código do dia.</b> Hoje a médica recebe o código, digita e só então leva "não encontrado".</li>
+      <li><b>A médica que confere o laudo da família precisa ver a página.</b></li>
+      <li><b>Data de nascimento da criança</b>, a hora do "Ciente", e quem enviou em cada ponto do gráfico.</li>
+      <li><b>Avisar quando o time decide o vínculo.</b> Hoje a pessoa precisa entrar de novo para saber.</li>
+      <li><b>E-mail e SMS de verdade.</b> Nesta prova de conceito o link e o código ficam numa caixa de saída no servidor.</li>
+      <li><b>Sessão da escola.</b> Dura 30 dias num computador que é compartilhado.</li>
+    </ul>
+    <p class="rv-nota">A lista inteira, com arquivo e linha do back em cada item, está nos relatórios <code>v1</code>, <code>v2</code> e <code>v3</code> da pasta <code>revisao/</code>. Também há um ajuste do nosso lado: faltam os limites do tema (100) e do texto (1.000) da observação em <code>web/contrato/codigos.ts</code>.</p>
+  </div>
+</section>
+
+<section class="rv-sec">
+  <div class="rv-dentro">
+    <h2 class="r">O que ficou de fora</h2>
+    <p>Cada agente podia acrescentar no máximo cinco quadros. Estes não couberam.</p>
+    <ul class="folha rv-lista">
+      <li><b>Conferência:</b> o valor barrado com o campo ainda vazio, os outros motivos de dúvida (o back tem oito sem quadro), a data da coleta em dúvida.</li>
+      <li><b>Linha do tempo:</b> o registro ainda sendo lido e o laudo sem nenhum valor.</li>
+      <li><b>Exames:</b> baixar o laudo no telefone e o erro de muitos pedidos.</li>
+      <li><b>Entrar:</b> o link aberto no computador, o vínculo recusado no telefone e dois erros de dados.</li>
+      <li><b>Sistema:</b> as peças que cada agente criou no próprio arquivo (a pergunta "É 51 mesmo?", o aviso de unidade, a barra de anos, a lista de crianças, a folha da conta) ainda não subiram para <code>fio.css</code>. Sobem quando as telas forem aprovadas, antes de virar código.</li>
+    </ul>
+    <h3 class="r">Os relatórios completos</h3>
+    <div class="rv-links">
+      <a class="btn fraco" href="revisao/v1-envio-e-conferencia.md">Envio e conferência</a>
+      <a class="btn fraco" href="revisao/v2-linha-do-tempo-e-exames.md">Linha do tempo e exames</a>
+      <a class="btn fraco" href="revisao/v3-escola-entrada-e-acesso.md">Escola, entrada e acesso</a>
+      <a class="btn fraco" href="revisao/v4-fluxos-de-ponta-a-ponta.md">Fluxos de ponta a ponta</a>
+      <a class="btn fraco" href="revisao/d1-acabamento-e-marca.md">Acabamento e marca</a>
+      <a class="btn fraco" href="revisao/d2-usabilidade-computador.md">Usabilidade no computador</a>
+      <a class="btn fraco" href="revisao/d3-usabilidade-telefone-e-acesso.md">Usabilidade no telefone</a>
+      <a class="btn sec" href="00-sistema.html">Voltar ao sistema e às telas</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

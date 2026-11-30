@@ -1,0 +1,266 @@
+/* Exames (Fluxo 2), rodada 2 de 28/11/2026. As peças comuns estão em fio.css; aqui fica o arranjo das telas de exames.
+   Peças novas, candidatas ao sistema: .partitura (a lista em que o fio vira o eixo do tempo: .eixo-tempo, .ano-traco, .linhas),
+   .grafico (o gráfico desenhado com o fio, com o fio de entrada virando o eixo do tempo), .mini (o gráfico pequeno da linha),
+   .balao (o valor escolhido, acima da linha e preso ao ponto), .aviso (laudo aguardando), .tabela e .tab-t (a tabela
+   equivalente ao gráfico, com as mesmas ações), .nota (marca em texto do laudo da família ainda sem conferência do médico),
+   .campo.errado (código não aceito, sem cor de erro), .so-leitor (texto só para leitor de tela).
+   Nenhum estilo daqui mexe no céu do topo: ele é o .ceu-fundo do sistema, sem .ceu-anda (topo curto). */
+
+.ex-c, .ex-t { font-variant-numeric: tabular-nums; }
+.ex-c a.btn, .ex-t a.btn { text-decoration: none; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Topo curto de seção, computador: pipa e nome à esquerda; navegação e conta à direita ---------- */
+.ex-c .topo { height: 108px; }
+.ex-c .topo .pipa { position: absolute; left: 53.7px; top: 18px; height: 64px; color: var(--luz); }
+.ex-c .doc { position: absolute; left: 112px; top: 22px; }
+.ex-c .doc h1 { font-size: 28px; line-height: 34px; white-space: nowrap; }
+.ex-c .doc p { margin-top: 2px; font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.ex-c .topo-dir { position: absolute; right: 40px; top: 30px; display: flex; align-items: center; gap: 40px; }
+
+/* ---------- Topo curto e doca, telefone ---------- */
+.ex-t .topo { height: 84px; }
+.ex-t .topo .pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.ex-t .doc { position: absolute; left: 56px; top: 13px; }
+.ex-t .doc h1 { font-size: 24px; line-height: 30px; }
+.ex-t .doc p { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.ex-t .topo .conta { position: absolute; right: 16px; top: 20px; gap: 12px; }
+.ex-t .topo .conta a { display: inline-flex; align-items: center; min-height: 44px; }
+.ex-t .doca.escuro { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 16px; background: var(--escuro); }
+.ex-t .doca .nav { gap: 16px; }
+.ex-t .doca .nav a { font-size: 14px; }
+.ex-t .doca.escuro .btn { flex: 1; min-height: 48px; padding: 0 12px; }
+
+/* Voltar para a lista: tinta com sublinhado Petróleo (forte sobre o campo dá 4,3 para 1, então o texto não usa forte) */
+.volta { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--forte); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.volta:hover { text-decoration-thickness: 2.5px; }
+.ex-t .volta { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- O gráfico: o fio de entrada vira o eixo do tempo; a linha entre os pontos é o mesmo traço ---------- */
+.grafico { position: relative; margin: 0; }
+.grafico svg { display: block; overflow: visible; }
+.grafico .trecho { fill: none; stroke: var(--cor-fio); stroke-width: 1.5; stroke-linecap: round; }
+.grafico .pt { fill: var(--escuro); }
+.grafico .pt.aceso { fill: var(--forte); }
+.grafico .anel { fill: none; stroke: var(--forte); stroke-width: 1; }
+.grafico .alvo { fill: transparent; }
+.grafico .ponto-g { cursor: pointer; outline: none; }
+.grafico .ponto-g:focus-visible .alvo { stroke: var(--forte); stroke-width: 2; }
+.grafico .v { font-family: var(--titulo); font-size: 26px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.grafico .tique { fill: none; stroke: var(--tinta-2); stroke-width: 1; }
+.grafico .data { font-family: var(--texto); font-size: 14px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.grafico .lab, .grafico .marca { font-family: var(--texto); font-size: 14px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.grafico .lab { font-size: 13px; }
+.ex-t .grafico .v { font-size: 22px; }
+@keyframes ex-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+html:not(.parado) .grafico .trecho { stroke-dasharray: 1; animation: ex-traco .45s linear var(--d, 1.5s) both; }
+
+/* ---------- A lista como partitura ----------
+   O fio desce da pipa, dobra e corre na horizontal como o eixo do tempo, acima das linhas. Em cima dele, as marcas de ano
+   (2023 no começo do tempo; na virada, um tique que encosta no fio e 2024 logo depois). Embaixo, cada exame é uma linha
+   sobre o campo, com o gráfico pequeno pendurado nas mesmas datas, e da virada do ano desce um traço de 1 px.
+   Alturas fixas, as mesmas do gerador: eixo de 46 px (computador, fio em 38) ou 42 px (telefone, fio em 34); linha de 100 px. */
+.partitura { position: relative; }
+.eixo-tempo svg { display: block; overflow: visible; }
+.eixo-tempo .ano { font-family: var(--texto); font-size: 15px; font-weight: 600; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.eixo-tempo .col { font-family: var(--texto); font-size: 14px; fill: var(--tinta-2); }
+.eixo-tempo .marca-ano { fill: none; stroke: var(--tinta-2); stroke-width: 1; }
+.ex-c .eixo-tempo { height: 46px; }
+.ex-t .eixo-tempo { height: 42px; }
+.ex-t .eixo-tempo .ano { font-size: 14px; }
+.ano-traco { position: absolute; z-index: 0; width: 1px; background: var(--linha-campo); pointer-events: none; }
+
+.linha { position: relative; border-radius: var(--raio); transition: background-color .15s; }
+.linha + .linha::before { content: ''; position: absolute; top: 0; height: 1px; background: var(--linha-campo); }
+/* A folha branca aparece só na linha com o mouse ou o foco: no resto, as linhas ficam no campo */
+.linha:hover, .linha:focus-within { background: var(--branco); }
+.linha h3 a { color: inherit; text-decoration: none; }
+.linha h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.linha:hover h3 a, .linha:focus-within h3 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.linha .mini { position: absolute; top: 0; z-index: 1; pointer-events: none; }
+.ult p:first-child { display: flex; align-items: baseline; gap: 6px; }
+.ult .un { font-size: 15px; line-height: 20px; color: var(--tinta-2); }
+
+/* O gráfico pequeno: mesmo traço, mesmo ponto, mesma regra de escala, valor escrito ao lado */
+.mini { display: block; overflow: visible; }
+.mini .trecho { fill: none; stroke: var(--cor-fio); stroke-width: 1.5; stroke-linecap: round; }
+.mini .pt { fill: var(--escuro); }
+.mini .v { font-family: var(--texto); font-size: 15px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.mini .ano { fill: none; stroke: var(--linha-campo); stroke-width: 1; }
+.ex-t .mini .v { font-size: 14px; }
+
+/* Computador: as linhas vão de x 88 a 1416, com o texto de 104 a 1400; o svg de cada linha começa no x 0 da tela */
+.ex-c .linhas { margin: 0 24px 0 88px; }
+.ex-c .linha { height: 100px; padding: 0 16px; }
+.ex-c .linha + .linha::before { left: 16px; right: 16px; }
+.ex-c .linha .nome { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; }
+.ex-c .linha h3 { font-size: 21px; line-height: 26px; white-space: nowrap; }
+.ex-c .linha .ult { position: absolute; left: 1160px; top: 19px; }
+.ex-c .linha .ult .r { font-size: 34px; line-height: 40px; }
+.ex-c .linha .ult .meta { margin-top: 2px; }
+
+/* Telefone: as linhas vão de x 16 a 374; nome e último valor em cima, a data do último valor embaixo dele */
+.ex-t .linhas { margin: 0 16px; }
+.ex-t .linha { height: 100px; padding: 0 12px 0 32px; }
+.ex-t .linha + .linha::before { left: 32px; right: 12px; }
+.ex-t .linha .topo-l { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.ex-t .linha h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.ex-t .linha p.ult { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.ex-t .linha .ult .r { font-size: 22px; line-height: 26px; }
+.ex-t .linha .ult .un { font-size: 14px; }
+.ex-t .linha .dt { position: relative; z-index: 3; text-align: right; font-size: 14px; line-height: 18px; }
+.ex-t .linha.um-t { height: auto; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 32px; }
+.um-t p { flex: 1; font-size: 14px; line-height: 18px; color: var(--tinta-2); }
+.um-t strong { display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--tinta); }
+
+/* Com um valor só: grade sobre o campo, sem caixa */
+.ex-c .um-sec { margin: 20px 40px 0 104px; }
+.um-cab { display: flex; align-items: baseline; gap: 16px; height: 28px; }
+.um-cab h2 { font-size: 22px; line-height: 28px; white-space: nowrap; }
+.um-cab p { font-size: 15px; line-height: 20px; color: var(--tinta-2); }
+.um-grade { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 34px); grid-auto-flow: column; column-gap: 56px; margin-top: 8px; border-top: 1px solid var(--linha-campo); border-bottom: 1px solid var(--linha-campo); }
+.um-grade li { position: relative; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--linha-campo); font-size: 15px; line-height: 20px; }
+.um-grade li:nth-child(5n + 1) { border-top: 0; }
+.um-grade .n { color: inherit; text-decoration: none; }
+.um-grade .n::after { content: ''; position: absolute; inset: 0; }
+.um-grade li:hover .n, .um-grade .n:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.um-grade .val { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.um-grade .un { width: 92px; font-size: 14px; color: var(--tinta-2); }
+.um-grade .dt { font-size: 14px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+/* Laudo aguardando, pendurado no fio antes de ele virar o eixo (aguardando-c). O ponto é o do sistema (.fio-item.aceso);
+   o fio que passa por ele é o de entrada, que para 18 px antes e recomeça 18 px depois. */
+.ex-c.ls .fio-item.aviso-l { margin: 20px 40px 0 104px; padding: 0; height: 68px; --fio-x: -32px; --py: 34px; --vao: 18px; }
+.ex-c .aviso-l::before, .ex-c .aviso-l::after { display: none; }
+.ex-c .aviso { display: flex; align-items: center; gap: 20px; height: 68px; padding: 0 14px 0 16px; }
+.ex-c .aviso p { flex: 1; font-size: 15px; line-height: 22px; }
+.ex-c .aviso strong { font-weight: 600; }
+
+/* ---------- ls: cabeçalho das listas, vazio e "não encontrado", computador ---------- */
+.ex-c.ls .cab-l { display: flex; align-items: baseline; gap: 16px; height: 36px; margin: 22px 40px 0 104px; }
+.ex-c.ls .cab-l h2 { font-size: 28px; line-height: 34px; white-space: nowrap; }
+.ex-c.ls .cab-l p { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ex-c.ls .eixo-l { height: 22px; margin: 10px 40px 0 104px; }
+.ex-c.ls .fio { margin-top: 6px; --fio-x: 72px; --py: 36px; --entre: 10px; }
+.ex-c.ls .fio-item { padding: 0 40px 0 104px; }
+
+/* lh: a lista com o back de hoje, uma tabela só */
+.ex-c.lh .hoje { --py: 19px; }
+.hoje-tab { overflow: hidden; }
+.hoje-tab thead th:nth-child(n + 2) { width: 200px; }
+.hoje-tab table { width: 100%; border-collapse: collapse; }
+.hoje-tab th, .hoje-tab td { padding: 8px 20px; font-size: 15px; line-height: 21px; text-align: left; }
+.hoje-tab thead th { padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--tinta-2); border-bottom: 1px solid var(--linha-campo); }
+.hoje-tab tbody th { font-weight: 400; }
+.hoje-tab tbody th a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--linha-campo); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hoje-tab tbody th a:hover { text-decoration-color: var(--forte); }
+.hoje-tab tbody tr + tr > * { border-top: 1px solid var(--linha-clara); }
+.hoje-tab .d { text-align: right; }
+.hoje-tab .val { font-weight: 600; }
+.hoje-tab .un, .hoje-tab .dt { color: var(--tinta-2); }
+
+.ex-c .vazio { --py: 45px; }
+.ex-c .vazio-folha { max-width: 760px; padding: 28px 32px 30px; }
+.ex-c .vazio-folha :is(h2, h3) { font-size: 30px; line-height: 36px; }
+.ex-c .vazio-folha p { margin-top: 10px; max-width: 62ch; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.vazio-folha .acoes { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+
+/* ---------- ls: cabeçalho da lista e vazio, telefone ---------- */
+.ex-t.ls .cab-l { height: 52px; margin: 14px 16px 0 48px; }
+.ex-t.ls .cab-l h2 { font-size: 24px; line-height: 30px; }
+.ex-t.ls .cab-l p { margin-top: 4px; font-size: 14px; line-height: 18px; color: var(--tinta-2); }
+.ex-t.ls .eixo-l { height: 16px; margin: 6px 16px 0 48px; }
+.ex-t.ls .fio { margin-top: 6px; --fio-x: 28px; --py: 25px; --entre: 10px; }
+.ex-t.ls .fio-item { padding: 0 16px 0 48px; }
+.ex-t .vazio { --py: 34px; }
+.ex-t .vazio-folha { padding: 20px 18px 22px; }
+.ex-t .vazio-folha h3 { font-size: 22px; line-height: 28px; }
+.ex-t .vazio-folha p { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+
+/* ---------- cv: o gráfico aberto, computador ---------- */
+.ex-c.cv .cab { height: 100px; margin: 20px 40px 0 104px; }
+.ex-c.cv .cab h2 { margin-top: 8px; font-size: 34px; line-height: 40px; white-space: nowrap; }
+.ex-c.cv .cab .meta { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.ex-c .escala { margin: 4px 40px 0 104px; max-width: 860px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.tab-sec { margin: 16px 40px 0 104px; }
+.tab-sec h3 { font-size: 22px; line-height: 28px; }
+.tabela { margin-top: 8px; overflow: hidden; }
+.tabela table { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { padding: 10px 16px; text-align: left; font-size: 15px; line-height: 22px; vertical-align: top; }
+.tabela thead th { padding-top: 9px; padding-bottom: 9px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--tinta-2); border-bottom: 1px solid var(--linha-campo); white-space: nowrap; }
+.tabela tbody th { font-weight: 400; }
+.tabela tbody tr + tr > * { border-top: 1px solid var(--linha-clara); }
+.tabela .d { text-align: right; }
+.tabela .acoes-l { white-space: nowrap; }
+.tabela .acoes-l a { font-weight: 600; color: var(--forte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tabela .acoes-l a + a { margin-left: 20px; }
+/* Laudo da família ainda sem conferência do médico: dito em texto, na linha de baixo, sem cor própria e sem ícone */
+.tabela .nota { display: block; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* O valor escolhido: balão de papel acima da linha, preso ao ponto por um traço de 1 px */
+.ligacao { position: absolute; width: 1px; background: var(--forte); }
+.balao { position: absolute; padding: 12px 20px 18px; border-color: var(--forte); }
+.b-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.b-topo h3 { font-size: 22px; line-height: 28px; }
+.b-meio { display: flex; align-items: center; gap: 24px; margin-top: 6px; }
+.b-val { display: flex; align-items: baseline; gap: 6px; }
+.b-val .r { font-size: 40px; line-height: 44px; font-variant-numeric: tabular-nums; }
+.b-val .un { font-size: 17px; color: var(--tinta-2); }
+.b-linha { font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.b-linha + .b-linha { margin-top: 2px; }
+.b-acoes { display: flex; gap: 12px; margin-top: 14px; }
+.b-texto { margin-top: 12px; font-size: 15px; line-height: 22px; }
+.balao .rotulo-campo { margin-top: 12px; }
+.balao .meta { margin-top: 10px; }
+.b-campo { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.b-campo .campo { width: 150px; }
+.campo input { letter-spacing: .12em; }
+.campo.errado { border: 2px solid var(--tinta); }
+.b-erro { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--tinta); }
+.b-erro strong { font-weight: 600; }
+.linkish { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--forte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Referências impressas diferentes: cada uma como veio, lado a lado, no alto à direita e acima da linha do gráfico */
+.refs-c { position: absolute; left: 640px; top: 128px; width: 540px; padding: 14px 20px 16px; }
+.refs-c h3 { font-size: 22px; line-height: 28px; }
+.refs-par { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 10px; }
+.rl-nome { font-size: 15px; line-height: 22px; font-weight: 600; }
+.rl-txt { margin-top: 4px; font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.refs-c > .meta { margin-top: 10px; }
+
+/* ---------- cv: o gráfico aberto, telefone ---------- */
+.ex-t.cv .cab { height: 100px; margin: 4px 16px 0 48px; }
+.ex-t.cv .cab h2 { margin-top: 2px; font-size: 22px; line-height: 28px; }
+.ex-t.cv .cab .meta { margin-top: 2px; font-size: 14px; line-height: 20px; }
+.ex-t .grafico { margin-top: 8px; }
+.ex-t .escala { margin: 4px 16px 0 48px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.tab-t { margin: 10px 16px 0 48px; padding: 8px 12px 2px; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); }
+.tab-t h3 { padding-bottom: 6px; font-size: 15px; line-height: 20px; font-weight: 600; border-bottom: 1px solid var(--linha-campo); }
+.tab-t h3 span { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--tinta-2); }
+.tab-t li + li { border-top: 1px solid var(--linha-clara); }
+/* Cada linha é um botão de 48 px ou mais: data e valor em cima, laboratório embaixo */
+.tab-t .linha-pt { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; width: 100%; min-height: 48px; padding: 6px 0; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tab-t .linha-pt .c2 { font-weight: 600; }
+.tab-t .linha-pt .c3 { grid-column: 1 / -1; font-size: 14px; color: var(--tinta-2); }
+
+/* O ponto escolhido no telefone: folha presa ao pé, no lugar da doca */
+.ex-t .folha-ponto { padding: 10px 16px 16px; background: var(--branco); border-top: 1px solid var(--forte); }
+.fp-topo { display: flex; align-items: center; justify-content: space-between; }
+.fp-topo h3 { font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ex-t .folha-ponto .b-val { margin-top: 2px; }
+.ex-t .folha-ponto .b-linha { margin-top: 4px; }
+.ex-t .folha-ponto .quem-t { margin-top: 8px; }
+.fp-acoes { display: flex; gap: 10px; margin-top: 14px; }
+.fp-acoes .btn:first-child { flex: 1; }
+
+/* Baixar no telefone: a mesma folha, trocada pelo código do SMS */
+.ex-t .folha-baixar { padding: 14px 16px 14px; }
+.folha-baixar h3 { font-size: 21px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.folha-baixar .b-texto { margin-top: 8px; }
+.folha-baixar .rotulo-campo { margin-top: 12px; }
+.folha-baixar .campo { margin-top: 6px; min-height: 48px; }
+.folha-baixar .btn.cheio { margin-top: 12px; }
+.bt-pe { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.bt-pe .btn { min-height: 44px; }
+.folha-baixar .meta { margin-top: 2px; }

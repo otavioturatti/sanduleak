@@ -1,0 +1,5 @@
+/* Letras da marca Sanduleak, versão 0.2 (21/11/2026). A Redonda é para títulos e destaques; o texto corrido segue em Inter. */
+:root {
+  --sanduleak-letra-titulo: 'Sanduleak Redonda', Figtree, Inter, system-ui, sans-serif;
+  --sanduleak-letra-texto: Inter, system-ui, sans-serif;
+}

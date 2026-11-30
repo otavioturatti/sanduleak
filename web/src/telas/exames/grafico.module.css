@@ -1,0 +1,173 @@
+/* Exames: o gráfico de um exame (maquetes/40-exames.html, quadros curva-c, curva-t, ponto-c, ponto-familia-c,
+   ponto-t, depois-c, unidades-c, baixar-c, baixar-erro-c, baixar-travado-c, muitos-pedidos-c, baixar-t).
+   O fio de entrada desce pela margem, dobra e vira o eixo do tempo embaixo do gráfico; a linha do gráfico é o mesmo
+   traço, parando antes de cada ponto. O svg começa na borda esquerda da tela: o x dele é o x dela. Nada aqui pinta
+   valor, faixa ou limite: a referência é texto copiado do laudo. */
+
+.tela { font-variant-numeric: tabular-nums; }
+.redonda { composes: redonda from '../../estilo/comum.module.css'; }
+.soLeitor { composes: soLeitor from '../../estilo/comum.module.css'; }
+.meta { composes: meta from '../../estilo/comum.module.css'; }
+
+/* ---------- Cabeçalho: voltar para a lista, o nome do exame, a unidade e as datas ---------- */
+.cab { position: relative; min-height: 100px; margin: 20px 40px 0 104px; }
+.cabComReferencias .titulo, .cabComReferencias .cab > .meta { max-width: calc(100% - 640px); }
+/* Voltar para a lista: o botão neutro do sistema, compacto, no alto e alinhado com o nome do exame */
+.volta { vertical-align: top; }
+.titulo { margin-top: 12px; font-size: 34px; line-height: 40px; color: var(--tinta); }
+.cab > .meta { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; }
+
+/* Referências impressas diferentes: cada uma como veio, lado a lado, no alto à direita e acima da linha do gráfico */
+/* A caixa termina onde termina o eixo do tempo (224 px da borda do quadro, 184 da margem do cabeçalho) */
+.referencias { position: absolute; top: 0; right: 184px; z-index: 1; width: 540px; padding: 14px 20px 16px; }
+.referencias h3 { font-size: 22px; line-height: 28px; color: var(--tinta); }
+.referenciasPar { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 12px; margin-top: 10px; }
+.rlNome { font-size: var(--letra-controle); line-height: 22px; font-weight: 600; }
+.rlTexto { margin-top: 4px; font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.referencias > .meta { margin-top: 10px; }
+.atrasDoBalao { visibility: hidden; }
+
+/* ---------- O gráfico ---------- */
+.grafico { position: relative; margin: 0; }
+.grafico svg { display: block; max-width: none; overflow: visible; }
+.trecho { fill: none; stroke: var(--cor-fio); stroke-width: 1.5; stroke-linecap: round; }
+.pt { fill: var(--escuro); transition: fill var(--rapido) var(--saida); }
+.ptAceso { fill: var(--forte); }
+.anel { fill: none; stroke: var(--forte); stroke-width: 1; }
+.alvo { fill: transparent; }
+.foco { fill: none; stroke: none; }
+.pontoG { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+/* O ponto responde como toda coisa que abre: acende (--escuro para --forte), sem crescer. No mouse, no foco (com o
+   anel de 2 px), e quando a linha dele na tabela está sob o mouse ou o foco (ptDestacado) */
+.pontoG:focus-visible .foco { stroke: var(--forte); stroke-width: 2; }
+@media (hover: hover) and (pointer: fine) { .pontoG:hover .pt { fill: var(--forte); } }
+.pontoG:focus-visible .pt, .ptDestacado { fill: var(--forte); }
+.v { font-family: var(--titulo); font-size: 26px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.tique { fill: none; stroke: var(--tinta-2); stroke-width: 1; }
+.data { font-family: var(--texto); font-size: var(--letra-apoio); fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.lab, .marca { font-family: var(--texto); font-size: var(--letra-apoio); fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.lab { font-size: var(--letra-minima); }
+/* A linha se desenha trecho por trecho só na primeira vez que o gráfico da criança abre nesta visita (.primeiraVez,
+   regras.ts); nas outras, aparece inteira, com os pontos */
+@keyframes traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+:global(html:not(.parado)) .primeiraVez .trecho { stroke-dasharray: 1; animation: traco .45s linear var(--d, 1.5s) both; }
+@media (prefers-reduced-motion: reduce) { .trecho { animation: none !important; stroke-dasharray: none !important; } }
+
+.escala { margin: 4px 40px 0 104px; max-width: 860px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+
+/* ---------- A tabela equivalente ao gráfico, com as mesmas ações ---------- */
+.tabSec { margin: 16px 40px 0 104px; }
+.tabSec h3 { font-size: 22px; line-height: 28px; color: var(--tinta); }
+.tabela { margin-top: 8px; overflow-x: auto; }
+.tabela table { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { padding: 10px 16px; text-align: left; font-size: var(--letra-controle); line-height: 22px; vertical-align: top; }
+.tabela thead th { padding-top: 9px; padding-bottom: 9px; font-size: var(--letra-apoio); line-height: 18px; font-weight: 600; color: var(--tinta-2); border-bottom: 1px solid var(--linha-campo); white-space: nowrap; }
+.tabela tbody th { font-weight: 400; }
+.tabela tbody tr + tr > * { border-top: 1px solid var(--linha-clara); }
+.tabela .d { text-align: right; }
+/* A linha do valor aberto no balão fica marcada: a linha e o ponto são a mesma coleta */
+.tabela tbody tr > * { transition: background-color var(--rapido) var(--saida); }
+.tabela tbody tr[aria-current='true'] > * { background-color: var(--claro); }
+/* A referência impressa e a unidade não quebram no meio ("Inferior a 170 mg/dL"); o laboratório quebra antes delas */
+.tabela td:nth-child(4) { white-space: nowrap; }
+.tabela td:nth-child(3) { max-width: 240px; }
+.acoesDaLinha { white-space: nowrap; }
+/* "Ver o laudo" e "Baixar o laudo": o link de texto do sistema (o sublinhado engrossa no mouse, no foco e no dedo); o
+   botão perde o desenho de botão */
+.acaoDaLinha { composes: link from '../../estilo/comum.module.css'; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
+.acaoDaLinha + .acaoDaLinha { margin-left: 20px; }
+/* Quem olha não abre a página deste laudo: o porquê, em texto, no lugar de "Ver o laudo" */
+.semLaudoNaLinha { display: block; max-width: 22ch; white-space: normal; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.semLaudoNaLinha + .acaoDaLinha { margin-top: 4px; }
+/* Laudo da família: o que falta (ou quem já conferiu) dito em texto, na linha de baixo, sem cor própria e sem ícone */
+.nota { display: block; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+
+/* ---------- O resumo ao passar o mouse num ponto: papel pequeno ao lado dele, sem pegar o clique ----------
+   O resumo e o balão entram como tudo o que entra no lugar (comum.entra). */
+.resumo { position: absolute; z-index: 3; display: flex; flex-direction: column; padding: 8px 12px 8px; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.rData { font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.rValor { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--tinta); }
+.rUnidade { font-size: var(--letra-apoio); font-weight: 400; color: var(--tinta-2); }
+.rLab { font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.rDica { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--linha-clara); font-size: var(--letra-minima); line-height: 18px; color: var(--tinta-2); }
+
+/* ---------- O valor escolhido: balão de papel acima da linha, preso ao ponto por um traço de 1 px ---------- */
+.ligacao { position: absolute; width: 1px; background: var(--forte); pointer-events: none; }
+/* Aberto pela tabela, o balão rola para a vista com um respiro, sem encostar na borda da janela */
+.balao { position: absolute; z-index: 2; padding: 12px 20px 18px; scroll-margin: 16px; }
+.balao:focus { outline: none; }
+.balao:focus-visible { outline: 2px solid var(--forte); outline-offset: 2px; }
+.bTopo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.bTopo h3, .fpTopo h3 { font-size: 22px; line-height: 28px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.bMeio { display: flex; align-items: center; gap: 24px; margin-top: 6px; }
+.bVal { display: flex; align-items: baseline; gap: 6px; }
+.bVal .redonda { font-size: 40px; line-height: 44px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.bVal .un { font-size: 17px; color: var(--tinta-2); }
+.bLinha { font-size: var(--letra-controle); line-height: 22px; font-variant-numeric: tabular-nums; }
+.bLinha + .bLinha { margin-top: 2px; }
+.bAcoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.bTexto { margin-top: 12px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); }
+/* No lugar de "Ver o laudo", quando quem olha não abre a página: o porquê, sem dizer nada do laudo */
+.semLaudo { margin-top: 12px; max-width: 56ch; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); text-wrap: pretty; }
+.bErro { margin-top: 10px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); }
+.bErro strong { font-weight: 600; }
+.baixado { margin-top: 12px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta); }
+.baixado strong { font-weight: 600; }
+.bCampo { margin-top: 12px; }
+/* O erro do código numa frase só, como na maquete (o título em negrito, sem quebrar a linha) */
+.bCampo p strong { display: inline; }
+.baixar > .meta { margin-top: 10px; }
+.baixar:focus { outline: none; }
+.linkish { min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: var(--letra-controle); color: var(--forte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.linkish:disabled { color: var(--tinta-2); cursor: default; text-decoration: none; }
+
+/* ---------- Telefone ---------- */
+.tabT { margin: 10px 16px 0 48px; padding: 8px 12px 2px; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); }
+.tabT h3 { padding-bottom: 6px; font-size: var(--letra-controle); line-height: 20px; font-weight: 600; border-bottom: 1px solid var(--linha-campo); color: var(--tinta); }
+.tabT h3 span { margin-left: 6px; font-size: var(--letra-apoio); font-weight: 400; color: var(--tinta-2); }
+.tabT ul { margin: 0; padding: 0; list-style: none; }
+.tabT li + li { border-top: 1px solid var(--linha-clara); }
+/* Cada linha é um botão de 48 px ou mais: data e valor em cima, laboratório embaixo. É a linha que abre do sistema
+   (linhaQueAbre, com data-abre no botão e data-nome na data): sob o dedo, a folha aparece atrás dela até a borda da
+   caixa; sobre o papel branco, no tom de apertado */
+.tabT ul { --fundo-que-abre: var(--fundo-apertado); }
+.linhaPt { composes: linhaQueAbre from '../../estilo/comum.module.css'; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; width: 100%; min-height: 48px; padding: 6px 0; border: 0; background: none; text-align: left; font: inherit; font-size: var(--letra-controle); line-height: 20px; color: var(--tinta); font-variant-numeric: tabular-nums; cursor: pointer; }
+.linhaPt .c2 { font-weight: 600; }
+.linhaPt .c3 { grid-column: 1 / -1; font-size: var(--letra-apoio); color: var(--tinta-2); }
+
+/* O ponto escolhido no telefone: folha presa ao pé, por cima da doca, sem escurecer a tela de trás. Ela sobe do pé ao
+   abrir (como a folha do Diálogo), e tocar no gráfico de trás fecha (Grafico.tsx, FolhaDoPonto) */
+@keyframes sobe { from { translate: 0 100%; } }
+.folhaDoPonto { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: calc(100dvh - 24px); margin: 0; padding: 10px 16px max(16px, env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--forte); background: var(--branco); color: var(--tinta); overflow: auto; }
+.folhaDoPonto[open] { animation: sobe var(--folha-sobe) var(--saida); }
+.folhaDoPonto::backdrop { background: transparent; }
+.fpTopo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.folhaDoPonto .bVal { margin-top: 2px; }
+.folhaDoPonto .bLinha { margin-top: 4px; }
+.quemT { margin-top: 8px; }
+.fpAcoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.fpAcoes > :first-child { flex: 1; }
+.folhaDoPonto .baixar h3 { font-size: 21px; line-height: 26px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.folhaDoPonto .bTexto { margin-top: 8px; }
+.confirmarNoTelefone { margin-top: 12px; }
+.btPe { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.folhaDoPonto .baixar > .meta { margin-top: 2px; }
+
+@media (max-width: 1279.98px) and (min-width: 720px) {
+  /* Sem lugar à direita do nome: as referências entram embaixo do cabeçalho, antes do gráfico */
+  .referencias { position: static; width: auto; max-width: 760px; margin: 12px 0 8px; }
+  .cabComReferencias .titulo, .cabComReferencias .cab > .meta { max-width: none; }
+}
+
+@media (max-width: 719.98px) {
+  .cab { min-height: 100px; margin: 8px 16px 0 48px; }
+  .titulo { margin-top: 8px; font-size: 22px; line-height: 28px; }
+  .cab > .meta { margin-top: 2px; font-size: var(--letra-apoio); line-height: 20px; }
+  .grafico { margin-top: 8px; }
+  .v { font-size: 22px; }
+  .escala { margin: 4px 16px 0 48px; font-size: var(--letra-apoio); line-height: 20px; }
+  .referencias { position: static; width: auto; margin: 10px 16px 0 48px; padding: 12px 12px 14px; }
+  .referencias h3 { font-size: var(--letra-controle); line-height: 20px; font-weight: 600; font-family: var(--texto); }
+  .referenciasPar { grid-template-columns: 1fr; }
+  .rlTexto { font-size: 20px; line-height: 26px; }
+}

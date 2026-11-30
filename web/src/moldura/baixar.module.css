@@ -1,0 +1,10 @@
+/* A folha do código do dia, por cima da tela (a cópia do laudo, a linha do tempo em PDF). */
+.parada { flex-basis: 100%; margin-top: 12px; }
+.texto { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+.campo { margin-top: 16px; }
+.outro { margin-top: 12px; }
+/* Baixado: a frase no lugar, em tinta, sem cor de sucesso. A região fica no lugar vazia, para o leitor de tela ler
+   o texto quando ele entra. */
+.feito { flex-basis: 100%; margin-top: 8px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); text-wrap: pretty; }
+.feito:empty { margin-top: 0; }
+.feito strong { font-weight: 600; }

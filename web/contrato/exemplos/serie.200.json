@@ -1,0 +1,16 @@
+{
+  "exameId": "colesterol_hdl",
+  "nome": "Colesterol HDL",
+  "unidade": "mg/dL",
+  "casasDecimais": 0,
+  "pontos": [
+    {
+      "dataColeta": "2024-03-06",
+      "valor": 56,
+      "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+      "referencia": "Desejável: Maior que 45 mg/dL",
+      "documentId": "01a21ad7-975a-76c9-ac80-b941b4c11f42",
+      "enviadoPor": "01a21ad6-2274-7b23-87f2-51e0a3d940f3"
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanduleak: três arranjos da tela de conferir</title>
+<!--
+  Maquete para escolha. Nada aqui é código do produto.
+  Abra este arquivo no Chrome. Para ver um arranjo em tamanho real, use os links "abrir em tamanho real"
+  (ou acrescente ?ver=1c, 1t, 2c, 2t, 3c, 3t ao endereço: c é computador, t é telefone).
+  Dado fictício: laudo gerado por código, de criança inventada.
+-->
+<style>
+@font-face {
+  font-family: 'Sanduleak Redonda';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../identidade/marca/fonte/SanduleakRedonda-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+:root {
+  --escuro: #0E2F33;
+  --petroleo: #17877A;
+  --forte: #147A6E;
+  --claro: #E3F2EF;
+  --branco: #FFFFFF;
+  --linha: #C9DBD7;      /* linha de 1 px sobre branco: Petróleo escuro a 22% */
+  --apoio: #4A6266;      /* texto de apoio: contraste 6,4 sobre branco */
+  --titulo: 'Sanduleak Redonda', Inter, system-ui, sans-serif;
+  --texto: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--texto); color: var(--escuro); background: var(--branco); font-size: 16px; line-height: 1.5; }
+button, input { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- A página de escolha ---------- */
+.folha { max-width: 1240px; margin: 0 auto; padding: 40px 24px 96px; }
+.folha > header h1 { font-family: var(--titulo); font-weight: 400; font-size: 40px; line-height: 1.15; }
+.folha > header p { max-width: 74ch; margin-top: 12px; color: var(--apoio); }
+.resumo { margin-top: 24px; border: 1px solid var(--linha); border-radius: 8px; padding: 16px 20px; max-width: 86ch; }
+.resumo h2 { font-size: 15px; font-weight: 600; }
+.resumo ul { margin: 8px 0 0; padding-left: 20px; color: var(--apoio); font-size: 15px; }
+.resumo li + li { margin-top: 4px; }
+.opcao { margin-top: 64px; border-top: 1px solid var(--escuro); padding-top: 24px; }
+.opcao > h2 { font-family: var(--titulo); font-weight: 400; font-size: 30px; line-height: 1.2; }
+.opcao > .ideia { margin-top: 6px; max-width: 74ch; }
+.pesos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 32px; margin-top: 16px; max-width: 980px; font-size: 15px; }
+.pesos b { display: block; font-weight: 600; }
+.pesos span { color: var(--apoio); }
+.vitrine { display: flex; gap: 32px; align-items: flex-start; margin-top: 28px; flex-wrap: wrap; }
+.vitrine figure { margin: 0; }
+.vitrine figcaption { font-size: 13px; color: var(--apoio); margin-top: 8px; }
+.vitrine figcaption a { color: var(--forte); }
+.moldura { border: 1px solid var(--escuro); border-radius: 10px; overflow: hidden; background: var(--branco); }
+.moldura.c { width: 792px; height: 495px; }
+.moldura.t { width: 254px; height: 549px; border-radius: 22px; }
+.moldura > .tela { transform-origin: 0 0; }
+.moldura.c > .tela { width: 1440px; height: 900px; transform: scale(.55); }
+.moldura.t > .tela { width: 390px; height: 844px; transform: scale(.651); }
+body.so { background: var(--branco); }
+body.so .folha { display: none; }
+body.so .tela { margin: 0 auto; border: 0; }
+body.so .tela.c { width: 100%; max-width: 1440px; height: 100vh; min-height: 720px; }
+body.so .tela.t { width: 100%; max-width: 390px; height: 100vh; min-height: 720px; margin: 0; }
+@media (min-width: 560px) { body.so .tela.t { margin: 0 auto; border-left: 1px solid var(--linha); border-right: 1px solid var(--linha); } }
+
+/* ---------- O que é comum às três telas ---------- */
+.tela { display: flex; flex-direction: column; background: var(--branco); color: var(--escuro); font-size: 16px; overflow: hidden; position: relative; }
+.topo { display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 32px; border-bottom: 1px solid var(--linha); flex: none; }
+.topo img { height: 30px; width: auto; display: block; }
+.topo .crianca { font-weight: 600; }
+.topo .crianca small { font-weight: 400; color: var(--apoio); font-size: 14px; margin-left: 8px; }
+.topo .ficticio { margin-left: auto; font-size: 13px; color: var(--apoio); border: 1px solid var(--linha); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.t .topo { height: 56px; padding: 0 16px; gap: 12px; }
+.t .topo img { height: 26px; }
+.t .topo .crianca small, .t .topo .ficticio { display: none; }
+.aviso-ficticio-t { display: none; }
+.t .aviso-ficticio-t { display: block; font-size: 12px; color: var(--apoio); padding: 6px 16px; border-bottom: 1px solid var(--linha); flex: none; }
+
+.cabeca { padding: 24px 32px 20px; flex: none; }
+.cabeca .passos { font-size: 13px; color: var(--apoio); letter-spacing: .02em; }
+.cabeca .passos b { color: var(--escuro); font-weight: 600; }
+.cabeca h3 { font-family: var(--titulo); font-weight: 400; font-size: 32px; line-height: 1.15; margin-top: 6px; }
+.cabeca .laudo { margin-top: 6px; color: var(--apoio); font-size: 15px; }
+.t .cabeca { padding: 16px 16px 12px; }
+.t .cabeca h3 { font-size: 26px; }
+.t .cabeca .laudo { font-size: 14px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--forte); background: var(--branco); color: var(--forte); font-weight: 600; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.botao.cheio { background: var(--forte); color: var(--branco); }
+.botao.calmo { border-color: var(--linha); color: var(--escuro); font-weight: 500; }
+.botao[aria-disabled="true"] { background: var(--branco); color: var(--apoio); border-color: var(--linha); cursor: default; }
+.link { color: var(--forte); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; font-size: 15px; }
+
+/* O item em dúvida: o que está impresso, o que o leitor entendeu, por que parou, e a decisão. */
+.item { border: 1px solid var(--escuro); border-radius: 8px; background: var(--branco); }
+.item + .item { margin-top: 12px; }
+.item .faixa { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
+.item .faixa .ordem { font-size: 13px; color: var(--apoio); white-space: nowrap; }
+.item .faixa .nome { font-weight: 600; }
+.item .corpo { padding: 14px 16px 16px; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--linha); border-radius: 6px; }
+.par > div { padding: 10px 12px; }
+.par > div + div { border-left: 1px solid var(--linha); }
+.par .rotulo { font-size: 12px; color: var(--apoio); text-transform: uppercase; letter-spacing: .05em; }
+.par .valor { font-family: var(--titulo); font-size: 26px; line-height: 1.2; margin-top: 2px; }
+.par .valor small { font-family: var(--texto); font-size: 14px; color: var(--apoio); margin-left: 4px; }
+.par .ref { font-size: 13px; color: var(--apoio); margin-top: 2px; }
+.motivo { margin-top: 10px; font-size: 14px; background: var(--claro); border-radius: 6px; padding: 8px 12px; }
+.acoes { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.corrigir { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.corrigir label { font-size: 14px; font-weight: 600; grid-column: 1 / -1; }
+.corrigir label span { font-weight: 400; color: var(--apoio); }
+.campo { display: flex; align-items: center; border: 1px solid var(--escuro); border-radius: 8px; min-height: 44px; padding: 0 12px; outline: 2px solid var(--petroleo); outline-offset: 2px; }
+.campo input { border: 0; outline: 0; width: 100%; min-width: 0; font-family: var(--titulo); font-size: 22px; background: none; }
+.campo .un { color: var(--apoio); font-size: 14px; white-space: nowrap; }
+.decidido { margin-top: 10px; font-size: 14px; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.decidido b { font-weight: 600; }
+
+.recolhidos { display: flex; align-items: center; gap: 12px; border: 1px solid var(--linha); border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 15px; }
+.recolhidos .conta { font-family: var(--titulo); font-size: 22px; line-height: 1; }
+.recolhidos .link { margin-left: auto; }
+.rodape { display: flex; align-items: center; gap: 16px; padding: 14px 32px; border-top: 1px solid var(--linha); background: var(--branco); flex: none; }
+.rodape .falta { font-size: 14px; color: var(--apoio); margin-right: auto; }
+.t .rodape { padding: 10px 16px; gap: 10px; flex-direction: column; align-items: stretch; }
+.t .rodape .falta { margin: 0; text-align: center; font-size: 13px; }
+.laudo-img { background: var(--claro); overflow: hidden; position: relative; }
+.laudo-img img { display: block; width: 100%; height: auto; border: 1px solid var(--linha); background: var(--branco); }
+.laudo-img .lupa { display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 8px; }
+.laudo-img .lupa .botao { min-height: 36px; padding: 0 12px; font-size: 13px; background: var(--branco); }
+.laudo-img .lupa .onde { margin-right: auto; align-self: center; font-size: 13px; color: var(--apoio); }
+.t .par .rotulo { font-size: 11px; letter-spacing: .03em; }
+.t .par .valor { font-size: 24px; }
+.rolavel { overflow: auto; min-height: 0; }
+
+/* ---------- Arranjo 1: lado a lado ---------- */
+.a1 .meio { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); flex: 1; min-height: 0; border-top: 1px solid var(--linha); }
+.a1 .meio .laudo-img { padding: 20px 24px; border-right: 1px solid var(--linha); }
+.a1 .meio .lista { padding: 20px 32px 20px 24px; }
+.a1 .meio h4 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.a1.t .meio { display: flex; flex-direction: column; }
+.a1.t .meio .laudo-img { padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--linha); height: 212px; flex: none; }
+.a1.t .meio .lista { padding: 14px 16px; flex: 1; }
+
+/* ---------- Arranjo 2: um de cada vez ---------- */
+.a2 .meio { flex: 1; min-height: 0; border-top: 1px solid var(--linha); display: grid; grid-template-columns: minmax(0, 1fr) 520px; }
+.a2 .meio .laudo-img { padding: 20px 24px; border-right: 1px solid var(--linha); }
+.a2 .foco { padding: 24px 32px; display: flex; flex-direction: column; }
+.a2 .conta-passo { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.a2 .conta-passo .n { font-family: var(--titulo); font-size: 26px; }
+.a2 .trilho { display: flex; gap: 6px; margin-left: auto; }
+.a2 .trilho i { width: 28px; height: 4px; border-radius: 2px; background: var(--linha); }
+.a2 .trilho i.feito, .a2 .trilho i.agora { background: var(--forte); }
+.a2 .trilho i.agora { outline: 1px solid var(--escuro); outline-offset: 2px; }
+.a2 .foco .item .par .valor { font-size: 34px; }
+.a2 .navegar { display: flex; gap: 8px; margin-top: 16px; }
+.a2 .navegar .botao.cheio { margin-left: auto; }
+.a2 .depois { margin-top: auto; padding-top: 16px; font-size: 14px; color: var(--apoio); }
+.a2.t .meio { display: flex; flex-direction: column; }
+.a2.t .meio .laudo-img { order: 2; padding: 10px 16px 16px; border-right: 0; border-top: 1px solid var(--linha); flex: 1; min-height: 0; }
+.a2.t .foco { padding: 14px 16px; flex: none; }
+.a2.t .foco .item .par .valor { font-size: 28px; }
+
+/* ---------- Arranjo 3: a lista do laudo ---------- */
+.a3 .meio { flex: 1; min-height: 0; border-top: 1px solid var(--linha); }
+.a3 .coluna { max-width: 820px; margin: 0 auto; padding: 24px 32px 32px; }
+.a3 .ver-laudo { display: flex; align-items: center; gap: 12px; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; font-size: 15px; }
+.a3 .ver-laudo img { width: 46px; height: 60px; object-fit: cover; object-position: top; border: 1px solid var(--linha); }
+.a3 .ver-laudo .botao { margin-left: auto; }
+.a3 h4 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+.a3 .linha { display: grid; grid-template-columns: minmax(0, 1.5fr) 110px 110px minmax(0, 1.4fr); gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--linha); font-size: 15px; }
+.a3 .linha.titulo { border-top: 0; padding: 0 0 6px; font-size: 12px; color: var(--apoio); text-transform: uppercase; letter-spacing: .05em; }
+.a3 .linha .num { font-family: var(--titulo); font-size: 20px; line-height: 1.2; }
+.a3 .linha .num small { font-family: var(--texto); font-size: 13px; color: var(--apoio); margin-left: 3px; }
+.a3 .linha .nome { font-weight: 600; }
+.a3 .linha .porque { font-size: 13px; color: var(--apoio); font-weight: 400; display: block; margin-top: 2px; }
+.a3 .linha .acoes { margin: 0; }
+.a3 .linha .acoes .botao { min-height: 40px; padding: 0 14px; }
+.a3 .aberta { border: 1px solid var(--escuro); border-radius: 8px; padding: 4px 16px 14px; margin: 8px -16px; }
+.a3 .aberta .linha { border-top: 0; }
+.a3 .aberta .corrigir { margin-top: 0; max-width: 420px; }
+.a3.t .coluna { padding: 14px 16px 20px; }
+.a3.t .linha { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.a3.t .linha.titulo { display: none; }
+.a3.t .linha .nome, .a3.t .linha .acoes { grid-column: 1 / -1; }
+.a3.t .linha .num::before { content: attr(data-rotulo); display: block; font-family: var(--texto); font-size: 11px; color: var(--apoio); text-transform: uppercase; letter-spacing: .05em; }
+.a3.t .aberta { margin: 8px -8px; padding: 4px 8px 12px; }
+</style>
+</head>
+<body>
+
+<div class="folha">
+  <header>
+    <h1>Três arranjos da tela de conferir</h1>
+    <p>A mesma situação nas três: o laudo fictício do Laboratório Quelvara foi lido, 15 valores passaram sem dúvida e 2 pararam na conferência. Escolha um arranjo (ou diga o que juntar de dois). Depois da escolha eu fecho as cores de estado, os tamanhos e os textos nas maquetes do sistema e da tela, e só então entra código.</p>
+  </header>
+
+  <div class="resumo">
+    <h2>O que vale para as três, pelo que você respondeu e pelo que o back faz hoje</h2>
+    <ul>
+      <li>Só aparece o que o leitor deixou em dúvida. Os valores lidos sem dúvida ficam recolhidos numa linha, com "Ver" para abrir.</li>
+      <li>Marca Petróleo, título e número grande na Redonda, texto em Inter, linha de 1 px, sem sombra, sem gradiente, sem ícone.</li>
+      <li>Nenhuma cor nem palavra julga o valor. O aviso fala da leitura ("o leitor não tem certeza"), nunca da saúde.</li>
+      <li>No back de hoje, item em dúvida com exame reconhecido aceita "Corrigir" ou "Não é exame". O "Certo" só existe quando o leitor entrega o valor convertido, o que não acontece em nenhum item barrado do acervo. Por isso a ação principal aqui é digitar o valor que está no laudo.</li>
+      <li>Item cujo nome o leitor não reconheceu só aceita "Não é exame" e o valor não entra no gráfico. A tela diz isso com todas as letras.</li>
+      <li>A página só pode ser confirmada com todos os itens em dúvida decididos. O botão diz quantos faltam.</li>
+    </ul>
+  </div>
+
+  <section class="opcao">
+    <h2>1. Lado a lado</h2>
+    <p class="ideia">O laudo fica sempre à vista de um lado e os itens em dúvida do outro. A pessoa bate o olho no papel e decide ao lado.</p>
+    <div class="pesos">
+      <p><b>Ganha</b><span>Conferir contra o papel sem abrir nada. No computador é a que mais se parece com o que o médico já faz com duas janelas.</span></p>
+      <p><b>Custa</b><span>No telefone o laudo vira uma faixa pequena no alto, e ler número ali pede ampliar.</span></p>
+      <p><b>No vídeo</b><span>Mostra na mesma imagem o laudo e o valor barrado. É a cena mais fácil de entender sem narração.</span></p>
+    </div>
+    <div class="vitrine">
+      <figure><div class="moldura c"><div class="tela c a1" data-arranjo="1"></div></div><figcaption>Computador, 1440 px. <a href="?ver=1c">Abrir em tamanho real</a></figcaption></figure>
+      <figure><div class="moldura t"><div class="tela t a1" data-arranjo="1"></div></div><figcaption>Telefone, 390 px. <a href="?ver=1t">Abrir em tamanho real</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="opcao">
+    <h2>2. Um de cada vez</h2>
+    <p class="ideia">A tela mostra um item em dúvida por vez, grande, com "Anterior" e "Próximo". No fim, um resumo e o botão de confirmar.</p>
+    <div class="pesos">
+      <p><b>Ganha</b><span>O menor esforço por decisão: uma pergunta, uma resposta. É a que melhor cabe no telefone.</span></p>
+      <p><b>Custa</b><span>Com muitos itens em dúvida (há laudos do acervo com 14 a 25) vira uma fila longa, sem visão do todo.</span></p>
+      <p><b>No vídeo</b><span>O valor barrado ocupa a tela inteira. Bom para o telefone; no computador sobra espaço.</span></p>
+    </div>
+    <div class="vitrine">
+      <figure><div class="moldura c"><div class="tela c a2" data-arranjo="2"></div></div><figcaption>Computador, 1440 px. <a href="?ver=2c">Abrir em tamanho real</a></figcaption></figure>
+      <figure><div class="moldura t"><div class="tela t a2" data-arranjo="2"></div></div><figcaption>Telefone, 390 px. <a href="?ver=2t">Abrir em tamanho real</a></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="opcao">
+    <h2>3. A lista do laudo</h2>
+    <p class="ideia">Uma coluna só, como a tabela do próprio laudo: em cima o que falta conferir, embaixo o que passou. O laudo abre num painel quando a pessoa pede.</p>
+    <div class="pesos">
+      <p><b>Ganha</b><span>Visão do todo e a mesma tela no computador e no telefone. Aguenta bem laudo com muitos itens em dúvida.</span></p>
+      <p><b>Custa</b><span>O laudo não fica à vista: conferir contra o papel pede um toque a mais em "Ver o laudo".</span></p>
+      <p><b>No vídeo</b><span>Menos imediata: o laudo e o valor barrado não aparecem juntos sem abrir o painel.</span></p>
+    </div>
+    <div class="vitrine">
+      <figure><div class="moldura c"><div class="tela c a3" data-arranjo="3"></div></div><figcaption>Computador, 1440 px. <a href="?ver=3c">Abrir em tamanho real</a></figcaption></figure>
+      <figure><div class="moldura t"><div class="tela t a3" data-arranjo="3"></div></div><figcaption>Telefone, 390 px. <a href="?ver=3t">Abrir em tamanho real</a></figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<script>
+// Monta as seis telas a partir dos mesmos pedaços, para as três opções mostrarem exatamente a mesma situação.
+const LAUDO = '../duplo/acervo/laudo01-p1.png'
+const MARCA = '../../identidade/marca/svg/sanduleak-horizontal-escuro.svg'
+
+const topo = `
+  <div class="topo">
+    <img src="${MARCA}" alt="Sanduleak">
+    <span class="crianca">Benício <small>6 anos</small></span>
+    <span class="ficticio">Só dado fictício</span>
+  </div>
+  <div class="aviso-ficticio-t">Só dado fictício</div>`
+
+const cabeca = `
+  <div class="cabeca">
+    <p class="passos">Enviado · Lido · <b>Conferir</b></p>
+    <h3>Conferir a leitura</h3>
+    <p class="laudo">Laboratório Quelvara · coleta em 19/03/2024 · 1 página · 17 valores</p>
+  </div>`
+
+const imagem = `
+  <div class="laudo-img rolavel">
+    <div class="lupa"><span class="onde">Página 1 de 1</span><span class="botao calmo">Diminuir</span><span class="botao calmo">Aumentar</span></div>
+    <img src="${LAUDO}" alt="Página 1 do laudo enviado">
+  </div>`
+
+// Item 1: o valor que o leitor entendeu errado. A pessoa está digitando a correção.
+const itemValor = `
+  <article class="item">
+    <div class="faixa"><span class="ordem">1 de 2</span><span class="nome">Hemoglobina glicada (HbA1c)</span></div>
+    <div class="corpo">
+      <div class="par">
+        <div><p class="rotulo">Impresso no laudo</p><p class="valor">5,1 <small>%</small></p><p class="ref">Referência impressa: 4,0 a 5,6 %</p></div>
+        <div><p class="rotulo">O leitor entendeu</p><p class="valor">51 <small>%</small></p><p class="ref">Não entra na curva assim</p></div>
+      </div>
+      <p class="motivo">O leitor não tem certeza deste número: ele está fora do que costuma aparecer neste exame. Confira no laudo.</p>
+      <div class="corrigir">
+        <label for="v">Valor que está no laudo <span>(em %)</span></label>
+        <div class="campo"><input id="v" value="5,1" inputmode="decimal" aria-label="Valor que está no laudo"><span class="un">%</span></div>
+        <span class="botao cheio">Guardar</span>
+      </div>
+      <div class="acoes"><span class="botao calmo">Não é exame</span></div>
+    </div>
+  </article>`
+
+// Item 2: nome que o leitor não reconheceu. Só aceita "Não é exame".
+const itemNome = `
+  <article class="item">
+    <div class="faixa"><span class="ordem">2 de 2</span><span class="nome">GAMA GT</span></div>
+    <div class="corpo">
+      <div class="par">
+        <div><p class="rotulo">Impresso no laudo</p><p class="valor">12 <small>UI/L</small></p><p class="ref">Referência impressa: 5 a 25 UI/L</p></div>
+        <div><p class="rotulo">O leitor entendeu</p><p class="valor">12 <small>UI/L</small></p><p class="ref">Exame não reconhecido</p></div>
+      </div>
+      <p class="motivo">O leitor não reconheceu o nome deste exame. Por enquanto ele não entra na curva; o laudo continua guardado inteiro.</p>
+      <div class="acoes"><span class="botao">Deixar de fora</span></div>
+    </div>
+  </article>`
+
+const recolhidos = `
+  <div class="recolhidos"><span class="conta">15</span><span>valores lidos sem dúvida</span><button class="link">Ver</button></div>`
+
+const rodape = `
+  <div class="rodape">
+    <span class="falta">Faltam 2 decisões para confirmar esta página.</span>
+    <span class="botao cheio" aria-disabled="true">Confirmar página</span>
+  </div>`
+
+const telas = {
+  1: `${topo}${cabeca}
+      <div class="meio">
+        ${imagem}
+        <div class="lista rolavel"><h4>2 valores para conferir</h4>${itemValor}${itemNome}${recolhidos}</div>
+      </div>${rodape}`,
+
+  2: `${topo}${cabeca}
+      <div class="meio">
+        ${imagem}
+        <div class="foco rolavel">
+          <div class="conta-passo"><span class="n">1 de 2</span><span>para conferir</span><span class="trilho"><i class="agora"></i><i></i></span></div>
+          ${itemValor}
+          <div class="navegar"><span class="botao calmo" aria-disabled="true">Anterior</span><span class="botao cheio">Próximo</span></div>
+          <p class="depois">Depois do último: resumo com os 15 valores lidos sem dúvida e o botão "Confirmar página".</p>
+        </div>
+      </div>`,
+
+  3: `${topo}${cabeca}
+      <div class="meio rolavel"><div class="coluna">
+        <div class="ver-laudo"><img src="${LAUDO}" alt=""><span>Página 1 do laudo enviado</span><span class="botao">Ver o laudo</span></div>
+        <h4>2 valores para conferir</h4>
+        <div class="linha titulo"><span>Exame</span><span>No laudo</span><span>Leitor</span><span>Decisão</span></div>
+        <div class="aberta">
+          <div class="linha">
+            <span class="nome">Hemoglobina glicada (HbA1c)<span class="porque">O leitor não tem certeza deste número. Confira no laudo.</span></span>
+            <span class="num" data-rotulo="No laudo">5,1 <small>%</small></span>
+            <span class="num" data-rotulo="Leitor">51 <small>%</small></span>
+            <span class="acoes"><span class="botao calmo">Não é exame</span></span>
+          </div>
+          <div class="corrigir">
+            <label for="v3">Valor que está no laudo <span>(em %)</span></label>
+            <div class="campo"><input id="v3" value="5,1" inputmode="decimal"><span class="un">%</span></div>
+            <span class="botao cheio">Guardar</span>
+          </div>
+        </div>
+        <div class="linha">
+          <span class="nome">GAMA GT<span class="porque">O leitor não reconheceu o nome deste exame. O valor fica guardado no laudo e não entra no gráfico.</span></span>
+          <span class="num" data-rotulo="No laudo">12 <small>UI/L</small></span>
+          <span class="num" data-rotulo="Leitor">12 <small>UI/L</small></span>
+          <span class="acoes"><span class="botao">Deixar de fora</span></span>
+        </div>
+        ${recolhidos}
+      </div></div>${rodape}`,
+}
+
+document.querySelectorAll('.tela').forEach((tela) => { tela.innerHTML = telas[tela.dataset.arranjo] })
+
+// ?ver=1c mostra só aquela tela, em tamanho real.
+const ver = new URLSearchParams(location.search).get('ver')
+if (ver && /^[123][ct]$/.test(ver)) {
+  const tela = document.querySelector(`.tela.${ver[1] === 'c' ? 'c' : 't'}.a${ver[0]}`)
+  document.body.classList.add('so')
+  document.body.append(tela)
+  document.title = `Sanduleak: arranjo ${ver[0]}, ${ver[1] === 'c' ? 'computador' : 'telefone'}`
+}
+</script>
+</body>
+</html>

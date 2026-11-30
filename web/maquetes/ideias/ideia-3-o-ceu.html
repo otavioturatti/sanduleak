@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideia 3: O céu</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Ideia 3, O céu. O campo é sempre Petróleo escuro com o céu; o papel é branco e é a luz da tela;
+   o item que pede decisão acende em Petróleo claro. Estilos escopados com o prefixo i3. Só dado fictício. */
+
+/* ---------- Peças comuns às quatro telas ---------- */
+.i3 { background-color: var(--escuro); color: var(--luz); font-family: var(--texto); }
+.i3 .rd { font-family: var(--titulo); font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+.i3 .ficticio { color: var(--luz-2); }
+.i3 h1, .i3 h2, .i3 h3 { font-weight: 400; }
+
+/* Papel: a única luz da tela */
+.i3-papel { background: var(--branco); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; }
+/* O que pede decisão acende em Petróleo claro */
+.i3-acesa { background: var(--claro); color: var(--tinta); border-radius: 12px; }
+.i3 .i3-papel .btn, .i3 .i3-acesa .btn { background: var(--forte); border-color: var(--forte); color: var(--branco); }
+.i3 .i3-papel .btn.sec, .i3 .i3-acesa .btn.sec { background: transparent; color: var(--forte); border-color: var(--forte); }
+.i3 .i3-papel :focus-visible, .i3 .i3-acesa :focus-visible { outline-color: var(--forte); }
+.i3 .btn.desligado { background: transparent; border-color: var(--linha-escura); color: var(--luz-3); cursor: default; }
+.i3 .selo.no-ceu { border: 1px solid var(--luz-2); color: var(--luz-2); }
+
+/* Fio e pontos */
+.i3-fio { fill: none; stroke: var(--luz-2); stroke-width: 1; stroke-linecap: round; }
+.i3-fio.futuro { stroke-dasharray: 2 6; }
+.i3-ponto { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--luz-2); }
+.i3-ponto.aceso { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--luz); color: var(--luz); }
+.i3-ponto.vazio { background: transparent; border: 1px solid var(--luz-2); }
+
+/* Constelação: as três estrelas da marca viram a navegação */
+.i3-traco { fill: var(--luz-3); }
+.i3-estrela { fill: var(--petroleo); }
+.i3-estrela.acesa { fill: var(--luz); animation: i3-acende-estrela .8s var(--saida) 1.1s both; }
+.i3-rotulo { position: absolute; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px;
+  background: none; border: 0; border-radius: 999px; color: var(--luz-2); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.i3-rotulo[aria-pressed="true"] { color: var(--luz); animation: i3-acende-rotulo .8s var(--saida) 1.1s both; }
+
+/* Fila de pontos do fio: quantos itens faltam; cada ponto leva ao item */
+.i3-fila { display: flex; align-items: center; gap: 0; }
+.i3-fila .pt { position: relative; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--luz-2); }
+.i3-fila .pt::before { content: ''; position: absolute; inset: -16px; }
+.i3-fila .pt.aceso { background: var(--luz); border-color: var(--luz); color: var(--luz); }
+.i3-fila .tr { display: inline-block; width: 40px; height: 1px; margin: 0 6px; background: var(--luz-2); }
+.i3-fila .conta { margin-left: 14px; font-size: 15px; color: var(--luz); }
+
+/* Movimento: uma coisa de cada vez. Estado final é o estilo base; ?still=1 mostra tudo parado e completo */
+@keyframes i3-acende-estrela { from { fill: var(--petroleo); } }
+@keyframes i3-acende-rotulo { from { color: var(--luz-2); } }
+@keyframes i3-acende-campo { from { background-color: var(--escuro); border-color: var(--linha-escura); } }
+@keyframes i3-aparece { from { opacity: 0; } }
+@keyframes i3-acende-folha { from { background-color: var(--escuro); border-color: var(--linha-escura); outline-color: transparent; } }
+
+/* ---------- inicio-c: linha do tempo, computador ---------- */
+.i3ic-topo { position: absolute; left: 56px; right: 56px; top: 24px; display: flex; align-items: center; justify-content: space-between; }
+.i3ic-palavra { height: 22px; color: var(--luz); }
+.i3ic-quem { display: flex; align-items: center; gap: 16px; font-size: 15px; color: var(--luz); }
+
+.i3ic-constelacao { position: absolute; left: 520px; top: 80px; width: 420px; height: 152px; overflow: visible; }
+.i3ic-r-esq { right: 934px; top: 153px; }
+.i3ic-r-saude { left: 720px; top: 32px; transform: translateX(-50%); }
+.i3ic-r-dir { left: 948px; top: 149px; }
+.i3ic-dica { position: absolute; left: 792px; top: 246px; width: 236px; font-size: 13px; line-height: 1.45; color: var(--luz-2); }
+
+.i3ic-pipa { position: absolute; left: 677px; top: 246px; height: 150px; color: var(--luz); }
+.i3ic-nome { position: absolute; right: 796px; top: 276px; text-align: right; }
+.i3ic-nome h1 { font-size: 48px; line-height: 1.1; white-space: nowrap; }
+.i3ic-nome p { margin-top: 8px; font-size: 16px; color: var(--luz-2); }
+
+.i3ic-sobre { position: absolute; left: 1080px; top: 78px; width: 304px; }
+.i3ic-sobre h2 { font-size: 24px; line-height: 1.2; }
+.i3ic-sobre .selo { margin-top: 10px; }
+.i3ic-sobre dl { margin: 12px 0 0; }
+.i3ic-sobre dl > div { padding: 7px 0; border-top: 1px solid var(--linha-escura); }
+.i3ic-sobre dt { font-size: 14px; color: var(--luz-2); }
+.i3ic-sobre dd { margin: 1px 0 0; font-size: 15px; line-height: 1.35; color: var(--luz); }
+
+.i3ic-fios { position: absolute; inset: 0; width: 1440px; height: 900px; pointer-events: none; }
+.i3ic-fios .linha { animation-delay: 1.5s; animation-duration: .9s; }
+.i3ic-fios .s1 { animation-delay: 2.1s; animation-duration: .5s; }
+.i3ic-fios .s2 { animation-delay: 2.2s; animation-duration: .5s; }
+.i3ic-fios .s3 { animation-delay: 2.3s; animation-duration: .5s; }
+.i3ic-fios .s4 { animation-delay: 2.4s; animation-duration: .5s; }
+
+.i3ic-data { position: absolute; top: 416px; }
+.i3ic-data .rd { display: block; font-size: 30px; line-height: 1.15; color: var(--luz); }
+.i3ic-data .ano { display: block; margin-top: 2px; font-size: 14px; color: var(--luz-2); }
+
+.i3ic-folha { position: absolute; top: 512px; width: 230px; padding: 18px 18px 18px; }
+.i3ic-folha h2 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.i3ic-folha .de { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--tinta-2); }
+.i3ic-folha .selo { margin-top: 12px; }
+.i3ic-folha .quem { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linha); font-size: 13px; line-height: 1.4; color: var(--tinta-2); }
+.i3ic-folha .btn { margin-top: 14px; }
+.i3ic-folha .btn.sec { display: flex; width: max-content; }
+
+.i3ic-acesa { left: 224px; width: 280px; height: 340px; padding: 16px; border: 2px solid var(--claro);
+  outline: 2px solid var(--claro); outline-offset: 5px; animation: i3-acende-folha .9s var(--saida) 2.6s both; }
+.i3ic-acesa > * { animation: i3-aparece .6s var(--saida) 2.9s both; }
+.i3ic-mini { height: 112px; overflow: hidden; border-radius: 4px; }
+.i3ic-mini img { width: 100%; }
+.i3ic-acesa h2 { margin-top: 14px; font-size: 17px; }
+.i3ic-acesa .de { color: var(--tinta-2); }
+.i3ic-acesa .btn { width: 100%; margin-top: 12px; }
+.i3ic-acesa .selo { margin-top: 10px; }
+
+.i3ic-enviar { position: absolute; left: 56px; top: 512px; width: 148px; height: 340px; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; gap: 10px; padding: 0 18px; background: transparent;
+  border: 1px dashed var(--luz-2); border-radius: 6px; color: var(--luz); text-align: left; }
+.i3ic-enviar .rd { font-size: 22px; line-height: 1.15; }
+.i3ic-enviar span:last-child { font-size: 14px; line-height: 1.4; color: var(--luz-2); }
+
+.i3ic-mais { position: absolute; left: 1274px; top: 512px; width: 110px; }
+.i3ic-mais p { font-size: 14px; color: var(--luz-2); line-height: 1.4; }
+.i3ic-mais .btn { margin-top: 12px; padding: 0 16px; }
+
+/* ---------- conferir-c: enviar e conferir, computador ---------- */
+.i3cc-laudo { position: absolute; left: 48px; top: 28px; width: 612px; height: 843px; overflow: hidden; border-radius: 4px; border: 0; }
+.i3cc-laudo img { width: 612px; height: 843px; }
+.i3cc-ampliar { position: absolute; right: 20px; bottom: 68px; }
+
+.i3cc-col { position: absolute; left: 708px; top: 28px; width: 684px; bottom: 28px; display: flex; flex-direction: column; }
+.i3cc-cab { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; }
+.i3cc-quem { display: flex; align-items: center; gap: 12px; }
+.i3cc-quem .pipa { height: 40px; color: var(--luz); }
+.i3cc-quem .rd { font-size: 24px; line-height: 1.2; }
+.i3cc-acoes { display: flex; align-items: center; gap: 12px; }
+.i3cc-doc { grid-column: 1 / -1; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--luz-2); }
+
+.i3cc-item { margin-top: 22px; padding: 32px 40px 36px; animation: i3-acende-campo .9s var(--saida) .2s both; }
+.i3cc-item > * { animation: i3-aparece .5s var(--saida) .6s both; }
+.i3cc-item h2 { font-size: 32px; line-height: 1.15; }
+.i3cc-leu { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 18px; }
+.i3cc-leu .rot { font-size: 15px; color: var(--tinta-2); }
+.i3cc-num { display: flex; align-items: baseline; gap: 10px; margin-top: 2px; line-height: .9; font-variant-numeric: tabular-nums; }
+.i3cc-num .n { font-size: 148px; }
+.i3cc-num .u { font-size: 64px; }
+.i3cc-num.em-foco { animation-delay: 1.1s; }
+.i3cc-ref { padding-bottom: 14px; text-align: right; }
+.i3cc-ref p:first-child { font-size: 14px; color: var(--tinta-2); }
+.i3cc-ref p:last-child { margin-top: 2px; font-size: 20px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.i3cc-aviso { margin-top: 22px; font-size: 18px; line-height: 1.45; }
+.i3cc-form { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--linha); }
+.i3cc-form label { display: block; font-size: 15px; font-weight: 600; }
+.i3cc-form .linha { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.i3cc-form .campo { width: 200px; min-height: 52px; border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+.i3cc-form .campo input { height: 50px; font-size: 22px; }
+.i3cc-form .btn { min-height: 52px; padding: 0 26px; font-size: 16px; }
+.i3cc-form .btn.sec { margin-left: auto; }
+
+.i3cc-fila { margin-top: 20px; min-height: 44px; }
+.i3cc-fila .pular { margin-left: auto; font-size: 14px; color: var(--luz-2); }
+
+.i3cc-proximo { margin-top: 10px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 24px;
+  padding: 18px 24px; border: 1px solid var(--linha-escura); border-radius: 12px; color: var(--luz-2); }
+.i3cc-proximo h3 { font-size: 22px; line-height: 1.2; }
+.i3cc-proximo h3 span { font-family: var(--texto); font-size: 14px; margin-left: 10px; }
+.i3cc-proximo p { grid-column: 1; font-size: 14px; line-height: 1.45; }
+.i3cc-proximo .btn { grid-column: 2; grid-row: 1 / span 2; }
+
+.i3cc-rodape { margin-top: auto; display: flex; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid var(--linha-escura); }
+.i3cc-rodape .sem { font-size: 15px; color: var(--luz); }
+.i3cc-rodape .ver { min-height: 44px; padding: 0 10px; background: none; border: 0; color: var(--luz); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.i3cc-rodape .faltam { margin-left: auto; font-size: 14px; color: var(--luz-2); }
+
+/* ---------- inicio-t: linha do tempo, telefone ---------- */
+.i3it-rolo { position: absolute; left: 0; top: 0; width: 390px; height: 756px; overflow: hidden; }
+.i3it-palavra { position: absolute; left: 20px; top: 24px; height: 18px; color: var(--luz); }
+.i3it-ficticio { position: absolute; right: 20px; top: 20px; }
+.i3it-constelacao { position: absolute; left: 95px; top: 70px; width: 200px; height: 73px; overflow: visible; }
+.i3it .i3-rotulo { font-size: 14px; padding: 0 6px; }
+.i3it-r-esq { right: 301px; top: 94px; }
+.i3it-r-saude { left: 190px; top: 26px; transform: translateX(-50%); }
+.i3it-r-dir { left: 299px; top: 92px; }
+.i3it-dica { position: absolute; left: 12px; right: 12px; top: 150px; font-size: 13px; line-height: 1.45; text-align: center; color: var(--luz-2); }
+.i3it-pipa { position: absolute; left: 22px; top: 184px; height: 60px; color: var(--luz); }
+.i3it-nome { position: absolute; left: 70px; right: 20px; top: 184px; }
+.i3it-nome h1 { font-size: 26px; line-height: 1.12; }
+.i3it-nome p { margin-top: 6px; font-size: 14px; color: var(--luz-2); }
+.i3it-fios { position: absolute; inset: 0; width: 390px; height: 844px; pointer-events: none; }
+.i3it-fios .linha { animation-delay: 1.5s; animation-duration: .5s; }
+.i3it-fios .s1 { animation-delay: 1.9s; animation-duration: .6s; }
+.i3it-fios .s2 { animation-delay: 2.2s; animation-duration: .5s; }
+.i3it-data { position: absolute; left: 52px; display: flex; align-items: baseline; gap: 10px; }
+.i3it-data .rd { font-size: 24px; line-height: 30px; }
+.i3it-data .ano { font-size: 14px; color: var(--luz-2); }
+.i3it-folha { position: absolute; left: 52px; width: 318px; padding: 16px; }
+.i3it-folha h2 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.i3it-folha .de { margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--tinta-2); }
+.i3it-folha .quem { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--linha); font-size: 13px; line-height: 1.4; color: var(--tinta-2); }
+.i3it-folha .selos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.i3it-acesa { top: 298px; border: 2px solid var(--claro); outline: 2px solid var(--claro); outline-offset: 4px; animation: i3-acende-folha .9s var(--saida) 2.4s both; }
+.i3it-acesa > * { animation: i3-aparece .6s var(--saida) 2.7s both; }
+.i3it-acesa .topo { display: flex; gap: 14px; }
+.i3it-mini { flex: none; width: 62px; height: 86px; overflow: hidden; border-radius: 3px; }
+.i3it-mini img { width: 100%; }
+.i3it-acesa .btn { width: 100%; margin-top: 14px; min-height: 48px; }
+.i3it-barra { position: absolute; left: 20px; right: 20px; bottom: 20px; }
+.i3it-barra .btn { width: 100%; min-height: 52px; font-size: 16px; }
+
+/* ---------- conferir-t: enviar e conferir, telefone ---------- */
+.i3ct-cab { position: absolute; left: 20px; right: 16px; top: 12px; display: flex; align-items: center; gap: 10px; }
+.i3ct-cab .pipa { height: 28px; color: var(--luz); flex: none; }
+.i3ct-cab .nome { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.i3ct-doc { position: absolute; left: 20px; right: 16px; top: 44px; font-size: 13px; line-height: 1.3; color: var(--luz-2); }
+.i3ct-cab .ficticio { margin-left: auto; }
+.i3ct-laudo { position: absolute; left: 16px; top: 70px; width: 358px; height: 188px; overflow: hidden; border-radius: 8px; border: 0; }
+.i3ct-laudo img { position: absolute; left: -30px; top: -156px; width: 620px; max-width: none; }
+.i3ct-sob { position: absolute; left: 16px; right: 16px; top: 262px; display: flex; align-items: center; justify-content: space-between; }
+.i3ct-sob span { font-size: 13px; color: var(--luz-2); }
+.i3ct-sob .btn { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.i3ct-item { position: absolute; left: 16px; top: 314px; width: 358px; padding: 20px 20px 18px; animation: i3-acende-campo .9s var(--saida) .2s both; }
+.i3ct-item > * { animation: i3-aparece .5s var(--saida) .6s both; }
+.i3ct-item h2 { font-size: 22px; line-height: 1.2; }
+.i3ct-leu { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 10px; }
+.i3ct-leu .rot { font-size: 14px; color: var(--tinta-2); }
+.i3ct-num { display: flex; align-items: baseline; gap: 6px; line-height: .95; margin-top: 2px; }
+.i3ct-num .n { font-size: 88px; }
+.i3ct-num .u { font-size: 40px; }
+.i3ct-num.em-foco { animation-delay: 1.1s; }
+.i3ct-ref { padding-bottom: 8px; text-align: right; }
+.i3ct-ref p:first-child { font-size: 13px; color: var(--tinta-2); }
+.i3ct-ref p:last-child { font-size: 16px; font-variant-numeric: tabular-nums; }
+.i3ct-aviso { margin-top: 12px; font-size: 15px; line-height: 1.45; }
+.i3ct-form { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.i3ct-form label { display: block; font-size: 14px; font-weight: 600; }
+.i3ct-form .linha { display: flex; gap: 10px; margin-top: 6px; }
+.i3ct-form .campo { flex: 1; min-height: 50px; border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+.i3ct-form .campo input { height: 48px; font-size: 20px; }
+.i3ct-form .btn { min-height: 50px; }
+.i3ct-form .btn.sec { width: 100%; margin-top: 10px; min-height: 44px; }
+.i3ct-pe { position: absolute; left: 16px; right: 16px; bottom: 20px; }
+.i3ct-pe .i3-fila { min-height: 44px; }
+.i3ct-pe .faltam { margin-left: auto; font-size: 14px; color: var(--luz-2); }
+.i3ct-pe .btn { width: 100%; margin-top: 6px; min-height: 50px; }
+</style>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), t = p.get('tela'), h = document.documentElement;
+  if (t) h.classList.add('so');
+  if (p.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('parado');
+  document.addEventListener('DOMContentLoaded', function () {
+    if (t) { var q = document.querySelector('.quadro[data-tela="' + t + '"]'); if (q) q.classList.add('ativo'); }
+  });
+})();
+</script>
+</head>
+<body>
+<!-- Desenho da constelação da marca, separado em partes para acender uma estrela de cada vez -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<path id="i3-traco1" d="M116.48,87.27c25.8,-10.33 51.6,-20.67 77.4,-31c3.33,-1.33 7.12,0.28 8.45,3.62c1.33,3.33 -0.28,7.12 -3.62,8.45c-25.8,10.33 -51.6,20.67 -77.4,31c-3.33,1.33 -7.12,-0.28 -8.45,-3.62c-1.33,-3.33 0.28,-7.12 3.62,-8.45z"/>
+<path id="i3-traco2" d="M310.48,55.01c17.97,6.73 35.93,13.47 53.9,20.2c3.36,1.26 5.07,5.01 3.81,8.37c-1.26,3.36 -5.01,5.07 -8.37,3.81c-17.97,-6.73 -35.93,-13.47 -53.9,-20.2c-3.36,-1.26 -5.07,-5.01 -3.81,-8.37c1.26,-3.36 5.01,-5.07 8.37,-3.81z"/>
+<path id="i3-estrelaA" d="M48.22,70.69c0.02,-0.06 0.04,-0.11 0.06,-0.16c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.47,-0.18 0.97,-0.28 1.48,-0.28c0.51,0 1.01,0.1 1.48,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.02,0.05 0.04,0.11 0.06,0.16c7.86,21.84 23.69,37.67 45.53,45.53c0.06,0.02 0.11,0.04 0.16,0.06c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.18,0.47 0.28,0.97 0.28,1.48c0,0.51 -0.1,1.01 -0.28,1.48c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.05,0.02 -0.11,0.04 -0.16,0.06c-21.84,7.86 -37.67,23.69 -45.53,45.53c-0.02,0.06 -0.04,0.11 -0.06,0.16c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.47,0.18 -0.97,0.28 -1.48,0.28c-0.51,0 -1.01,-0.1 -1.48,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.02,-0.05 -0.04,-0.11 -0.06,-0.16c-7.86,-21.84 -23.69,-37.67 -45.53,-45.53c-0.06,-0.02 -0.11,-0.04 -0.16,-0.06c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.18,-0.47 -0.28,-0.97 -0.28,-1.48c0,-0.51 0.1,-1.01 0.28,-1.48c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.05,-0.02 0.11,-0.04 0.16,-0.06c21.84,-7.86 37.67,-23.69 45.53,-45.53z"/>
+<path id="i3-estrelaB" d="M248.23,2.68c0.02,-0.05 0.04,-0.11 0.06,-0.16c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.37,-0.38 0.83,-0.68 1.35,-0.89c0.42,-0.17 0.87,-0.26 1.33,-0.28c0.56,-0.02 1.11,0.08 1.62,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.37 0.68,0.83 0.89,1.35c0.02,0.05 0.04,0.1 0.06,0.16c5.86,16.11 17.43,27.69 33.54,33.54c0.05,0.02 0.11,0.04 0.16,0.06c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.37 0.68,0.83 0.89,1.35c0.2,0.51 0.3,1.06 0.28,1.62c-0.02,0.46 -0.11,0.91 -0.28,1.33c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.37,0.38 -0.83,0.68 -1.35,0.89c-0.05,0.02 -0.1,0.04 -0.16,0.06c-16.11,5.86 -27.69,17.43 -33.54,33.54c-0.02,0.05 -0.04,0.11 -0.06,0.16c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.37,0.38 -0.83,0.68 -1.35,0.89c-0.51,0.2 -1.06,0.3 -1.62,0.28c-0.46,-0.02 -0.91,-0.11 -1.33,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.37 -0.68,-0.83 -0.89,-1.35c-0.02,-0.05 -0.04,-0.1 -0.06,-0.16c-5.86,-16.11 -17.43,-27.69 -33.54,-33.54c-0.05,-0.02 -0.11,-0.04 -0.16,-0.06c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.37 -0.68,-0.83 -0.89,-1.35c-0.2,-0.51 -0.3,-1.06 -0.28,-1.62c0.02,-0.46 0.11,-0.91 0.28,-1.33c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.37,-0.38 0.83,-0.68 1.35,-0.89c0.05,-0.02 0.1,-0.04 0.16,-0.06c16.11,-5.86 27.69,-17.43 33.54,-33.54z"/>
+<path id="i3-estrelaC" d="M448.22,41.7c0.02,-0.06 0.04,-0.12 0.06,-0.17c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.46,-0.18 0.96,-0.28 1.48,-0.28c0.51,0 1.01,0.1 1.48,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.02,0.06 0.04,0.11 0.06,0.17c11.86,33.31 36.21,57.66 69.52,69.52c0.06,0.02 0.12,0.04 0.17,0.06c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.18,0.46 0.28,0.96 0.28,1.48c0,0.51 -0.1,1.01 -0.28,1.48c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.06,0.02 -0.11,0.04 -0.17,0.06c-33.31,11.86 -57.66,36.21 -69.52,69.52c-0.02,0.06 -0.04,0.12 -0.06,0.17c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.46,0.18 -0.96,0.28 -1.48,0.28c-0.51,0 -1.01,-0.1 -1.48,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.02,-0.06 -0.04,-0.11 -0.06,-0.17c-11.86,-33.31 -36.21,-57.66 -69.52,-69.52c-0.06,-0.02 -0.12,-0.04 -0.17,-0.06c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.18,-0.46 -0.28,-0.96 -0.28,-1.48c0,-0.51 0.1,-1.01 0.28,-1.48c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.06,-0.02 0.11,-0.04 0.17,-0.06c33.31,-11.86 57.66,-36.21 69.52,-69.52z"/>
+</defs>
+</svg>
+
+<div class="folha-da-ideia">
+  <header><h1>Ideia 3: O céu</h1><p>O aplicativo inteiro é o céu da marca, e o papel é a única luz: o que importa agora acende no centro, grande.</p></header>
+
+  <!-- ===================== inicio-c ===================== -->
+  <section class="quadro" data-tela="inicio-c"><p class="legenda">Linha do tempo, computador, 1440 x 900</p>
+  <div class="tela c i3 escuro ceu-fundo ceu-anda i3ic">
+    <header class="i3ic-topo">
+      <span class="marca-palavra i3ic-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="i3ic-quem"><span>Dra. Iolanda Ferraz Quintal</span><span class="ficticio">Só dado fictício</span></div>
+    </header>
+
+    <nav aria-label="Quem cuida do Benício">
+      <svg class="i3ic-constelacao" viewBox="0 0 528 191" aria-hidden="true">
+        <use href="#i3-traco1" class="i3-traco"/><use href="#i3-traco2" class="i3-traco"/>
+        <use href="#i3-estrelaA" class="i3-estrela"/>
+        <use href="#i3-estrelaB" class="i3-estrela acesa"/>
+        <use href="#i3-estrelaC" class="i3-estrela"/>
+      </svg>
+      <button class="i3-rotulo i3ic-r-esq" aria-pressed="false">Família</button>
+      <button class="i3-rotulo i3ic-r-saude" aria-pressed="true">Saúde</button>
+      <button class="i3-rotulo i3ic-r-dir" aria-pressed="false">Escola</button>
+    </nav>
+    <p class="i3ic-dica">Escolha uma estrela para ver só o que veio daquele lado.</p>
+
+    <span class="pipa i3ic-pipa" aria-hidden="true"></span>
+    <div class="i3ic-nome">
+      <h1 class="rd em-foco">Benício Pedrassi Ervedal</h1>
+      <p>9 anos, nasceu em 31/08/2017</p>
+    </div>
+
+    <aside class="i3ic-sobre" aria-label="Sobre a criança">
+      <h2 class="rd">Sobre a criança</h2>
+      <span class="selo no-ceu">Informado pela família</span>
+      <dl>
+        <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+        <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+        <div><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></div>
+        <div><dt>Restrição alimentar</dt><dd>Nenhuma informada.</dd></div>
+      </dl>
+    </aside>
+
+    <!-- O fio sai da pipa, desce e vira a linha do tempo; para antes de tocar em cada ponto -->
+    <svg class="i3ic-fios" viewBox="0 0 1440 900" aria-hidden="true">
+      <path class="i3-fio fio-desenha linha" pathLength="1" style="--comprimento:1" d="M718,400 C718,462 702,492 640,492"/>
+      <path class="i3-fio futuro" d="M71,492 H218"/>
+      <path class="i3-fio fio-desenha s1" pathLength="1" style="--comprimento:1" d="M520,492 H240"/>
+      <path class="i3-fio fio-desenha s2" pathLength="1" style="--comprimento:1" d="M540,492 H770"/>
+      <path class="i3-fio fio-desenha s3" pathLength="1" style="--comprimento:1" d="M790,492 H1020"/>
+      <path class="i3-fio fio-desenha s4" pathLength="1" style="--comprimento:1" d="M1040,492 H1270"/>
+    </svg>
+    <span class="i3-ponto vazio" style="left:62px;top:492px"></span>
+    <span class="i3-ponto aceso ponto-aceso" style="left:230px;top:492px"></span>
+    <span class="i3-ponto" style="left:530px;top:492px"></span>
+    <span class="i3-ponto" style="left:780px;top:492px"></span>
+    <span class="i3-ponto" style="left:1030px;top:492px"></span>
+    <span class="i3-ponto" style="left:1280px;top:492px"></span>
+
+    <div class="i3ic-data" style="left:224px"><span class="rd">27 nov</span><span class="ano">Hoje</span></div>
+    <div class="i3ic-data" style="left:524px"><span class="rd">26 nov</span><span class="ano">2026</span></div>
+    <div class="i3ic-data" style="left:774px"><span class="rd">5 set</span><span class="ano">2025</span></div>
+    <div class="i3ic-data" style="left:1024px"><span class="rd">18 out</span><span class="ano">2023</span></div>
+    <div class="i3ic-data" style="left:1274px"><span class="rd">12 abr</span><span class="ano">2023</span></div>
+
+    <button class="i3ic-enviar">
+      <span class="rd">Enviar documento</span>
+      <span>Escolha o PDF ou fotografe</span>
+    </button>
+
+    <article class="i3ic-folha i3ic-acesa i3-acesa">
+      <div class="i3ic-mini i3-papel"><img src="../../duplo/acervo/laudo01-p1.png" alt="Começo da página do laudo enviado"></div>
+      <h2>Laudo de exames</h2>
+      <p class="de">Laboratório Quelvara, coleta em 19/03/2024. Enviado por você agora, 17 valores lidos.</p>
+      <span class="selo aconferir">Aguardando confirmação</span>
+      <button class="btn">Conferir 2 valores</button>
+    </article>
+
+    <article class="i3ic-folha i3-papel" style="left:524px">
+      <h2>Hemograma</h2>
+      <p class="de">Lumeral Medicina Diagnóstica, coleta em 12/08/2024</p>
+      <p class="quem">Conferido por Dra. Iolanda Ferraz Quintal</p>
+      <span class="selo conferido">CRM conferido</span>
+      <button class="btn sec">Ver exames</button>
+    </article>
+
+    <article class="i3ic-folha i3-papel" style="left:774px">
+      <h2>Relatório de fonoaudiologia</h2>
+      <span class="selo manual">Registrado à mão</span>
+      <p class="de" style="margin-top:12px">Sem leitura automática. Data e tipo informados por quem registrou.</p>
+      <p class="quem">Taíssa Moreira Valente, cadastro não verificado</p>
+      <button class="btn sec">Abrir documento</button>
+    </article>
+
+    <article class="i3ic-folha i3-papel" style="left:1024px">
+      <h2>Laudo de exames</h2>
+      <p class="de">Laboratório Quelvara, coleta em 17/10/2023</p>
+      <p class="quem">Enviado e conferido pela família</p>
+      <span class="selo familia">Enviado pela família</span>
+      <button class="btn sec">Ver exames</button>
+    </article>
+
+    <div class="i3ic-mais">
+      <p>Mais 1 folha, de 12/04/2023</p>
+      <button class="btn sec">Ver todas</button>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===================== conferir-c ===================== -->
+  <section class="quadro" data-tela="conferir-c"><p class="legenda">Enviar e conferir, computador, 1440 x 900</p>
+  <div class="tela c i3 escuro ceu-fundo ceu-anda i3cc">
+    <figure class="i3cc-laudo i3-papel">
+      <img src="../../duplo/acervo/laudo01-p1.png" alt="Laudo de exames do Laboratório Quelvara, página 1 de 1, como foi enviado">
+      <button class="btn sec i3cc-ampliar">Ampliar</button>
+    </figure>
+
+    <div class="i3cc-col">
+      <header class="i3cc-cab">
+        <div class="i3cc-quem"><span class="pipa" aria-hidden="true"></span><p class="rd">Benício Pedrassi Ervedal</p></div>
+        <div class="i3cc-acoes"><span class="ficticio">Só dado fictício</span><button class="btn sec">Voltar</button></div>
+        <p class="i3cc-doc">Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024, página 1 de 1, 17 valores lidos</p>
+      </header>
+
+      <section class="i3cc-item i3-acesa" aria-label="Item 1 de 2 para conferir">
+        <h2 class="rd">Hemoglobina glicada (HbA1c)</h2>
+        <div class="i3cc-leu">
+          <div>
+            <p class="rot">O leitor leu</p>
+            <p class="i3cc-num rd em-foco"><span class="n">51</span><span class="u">%</span></p>
+          </div>
+          <div class="i3cc-ref"><p>Referência impressa no laudo</p><p>4,0 a 5,6 %</p></div>
+        </div>
+        <p class="i3cc-aviso">O leitor não tem certeza deste número. Confira no laudo.</p>
+        <div class="i3cc-form">
+          <label for="i3cc-valor">Valor que está no laudo</label>
+          <div class="linha">
+            <div class="campo"><input id="i3cc-valor" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+            <button class="btn">Guardar</button>
+            <button class="btn sec">Não é exame</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="i3cc-fila i3-fila" aria-label="Itens para conferir">
+        <span class="pt aceso ponto-aceso" aria-label="Item 1, aberto"></span><span class="tr"></span><span class="pt" aria-label="Item 2"></span>
+        <span class="conta">1 de 2</span>
+        <span class="pular">Escolha um ponto para ir a outro item</span>
+      </div>
+
+      <section class="i3cc-proximo" aria-label="Item 2 de 2, esperando">
+        <h3 class="rd">GAMA GT<span>o leitor leu 12 UI/L</span></h3>
+        <p>O leitor não reconheceu o nome deste exame. Este valor fica guardado no laudo e não entra no gráfico.</p>
+        <button class="btn sec">Guardar sem gráfico</button>
+      </section>
+
+      <footer class="i3cc-rodape">
+        <span class="sem">15 valores lidos sem dúvida</span>
+        <button class="ver">Ver</button>
+        <span class="faltam">Faltam 2 decisões</span>
+        <button class="btn desligado" aria-disabled="true">Confirmar página</button>
+      </footer>
+    </div>
+  </div>
+  </section>
+
+  <!-- ===================== inicio-t ===================== -->
+  <section class="quadro" data-tela="inicio-t"><p class="legenda">Linha do tempo, telefone, 390 x 844</p>
+  <div class="tela t i3 escuro ceu-fundo ceu-anda i3it">
+    <div class="i3it-rolo">
+      <span class="marca-palavra i3it-palavra" role="img" aria-label="Sanduleak"></span>
+      <span class="ficticio i3it-ficticio">Só dado fictício</span>
+
+      <nav aria-label="Quem cuida do Benício">
+        <svg class="i3it-constelacao" viewBox="0 0 528 191" aria-hidden="true">
+          <use href="#i3-traco1" class="i3-traco"/><use href="#i3-traco2" class="i3-traco"/>
+          <use href="#i3-estrelaA" class="i3-estrela acesa"/>
+          <use href="#i3-estrelaB" class="i3-estrela"/>
+          <use href="#i3-estrelaC" class="i3-estrela"/>
+        </svg>
+        <button class="i3-rotulo i3it-r-esq" aria-pressed="true">Família</button>
+        <button class="i3-rotulo i3it-r-saude" aria-pressed="false">Saúde</button>
+        <button class="i3-rotulo i3it-r-dir" aria-pressed="false">Escola</button>
+      </nav>
+      <p class="i3it-dica">Toque numa estrela para ver só o que veio daquele lado.</p>
+
+      <span class="pipa i3it-pipa" aria-hidden="true"></span>
+      <div class="i3it-nome">
+        <h1 class="rd em-foco">Benício Pedrassi Ervedal</h1>
+        <p>9 anos, nasceu em 31/08/2017</p>
+      </div>
+
+      <svg class="i3it-fios" viewBox="0 0 390 844" aria-hidden="true">
+        <path class="i3-fio fio-desenha linha" pathLength="1" style="--comprimento:1" d="M38,247 C38,258 30,258 30,266"/>
+        <path class="i3-fio fio-desenha s1" pathLength="1" style="--comprimento:1" d="M30,286 V519"/>
+        <path class="i3-fio fio-desenha s2" pathLength="1" style="--comprimento:1" d="M30,537 V731"/>
+        <path class="i3-fio" d="M30,749 V800"/>
+      </svg>
+      <span class="i3-ponto aceso ponto-aceso" style="left:30px;top:277px"></span>
+      <span class="i3-ponto" style="left:30px;top:528px"></span>
+      <span class="i3-ponto" style="left:30px;top:740px"></span>
+
+      <div class="i3it-data" style="top:262px"><span class="rd">27 nov</span><span class="ano">Hoje</span></div>
+      <article class="i3it-folha i3it-acesa i3-acesa">
+        <div class="topo">
+          <div class="i3it-mini i3-papel"><img src="../../duplo/acervo/laudo01-p1.png" alt="Começo da página do laudo enviado"></div>
+          <div>
+            <h2>Laudo de exames</h2>
+            <p class="de">Laboratório Quelvara</p>
+            <p class="de">Coleta em 19/03/2024</p>
+            <div class="selos"><span class="selo familia">Enviado pela família</span></div>
+          </div>
+        </div>
+        <button class="btn">Conferir 2 valores</button>
+      </article>
+
+      <div class="i3it-data" style="top:513px"><span class="rd">26 nov</span><span class="ano">2026</span></div>
+      <article class="i3it-folha i3-papel" style="top:549px">
+        <h2>Hemograma</h2>
+        <p class="de">Lumeral Medicina Diagnóstica</p>
+        <p class="de">Coleta em 12/08/2024</p>
+        <p class="quem">Conferido por Dra. Iolanda Ferraz Quintal</p>
+        <div class="selos"><span class="selo conferido">CRM conferido</span></div>
+      </article>
+
+      <div class="i3it-data" style="top:725px"><span class="rd">5 set</span><span class="ano">2025</span></div>
+    </div>
+
+    <div class="i3it-barra"><button class="btn">Enviar documento</button></div>
+  </div>
+  </section>
+
+  <!-- ===================== conferir-t ===================== -->
+  <section class="quadro" data-tela="conferir-t"><p class="legenda">Enviar e conferir, telefone, 390 x 844</p>
+  <div class="tela t i3 escuro ceu-fundo ceu-anda i3ct">
+    <header class="i3ct-cab">
+      <span class="pipa" aria-hidden="true"></span>
+      <p class="nome">Benício Pedrassi Ervedal</p>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <p class="i3ct-doc">Laudo de exames, Quelvara, coleta em 19/03/2024</p>
+
+    <figure class="i3ct-laudo i3-papel">
+      <img src="../../duplo/acervo/laudo01-p1.png" alt="Alto da tabela do laudo enviado, recorte fixo da página">
+    </figure>
+    <div class="i3ct-sob"><span>Página 1 de 1, 17 valores lidos</span><button class="btn sec">Ampliar</button></div>
+
+    <section class="i3ct-item i3-acesa" aria-label="Item 1 de 2 para conferir">
+      <h2 class="rd">Hemoglobina glicada (HbA1c)</h2>
+      <div class="i3ct-leu">
+        <div>
+          <p class="rot">O leitor leu</p>
+          <p class="i3ct-num rd em-foco"><span class="n">51</span><span class="u">%</span></p>
+        </div>
+        <div class="i3ct-ref"><p>Referência impressa</p><p>4,0 a 5,6 %</p></div>
+      </div>
+      <p class="i3ct-aviso">O leitor não tem certeza deste número. Confira no laudo.</p>
+      <div class="i3ct-form">
+        <label for="i3ct-valor">Valor que está no laudo</label>
+        <div class="linha">
+          <div class="campo"><input id="i3ct-valor" value="5,1" inputmode="decimal"><span class="unidade">%</span></div>
+          <button class="btn">Guardar</button>
+        </div>
+        <button class="btn sec">Não é exame</button>
+      </div>
+    </section>
+
+    <div class="i3ct-pe">
+      <div class="i3-fila" aria-label="Itens para conferir">
+        <span class="pt aceso ponto-aceso" aria-label="Item 1, aberto"></span><span class="tr"></span><span class="pt" aria-label="Item 2"></span>
+        <span class="conta">1 de 2</span>
+        <span class="faltam">Faltam 2 decisões</span>
+      </div>
+      <button class="btn desligado" aria-disabled="true">Confirmar página</button>
+    </div>
+  </div>
+  </section>
+</div>
+</body>
+</html>

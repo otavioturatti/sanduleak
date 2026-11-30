@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+capturas/
+*.local
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.caixa-de-saida/
+.impeccable/hook.cache.json

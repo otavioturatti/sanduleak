@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco ideias de layout</title>
+<link rel="stylesheet" href="ideias/base.css">
+<style>
+body { background: var(--papel); }
+
+/* Topo da página de escolha */
+.ce-topo { background-color: var(--escuro); color: var(--luz); }
+.ce-topo .dentro { max-width: 1320px; margin: 0 auto; padding: 40px 40px 56px; display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: end; }
+.ce-topo .marca-h { height: 34px; color: var(--luz); }
+.ce-topo h1 { font-family: var(--titulo); font-weight: 400; font-size: 64px; line-height: 1.05; margin-top: 56px; letter-spacing: -0.01em; }
+.ce-topo .abre { color: var(--luz-2); font-size: 18px; max-width: 62ch; margin-top: 20px; }
+.ce-topo .abre b { color: var(--luz); font-weight: 600; }
+.ce-topo .lado { border-left: 1px solid var(--linha-escura); padding-left: 28px; color: var(--luz-2); font-size: 15px; }
+.ce-topo .lado h2 { color: var(--luz); font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.ce-topo .lado li { padding-left: 18px; position: relative; margin-top: 6px; }
+.ce-topo .lado li::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--claro); }
+.ce-topo .ficticio { color: var(--luz-2); display: inline-block; margin-top: 24px; }
+
+/* Índice das cinco */
+.ce-indice { max-width: 1320px; margin: 0 auto; padding: 28px 40px; display: flex; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--linha); }
+.ce-indice a { display: inline-flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--linha); border-radius: 999px; color: var(--tinta); text-decoration: none; background: var(--branco); }
+.ce-indice a:hover { border-color: var(--forte); }
+.ce-indice a b { font-family: var(--titulo); font-weight: 400; font-size: 20px; color: var(--forte); }
+
+/* Cada ideia */
+.ce-ideia { max-width: 1320px; margin: 0 auto; padding: 72px 40px 24px; }
+.ce-ideia + .ce-ideia { border-top: 1px solid var(--linha); }
+.ce-cabeca { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; }
+.ce-cabeca .n { font-family: var(--titulo); font-weight: 400; font-size: 112px; line-height: .8; color: var(--forte); }
+.ce-cabeca h2 { font-family: var(--titulo); font-weight: 400; font-size: 44px; line-height: 1.1; }
+.ce-cabeca .tese { font-size: 19px; color: var(--tinta); max-width: 66ch; margin-top: 10px; }
+
+.ce-previas { display: grid; grid-template-columns: repeat(2, 612px); gap: 24px; margin-top: 36px; }
+.ce-baixo { display: grid; grid-template-columns: 414px 1fr; gap: 48px; margin-top: 24px; align-items: start; }
+.ce-baixo .tel { display: flex; gap: 24px; }
+.ce-baixo .tel figcaption { flex-direction: column; gap: 2px; }
+.ce-previa figcaption { font-size: 14px; color: var(--tinta-2); margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; }
+.ce-previa figcaption a { color: var(--forte); text-underline-offset: 3px; }
+.ce-caixa { position: relative; overflow: hidden; border: 1px solid var(--escuro); background: var(--branco); }
+.ce-caixa iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+.ce-caixa.c { width: 612px; height: 383px; border-radius: 8px; }
+.ce-caixa.c iframe { width: 1440px; height: 900px; transform: scale(.425); }
+.ce-caixa.t { width: 195px; height: 422px; border-radius: 18px; }
+.ce-caixa.t iframe { width: 390px; height: 844px; transform: scale(.5); }
+
+.ce-ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; }
+.ce-abrir { margin-top: 20px; font-size: 15px; }
+.ce-abrir a { color: var(--forte); text-underline-offset: 3px; }
+.ce-ficha div b { display: block; font-size: 14px; font-weight: 600; color: var(--tinta); }
+.ce-ficha div p { font-size: 15px; color: var(--tinta-2); margin-top: 2px; max-width: 46ch; }
+.ce-ficha .ganha b, .ce-ficha .custa b { color: var(--forte); }
+
+/* Fecho */
+.ce-fecho { background-color: var(--forte); color: var(--luz); margin-top: 72px; }
+.ce-fecho .dentro { max-width: 1320px; margin: 0 auto; padding: 56px 40px 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.ce-fecho h2 { font-family: var(--titulo); font-weight: 400; font-size: 40px; line-height: 1.1; }
+.ce-fecho p { margin-top: 14px; max-width: 58ch; color: var(--claro); }
+.ce-fecho li { margin-top: 8px; padding-left: 18px; position: relative; color: var(--claro); }
+.ce-fecho li::before { content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--branco); }
+.ce-fecho b { color: var(--branco); }
+
+@media (max-width: 1300px) {
+  .ce-previas { grid-template-columns: 1fr; }
+  .ce-topo .dentro, .ce-fecho .dentro { grid-template-columns: 1fr; }
+  .ce-baixo { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="ce-topo escuro ceu-fundo">
+  <div class="dentro">
+    <div>
+      <span class="marca-h" role="img" aria-label="Sanduleak"></span>
+      <h1 class="em-foco">Cinco ideias de layout<br>para as telas</h1>
+      <p class="abre">Os três arranjos anteriores eram a mesma tela branca de painel, com a marca reduzida a um logotipo no canto. Estas cinco mudam a <b>estrutura</b> do aplicativo, e todas trazem a marca e os efeitos do site: o fio da pipa, os campos de Petróleo, o céu, a constelação de quem cuida. Os dados são os mesmos nas cinco, para a comparação ser só de estrutura.</p>
+      <span class="ficticio">Só dado fictício</span>
+    </div>
+    <div class="lado">
+      <h2>O que vale para as cinco</h2>
+      <ul>
+        <li>Enviar e conferir numa tela só. Quem envia confere.</li>
+        <li>Na conferência, só o que o leitor deixou em dúvida. O resto fica recolhido.</li>
+        <li>A linha do tempo é a primeira tela.</li>
+        <li>Nenhuma cor nem palavra julga o valor. O aviso fala da leitura.</li>
+        <li>Valor em dúvida nunca aparece na curva.</li>
+        <li>Cada ideia mostra quatro telas: linha do tempo e conferência, no computador e no telefone.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<nav class="ce-indice" aria-label="As cinco ideias">
+  <a href="#ideia-1"><b>1</b> O fio</a>
+  <a href="#ideia-2"><b>2</b> A caderneta</a>
+  <a href="#ideia-3"><b>3</b> O céu</a>
+  <a href="#ideia-4"><b>4</b> A partitura</a>
+  <a href="#ideia-5"><b>5</b> A sanfona</a>
+</nav>
+
+<!--INICIO-IDEIAS-->
+<section class="ce-ideia" id="ideia-1"><div class="ce-cabeca"><span class="n" aria-hidden="true">1</span><div><h2>O fio</h2><p class="tese">A linha do tempo é o fio da pipa: cada documento é um ponto pendurado nele, e conferir é seguir o fio, que desce entre o papel e as decisões.</p></div></div><div class="ce-previas"><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-1-o-fio.html?tela=inicio-c" title="O fio: Linha do tempo, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, computador</span><a href="ideias/ideia-1-o-fio.html?tela=inicio-c">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-1-o-fio.html?tela=conferir-c" title="O fio: Conferência, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, computador</span><a href="ideias/ideia-1-o-fio.html?tela=conferir-c">Tamanho real</a></figcaption></figure></div><div class="ce-baixo"><div class="tel"><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-1-o-fio.html?tela=inicio-t" title="O fio: Linha do tempo, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, telefone</span><a href="ideias/ideia-1-o-fio.html?tela=inicio-t">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-1-o-fio.html?tela=conferir-t" title="O fio: Conferência, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, telefone</span><a href="ideias/ideia-1-o-fio.html?tela=conferir-t">Tamanho real</a></figcaption></figure></div><div class="ce-ficha"><div class="estrutura"><b>Estrutura</b><p>Campo escuro no alto com a pipa, o nome e a constelação de quem cuida. O fio sai da pipa e desce pela esquerda, com as datas de um lado e os registros pendurados do outro, como folhas. &quot;Sobre a criança&quot; fica numa coluna à direita.</p></div><div class="efeitos"><b>Os efeitos</b><p>O nome entra em foco, o fio se desenha e para antes de cada ponto, e o ponto do registro novo pulsa. O céu anda devagar no topo.</p></div><div class="laudo"><b>O laudo na conferência</b><p>Lado a lado: o papel quase inteiro à esquerda, as decisões à direita, e o fio descendo pelo vão entre os dois até &quot;Confirmar página&quot;.</p></div><div class="telefone"><b>No telefone</b><p>O fio corre pela margem esquerda. Na conferência, o alto do laudo numa faixa com &quot;Ampliar&quot;, o valor em dúvida embaixo e &quot;Confirmar página&quot; fixo no fim do fio.</p></div><div class="pagina_inteira"><b>Com a página inteira em dúvida</b><p>Só o item da vez fica aberto, com um contador no ponto aceso (&quot;3 de 18&quot;). Cada item decidido recolhe numa linha e o fio encurta.</p></div><div class="video"><b>No vídeo</b><p>Papel à esquerda, &quot;O leitor leu 51 %&quot; à direita e o fio entre os dois. O fio desce em menos de 2 segundos e sobra tempo para o clique em Guardar.</p></div><div class="ganha"><b>Ganha</b><p>É o site virado aplicativo: a marca vira estrutura, e a linha do tempo e a conferência são o mesmo objeto.</p></div><div class="custa"><b>Custa</b><p>O topo escuro ocupa 280 px no computador. Achar o valor no papel continua com os olhos da pessoa, e no telefone o alto do laudo fica pequeno e pede &quot;Ampliar&quot;.</p></div></div></div><p class="ce-abrir"><a href="ideias/ideia-1-o-fio.html">Abrir as quatro telas em tamanho real</a></p></section>
+<section class="ce-ideia" id="ideia-2"><div class="ce-cabeca"><span class="n" aria-hidden="true">2</span><div><h2>A caderneta</h2><p class="tese">O histórico é a caderneta de saúde que toda família conhece, agora com quem cuida na capa: abas na borda, páginas quadriculadas, e conferir é preencher a folha ao lado do laudo e ganhar o carimbo.</p></div></div><div class="ce-previas"><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-2-a-caderneta.html?tela=inicio-c" title="A caderneta: Linha do tempo, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, computador</span><a href="ideias/ideia-2-a-caderneta.html?tela=inicio-c">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-2-a-caderneta.html?tela=conferir-c" title="A caderneta: Conferência, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, computador</span><a href="ideias/ideia-2-a-caderneta.html?tela=conferir-c">Tamanho real</a></figcaption></figure></div><div class="ce-baixo"><div class="tel"><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-2-a-caderneta.html?tela=inicio-t" title="A caderneta: Linha do tempo, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, telefone</span><a href="ideias/ideia-2-a-caderneta.html?tela=inicio-t">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-2-a-caderneta.html?tela=conferir-t" title="A caderneta: Conferência, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, telefone</span><a href="ideias/ideia-2-a-caderneta.html?tela=conferir-t">Tamanho real</a></figcaption></figure></div><div class="ce-ficha"><div class="estrutura"><b>Estrutura</b><p>Capa escura fixa à esquerda (pipa, &quot;Caderneta de Benício&quot;, quem cuida), a lombada com a costura, abas de fichário em pé e a página quadriculada com a tabela do histórico: Data, Documento, Quem enviou, Situação.</p></div><div class="efeitos"><b>Os efeitos</b><p>O fio sai da pipa e vira a costura da lombada. Cada registro conferido leva um carimbo. O nome entra em foco e o céu anda no alto da capa.</p></div><div class="laudo"><b>O laudo na conferência</b><p>A caderneta abre em duas páginas: o laudo na da esquerda, com Diminuir e Aumentar, e a &quot;Folha de conferência&quot; na da direita, com o lugar do carimbo no pé.</p></div><div class="telefone"><b>No telefone</b><p>A capa vira uma faixa escura e as abas deitam sobre a página. Na conferência, o alto do laudo numa faixa com &quot;Ampliar&quot;, a folha embaixo e o lugar do carimbo fixo no pé.</p></div><div class="pagina_inteira"><b>Com a página inteira em dúvida</b><p>A folha vira um formulário pautado, uma linha por item, na ordem do laudo, preenchido de cima para baixo com Tab. O lugar do carimbo conta quantas faltam.</p></div><div class="video"><b>No vídeo</b><p>Papel de um lado, &quot;O leitor leu 51 %&quot; do outro. A pessoa digita, guarda, confirma e o carimbo cai: a cena tem começo e fim.</p></div><div class="ganha"><b>Ganha</b><p>Um objeto que toda mãe e todo profissional reconhecem (a caderneta, o carimbo da vacina). Conferir tem uma recompensa visível, e a tabela mostra quem conferiu cada registro.</p></div><div class="custa"><b>Custa</b><p>Capa e lombada ocupam 424 px no computador, e as abas em pé se leem de lado. Se o acabamento escorregar, o quadriculado e o carimbo ficam com cara de escola.</p></div></div></div><p class="ce-abrir"><a href="ideias/ideia-2-a-caderneta.html">Abrir as quatro telas em tamanho real</a></p></section>
+<section class="ce-ideia" id="ideia-3"><div class="ce-cabeca"><span class="n" aria-hidden="true">3</span><div><h2>O céu</h2><p class="tese">O aplicativo inteiro é o céu da marca, e o papel é a única luz: o que pede decisão acende no centro, grande.</p></div></div><div class="ce-previas"><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-3-o-ceu.html?tela=inicio-c" title="O céu: Linha do tempo, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, computador</span><a href="ideias/ideia-3-o-ceu.html?tela=inicio-c">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-3-o-ceu.html?tela=conferir-c" title="O céu: Conferência, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, computador</span><a href="ideias/ideia-3-o-ceu.html?tela=conferir-c">Tamanho real</a></figcaption></figure></div><div class="ce-baixo"><div class="tel"><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-3-o-ceu.html?tela=inicio-t" title="O céu: Linha do tempo, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, telefone</span><a href="ideias/ideia-3-o-ceu.html?tela=inicio-t">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-3-o-ceu.html?tela=conferir-t" title="O céu: Conferência, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, telefone</span><a href="ideias/ideia-3-o-ceu.html?tela=conferir-t">Tamanho real</a></figcaption></figure></div><div class="ce-ficha"><div class="estrutura"><b>Estrutura</b><p>Fundo escuro com céu em todas as telas. No alto, a constelação de quem cuida com a pipa, que também filtra a linha do tempo. Os registros são folhas de papel em fila horizontal, penduradas no fio.</p></div><div class="efeitos"><b>Os efeitos</b><p>O céu anda, o nome entra em foco, a estrela de quem usa acende e a folha nova acende de escuro para claro. Na conferência, o item acende e o &quot;51 %&quot; entra em foco.</p></div><div class="laudo"><b>O laudo na conferência</b><p>A página inteira em papel à esquerda; à direita, o item em dúvida enorme e aceso, um de cada vez, com o próximo apagado esperando.</p></div><div class="telefone"><b>No telefone</b><p>O mesmo céu, com as folhas empilhadas. Na conferência, o alto do laudo numa faixa e o item aceso grande embaixo.</p></div><div class="pagina_inteira"><b>Com a página inteira em dúvida</b><p>Um item acende por vez e os outros esperam apagados. A fila de pontos diz quantos faltam e deixa pular para qualquer um. O laudo fica sempre à vista.</p></div><div class="video"><b>No vídeo</b><p>O papel branco e o &quot;51 %&quot; gigante são as únicas luzes da tela. É a cena mais forte das cinco para filmar, nos dois aparelhos.</p></div><div class="ganha"><b>Ganha</b><p>A cara mais forte da marca e foco total no que precisa de decisão. Combina com a mãe que usa à noite.</p></div><div class="custa"><b>Custa</b><p>Tela escura no consultório, de dia, cansa na leitura longa. No computador a fila mostra quatro folhas; o resto pede &quot;Ver todas&quot;.</p></div></div></div><p class="ce-abrir"><a href="ideias/ideia-3-o-ceu.html">Abrir as quatro telas em tamanho real</a></p></section>
+<section class="ce-ideia" id="ideia-4"><div class="ce-cabeca"><span class="n" aria-hidden="true">4</span><div><h2>A partitura</h2><p class="tese">Tudo no mesmo tempo: o fio da pipa estica na horizontal e vira a régua do tempo, e os documentos e as curvas de exame se alinham embaixo dele, como uma partitura lida de uma vez.</p></div></div><div class="ce-previas"><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-4-a-partitura.html?tela=inicio-c" title="A partitura: Linha do tempo, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, computador</span><a href="ideias/ideia-4-a-partitura.html?tela=inicio-c">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-4-a-partitura.html?tela=conferir-c" title="A partitura: Conferência, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, computador</span><a href="ideias/ideia-4-a-partitura.html?tela=conferir-c">Tamanho real</a></figcaption></figure></div><div class="ce-baixo"><div class="tel"><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-4-a-partitura.html?tela=inicio-t" title="A partitura: Linha do tempo, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, telefone</span><a href="ideias/ideia-4-a-partitura.html?tela=inicio-t">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-4-a-partitura.html?tela=conferir-t" title="A partitura: Conferência, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, telefone</span><a href="ideias/ideia-4-a-partitura.html?tela=conferir-t">Tamanho real</a></figcaption></figure></div><div class="ce-ficha"><div class="estrutura"><b>Estrutura</b><p>Campo escuro no alto com o fio esticado de 2023 até hoje e os documentos pendurados na data da coleta. Embaixo, uma pauta por exame no mesmo eixo de tempo, com o valor escrito em cada ponto e o último valor em Redonda à direita.</p></div><div class="efeitos"><b>Os efeitos</b><p>O nome entra em foco, o fio estica da esquerda para a direita e os documentos aparecem quando ele passa. Depois as curvas se desenham, e o laudo novo é um ponto aceso.</p></div><div class="laudo"><b>O laudo na conferência</b><p>Uma gaveta clara sobe de baixo com o papel à esquerda e os itens à direita. Acima dela, a pauta da hemoglobina glicada mostra, tracejado, onde o valor entra depois de conferir.</p></div><div class="telefone"><b>No telefone</b><p>O fio vira vertical pela margem e as pautas viram cartões com a mini curva. A conferência ocupa a tela inteira, com uma tira fina da régua no alto.</p></div><div class="pagina_inteira"><b>Com a página inteira em dúvida</b><p>A gaveta sobe até a tela inteira e os itens viram uma tabela de duas colunas ao lado do papel.</p></div><div class="video"><b>No vídeo</b><p>O fio se desenha até o ponto aceso de 19/03/2024, a gaveta sobe com o papel e o 51 % lado a lado, e a linha tracejada mostra onde o valor certo vai cair na curva.</p></div><div class="ganha"><b>Ganha</b><p>A médica vê numa tela só o histórico, o tempo e a evolução, e de que laudo veio cada ponto. É a que mais conversa com a prova de conceito da curva.</p></div><div class="custa"><b>Custa</b><p>É a mais densa e a mais feita para computador. Com poucos exames as pautas ficam vazias à direita, e o topo escuro ocupa 42 % da tela.</p></div></div></div><p class="ce-abrir"><a href="ideias/ideia-4-a-partitura.html">Abrir as quatro telas em tamanho real</a></p></section>
+<section class="ce-ideia" id="ideia-5"><div class="ce-cabeca"><span class="n" aria-hidden="true">5</span><div><h2>A sanfona</h2><p class="tese">Uma página só por criança: enviar e conferir acontecem dentro da própria linha do tempo, que abre no lugar como uma sanfona. Ninguém troca de tela.</p></div></div><div class="ce-previas"><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-5-a-sanfona.html?tela=inicio-c" title="A sanfona: Linha do tempo, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, computador</span><a href="ideias/ideia-5-a-sanfona.html?tela=inicio-c">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa c"><iframe data-src="ideias/ideia-5-a-sanfona.html?tela=conferir-c" title="A sanfona: Conferência, computador" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, computador</span><a href="ideias/ideia-5-a-sanfona.html?tela=conferir-c">Tamanho real</a></figcaption></figure></div><div class="ce-baixo"><div class="tel"><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-5-a-sanfona.html?tela=inicio-t" title="A sanfona: Linha do tempo, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Linha do tempo, telefone</span><a href="ideias/ideia-5-a-sanfona.html?tela=inicio-t">Tamanho real</a></figcaption></figure><figure class="ce-previa"><div class="ce-caixa t"><iframe data-src="ideias/ideia-5-a-sanfona.html?tela=conferir-t" title="A sanfona: Conferência, telefone" tabindex="-1" loading="lazy"></iframe></div><figcaption><span>Conferência, telefone</span><a href="ideias/ideia-5-a-sanfona.html?tela=conferir-t">Tamanho real</a></figcaption></figure></div><div class="ce-ficha"><div class="estrutura"><b>Estrutura</b><p>Um cartaz de cor cheia com o nome da criança enorme, quem cuida e &quot;Sobre a criança&quot;. Embaixo, a linha do tempo em linhas largas que abrem no lugar: a primeira é a de enviar, a segunda é o laudo novo, entreaberto.</p></div><div class="efeitos"><b>Os efeitos</b><p>O nome entra em foco, a linha do laudo novo abre como sanfona, o fio se desenha pela margem e o ponto da linha que espera fica aceso.</p></div><div class="laudo"><b>O laudo na conferência</b><p>Dentro da própria linha aberta, entre a de enviar (fechada em cima) e a do Hemograma (fechada embaixo): papel à esquerda, itens à direita. Ao confirmar, a linha fecha como conferido.</p></div><div class="telefone"><b>No telefone</b><p>A mesma página, com o envio grande (&quot;Fotografar&quot; e &quot;Escolher PDF&quot;). Ao conferir, a linha ocupa quase a tela, com o alto do laudo numa faixa e o item grande embaixo.</p></div><div class="pagina_inteira"><b>Com a página inteira em dúvida</b><p>A linha cresce, e cada item decidido recolhe para uma frase, uma sanfona dentro da outra. &quot;Faltam N decisões&quot; vai diminuindo.</p></div><div class="video"><b>No vídeo</b><p>Um plano contínuo, sem troca de tela: o laudo cai na zona de envio, a linha abre, o 51 % aparece ao lado do papel, a pessoa corrige e a linha fecha entre as outras.</p></div><div class="ganha"><b>Ganha</b><p>O menor número de passos, e ninguém perde o contexto da criança: é a leitura mais literal de enviar e conferir numa tela só.</p></div><div class="custa"><b>Custa</b><p>A linha aberta divide a altura com o resto, então papel e itens ficam mais apertados que numa tela só de conferir. Com muitos itens a página fica longa.</p></div></div></div><p class="ce-abrir"><a href="ideias/ideia-5-a-sanfona.html">Abrir as quatro telas em tamanho real</a></p></section>
+<!--FIM-IDEIAS-->
+
+<footer class="ce-fecho">
+  <div class="dentro">
+    <div>
+      <h2>Como escolher</h2>
+      <p>Diga o número da que mais se parece com o que você imagina. Se uma tem a estrutura certa e outra tem um efeito melhor, diga o que juntar das duas.</p>
+      <p>Depois da escolha, a ideia vira as maquetes do sistema e da tela de conferir com todos os estados (Portão 1), e só então entra código.</p>
+    </div>
+    <div>
+      <h2>O que ainda fica em aberto</h2>
+      <ul>
+        <li><b>Cor de erro de sistema.</b> A paleta não tem. Só para erro de formulário, nunca para valor de exame.</li>
+        <li><b>Referência ao lado do valor.</b> Aqui aparece como texto copiado do laudo; a decisão é do João (D78).</li>
+        <li><b>O que o back ainda não entrega.</b> Nome de quem enviou, laboratório e coleta na linha do tempo, número de coletas: as telas mostram como se já viesse (é a Trilha C do plano).</li>
+        <li><b>Qual estrela é de quem.</b> Nas cinco, Família, Saúde e Escola da esquerda para a direita, com a Saúde no alto. O manual da marca não define; vale fixar.</li>
+        <li><b>Marcar a linha no papel do laudo.</b> Nenhuma das cinco marca, porque o leitor não devolve a posição de cada valor. Se um dia devolver, qualquer uma delas pode marcar.</li>
+        <li><b>Movimento.</b> As maquetes se mexem ao abrir. Quem pede menos movimento vê tudo parado.</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; });
+</script>
+</body>
+</html>

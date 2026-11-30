@@ -1,0 +1,72 @@
+/* Campo do sistema (maquetes/fio.css, .campo): rótulo sempre visível em cima, caixa branca de canto pequeno,
+   unidade dentro da caixa, à direita. A paleta não tem cor de erro: o erro é dito em texto, com a borda mais
+   grossa e escura, colado ao campo. */
+.bloco { display: block; }
+.rotulo { display: block; font-size: var(--letra-apoio); line-height: 20px; font-weight: 600; color: var(--tinta); }
+:global(.escuro) .rotulo { color: var(--luz); }
+
+.linha { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.linha > :not(.caixa) { flex: none; }
+/* No telefone, o que vem ao lado quebra para a linha de baixo antes de espremer a caixa */
+@media (max-width: 719.98px) { .linha { flex-wrap: wrap; gap: 8px; } .caixa { min-width: 140px; } }
+
+.caixa {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid var(--tinta-2);
+  border-radius: var(--raio);
+  background: var(--branco);
+  overflow: hidden;
+  cursor: text;
+  transition: border-color var(--rapido);
+}
+/* O passar do mouse só onde há mouse: no toque, a borda grudaria no último campo tocado */
+@media (hover: hover) and (pointer: fine) { .caixa:hover { border-color: var(--tinta); } }
+/* Em uso: borda e contorno Petróleo forte, como .campo.em-uso */
+.caixa:focus-within { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+.comLargura { flex: none; width: var(--largura-do-campo); }
+.comErro, .comErro:hover { border: 2px solid var(--escuro); }
+.desligado, .desligado:hover { background: var(--campo); border-color: var(--campo-2); color: var(--tinta-2); cursor: default; }
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font-size: var(--letra-campo);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+}
+.entrada:focus-visible { outline: none; }
+.entrada:disabled { color: var(--tinta-2); cursor: default; }
+.unidade { flex: none; padding: 0 14px; font-size: var(--letra-controle); line-height: 20px; color: var(--tinta-2); white-space: nowrap; }
+
+/* Código do SMS: números grandes, um campo só (colar funciona) */
+.codigo .entrada { letter-spacing: .12em; }
+/* Na tela de céu baixa (--aperto, de ceuInteiro.module.css), o campo grande perde até 12 px de altura */
+.grande { min-height: calc(64px - var(--aperto, 0px) * 0.043); }
+.grande .entrada { height: calc(62px - var(--aperto, 0px) * 0.043); padding: 0 18px; font-size: 32px; font-weight: 500; letter-spacing: .3em; }
+
+.erro { margin-top: 10px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); }
+.erro strong { display: block; font-weight: 600; }
+/* Vazia, a região da nota não ocupa lugar nem soma vão numa coluna com gap */
+.regiaoDaNota:empty { position: absolute; }
+.nota { margin-top: 12px; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta); }
+.nota strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ajuda { margin-top: 6px; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+.ajuda strong { font-weight: 600; color: var(--tinta); }
+:global(.escuro) :is(.erro, .nota) { color: var(--luz); }
+:global(.escuro) .ajuda { color: var(--luz-2); }
+
+@media (max-width: 719.98px) {
+  /* No telefone a caixa ocupa a linha, ao lado dos botões, qualquer que seja a largura do computador */
+  .comLargura { flex: 1 1 auto; width: auto; }
+  .entrada { font-size: var(--letra-texto); }
+  .grande .entrada { font-size: 28px; }
+}

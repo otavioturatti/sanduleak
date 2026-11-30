@@ -1,0 +1,16 @@
+{
+  "sobre": {
+    "conteudo": "Gosta de música.",
+    "criadoEm": "2026-11-27T02:31:02.206999+00:00"
+  },
+  "alertas": [],
+  "observacoes": [
+    {
+      "observacaoId": "01a21ad8-98d0-729d-bd9c-6fc3a7af6da4",
+      "tema": "rotina",
+      "texto": "Participou bem.",
+      "autor": "01a21ad8-88c6-7955-a111-dda3dd8f393e",
+      "criadoEm": "2026-11-27T02:32:12.24043+00:00"
+    }
+  ]
+}

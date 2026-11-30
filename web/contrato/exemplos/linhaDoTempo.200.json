@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "tipo": "exame",
+      "status": "conferido",
+      "data": "2026-11-27T02:31:28.982695+00:00",
+      "autor": "01a21ad6-2274-7b23-87f2-51e0a3d940f3",
+      "verificado": false,
+      "documentId": "01a21ad7-975a-76c9-ac80-b941b4c11f42",
+      "dataInformada": null,
+      "tipoInformado": null,
+      "origem": "familia",
+      "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+      "dataColeta": "2024-03-06",
+      "podeConferir": true,
+      "recusa": null
+    }
+  ],
+  "nextCursor": null
+}

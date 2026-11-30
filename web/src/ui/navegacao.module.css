@@ -1,0 +1,139 @@
+/* Navegação, conta, voltar e doca (maquetes/fio.css, .nav, .conta, .voltar-t, .doca).
+   Os controles do topo são um conjunto só, sobre o escuro, sem ícone, sem pílula e sem sombra:
+   - as seções são abas de texto, sempre nesta ordem (Linha do tempo, Exames), com 40 px de área de clique; a atual
+     tem uma barra de 2 px na cor do texto, assentada na borda de baixo da aba;
+   - "Crianças", "Sair" e "Conta" são botões de texto com a mesma altura e o mesmo passar do mouse das abas, separados
+     do nome de quem usa por um fio de 1 px;
+   - "Só dado fictício" é etiqueta: chapada, menor, sem borda de controle, para não parecer botão ao lado deles. */
+
+/* O passar do mouse de todo controle do topo: o fundo acende um tom, com canto pequeno. O foco pelo teclado mostra o
+   mesmo, mais o contorno de 2 px; o dedo, o mesmo na hora (sem transição de entrada), e volta em --rapido. Controle não
+   seleciona o rótulo quando é tocado duas vezes. */
+.nav a, .acaoDoTopo, .voltarTexto { transition: background-color var(--rapido) var(--saida), color var(--rapido) var(--saida); user-select: none; -webkit-user-select: none; }
+
+.nav { display: flex; gap: 8px; }
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--raio);
+  font-size: var(--letra-controle);
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--luz-2);
+  text-decoration: none;
+  background-color: var(--fundo-ceu, var(--escuro));
+}
+.nav a::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: transparent; }
+@media (hover: hover) and (pointer: fine) { .nav a:hover { color: var(--luz); background-color: var(--fundo-que-abre-no-escuro); } }
+.nav a[aria-current] { color: var(--luz); }
+.nav a[aria-current]::after { background: currentColor; }
+.nav a:focus-visible { color: var(--luz); background-color: var(--fundo-que-abre-no-escuro); outline: 2px solid var(--luz); outline-offset: 2px; }
+.nav a:active { color: var(--luz); background-color: var(--fundo-que-abre-no-escuro); transition: none; }
+
+/* Na doca do telefone: a mesma aba, com alvo de 44 px, numa linha só ao lado de "Enviar documento" */
+.naDoca { flex: none; gap: 0; }
+.naDoca a { min-height: 44px; padding: 0 6px; font-size: var(--letra-apoio); white-space: nowrap; }
+.naDoca a::after { left: 6px; right: 6px; }
+@media (max-width: 374.98px) { .naDoca a { font-size: var(--letra-minima); } }
+
+/* Conta: "Só dado fictício", quem usa, e as saídas ("Crianças", só para quem acompanha mais de uma, e "Sair").
+   No telefone, "Só dado fictício" e "Conta", que abre a folha com as mesmas saídas. */
+.conta { display: flex; align-items: center; gap: 16px; font-size: var(--letra-apoio); line-height: 20px; color: var(--luz-2); }
+.quem { display: flex; align-items: center; gap: 12px; }
+.nome { white-space: nowrap; background-color: var(--fundo-ceu, var(--escuro)); }
+/* O fio de 1 px entre quem usa e as saídas */
+.saidas { display: flex; align-items: center; gap: 4px; }
+.nome + .saidas::before { content: ''; width: 1px; height: 20px; margin-right: 8px; background: var(--luz-3); }
+.acaoDoTopo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--raio);
+  background-color: var(--fundo-ceu, var(--escuro));
+  color: var(--luz);
+  font: inherit;
+  font-size: var(--letra-controle);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .acaoDoTopo:hover { background-color: var(--fundo-que-abre-no-escuro); } }
+.acaoDoTopo:focus-visible { background-color: var(--fundo-que-abre-no-escuro); outline: 2px solid var(--luz); outline-offset: 2px; }
+.acaoDoTopo:active { background-color: var(--fundo-que-abre-no-escuro); transition: none; }
+.soTelefone { display: none; }
+@media (max-width: 719.98px) {
+  .conta { gap: 8px; }
+  .soComputador { display: none; }
+  .soTelefone { display: contents; }
+  .acaoDoTopo { min-width: 44px; min-height: 44px; }
+}
+
+/* A folha da conta, no telefone */
+.quemEntrou { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
+.quemEntrou b { font-weight: 600; color: var(--tinta); }
+.saidasDaFolha { margin-top: 14px; border-bottom: 1px solid var(--linha-clara); }
+.saidasDaFolha a { display: block; min-height: 64px; padding: 10px 0; border-top: 1px solid var(--linha-clara); color: var(--tinta); text-decoration: none; }
+.saidasDaFolha a b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.saidasDaFolha a span { display: block; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+@media (hover: hover) and (pointer: fine) { .saidasDaFolha a:hover b { text-decoration-thickness: 2px; } }
+/* Link de texto: no foco e no dedo, o mesmo sublinhado de 2 px do mouse (o contorno do foco vem da base) */
+.saidasDaFolha a:focus-visible b, .saidasDaFolha a:active b { text-decoration-thickness: 2px; }
+
+/* Voltar das telas de tarefa no telefone: o mesmo botão de texto do topo, com área de toque de 44 px */
+.voltarTexto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--raio);
+  color: var(--tinta);
+  font-size: var(--letra-controle);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) { .voltarTexto:hover { background-color: var(--campo); } }
+.voltarTexto:focus-visible { background-color: var(--campo); outline: 2px solid var(--forte); outline-offset: 2px; }
+.voltarTexto:active { background-color: var(--campo); transition: none; }
+:global(.escuro) .voltarTexto { color: var(--luz); background-color: var(--fundo-ceu, var(--escuro)); }
+@media (hover: hover) and (pointer: fine) { :global(.escuro) .voltarTexto:hover { background-color: var(--fundo-que-abre-no-escuro); } }
+:global(.escuro) .voltarTexto:focus-visible { background-color: var(--fundo-que-abre-no-escuro); outline-color: var(--luz); }
+:global(.escuro) .voltarTexto:active { background-color: var(--fundo-que-abre-no-escuro); }
+
+/* Doca: a barra presa ao pé da tela, só no telefone. Escura com a navegação e "Enviar documento"; clara com a
+   ação da tarefa, presa no fio por um ponto vazado. O espaço reservado deixa o pé da página rolar até acima dela. */
+.espaco { display: none; }
+.doca { display: none; }
+@media (max-width: 719.98px) {
+  /* Só a altura da doca: o respiro de 16 px do pé já é da moldura (o último conteúdo acaba 16 px acima da doca) */
+  .espaco { display: block; height: calc(var(--altura-doca) + env(safe-area-inset-bottom)); }
+  .doca {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--camada-doca);
+    min-height: var(--altura-doca);
+    padding: 0 16px env(safe-area-inset-bottom);
+  }
+  .docaEscura { background: var(--escuro); }
+  .docaEscura { gap: 12px; }
+  .docaEscura > :last-child:not(nav) { flex: 1; min-height: 48px; padding: 0 10px; }
+  /* Só as abas (quem não envia): elas dividem a doca inteira, sem deixar a metade da direita vazia */
+  .docaEscura > .naDoca:only-child { flex: 1; }
+  .docaEscura > .naDoca:only-child a { flex: 1; justify-content: center; }
+  /* A doca clara é ela mesma um item do fio: duas classes para valer sobre o position do item */
+  .doca.docaClara { position: fixed; margin: 0; padding: 14px 16px max(14px, env(safe-area-inset-bottom)) 48px; background: var(--branco); border-top: 1px solid var(--linha-campo); }
+  .docaClara > :last-child { flex: 1; }
+}

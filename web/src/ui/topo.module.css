@@ -1,0 +1,153 @@
+/* Topo: o campo escuro com o céu, a pipa e a navegação (maquetes/07-o-fio.html e LEIA.md, números de 28/11/2026).
+     grande   a casa da criança (linha do tempo, escola): 176 px (152 na janela baixa do computador); o céu anda;
+              encolhe para o curto ao rolar
+     secao    Exames: 108 px (84 no telefone); navegação e conta à direita
+     tarefa   enviar, laudo, registro, sobre, observação: 108 px (84); "Voltar" à esquerda
+   O céu vai de ponta a ponta; tudo o que está nele fica no quadro de até 1440 px, centrado (--quadro). Posição
+   absoluta só aqui dentro, contada do canto do quadro, como nas maquetes. --x-fio é a vertical do fio da tela: a ponta
+   da pipa cai nela (a pipa de 64 px tem a ponta a 18,3 px da borda esquerda; a de 52 px, a 14,9 px). A tela muda a
+   vertical do computador por --x-fio-computador; no telefone ela é sempre 28. */
+.lugar { position: relative; height: 176px; }
+.sentinela { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.topo { position: relative; overflow: clip; color: var(--luz); --x-fio: 736px; }
+.quadro { position: relative; height: 100%; max-width: var(--quadro); margin-inline: auto; }
+.topo :is(h1, p) { background-color: var(--fundo-ceu, var(--escuro)); }
+.palavra, .pipa, .nome, .apoio, .acao, .constelacao, .dica, .voltar, .voltarTexto, .ficticio { position: absolute; }
+.acao, .dica, .voltar, .voltarTexto, .ficticio { z-index: 1; }
+.nome { margin: 0; font-family: var(--titulo); font-weight: 400; font-synthesis: none; letter-spacing: 0; color: var(--luz); }
+.apoio { margin: 0; color: var(--luz-2); }
+.topo .voltarTexto, .topo .soTelefone { display: none; }
+
+/* A linha de cima, igual em todo topo (grande, encolhido, seção e tarefa): a navegação e a conta à direita, numa linha
+   de 40 px com o meio em y = 31, o meio da palavra da marca. O texto da última saída fica a 40 px da borda do quadro
+   (cada controle tem 10 px de folga), a mesma borda direita do corpo da tela. Trocar de seção não mexe nas abas. */
+.cima, .direita { position: absolute; right: 30px; top: 11px; z-index: 1; display: flex; align-items: center; gap: 32px; }
+.cima > *, .direita > * { position: static; }
+
+/* O nome entra em foco quando a casa da criança abre */
+.emFoco { animation: foco var(--foco-tempo) var(--saida) .2s both; }
+@keyframes foco { from { filter: blur(10px); opacity: .35; } to { filter: blur(0); opacity: 1; } }
+
+/* ---------- Grande, computador ----------
+   A pipa fica centrada debaixo da palavra da marca, no mesmo eixo vertical (como no logotipo vertical de
+   identidade/marca): o meio da palavra de 18 px de altura (884,85 por 150,32) é o meio da pipa de 92 (236 por 408,5).
+   O fio sai da ponta dela, em (100,8; 144), e a cena refaz o caminho até a vertical da lista. Na linha de cima, a
+   palavra à esquerda; as abas e a conta à direita. */
+.grande { height: 176px; }
+.grande .palavra { left: 48px; top: 22px; height: 18px; }
+.grande .pipa { left: calc(48px + 18px * 884.85 / 150.32 / 2 - 92px * 236 / 408.5 / 2); top: 52px; height: 92px; }
+.grande .nome { left: 168px; top: 50px; font-size: 40px; line-height: 46px; white-space: nowrap; }
+.grande .apoio { left: 168px; top: 100px; font-size: var(--letra-texto); line-height: 22px; }
+.grande .acao { left: 168px; top: 130px; }
+.grande .acao > * { min-height: 36px; padding: 0 16px; }
+/* A caixa de 440 x 200 a 0,7: em (1040, 42) no quadro de 1440, presa à direita */
+.grande .constelacao { left: calc(100% - 400px); top: 42px; }
+/* A frase do filtro, à esquerda da constelação, na altura dos rótulos de baixo (a 460 px da direita, y = 140) */
+.grande .dica { right: 460px; top: 140px; text-align: right; font-size: var(--letra-apoio); line-height: 18px; color: var(--luz-2); }
+/* Sem idade nem botão (a tela da escola), o nome desce para o meio */
+.semApoio .nome { top: 72px; }
+.apoioEncolhido { display: none; }
+@media (max-width: 1023.98px) { .grande .constelacao, .grande .dica { display: none; } }
+
+/* ---------- Encolhido: rolada a casa da criança, o grande vira o curto, preso no alto ---------- */
+.rolado {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: var(--camada-topo);
+  height: 108px;
+  --x-fio: var(--x-fio-computador, 168px);
+  animation: aparece .2s var(--saida);
+}
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+.rolado .palavra, .rolado .constelacao, .rolado .dica, .rolado .idade { display: none; }
+.rolado .apoioEncolhido { display: inline; }
+.rolado .pipa { left: calc(var(--x-fio) - 18.3px); top: 18px; height: 64px; }
+.rolado .nome { left: calc(var(--x-fio) + 40px); top: 18px; font-size: 30px; line-height: 36px; }
+.rolado .apoio { left: calc(var(--x-fio) + 40px); top: 58px; display: flex; align-items: baseline; gap: 20px; font-size: var(--letra-controle); line-height: 22px; }
+.rolado .acao { left: auto; right: 40px; top: 56px; }
+.avisoRolado, .nomeCurto { display: none; }
+.rolado .avisoRolado { display: inline; }
+.avisoRolado a, .avisoRolado { color: var(--luz); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Link de texto ("1 laudo espera você"): no mouse, no foco e no dedo o sublinhado engrossa para 2 px, como todo link */
+.avisoRolado a { transition: text-decoration-thickness var(--rapido) var(--saida); }
+@media (hover: hover) and (pointer: fine) { .avisoRolado a:hover { text-decoration-thickness: 2px; } }
+.avisoRolado a:focus-visible, .avisoRolado a:active { text-decoration-thickness: 2px; }
+
+/* ---------- Seção (Exames), computador ---------- */
+.secao { height: 108px; --x-fio: var(--x-fio-computador, 72px); }
+.secao .pipa { left: calc(var(--x-fio) - 18.3px); top: 18px; height: 64px; }
+.secao .nome { left: calc(var(--x-fio) + 40px); top: 22px; font-size: 28px; line-height: 34px; white-space: nowrap; }
+.secao .apoio { left: calc(var(--x-fio) + 40px); top: 58px; font-size: var(--letra-controle); line-height: 21px; }
+
+/* ---------- Tarefa, computador ----------
+   "Voltar" e "Só dado fictício" (ou a conta, na escola) na linha de cima, com o meio em y = 31 como em todo topo. */
+.tarefa { height: 108px; --x-fio: var(--x-fio-computador, 736px); }
+.tarefa .voltar { left: 40px; top: 9px; }
+.tarefa .pipa { left: calc(var(--x-fio) - 18.3px); top: 18px; height: 64px; }
+.tarefa .nome { left: calc(var(--x-fio) + 36px); top: 14px; max-width: calc(100% - var(--x-fio) - 36px - 180px); font-size: 28px; line-height: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tarefa .apoio { left: calc(var(--x-fio) + 36px); top: 48px; max-width: calc(100% - var(--x-fio) - 36px - 200px); font-size: var(--letra-controle); line-height: 21px; }
+/* Uma linha de contexto só: o nome e a linha descem para o meio da altura, como na seção */
+.umaLinha .nome { top: 22px; }
+.umaLinha .apoio { top: 57px; }
+.tarefa .ficticio { right: 40px; top: 20px; }
+
+/* ---------- Janela baixa do computador (menos de 704 px de altura) ----------
+   O topo grande baixa para 152 px, para não passar de um quarto da janela. A composição não muda: a pipa continua
+   no eixo da palavra, um pouco menor; o nome, a idade e "Enviar documento" sobem; a constelação entra a 0,6, com a
+   estrela de cima embaixo da linha das abas (os rótulos continuam com 13 px: ui/constelacao.module.css). O encolhido
+   continua com 108. */
+@media (min-width: 720px) and (max-height: 703.98px) {
+  .lugar, .grande:not(.rolado) { height: 152px; }
+  .grande:not(.rolado) .pipa { left: calc(48px + 18px * 884.85 / 150.32 / 2 - 80px * 236 / 408.5 / 2); top: 46px; height: 80px; }
+  .grande:not(.rolado) .nome { top: 44px; font-size: 34px; line-height: 40px; }
+  .grande:not(.rolado) .apoio { top: 86px; }
+  .grande:not(.rolado) .acao { top: 110px; }
+  .semApoio:not(.rolado) .nome { top: 56px; }
+  .grande:not(.rolado) .constelacao { top: 42px; }
+  .grande:not(.rolado) .dica { top: 122px; }
+}
+
+/* ---------- Telefone ---------- */
+@media (max-width: 719.98px) {
+  .topo .soComputador { display: none; }
+  .topo .soTelefone { display: block; }
+  .topo .navegacao, .grande .acao { display: none; }
+  /* A conta no alto à direita, na mesma altura em toda tela (o meio em y = 26, junto do "Voltar" das tarefas) */
+  .cima, .direita { right: 6px; top: 4px; gap: 12px; }
+
+  .grande { height: 176px; }
+  /* A pipa de 64 px no eixo da palavra de 16 px: a ponta cai em x = 62,9; o nome começa em 94 */
+  .grande .palavra { left: 16px; top: 18px; height: 16px; }
+  .grande .pipa { left: calc(16px + 16px * 884.85 / 150.32 / 2 - 64px * 236 / 408.5 / 2); top: 48px; height: 64px; }
+  /* O nome em até duas linhas, com a idade ao lado se couber e embaixo se não couber */
+  .grande .nomeEApoio { position: absolute; left: 94px; top: 44px; width: calc(100% - 110px); max-width: 280px; font-size: var(--letra-controle); line-height: 20px; word-spacing: 4px; }
+  .grande .nomeEApoio .nome, .grande .nomeEApoio .apoio { position: static; display: inline; word-spacing: normal; }
+  .grande .nomeEApoio .nome { font-size: 24px; line-height: 28px; white-space: normal; }
+  .grande .nomeEApoio .apoio { font-size: var(--letra-controle); line-height: 20px; white-space: nowrap; }
+  .semApoio .nomeEApoio { top: 50px; }
+  .grande .constelacao { display: block; left: 92px; top: 108px; }
+
+  .rolado { height: 84px; --x-fio: 28px; }
+  .rolado .pipa { left: calc(var(--x-fio) - 14.9px); top: 14px; height: 52px; }
+  /* O nome e o aviso param antes da conta: o toque no fim do aviso nunca cai em "Conta" */
+  .rolado .nomeEApoio { left: 56px; top: 6px; width: calc(100% - 56px - 150px); }
+  .rolado .nomeEApoio .nome { display: block; font-size: 24px; line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rolado .nomeEApoio .apoio { display: block; }
+  .rolado .idade, .rolado .nomeLongo { display: none; }
+  .rolado .nomeCurto { display: inline; }
+  .rolado .avisoRolado { display: flex; align-items: center; min-height: 44px; max-width: 100%; margin-top: -4px; font-size: var(--letra-apoio); line-height: 20px; white-space: nowrap; }
+  .rolado .avisoRolado a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  .secao, .tarefa { height: 84px; --x-fio: 28px; }
+  .secao .pipa, .tarefa .pipa { left: calc(var(--x-fio) - 14.9px); top: 14px; height: 52px; }
+  .secao .nome, .tarefa .nome { left: 56px; top: 12px; max-width: calc(100% - 56px - 100px); font-size: 24px; line-height: 30px; }
+  .secao .apoio, .tarefa .apoio { left: 56px; top: 44px; max-width: calc(100% - 56px - 140px); font-size: var(--letra-minima); line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Na seção a conta ocupa a direita inteira: nome e contexto param antes dela */
+  .secao .nome, .secao .apoio { max-width: calc(100% - 56px - 184px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tarefa .voltar { display: none; }
+  .tarefa .voltarTexto { display: inline-flex; right: 6px; top: 4px; }
+  .tarefa .ficticio { right: 16px; top: 50px; }
+}

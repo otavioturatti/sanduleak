@@ -1,0 +1,43 @@
+/* Cópia gerada por scripts/copiar-marca.mjs (npm run marca); não editar à mão.
+   Origem: web/maquetes/ideias/base.css (cores e letras da marca) e web/maquetes/fio.css (campo, cantos, fio). */
+:root {
+  /* Marca */
+  --escuro: #0E2F33;        /* Petróleo escuro: tinta e campo escuro */
+  --petroleo: #17877A;      /* Petróleo: destaque, nunca texto pequeno (4,4 sobre branco) */
+  --forte: #147A6E;         /* Petróleo forte: botão, link, texto de destaque sobre claro */
+  --claro: #E3F2EF;         /* Petróleo claro: campo suave */
+  --branco: #FFFFFF;
+  /* Derivados (os mesmos do site) */
+  --noite: #071D20;         /* mais fundo que o escuro */
+  --papel: #F3F9F7;         /* quase branco, para campo de leitura */
+  /* Texto sobre claro (branco, papel, claro) */
+  --tinta: #0E2F33;         /* 14,3 sobre branco */
+  --tinta-2: #40595C;       /* apoio: 7,5 sobre branco, 6,5 sobre claro */
+  --tinta-3: #5E7477;       /* terciário: 4,9 sobre branco; NÃO usar sobre claro */
+  /* Texto sobre escuro */
+  --luz: #FFFFFF;           /* 14,3 sobre escuro */
+  --luz-2: #A9CFC8;         /* apoio: 8,4 sobre escuro */
+  --luz-3: #7FB0A8;         /* terciário: 5,9 sobre escuro */
+  /* Linhas de 1 px */
+  --linha: #C9DBD7;         /* sobre branco e papel */
+  --linha-clara: #DAE8E5;   /* sobre branco, mais leve */
+  --linha-escura: #2C5257;  /* sobre escuro */
+  /* Letra */
+  --titulo: 'Sanduleak Redonda', Inter, system-ui, sans-serif;
+  --texto: Inter, system-ui, sans-serif;
+  /* Movimento */
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Campo de trabalho: onde as folhas ficam pousadas. Névoa, escolhida pelo Arthur em 28/11/2026:
+     Petróleo quase sem cor, para o branco ler como papel. */
+  --campo: #E5EBEB;
+  --campo-2: #D6DFDE;        /* um passo abaixo: botão desligado, trilho */
+  --linha-campo: #C2CECD;    /* borda de folha e de controle sobre o campo */
+  /* Cantos: um valor para controle e folha, um menor para selo e papel de laudo. Nada de pílula. */
+  --borda-controle: #6F8686; /* contorno de botão neutro: 3 para 1 ou mais, sobre branco e sobre o campo */
+  --raio: 4px;
+  --raio-p: 2px;
+  /* Fio */
+  --cor-fio: var(--forte);
+  --fio-tempo: 1.8s;
+}

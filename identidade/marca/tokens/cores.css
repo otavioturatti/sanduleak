@@ -1,0 +1,8 @@
+/* Cores da marca Sanduleak, versão 0.2 (21/11/2026). Gerado por identidade/gerador/assets.mjs. */
+:root {
+  --sanduleak-petroleo-escuro: #0E2F33; /* Cor principal da marca e do texto. */
+  --sanduleak-petroleo: #17877A; /* Cor de destaque: fundos, ícone do aplicativo e a marca em uma cor. */
+  --sanduleak-petroleo-forte: #147A6E; /* Texto, link e botão sobre fundo claro, quando o Petróleo não dá contraste. */
+  --sanduleak-petroleo-claro: #E3F2EF; /* Fundo suave, faixas e áreas de apoio. */
+  --sanduleak-branco: #FFFFFF; /* Fundo padrão e marca em negativo. */
+}

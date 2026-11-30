@@ -1,0 +1,36 @@
+{
+  "documentId": "01a21ad7-975a-76c9-ac80-b941b4c11f42",
+  "status": "aguardando_conferencia",
+  "recusa": null,
+  "totalDePaginas": 3,
+  "paginas": [
+    {
+      "numero": 1,
+      "estado": "pronta",
+      "confirmada": false
+    },
+    {
+      "numero": 2,
+      "estado": "pronta",
+      "confirmada": false
+    },
+    {
+      "numero": 3,
+      "estado": "pronta",
+      "confirmada": false
+    }
+  ],
+  "cabecalho": {
+    "laboratorio": "Ibirune\nIbirune Medicina Laboratorial",
+    "dataColeta": "2024-03-06",
+    "situacaoDataColeta": "aceitar",
+    "dataLiberacao": null
+  },
+  "enviadoEm": "2026-11-27T02:31:06.33029+00:00",
+  "origem": "familia",
+  "podeConferir": true,
+  "podeAbrir": true,
+  "podeBaixar": true,
+  "podeDescartar": true,
+  "enviadoPorVoce": true
+}

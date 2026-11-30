@@ -1,0 +1,227 @@
+@import url('ceu.css');
+/* O fio: sistema visual das telas do aplicativo, a partir da ideia 1 escolhida pelo Arthur em 28/11/2026.
+   Entra depois de ideias/base.css (fontes, cores da marca, marca como máscara, céu, quadros).
+   O que muda em relação às cinco ideias: cantos pequenos, campo de trabalho menos verde,
+   selo "Aguardando confirmação" com a estrela e o brilho, e o fio feito em fluxo (sem coordenada fixa).
+   Só dado fictício. */
+
+:root {
+  /* Campo de trabalho: onde as folhas ficam pousadas. Névoa, escolhida pelo Arthur em 28/11/2026:
+     Petróleo quase sem cor, para o branco ler como papel. */
+  --campo: #E5EBEB;
+  --campo-2: #D6DFDE;        /* um passo abaixo: botão desligado, trilho */
+  --linha-campo: #C2CECD;    /* borda de folha e de controle sobre o campo */
+  /* Cantos: um valor para controle e folha, um menor para selo e papel de laudo. Nada de pílula. */
+  --borda-controle: #6F8686; /* contorno de botão neutro: 3 para 1 ou mais, sobre branco e sobre o campo */
+  --raio: 4px;
+  --raio-p: 2px;
+  /* Fio */
+  --cor-fio: var(--forte);
+  --fio-tempo: 1.8s;
+}
+/* Alternativas de campo, só para comparar (?fundo=papel, claro, areia) */
+html[data-fundo="nevoa-petroleo"] { --campo: #E2ECEA; --campo-2: #D2E0DD; --linha-campo: #BFD0CC; }
+html[data-fundo="papel"] { --campo: #F3F9F7; --campo-2: #E2EDEA; --linha-campo: #C9DBD7; }
+html[data-fundo="claro"] { --campo: #E3F2EF; --campo-2: #CFE3DF; --linha-campo: #BDD6D1; }
+html[data-fundo="areia"] { --campo: #EFEDE7; --campo-2: #E0DDD4; --linha-campo: #CDC9BE; }
+
+.tela { background-color: var(--campo); }
+.r { font-family: var(--titulo); font-weight: 400; font-synthesis: none; letter-spacing: 0; }
+
+/* ---------- Controles ---------- */
+.btn { border-radius: var(--raio); transition: background-color .15s, border-color .15s, color .15s; }
+.btn:hover { background: var(--escuro); border-color: var(--escuro); }
+.btn:active { transform: translateY(1px); }
+/* Petróleo forte sobre o campo dá 4,3 para 1: texto nessa cor só sobre branco. Por isso o botão de contorno e o neutro são brancos. */
+.btn.sec { background: var(--branco); }
+.btn.sec:hover { background: var(--claro); color: var(--escuro); border-color: var(--forte); }
+.btn.fraco { background: var(--branco); border-color: var(--borda-controle); }
+.escuro .btn.fraco { background: transparent; border-color: var(--linha-escura); color: var(--luz); }
+.btn.fraco:hover { background: var(--campo); border-color: var(--tinta-2); color: var(--tinta); }
+.btn[disabled], .btn.desligado, .btn[disabled]:hover, .btn.desligado:hover { background: var(--campo-2); border-color: var(--campo-2); color: var(--tinta-2); transform: none; }
+.escuro .btn:hover { background: var(--claro); border-color: var(--claro); color: var(--escuro); }
+/* Sobre o céu, o botão de contorno tapa as estrelas de trás */
+.escuro .btn.sec { background-color: var(--fundo-ceu, var(--escuro)); }
+.escuro .btn.sec:hover { background-color: var(--fundo-ceu, var(--escuro)); border-color: var(--branco); color: var(--branco); }
+.btn.cheio { width: 100%; }
+.btn.alto { min-height: 48px; }
+
+.campo { border-radius: var(--raio); }
+.campo.em-uso { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+.rotulo-campo { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
+
+.ficticio { border-radius: var(--raio-p); font-size: 13px; }
+.escuro .ficticio { color: var(--luz-2); background-color: var(--fundo-ceu, var(--escuro)); }
+
+/* ---------- Selos: etiqueta de canto pequeno, como carimbo de documento ---------- */
+.selo { border-radius: var(--raio-p); padding: 6px 8px; }
+.selos { display: flex; flex-wrap: wrap; gap: 8px; }
+.selo.lendo { background: var(--branco); }
+
+/* O selo leva o ponto do fio, como o resto da tela: vazado em quem espera, cheio em quem foi conferido.
+   Decisão do Arthur em 28/11/2026, no lugar da estrela com brilho. A estrela fica só no céu e na constelação. */
+.selo.aconferir, .selo.conferido { gap: 7px; }
+.selo.aconferir::before, .selo.conferido::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.selo.aconferir::before { border: 1.5px solid currentColor; }
+.selo.conferido::before { background: var(--forte); }
+
+/* ---------- Folha: o registro como papel branco pousado no campo ---------- */
+.folha { background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); }
+.folha.nova { border-color: var(--forte); }
+.papel { position: relative; overflow: hidden; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio-p); }
+.papel img { position: absolute; left: 0; top: 0; max-width: none; }
+/* Visor: janela sobre a página em tamanho de leitura (cerca de 0,8 no computador e 0,85 no telefone).
+   Abre sempre no alto à esquerda; quem move o papel é a pessoa (arrastar, rolar, pinça), e a posição fica
+   lembrada de um item para o outro. O sistema nunca leva o papel até uma linha nem marca nada nele. */
+.visor { display: flex; flex-direction: column; }
+.visor > .papel { flex: 1; min-height: 0; cursor: grab; }
+.visor-barra { display: flex; align-items: center; gap: 8px; padding-top: 8px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.visor-barra .pagina { margin-right: auto; font-variant-numeric: tabular-nums; }
+.visor-barra .btn { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.tela.t .visor-barra .btn { min-height: 44px; }
+.meta { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.verificado { color: var(--forte); font-weight: 600; }
+.nao-verificado { color: var(--tinta-2); font-weight: 600; }
+
+/* ---------- Topo: o campo escuro com o céu, a pipa e a navegação ---------- */
+.topo { position: relative; background-color: var(--escuro); color: var(--luz); }
+.nav { display: flex; gap: 28px; }
+.nav a { padding: 6px 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--luz-2); text-decoration: none; border-bottom: 1.5px solid transparent; }
+.nav a:hover { color: var(--luz); }
+.nav a[aria-current] { color: var(--luz); border-bottom-color: var(--luz); }
+.doca .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border-bottom: 0; }
+.doca .nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+
+/* Conta: quem usa, "Crianças" (só para quem tem mais de uma) e "Sair". No topo, à direita. */
+.conta { display: flex; align-items: center; gap: 16px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.conta a { color: var(--luz); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.conta a:hover { text-decoration-thickness: 2px; }
+/* Voltar das telas de tarefa no telefone: texto, com área de toque de 44 px */
+.voltar-t { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 64px; min-height: 44px; color: var(--luz); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Constelação de quem cuida. As três estrelas são as únicas grandes e claras do céu:
+   o fundo (ceu.css) só tem estrela pequena e apagada, e em volta da constelação o céu abre uma clareira.
+     .estrela           presente: alguém desse grupo já cuida (cheia, luz de apoio)
+     .estrela.acesa     quem está usando (cheia, branca; nasce uma vez quando a tela abre)
+     .estrela.apagada   ninguém desse grupo ainda (só o contorno) */
+.cons { position: absolute; isolation: isolate; }
+.cons::before { content: ''; position: absolute; inset: -6px -44px -14px; z-index: -1; border-radius: 50%; background: var(--fundo-ceu, var(--escuro)); }
+/* A clareira fica presa ao topo e por baixo do que mais houver nele; o texto do topo também abre o céu atrás de si,
+   para nenhuma estrela do fundo aparecer entre duas palavras. */
+.topo { overflow: clip; }
+.topo :is(.conta, .nav, .ficticio, .voltar-t, .btn) { z-index: 1; }
+.topo :is(h1, h2, p, .conta > span, .nav) { background-color: var(--fundo-ceu, var(--escuro)); }
+.topo .cons .cons-rot { background-color: transparent; } /* o rótulo da constelação não tapa a linha entre as estrelas */
+.cons svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.cons line { stroke: var(--luz-3); stroke-width: 1; stroke-linecap: round; }
+.cons .estrela { position: absolute; color: var(--luz-3); }
+.cons .estrela.acesa { color: var(--luz); animation: sl-nasce 1s var(--saida) .7s both; }
+.estrela.apagada { position: relative; color: var(--luz-3); }
+.cons .estrela.apagada { position: absolute; }
+.estrela.apagada::after { content: ''; position: absolute; inset: 15%; background: var(--fundo-ceu, var(--escuro)); -webkit-mask: inherit; mask: inherit; }
+@keyframes sl-nasce { from { scale: .5; opacity: .3; } to { scale: 1; opacity: 1; } }
+
+/* Constelação viva (.cons.viva), para onde ela é o desenho principal, como na entrada: as estrelas nascem uma a uma,
+   a linha se desenha de uma para a outra, o rótulo surge, e depois cada estrela respira devagar, cada uma no seu tempo.
+   Com menos movimento, aparece inteira e parada. */
+@keyframes sl-liga { from { stroke-dasharray: 420; stroke-dashoffset: 420; } to { stroke-dasharray: 420; stroke-dashoffset: 0; } }
+@keyframes sl-surge { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sl-respira { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+.cons.viva .estrela { animation: sl-nasce 1s var(--saida) .5s backwards, sl-respira 7s ease-in-out 2.6s infinite; }
+.cons.viva .estrela:nth-of-type(2) { animation-delay: 1.1s, 4.1s; animation-duration: 1s, 9s; }
+.cons.viva .estrela:nth-of-type(3) { animation-delay: 1.7s, 5.3s; animation-duration: 1s, 8s; }
+.cons.viva line { animation: sl-liga .7s var(--saida) .9s backwards; }
+.cons.viva line:nth-of-type(2) { animation-delay: 1.5s; }
+.cons.viva .cons-rot { animation: sl-surge .6s ease .8s backwards; }
+.cons.viva .cons-rot:nth-of-type(2) { animation-delay: 1.4s; }
+.cons.viva .cons-rot:nth-of-type(3) { animation-delay: 2s; }
+.cons-rot { position: absolute; text-align: center; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--luz-2); }
+.cons-rot span { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--luz-3); }
+.cons-rot.aceso { color: var(--luz); }
+.cons-rot.aceso span { color: var(--luz-2); }
+
+/* ---------- O fio ----------
+   Entrada: um svg posicionado na tela, da ponta da pipa até o alto da lista (.fio-entrada).
+   Depois, cada item da lista desenha o próprio trecho: um antes do ponto e um depois, parando
+   antes de tocar no ponto. Assim a lista cresce em fluxo, com item de qualquer altura.
+     .fio          a lista; --fio-x é a distância do fio até a borda esquerda da lista
+     .fio-item     um item; --py é a altura do ponto dentro do item (o meio da linha do título)
+     .ponto        o ponto pendurado no fio (marcador é o ponto, nunca estrela)
+     .aceso        o item que pede atenção: ponto maior, com anel
+     .sem-ponto    o fio passa direto
+     .fim          o fio acaba neste ponto */
+.fio-entrada { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.fio-entrada path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+.fio-entrada .no-escuro { stroke: var(--luz-2); }
+.fio-entrada .no-claro { stroke: var(--cor-fio); }
+
+.fio { position: relative; --fio-x: 0px; --py: 30px; --entre: 14px; }
+.fio-item { position: relative; margin-top: var(--antes, var(--entre)); --vao: 11px; }
+.fio > .fio-item:first-child { --antes: 0px; }
+.fio.continua > .fio-item:last-child { --depois: 400px; }
+.fio-item.aceso { --vao: 18px; }
+.fio-item.sem-ponto { --vao: 0px; }
+.fio-item::before, .fio-item::after { content: ''; position: absolute; left: calc(var(--fio-x) - .75px); width: 1.5px; background: var(--cor-fio); transform-origin: 50% 0; pointer-events: none; }
+.fio-item::before { top: calc(-1 * var(--antes, var(--entre))); height: calc(var(--antes, var(--entre)) + var(--py) - var(--vao)); }
+.fio-item::after { top: calc(var(--py) + var(--vao)); bottom: calc(-1 * var(--depois, 0px)); }
+.fio-item.fim::after { display: none; }
+
+.ponto { position: absolute; left: var(--fio-x); top: var(--py); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--escuro); color: var(--escuro); }
+.fio-item.aceso > .ponto { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--forte); color: var(--forte); outline: 1px solid var(--forte); outline-offset: 4px; }
+.ponto.pulsa::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px solid currentColor; opacity: 0; animation: sl-aceso 2.4s var(--saida) var(--chega, 2s) 3; }
+/* Ponto vazado: o que ainda vai acontecer (passo futuro, ação ainda desligada). Um só ponto aceso por tela. */
+.fio-item.futuro { --vao: 11px; }
+.fio-item.futuro > .ponto, .ponto.vazio { background: var(--campo); border: 1.5px solid var(--tinta-2); }
+.escuro .fio-item.futuro > .ponto, .escuro .ponto.vazio { background: var(--escuro); border-color: var(--luz-3); }
+
+/* Data ao lado do fio, alinhada com o ponto */
+.fio-data { position: absolute; top: calc(var(--py) - 15px); text-align: right; }
+.fio-data .r { display: block; font-size: 24px; line-height: 30px; color: var(--tinta); }
+.fio-data span + span { display: block; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+
+/* Desenho do fio: o script mede cada trecho e dá a ele o instante e a duração (--d1, --t1, --d2, --t2),
+   de modo que a ponta desça de uma vez só, desacelerando. Sem script ou com menos movimento, o fio já está inteiro. */
+@keyframes sl-cresce { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+html.js:not(.parado) .tela:not(.fio-ok) .fio-item::before,
+html.js:not(.parado) .tela:not(.fio-ok) .fio-item::after,
+html.js:not(.parado) .tela:not(.fio-ok) .fio-entrada path { visibility: hidden; }
+html:not(.parado) .tela.fio-ok .fio-item::before { transform: scaleY(0); animation: sl-cresce var(--t1, 0s) linear var(--d1, 0s) forwards; }
+html:not(.parado) .tela.fio-ok .fio-item::after { transform: scaleY(0); animation: sl-cresce var(--t2, 0s) linear var(--d2, 0s) forwards; }
+html:not(.parado) .tela.fio-ok .fio-entrada path { stroke-dasharray: var(--comprimento); stroke-dashoffset: var(--comprimento); animation: sl-fio var(--t0, 0s) linear var(--d0, 0s) forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .fio-item::before, .fio-item::after { transform: none !important; visibility: visible !important; }
+  .fio-entrada path { stroke-dashoffset: 0 !important; visibility: visible !important; }
+}
+
+/* Fecho: ao confirmar a página, o fio puxa a pipa. Uma vez, em menos de 1 s, e a tela não espera por isso.
+   Na maquete toca quando o quadro abre, depois que o fio chega ao fim (.tela.fecho). */
+@keyframes sl-puxa { 0% { translate: 0 0; } 40% { translate: 0 -6px; } 100% { translate: 0 0; } }
+@keyframes sl-fecha { from { scale: .4; } to { scale: 1; } }
+html:not(.parado) .tela.fecho .topo .pipa { animation: sl-puxa .6s var(--saida) calc(var(--fio-fim, 2.1s) + .3s) 1 both; }
+html:not(.parado) .tela.fecho .fio-item.fim > .ponto { animation: sl-fecha .3s var(--saida) var(--fio-fim, 2.1s) 1 both; }
+
+/* "Lendo" é o fio sendo fiado: o trecho que chega ao ponto da página em leitura se desenha devagar, para e
+   recomeça, sem número e sem sugerir quanto falta. Nove voltas (uns 30 s) e fica inteiro; a tela então diz
+   "Ainda lendo". O ponto só acende quando a leitura termina. Dê ao item um --antes de 48 px ou mais. */
+@keyframes sl-fia { 0% { transform: scaleY(0); } 70%, 100% { transform: scaleY(1); } }
+.fio-item.fiando { --vao: 11px; }
+.fio-item.fiando > .ponto { background: var(--campo); border: 1.5px solid var(--forte); }
+html:not(.parado) .tela.fio-ok .fio-item.fiando::before { transform: scaleY(0); animation: sl-fia 3.4s cubic-bezier(.3, 0, .2, 1) var(--d1, .5s) 9 forwards; }
+
+/* ---------- Item da conferência ---------- */
+.item { padding: 22px 24px; }
+.item-topo { display: flex; align-items: baseline; gap: 12px; }
+.item-topo :is(h2, h3) { font-size: 24px; line-height: 30px; }
+.item-topo .item-n { margin-left: auto; font-size: 14px; line-height: 20px; color: var(--tinta-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.item-topo .item-n strong { color: var(--tinta); font-weight: 600; }
+.leu { display: flex; gap: 56px; margin-top: 14px; }
+.rotulo { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.leu-num { font-size: 52px; line-height: 58px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ref { margin-top: 4px; font-size: 20px; line-height: 28px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.motivo { margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--tinta); }
+.decide { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.decide .campo { width: 200px; }
+.decide .a-direita { margin-left: auto; }
+
+/* ---------- Doca: a barra presa ao pé da tela, no telefone ---------- */
+.doca { position: absolute; left: 0; right: 0; bottom: 0; }

@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferir o laudo</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Fluxo 1, a parte de conferir: do laudo lido ao laudo conferido. Sistema do fio, rodada 2 (28/11/2026):
+   desenhado para o back corrigido, com uma confirmação por laudo. As peças comuns estão em fio.css; aqui fica
+   o arranjo da tela e as peças novas deste fluxo, marcadas como candidatas ao sistema. Só dado fictício. */
+
+/* Leitor de tela, marcos e ajustes pequenos */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.corpo { display: contents; }
+a.btn { text-decoration: none; }
+.tela .ficticio { font-size: 13px; }
+
+/* ---------- cf: conferir, computador (o arranjo de conferir-c em 07-o-fio.html) ---------- */
+.cf .topo { height: 108px; }
+.cf .voltar { position: absolute; left: 40px; top: 32px; }
+.cf .topo .pipa { position: absolute; left: 717.7px; top: 18px; height: 64px; color: var(--luz); }
+.cf .doc { position: absolute; left: 772px; top: 14px; }
+.cf .doc h1 { font-size: 28px; line-height: 34px; }
+.cf .doc p { font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.cf .topo .ficticio { position: absolute; right: 40px; top: 24px; }
+.cf .visor { position: absolute; left: 40px; top: 128px; width: 660px; height: 752px; }
+.cf .papel img { width: 992px; }
+.cf-col { position: absolute; left: 772px; top: 124px; width: 628px; }
+.cf-col > h2 { font-size: 30px; line-height: 36px; }
+.cf-col > h2 + p { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.cf .fio { margin-top: 20px; --fio-x: -36px; --py: 37px; --entre: 16px; }
+.cf .sem-duvida { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 8px 8px 24px; }
+.cf .sem-duvida p { font-size: 16px; line-height: 22px; }
+.cf .sem-duvida strong { font-weight: 600; }
+.cf .sem-duvida .meta { margin-left: 10px; }
+.cf .confirmar { display: flex; align-items: center; gap: 16px; --py: 22px; --antes: 18px; font-size: 15px; color: var(--tinta-2); }
+.cf .nota { margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* O laudo inteiro recolhido (candidata ao sistema): cada página numa linha, com "Ver".
+   Uma confirmação por laudo: página sem dúvida não tem passo próprio. "Ver" abre os valores e leva o visor àquela página. */
+.cf .recolhidos { padding: 0 8px 0 24px; }
+.cf .rec { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; }
+.cf .rec + .rec { border-top: 1px solid var(--linha-clara); }
+.cf .rec p { font-size: 16px; line-height: 22px; }
+.cf .rec strong { font-weight: 600; }
+.cf .rec .meta { margin-left: 10px; }
+.cf .rec .btn { min-height: 36px; padding: 0 16px; }
+
+/* O número lido nunca quebra; a referência é que se ajeita ao lado */
+.leu > div:first-child { flex: none; }
+.leu > div + div { min-width: 0; }
+.leu-num { white-space: nowrap; }
+.sem-quebra { white-space: nowrap; }
+/* Ajuda do campo: logo abaixo dele, em texto de apoio */
+.ajuda { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+/* Valor que ainda espera a vez, com a ação ao lado do motivo (cabe na cena sem empurrar o fim do fio) */
+.decide-lado { display: flex; align-items: flex-end; gap: 24px; margin-top: 10px; }
+.decide-lado .motivo { flex: 1; margin-top: 0; }
+/* Duas saídas lado a lado (nome que não confere, descartar) */
+.escolha { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+/* Valor já decidido (candidata ao sistema): recolhe numa linha que diz o que ficou.
+   O ponto dele apaga: o valor vira .sem-ponto e o fio passa direto, como nos valores sem dúvida. */
+.cf .decidido { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 6px 8px 6px 24px; }
+.cf .decidido.so-texto { padding-right: 24px; }
+.cf .decidido p { font-size: 16px; line-height: 22px; }
+.cf .decidido strong { font-weight: 600; }
+.cf .decidido .meta { margin-left: 8px; }
+.cf .decidido.duas-linhas .meta { display: block; margin-left: 0; }
+
+/* Página inteira em dúvida: o valor lido em texto comum, o peso no papel e no campo */
+.lido { margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.lido strong { font-weight: 600; color: var(--tinta); }
+.inteira .rotulo-campo { font-size: 16px; line-height: 22px; }
+.inteira .campo input { font-size: 22px; }
+.cf .fio-item.linha { --py: 24px; }
+.cf .fechado { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 0 24px; }
+.cf .fechado p { flex: 1; font-size: 16px; line-height: 22px; font-weight: 600; }
+.cf .fechado .item-n { font-size: 14px; line-height: 20px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cf .mais { padding-left: 24px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.cf .fio.denso { --entre: 12px; }
+
+/* Os valores lidos sem dúvida, abertos (candidata ao sistema): grade na ordem do laudo, de cima para baixo.
+   Cada valor é um botão, e "Mudar" fica sempre à vista, não só com o ponteiro. */
+.cf .aberto { padding: 0 8px 12px 24px; }
+.cf .aberto-topo { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+.cf .aberto-topo h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.cf .aberto .intro { margin-bottom: 6px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.cf .lidos { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 16px; padding-right: 16px; }
+.cf .aceito { display: block; width: 100%; padding: 5px 8px 6px; text-align: left; background: none; border: 0; border-top: 1px solid var(--linha-clara); border-radius: 0; }
+.cf .aceito .nome { display: block; font-size: 14px; line-height: 19px; color: var(--tinta-2); }
+.cf .aceito .linha-valor { display: flex; align-items: baseline; gap: 4px; }
+.cf .aceito .valor { font-size: 17px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.cf .aceito .u { font-size: 14px; line-height: 24px; color: var(--tinta-2); }
+.cf .aceito .corrigir { margin-left: auto; font-size: 14px; line-height: 24px; font-weight: 600; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cf .aceito:hover, .cf .aceito:focus-visible, .cf .aceito.sob-o-ponteiro { background: var(--claro); }
+.cf .aceito:hover .corrigir, .cf .aceito:focus-visible .corrigir, .cf .aceito.sob-o-ponteiro .corrigir { color: var(--tinta); text-decoration-thickness: 2px; }
+
+/* Caixas de texto neutro logo abaixo do campo (candidatas ao sistema): a paleta não tem cor de erro nem de alerta.
+   .falha: o que houve e o que fazer. .pergunta: a tela pergunta antes de guardar. */
+.falha, .pergunta { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--escuro); border-radius: var(--raio); font-size: 15px; line-height: 22px; color: var(--tinta); background: var(--branco); }
+.falha strong, .pergunta strong { font-weight: 700; }
+.pergunta .acoes { display: flex; gap: 12px; margin-top: 12px; }
+/* Unidade diferente: o que vai ser guardado, em texto, logo abaixo do campo. Só a conta da unidade, nada sobre o valor. */
+.sera { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--tinta); }
+.sera strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Registro já na linha do tempo e resumo do que entrou (laudo conferido) */
+.cf .resumo { padding: 16px 24px; }
+.cf .resumo p { font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.cf .resumo p + p { margin-top: 6px; }
+.cf .resumo strong { font-weight: 600; color: var(--tinta); }
+.cf .registro { padding: 22px 24px; }
+.cf .registro h3 { font-size: 24px; line-height: 30px; }
+.cf .registro .meta { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.cf .registro .selos { margin-top: 12px; }
+.cf .registro .acoes { display: flex; gap: 12px; margin-top: 18px; }
+
+/* Data da coleta */
+.campo.data { width: 200px; }
+.campo input::placeholder { color: var(--tinta-3); opacity: 1; }
+
+/* Laudo da família visto pela médica */
+.cf .etapa { padding: 16px 24px; }
+.cf .etapa .selos { margin-bottom: 10px; }
+.cf .etapa p { font-size: 16px; line-height: 24px; }
+.cf .etapa p + p { margin-top: 4px; }
+.cf .etapa strong { font-weight: 600; }
+.cf .acao-fim { padding: 18px 24px 20px; }
+.cf .acao-fim p { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+/* ---------- cf-t: conferir, telefone (o arranjo de conferir-t em 07-o-fio.html) ---------- */
+.cf-t .topo { height: 84px; }
+.cf-t .topo .pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.cf-t .doc { position: absolute; left: 56px; top: 12px; }
+.cf-t .doc h1 { font-size: 24px; line-height: 30px; }
+.cf-t .doc p { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.cf-t .topo .voltar-t { position: absolute; right: 16px; top: 4px; }
+.cf-t .topo .ficticio { position: absolute; right: 16px; top: 50px; }
+.cf-t .fio { margin-top: 12px; --fio-x: 28px; --py: 27px; --entre: 8px; }
+.cf-t .fio > .fio-item { padding: 0 16px 0 48px; }
+/* O papel vai de lado a lado e passa por cima do fio, como folha presa nele. Página a 0,56 (694 px de largura). */
+.cf-t .fio > .fio-item.lupa { padding: 0; z-index: 1; }
+.cf-t .papel { flex: none; height: 150px; border-left: 0; border-right: 0; border-radius: 0; }
+.cf-t .papel img { width: 694px; }
+.cf-t .visor-barra { padding: 6px 16px 0 48px; }
+.cf-t .visor-barra .pagina { font-size: 14px; }
+.cf-t .item { padding: 16px; }
+.cf-t .item-topo { justify-content: space-between; align-items: flex-start; gap: 8px; }
+.cf-t .item-topo h2 { font-family: var(--texto); font-weight: 600; font-size: 16px; line-height: 22px; }
+.cf-t .item-topo .item-n { font-size: 14px; line-height: 22px; }
+.cf-t .leu { gap: 32px; margin-top: 6px; }
+.cf-t .rotulo { font-size: 14px; line-height: 20px; }
+.cf-t .leu-num { font-size: 40px; line-height: 44px; }
+.cf-t .ref { margin-top: 2px; font-size: 16px; line-height: 22px; }
+.cf-t .motivo { margin-top: 6px; font-size: 15px; line-height: 21px; }
+.cf-t .rotulo-campo { margin-top: 8px; font-size: 14px; line-height: 20px; }
+.cf-t .decide { margin-top: 6px; gap: 8px; }
+.cf-t .decide .campo { flex: 1; width: auto; }
+.cf-t .linha-acoes { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.cf-t .linha-acoes .ajuda { flex: 1; margin-top: 0; font-size: 13px; line-height: 18px; }
+.cf-t .item2 { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 16px; }
+.cf-t .item2 p { flex: 1; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.cf-t .item2 strong { display: block; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+/* As páginas recolhidas, no telefone: sobre o campo, uma linha por página, com o número da página em cima */
+.cf-t .rec { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.cf-t .rec p { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.cf-t .rec strong { display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--tinta); }
+.cf-t .rec .btn { min-width: 64px; }
+.cf-t .rec + .rec { margin-top: 6px; }
+.cf-t .fio > .fio-item:last-child { --depois: 200px; }
+.cf-t .doca { height: 76px; padding: 14px 16px 0 48px; background: var(--branco); border-top: 1px solid var(--linha-campo); --fio-x: 28px; --py: 38px; --antes: 0px; }
+.cf-t .doca .btn { justify-content: space-between; padding: 0 18px; }
+.cf-t .doca .btn span { font-weight: 400; font-size: 14px; }
+.cf-t .doca .btn.so-texto { justify-content: center; }
+
+/* Telefone: valor decidido, nota, cabeçalho de etapa, conferido */
+.cf-t .decidido { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 6px 6px 16px; }
+.cf-t .decidido.so-texto { padding-right: 16px; }
+.cf-t .decidido p { flex: 1; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.cf-t .decidido strong { display: block; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+.cf-t .decidido .btn { padding: 0 14px; }
+.cf-t .nota { font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.cf-t .cab h2 { font-size: 26px; line-height: 32px; }
+.cf-t .cab p { margin-top: 2px; font-size: 15px; line-height: 21px; color: var(--tinta-2); }
+.cf-t .resumo { padding: 14px 16px; }
+.cf-t .resumo p { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.cf-t .resumo p + p { margin-top: 6px; }
+.cf-t .resumo strong { font-weight: 600; color: var(--tinta); }
+.cf-t .registro { padding: 16px; }
+.cf-t .registro h3 { font-size: 22px; line-height: 28px; }
+.cf-t .registro .meta { margin-top: 6px; }
+.cf-t .registro .selos { margin-top: 12px; }
+.cf-t .registro .btn { margin-top: 14px; }
+.cf-t .ref-linha { margin-top: 6px; font-size: 15px; line-height: 21px; color: var(--tinta-2); }
+.cf-t .ref-linha strong { font-weight: 600; color: var(--tinta); }
+
+/* Uma página aberta no telefone: uma linha por valor, com "Mudar" sempre à vista */
+.cf-t .aberto-t { padding-bottom: 4px; }
+.cf-t .aberto-t-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 6px 6px 6px 16px; }
+.cf-t .aberto-t-topo h2 { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--tinta-2); }
+.cf-t .aberto-t-topo h2 strong { display: block; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+.cf-t .aceito-t { display: flex; align-items: baseline; gap: 6px; width: 100%; min-height: 44px; padding: 11px 16px; text-align: left; background: none; border: 0; border-top: 1px solid var(--linha-clara); border-radius: 0; }
+.cf-t .aceito-t .nome { flex: 1; font-size: 15px; line-height: 22px; }
+.cf-t .aceito-t .valor { font-size: 16px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.cf-t .aceito-t .u { font-size: 14px; line-height: 22px; color: var(--tinta-2); }
+.cf-t .aceito-t .corrigir { margin-left: 10px; font-size: 14px; line-height: 22px; font-weight: 600; color: var(--tinta-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Telefone com o teclado aberto (candidata ao sistema): o topo encolhe numa faixa e o papel fica preso no alto */
+.cf-t .topo.encolhido { height: 44px; }
+.cf-t .topo.encolhido .pipa { left: 19.9px; top: 7px; height: 28px; }
+.cf-t .topo.encolhido .doc { left: 44px; top: 7px; }
+.cf-t .topo.encolhido .doc h1 { font-size: 22px; line-height: 30px; }
+.cf-t .topo.encolhido .voltar-t { top: 0; }
+.cf-t .topo.encolhido .ficticio { top: 14px; right: 92px; }
+.cf-t .item.curto .leu-curto { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; font-size: 14px; color: var(--tinta-2); }
+.cf-t .item.curto .leu-curto .r { font-size: 30px; line-height: 36px; color: var(--tinta); }
+.cf-t .item.curto .rotulo-campo { margin-top: 6px; }
+/* O teclado é do telefone: desenhado só para mostrar o espaço que sobra. */
+.teclado { position: absolute; left: 0; right: 0; top: 470px; bottom: 0; z-index: 2; background: var(--campo-2); border-top: 1px solid var(--linha-campo); }
+.teclado-barra { display: flex; align-items: center; justify-content: flex-end; height: 44px; padding: 0 16px; background: var(--campo); border-bottom: 1px solid var(--linha-campo); font-size: 16px; font-weight: 600; color: var(--tinta); }
+.teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 8px 6px; }
+.teclas span { display: flex; align-items: center; justify-content: center; height: 54px; background: var(--branco); border-radius: var(--raio); font-size: 24px; color: var(--tinta); }
+.teclas span.outra { font-size: 15px; background: var(--campo); }
+
+/* Tela cheia do papel no telefone (candidata ao sistema): o papel por cima da conferência, o campo preso embaixo */
+.tc-topo { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; }
+.tc-topo .voltar-t { justify-content: flex-start; }
+.tc .visor { height: 618px; }
+.tc .papel { border: 0; border-radius: 0; }
+.tc .papel img { width: 694px; }
+.tc .visor-barra { padding: 6px 16px 0; }
+.tc .visor-barra .pagina { font-size: 14px; }
+.tc-campo { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: var(--branco); border-top: 1px solid var(--linha-campo); }
+.tc-campo .item-topo { justify-content: space-between; }
+.tc-campo .item-topo h2 { font-family: var(--texto); font-weight: 600; font-size: 16px; line-height: 22px; }
+.tc-campo .item-topo .item-n { font-size: 14px; line-height: 22px; }
+.tc-campo .lido { margin-top: 2px; font-size: 15px; line-height: 22px; }
+.tc-campo .rotulo-campo { margin-top: 8px; }
+.tc-campo .decide { margin-top: 6px; gap: 8px; }
+.tc-campo .decide .campo { flex: 1; width: auto; }
+
+/* Pendências escritas no fim da folha (não é tela) */
+.pendencias { margin-top: 56px; max-width: 980px; }
+.pendencias h2 { font-family: var(--titulo); font-weight: 400; font-size: 30px; line-height: 36px; }
+.pendencias h3 { margin-top: 22px; font-size: 18px; line-height: 26px; font-weight: 600; }
+.pendencias li { padding: 8px 0; border-top: 1px solid var(--linha-clara); font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.pendencias li strong { color: var(--tinta); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Conferir: do laudo lido ao laudo conferido</h1><p>Fluxo 1, a parte de conferir, no sistema do fio, rodada 2 (28/11/2026). Desenhado para o back corrigido: a legenda de cada quadro diz o que o back de hoje ainda não faz. Uma confirmação por laudo: a pessoa decide o que ficou em dúvida em qualquer página e toca "Confirmar laudo"; página sem dúvida aparece numa linha recolhida, sem passo próprio. A conta do laudo da cena, igual em todo quadro: 17 valores na página 1 e 6 na página 2, 23 lidos; 2 em dúvida, os dois na página 1; depois de confirmar, 22 conferidos estão em Exames e 1 fica guardado sem gráfico. Só dado fictício.</p></header>
+
+  <!-- ==================== A cena, primeiro instante, computador ==================== -->
+  <section class="quadro" data-tela="cena-vazio-c"><p class="legenda">O primeiro instante da cena do vídeo, computador, 1440 x 900, antes de a médica digitar. O leitor leu 51&nbsp;% e deixou o valor em dúvida; o campo está vazio e já com o cursor, e "Guardar" só liga quando há um número no campo. O papel abre em tamanho de leitura, no alto à esquerda, e nada é marcado nele. A contagem é do laudo inteiro: as 2 decisões estão na página 1, e a página 2, sem dúvida, é uma linha recolhida. Hoje o back confirma página por página; a tela conta com o back corrigido pela decisão de 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="vazio-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="vazio-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#vazio-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#vazio-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">2 valores para conferir</h2>
+      <p>O leitor leu 23 valores. Estes 2 ficaram em dúvida: confira com o papel ao lado.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r" id="vazio-c-h">Hemoglobina glicada (HbA1c)</h3><span class="item-n">1 de 2</span></header>
+            <div class="leu">
+              <div><p class="rotulo">O leitor leu</p><p class="r leu-num">51&nbsp;%</p></div>
+              <div><p class="rotulo">Referência impressa no laudo</p><p class="ref">4,0 a 5,6&nbsp;%</p></div>
+            </div>
+            <p class="motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+            <label class="rotulo-campo" for="vazio-c-v" id="vazio-c-l" style="margin-top:16px">Valor que está no laudo, em %</label>
+            <div class="decide">
+              <div class="campo em-uso"><input id="vazio-c-v" value="" inputmode="decimal" autocomplete="off" aria-labelledby="vazio-c-h vazio-c-l" aria-describedby="vazio-c-a"><span class="unidade">%</span></div>
+              <button class="btn desligado" aria-disabled="true">Guardar</button>
+              <button class="btn fraco a-direita">Não é exame</button>
+            </div>
+            <p class="ajuda" id="vazio-c-a">Vírgula ou ponto separam os decimais.</p>
+          </article>
+        </li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <article class="folha item">
+            <header class="item-topo"><h3 class="r">GAMA GT</h3><span class="item-n">2 de 2, o leitor leu <strong>12&nbsp;UI/L</strong></span></header>
+            <div class="decide-lado">
+              <p class="motivo">Nome não reconhecido. O valor fica guardado no laudo e não entra nos gráficos de exame.</p>
+              <button class="btn sec">Guardar sem gráfico</button>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="vazio-c-f">Confirmar laudo</button><span id="vazio-c-f">Faltam 2 decisões</span>
+        </li>
+      </ol>
+      <p class="nota">Ao confirmar, os valores vão para Exames e o laudo fica como conferido na linha do tempo.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== A cena, computador ==================== -->
+  <section class="quadro" data-tela="cena-c"><p class="legenda">A cena do vídeo, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal confere o laudo que enviou: o leitor leu 51&nbsp;% e deixou o valor em dúvida; ela já digitou 5,1. O campo mostra a unidade em que o valor é guardado (%, a mesma do laudo). Uma confirmação por laudo: "Ver" na linha da página 2 abre os 6 valores e leva o visor à página 2, e a barra do visor também troca de página. Quando um valor em dúvida estiver na página 2, o visor abre nela quando ele for o da vez. Hoje o back confirma página por página; a tela conta com o back corrigido pela decisão de 28/11. A cena segue com o laudo Quelvara até o João trazer o laudo real do acervo. Decisão do Arthur: a revisão sugere gravar a cena com um valor só em dúvida; o GAMA GT fica porque é o caso de nome não reconhecido.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="cena-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="cena-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#cena-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#cena-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">2 valores para conferir</h2>
+      <p>O leitor leu 23 valores. Estes 2 ficaram em dúvida: confira com o papel ao lado.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r" id="cena-c-h">Hemoglobina glicada (HbA1c)</h3><span class="item-n">1 de 2</span></header>
+            <div class="leu">
+              <div><p class="rotulo">O leitor leu</p><p class="r leu-num">51&nbsp;%</p></div>
+              <div><p class="rotulo">Referência impressa no laudo</p><p class="ref">4,0 a 5,6&nbsp;%</p></div>
+            </div>
+            <p class="motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+            <label class="rotulo-campo" for="cena-c-v" id="cena-c-l" style="margin-top:16px">Valor que está no laudo, em %</label>
+            <div class="decide">
+              <div class="campo em-uso"><input id="cena-c-v" value="5,1" inputmode="decimal" autocomplete="off" aria-labelledby="cena-c-h cena-c-l" aria-describedby="cena-c-a"><span class="unidade">%</span></div>
+              <button class="btn">Guardar</button>
+              <button class="btn fraco a-direita">Não é exame</button>
+            </div>
+            <p class="ajuda" id="cena-c-a">Vírgula ou ponto separam os decimais.</p>
+          </article>
+        </li>
+        <li class="fio-item">
+          <span class="ponto"></span>
+          <article class="folha item">
+            <header class="item-topo"><h3 class="r">GAMA GT</h3><span class="item-n">2 de 2, o leitor leu <strong>12&nbsp;UI/L</strong></span></header>
+            <div class="decide-lado">
+              <p class="motivo">Nome não reconhecido. O valor fica guardado no laudo e não entra nos gráficos de exame.</p>
+              <button class="btn sec">Guardar sem gráfico</button>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="cena-c-f">Confirmar laudo</button><span id="cena-c-f">Faltam 2 decisões</span>
+        </li>
+      </ol>
+      <p class="nota">Ao confirmar, os valores vão para Exames e o laudo fica como conferido na linha do tempo.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== A cena, telefone ==================== -->
+  <section class="quadro" data-tela="cena-t"><p class="legenda">A cena do vídeo no telefone, 390 x 844. A mãe confere o laudo que enviou e já digitou 5,1. A pessoa já arrastou o papel até a tabela de exames; o sistema não move o papel nem marca nada nele. Ao rolar a lista, o papel fica preso no alto. Cada página tem a sua linha; "Ver" na da página 2 abre os 6 valores e leva o visor à página 2, sem passo próprio. "Confirmar laudo" e a contagem são do laudo inteiro. Hoje o back confirma página por página; a tela conta com o back corrigido pela decisão de 28/11.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1><p>Laudo Quelvara, 19/03/2024</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="cena-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="cena-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#cena-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#cena-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, já arrastada até a tabela de exames" style="top:-168px">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <article class="folha nova item">
+          <header class="item-topo"><h2 id="cena-t-h">Hemoglobina glicada (HbA1c)</h2><span class="item-n">1 de 2</span></header>
+          <div class="leu">
+            <div><p class="rotulo">O leitor leu</p><p class="r leu-num">51&nbsp;%</p></div>
+            <div><p class="rotulo">Referência impressa</p><p class="ref">4,0 a 5,6&nbsp;%</p></div>
+          </div>
+          <p class="motivo">O leitor não tem certeza deste número.</p>
+          <label class="rotulo-campo" for="cena-t-v" id="cena-t-l">Valor que está no laudo, em %</label>
+          <div class="decide">
+            <div class="campo em-uso"><input id="cena-t-v" value="5,1" inputmode="decimal" autocomplete="off" aria-labelledby="cena-t-h cena-t-l" aria-describedby="cena-t-a"><span class="unidade">%</span></div>
+            <button class="btn alto">Guardar</button>
+          </div>
+          <div class="linha-acoes"><button class="btn fraco">Não é exame</button><p class="ajuda" id="cena-t-a">Vírgula ou ponto separam os decimais.</p></div>
+        </article>
+      </li>
+      <li class="fio-item" style="--py:28px">
+        <span class="ponto"></span>
+        <div class="folha item2">
+          <p><strong>GAMA GT</strong>Nome não reconhecido</p>
+          <button class="btn fraco" aria-label="Abrir GAMA GT">Abrir</button>
+        </div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="rec"><p><strong>Página 1</strong>15 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+        <div class="rec"><p><strong>Página 2</strong>6 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+      </li>
+    </ol>
+    </main>
+    <div class="doca fio-item futuro fim">
+      <span class="ponto"></span>
+      <button class="btn cheio alto desligado" aria-disabled="true">Confirmar laudo<span>Faltam 2 decisões</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== A cena com o teclado aberto, telefone ==================== -->
+  <section class="quadro" data-tela="cena-teclado-t"><p class="legenda">A cena no telefone com o teclado numérico aberto, enquanto a mãe digita 5,1. Sobram cerca de 470 px. O topo encolhe numa faixa com o nome, "Só dado fictício" e "Voltar", e o papel fica preso no alto: continuam à vista o papel, o valor lido, o campo e "Guardar". "Não é exame", as linhas das páginas e "Confirmar laudo" ficam atrás do teclado e voltam quando ele fecha. O teclado é do telefone, desenhado só para mostrar o espaço.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo encolhido">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1></div>
+      <span class="ficticio">Só dado fictício</span>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="teclado-t-e"><rect x="0" y="0" width="390" height="44"/></clipPath>
+        <clipPath id="teclado-t-c"><rect x="0" y="44" width="390" height="800"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#teclado-t-e)" d="M28 35 L28 56"/>
+      <path class="no-claro" clip-path="url(#teclado-t-c)" d="M28 35 L28 56"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, já arrastada até a tabela de exames" style="top:-168px">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <article class="folha nova item curto">
+          <header class="item-topo"><h2 id="teclado-t-h">Hemoglobina glicada (HbA1c)</h2><span class="item-n">1 de 2</span></header>
+          <p class="leu-curto">O leitor leu <span class="r">51&nbsp;%</span></p>
+          <label class="rotulo-campo" for="teclado-t-v" id="teclado-t-l">Valor que está no laudo, em %</label>
+          <div class="decide">
+            <div class="campo em-uso"><input id="teclado-t-v" value="5,1" inputmode="decimal" autocomplete="off" aria-labelledby="teclado-t-h teclado-t-l"><span class="unidade">%</span></div>
+            <button class="btn alto">Guardar</button>
+          </div>
+        </article>
+      </li>
+    </ol>
+    </main>
+    <div class="teclado" aria-hidden="true">
+      <div class="teclado-barra">Concluído</div>
+      <div class="teclas"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="outra">,</span><span>0</span><span class="outra">Apagar</span></div>
+    </div>
+  </div></section>
+
+  <!-- ==================== Tela cheia do papel, telefone ==================== -->
+  <section class="quadro" data-tela="tela-cheia-t"><p class="legenda">"Tela cheia" no telefone: o papel ocupa a tela, por cima da conferência, com a página no mesmo tamanho de leitura e na posição em que a mãe a deixou; o campo fica preso embaixo, com o 5,1 que ela já digitou. "Voltar à conferência" e o voltar do sistema fecham só a tela cheia, e a posição do papel volta para a janela. Deitar o telefone é permitido. Nada é marcado no papel.</p>
+  <div class="tela t tc">
+    <header class="topo tc-topo escuro ceu-fundo">
+      <h1 class="so-leitor">Benício: página 1 do laudo em tela cheia</h1>
+      <a class="voltar-t" href="#">Voltar à conferência</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tela cheia. Arraste para ler.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, em tela cheia, na posição em que a pessoa a deixou" style="top:-168px">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button></div>
+    </div>
+    <div class="tc-campo">
+      <header class="item-topo"><h2 id="tc-t-h">Hemoglobina glicada (HbA1c)</h2><span class="item-n">1 de 2</span></header>
+      <p class="lido">O leitor leu <strong>51&nbsp;%</strong></p>
+      <label class="rotulo-campo" for="tc-t-v" id="tc-t-l">Valor que está no laudo, em %</label>
+      <div class="decide">
+        <div class="campo"><input id="tc-t-v" value="5,1" inputmode="decimal" autocomplete="off" aria-labelledby="tc-t-h tc-t-l"><span class="unidade">%</span></div>
+        <button class="btn alto">Guardar</button>
+      </div>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Hemoglobina glicada guardada, computador ==================== -->
+  <section class="quadro" data-tela="guardado-c"><p class="legenda">A hemoglobina glicada guardada, computador: recolhe numa linha que diz o que ficou, e o GAMA GT vira o valor da vez. A médica arrastou o papel um pouco para cima para achar a linha do GAMA GT. Falta 1 decisão no laudo inteiro. Por trás, "Guardar sem gráfico" manda a decisão nao_e_exame, a única que o back aceita para nome não reconhecido (DecidirLeitura.cs): o registro guarda "não é exame" para um exame.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="guardado-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="guardado-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#guardado-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#guardado-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, arrastada até a linha do GAMA GT" style="top:-200px">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">2 valores para conferir</h2>
+      <p>O leitor leu 23 valores. Estes 2 ficaram em dúvida: confira com o papel ao lado.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido">
+            <p><strong>Hemoglobina glicada: 5,1&nbsp;%.</strong><span class="meta">O leitor tinha lido 51&nbsp;%.</span></p>
+            <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+          </div>
+        </li>
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r">GAMA GT</h3><span class="item-n">2 de 2, o leitor leu <strong>12&nbsp;UI/L</strong></span></header>
+            <p class="motivo">O leitor não reconheceu o nome deste exame. O valor fica guardado no laudo e não entra nos gráficos de exame.</p>
+            <div class="decide" style="margin-top:16px"><button class="btn">Guardar sem gráfico</button></div>
+          </article>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="guardado-c-f">Confirmar laudo</button><span id="guardado-c-f">Falta 1 decisão</span>
+        </li>
+      </ol>
+      <p class="nota">Ao confirmar, os valores vão para Exames e o laudo fica como conferido na linha do tempo.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Hemoglobina glicada guardada, telefone ==================== -->
+  <section class="quadro" data-tela="guardado-t"><p class="legenda">A hemoglobina glicada guardada, telefone: o GAMA GT abre sozinho, é o valor da vez. A mãe arrastou o papel até a linha do GAMA GT. Falta 1 decisão no laudo inteiro.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1><p>Laudo Quelvara, 19/03/2024</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="guardado-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="guardado-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#guardado-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#guardado-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, arrastada até a linha do GAMA GT" style="top:-420px">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha decidido">
+          <p><strong>Hemoglobina glicada: 5,1&nbsp;%</strong>O leitor tinha lido 51&nbsp;%</p>
+          <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+        </div>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <article class="folha nova item">
+          <header class="item-topo"><h2>GAMA GT</h2><span class="item-n">2 de 2</span></header>
+          <p class="ref-linha">O leitor leu <strong>12&nbsp;UI/L</strong></p>
+          <p class="motivo">O leitor não reconheceu o nome deste exame. O valor fica guardado no laudo e não entra nos gráficos de exame.</p>
+          <button class="btn cheio alto" style="margin-top:12px">Guardar sem gráfico</button>
+        </article>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="rec"><p><strong>Página 1</strong>15 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+        <div class="rec"><p><strong>Página 2</strong>6 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+      </li>
+    </ol>
+    </main>
+    <div class="doca fio-item futuro fim">
+      <span class="ponto"></span>
+      <button class="btn cheio alto desligado" aria-disabled="true">Confirmar laudo<span>Falta 1 decisão</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Laudo todo decidido, computador ==================== -->
+  <section class="quadro" data-tela="decidido-c"><p class="legenda">O laudo todo decidido, computador: "Confirmar laudo" ligado, único botão principal, e o ponto do fim aceso. Antes de confirmar, os 21 valores das 2 páginas são "lidos sem dúvida", nunca "conferidos": eles entram como o leitor leu. Uma confirmação fecha as 2 páginas. Hoje o back pede um "Confirmar página" para cada página (POST /documents/{id}/pages/{n}/confirm, ver pagina-2-hoje-c); a tela conta com o back corrigido pela decisão de 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="decidido-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="decidido-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#decidido-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#decidido-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">2 valores decididos</h2>
+      <p>Falta confirmar o laudo. Até lá, dá para mudar uma decisão.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido">
+            <p><strong>Hemoglobina glicada: 5,1&nbsp;%.</strong><span class="meta">O leitor tinha lido 51&nbsp;%.</span></p>
+            <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido so-texto">
+            <p><strong>GAMA GT: guardado sem gráfico.</strong><span class="meta">O leitor leu 12&nbsp;UI/L e não reconheceu o nome.</span></p>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item aceso fim confirmar">
+          <span class="ponto pulsa"></span>
+          <button class="btn">Confirmar laudo</button><span>As 2 páginas de uma vez.</span>
+        </li>
+      </ol>
+      <p class="nota">Ao confirmar, 22 valores vão para Exames: os 21 lidos sem dúvida, como o leitor leu, e a hemoglobina glicada com 5,1. O GAMA GT fica guardado sem gráfico. Depois, as decisões não mudam mais.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Laudo todo decidido, telefone ==================== -->
+  <section class="quadro" data-tela="decidido-t"><p class="legenda">O laudo todo decidido, telefone: "Confirmar laudo" ligado na doca, ponto do fim aceso. Uma confirmação fecha as 2 páginas. Hoje o back pede uma confirmação por página; a tela conta com o back corrigido pela decisão de 28/11.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1><p>Laudo Quelvara, 19/03/2024</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="decidido-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="decidido-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#decidido-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#decidido-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <h2 class="so-leitor">2 valores decididos</h2>
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, já arrastada até a tabela de exames" style="top:-168px">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha decidido">
+          <p><strong>Hemoglobina glicada: 5,1&nbsp;%</strong>O leitor tinha lido 51&nbsp;%</p>
+          <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+        </div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha decidido so-texto">
+          <p><strong>GAMA GT: guardado sem gráfico</strong>O leitor não reconheceu o nome</p>
+        </div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="rec"><p><strong>Página 1</strong>15 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+        <div class="rec"><p><strong>Página 2</strong>6 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <p class="nota">Ao confirmar, 22 valores vão para Exames e o GAMA GT fica sem gráfico. Depois, o laudo não muda mais.</p>
+      </li>
+    </ol>
+    </main>
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa"></span>
+      <button class="btn cheio alto">Confirmar laudo<span>2 páginas</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Os 15 sem dúvida da página 1 abertos, computador ==================== -->
+  <section class="quadro" data-tela="aberto-c"><p class="legenda">Os 15 valores lidos sem dúvida da página 1, abertos com "Ver", antes de confirmar o laudo. Os nomes são os do catálogo, como o back manda (exameNome), e o valor é o que vai ser guardado. "Mudar" fica sempre à vista, não só com o ponteiro, que está sobre Colesterol total. Mudar um valor aceito abre o campo e, ao guardar, manda a decisão corrigido, que o back aceita. A página 2 segue recolhida; o "Ver" dela abre os 6 valores e leva o visor à página 2.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="aberto-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="aberto-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#aberto-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#aberto-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Falta confirmar o laudo</h2>
+      <p>Antes, dá para conferir os valores lidos sem dúvida.</p>
+      <ol class="fio" style="--entre:12px">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido">
+            <p><strong>2 valores decididos.</strong><span class="meta">Hemoglobina glicada: 5,1&nbsp;%. GAMA GT: sem gráfico.</span></p>
+            <button class="btn fraco" aria-label="Ver os 2 valores decididos">Ver</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <section class="folha aberto" aria-labelledby="aberto-c-h">
+            <header class="aberto-topo"><h3 id="aberto-c-h">Página 1: 15 valores lidos sem dúvida</h3><button class="btn fraco" aria-label="Fechar os 15 valores lidos sem dúvida da página 1">Fechar</button></header>
+            <p class="intro">Na ordem do laudo, como o leitor leu. Se algum não bate com o papel, clique nele.</p>
+            <div class="lidos">
+              <button class="aceito"><span class="nome">Glicose de jejum</span><span class="linha-valor"><span class="valor">82</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito sob-o-ponteiro"><span class="nome">Colesterol total</span><span class="linha-valor"><span class="valor">156</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Colesterol HDL</span><span class="linha-valor"><span class="valor">49</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Colesterol LDL</span><span class="linha-valor"><span class="valor">95</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Triglicerídeos</span><span class="linha-valor"><span class="valor">61</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Aspartato aminotransferase (AST, TGO)</span><span class="linha-valor"><span class="valor">29</span><span class="u">U/L</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Alanina aminotransferase (ALT, TGP)</span><span class="linha-valor"><span class="valor">16</span><span class="u">U/L</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Creatinina</span><span class="linha-valor"><span class="valor">0,42</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Ureia</span><span class="linha-valor"><span class="valor">22</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Sódio</span><span class="linha-valor"><span class="valor">141</span><span class="u">mEq/L</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Potássio</span><span class="linha-valor"><span class="valor">4,2</span><span class="u">mEq/L</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Insulina de jejum</span><span class="linha-valor"><span class="valor">3,8</span><span class="u">µUI/mL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Prolactina</span><span class="linha-valor"><span class="valor">5,4</span><span class="u">ng/mL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Hormônio tireoestimulante (TSH)</span><span class="linha-valor"><span class="valor">1,94</span><span class="u">µUI/mL</span><span class="corrigir">Mudar</span></span></button>
+              <button class="aceito"><span class="nome">Tiroxina livre (T4 livre)</span><span class="linha-valor"><span class="valor">1,18</span><span class="u">ng/dL</span><span class="corrigir">Mudar</span></span></button>
+            </div>
+          </section>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item aceso fim confirmar">
+          <span class="ponto pulsa"></span>
+          <button class="btn">Confirmar laudo</button>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Página 2 aberta, telefone ==================== -->
+  <section class="quadro" data-tela="pagina-2-t"><p class="legenda">Página 2 aberta, telefone: a mãe tocou "Ver" na linha da página 2. O visor passa à página 2 e os 6 valores lidos sem dúvida abrem em lista, cada um com "Mudar"; a página não tem passo próprio. Depois a mãe arrastou o papel até a tabela. As 2 decisões da página 1 já estão tomadas, e "Confirmar laudo" está ligado na doca. No telefone, a troca de página é pelo "Ver" da linha de cada página e pela tela cheia: a barra do visor não tem lugar para mais um botão. Hoje o back pede uma confirmação por página; a tela conta com o back corrigido pela decisão de 28/11.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1><p>Laudo Quelvara, 19/03/2024</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="pagina2-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="pagina2-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#pagina2-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#pagina2-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 2 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p2.png" alt="Página 2 do laudo do Laboratório Quelvara, como foi enviado, arrastada até a tabela de exames" style="top:-190px">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 2 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="rec"><p><strong>Página 1</strong>2 decididos, 15 sem dúvida</p><button class="btn fraco" aria-label="Ver os valores da página 1">Ver</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <section class="folha aberto-t" aria-labelledby="pagina2-t-h">
+          <header class="aberto-t-topo"><h2 id="pagina2-t-h"><strong>Página 2</strong>6 valores lidos sem dúvida</h2><button class="btn fraco" aria-label="Fechar os valores da página 2">Fechar</button></header>
+          <ul>
+            <li><button class="aceito-t" aria-label="Ferritina, 41,7 ng/mL. Mudar"><span class="nome">Ferritina</span><span class="valor">41,7</span><span class="u">ng/mL</span><span class="corrigir">Mudar</span></button></li>
+            <li><button class="aceito-t" aria-label="Ferro sérico, 82 µg/dL. Mudar"><span class="nome">Ferro sérico</span><span class="valor">82</span><span class="u">µg/dL</span><span class="corrigir">Mudar</span></button></li>
+            <li><button class="aceito-t" aria-label="Vitamina B12, 512 pg/mL. Mudar"><span class="nome">Vitamina B12</span><span class="valor">512</span><span class="u">pg/mL</span><span class="corrigir">Mudar</span></button></li>
+            <li><button class="aceito-t" aria-label="Zinco, 87 µg/dL. Mudar"><span class="nome">Zinco</span><span class="valor">87</span><span class="u">µg/dL</span><span class="corrigir">Mudar</span></button></li>
+            <li><button class="aceito-t" aria-label="Cálcio total, 9,6 mg/dL. Mudar"><span class="nome">Cálcio total</span><span class="valor">9,6</span><span class="u">mg/dL</span><span class="corrigir">Mudar</span></button></li>
+            <li><button class="aceito-t" aria-label="Hemoglobina, 13,1 g/dL. Mudar"><span class="nome">Hemoglobina</span><span class="valor">13,1</span><span class="u">g/dL</span><span class="corrigir">Mudar</span></button></li>
+          </ul>
+        </section>
+      </li>
+    </ol>
+    </main>
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa"></span>
+      <button class="btn cheio alto">Confirmar laudo<span>2 páginas</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Página 2 com o back de hoje, computador ==================== -->
+  <section class="quadro" data-tela="pagina-2-hoje-c"><p class="legenda">Como é com o back de hoje: a confirmação página a página. Página 1 confirmada, computador: abre a página 2 do mesmo laudo, com o próprio "Confirmar página" (POST /documents/{id}/pages/{n}/confirm). Os 16 valores da página 1 já estão em Exames, e o laudo só fica como conferido quando a última página é confirmada, em nome de quem enviou (ConfirmarPagina.cs). Com o back corrigido, este passo some: a página 2 vira uma linha recolhida na mesma tela (cena-c) e há um "Confirmar laudo" só. A conta do laudo não muda: 22 conferidos em Exames e 1 guardado sem gráfico.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>Página 2 de 2, 6 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="pagina2-hoje-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="pagina2-hoje-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#pagina2-hoje-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#pagina2-hoje-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 2 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p2.png" alt="Página 2 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 2 de 2</span><button class="btn fraco" aria-label="Ver a página 1 do laudo">Página 1</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Nenhum valor em dúvida</h2>
+      <p>O leitor leu 6 valores nesta página. Confira com o papel e confirme.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido so-texto duas-linhas">
+            <p><strong>Página 1 confirmada</strong><span class="meta">16 valores conferidos estão em Exames; 1 guardado sem gráfico.</span></p>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha sem-duvida">
+            <p><strong>6 valores lidos sem dúvida</strong><span class="meta">Entram como o leitor leu.</span></p>
+            <button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida">Ver</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido so-texto">
+            <p><strong>Data da coleta: 19/03/2024.</strong><span class="meta">Lida no laudo, vale para as 2 páginas.</span></p>
+          </div>
+        </li>
+        <li class="fio-item aceso fim confirmar">
+          <span class="ponto pulsa"></span>
+          <button class="btn">Confirmar página</button><span>É a última página.</span>
+        </li>
+      </ol>
+      <p class="nota">Ao confirmar, os 6 valores vão para Exames e o laudo fica como conferido na linha do tempo, em nome de quem enviou: você.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Laudo conferido, computador ==================== -->
+  <section class="quadro" data-tela="confirmado-c"><p class="legenda">Laudo conferido, computador: ao confirmar, o fio puxa a pipa (o fio chega ao fim, o ponto do fim fecha e a pipa do topo sobe 6 px e volta, uma vez), e o selo do laudo passa a "Conferido". Uma confirmação fecha as 2 páginas: 22 valores conferidos vão para Exames e 1 fica guardado sem gráfico. "Por você" vem do back, que passa a dizer quem usa. "Ver em Exames" é o principal, porque o topo já leva à linha do tempo. Hoje o back confirma página por página e não diz quem usa; a tela conta com o pedido enviado ao Kristen em 28/11 e com a decisão de 28/11.</p>
+  <div class="tela c cf fecho" data-fio-atraso="1">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: laudo conferido</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="confirmado-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="confirmado-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#confirmado-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#confirmado-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Laudo conferido</h2>
+      <p>Hoje, 27/11/2026, por você. As 2 páginas estão confirmadas.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha resumo">
+            <p><strong>22 valores conferidos estão em Exames.</strong></p>
+            <p>1 ficou guardado sem gráfico, o&nbsp;GAMA&nbsp;GT.</p>
+          </div>
+        </li>
+        <li class="fio-item aceso fim">
+          <span class="ponto"></span>
+          <article class="folha nova registro">
+            <h3 class="r">Laudo de exames, Laboratório Quelvara</h3>
+            <p class="meta">Coleta em 19/03/2024. Enviado e conferido por você.</p>
+            <div class="selos"><span class="selo conferido">Conferido</span></div>
+            <div class="acoes"><a class="btn" href="#">Ver em Exames</a></div>
+          </article>
+        </li>
+      </ol>
+      <p class="nota">Um valor com uma coleta só aparece em Exames sem gráfico; o gráfico surge quando chega a segunda.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Laudo conferido, telefone ==================== -->
+  <section class="quadro" data-tela="confirmado-t"><p class="legenda">Laudo conferido pela família, telefone: o fio chega ao registro, o ponto do fim fecha e a pipa do topo sobe 6 px e volta, uma vez; o selo passa a "Conferido". A mãe conferiu, e o registro segue "ainda sem conferência do médico" até um médico conferir também (familia-c). Hoje o back não manda a origem do documento e confirma página por página; a tela conta com o pedido enviado ao Kristen em 28/11 e com a decisão de 28/11.</p>
+  <div class="tela t cf-t fecho" data-fio-atraso="1">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: laudo conferido</span></h1><p>Laudo Quelvara, 19/03/2024</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="confirmado-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="confirmado-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#confirmado-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#confirmado-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio" style="--entre:16px">
+      <li class="fio-item sem-ponto cab">
+        <h2 class="r">Laudo conferido</h2>
+        <p>Hoje, 27/11/2026, por você. 23 valores lidos nas 2 páginas.</p>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha resumo">
+          <p><strong>22 valores conferidos estão em Exames.</strong></p>
+          <p>1 ficou guardado sem gráfico, o&nbsp;GAMA&nbsp;GT.</p>
+        </div>
+      </li>
+      <li class="fio-item aceso fim" style="--py:30px">
+        <span class="ponto"></span>
+        <article class="folha nova registro">
+          <h3 class="r">Laudo de exames, Laboratório Quelvara</h3>
+          <p class="meta">Coleta em 19/03/2024. Ainda sem conferência do médico.</p>
+          <div class="selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+          <a class="btn cheio alto" href="#">Ver em Exames</a>
+        </article>
+      </li>
+    </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Página inteira em dúvida, computador ==================== -->
+  <section class="quadro" data-tela="pagina-inteira-c"><p class="legenda">Página inteira em dúvida, computador (foto ruim; os 17 valores da página 1, como o cenário pagina-inteira do servidor falso). Só o valor da vez aberto; os decididos recolhem numa linha só. O valor lido aparece em texto comum, para o peso ficar no papel e no campo. A médica digitou 51, o mesmo número que o leitor deixou em dúvida: antes de guardar, a tela pergunta, sem dizer se o número é alto ou baixo. A pergunta vale para número que o leitor achou fora do plausível; nos outros, valor igual ao lido é guardado direto, com "Igual ao que o leitor leu". Cada decisão é guardada na hora (DecidirLeitura.cs). A página 2 segue recolhida, sem dúvida; a contagem é do laudo inteiro.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="inteira-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="inteira-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#inteira-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#inteira-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">17 valores para conferir</h2>
+      <p>A página 1 inteira ficou em dúvida. Confira um valor por vez com o papel.</p>
+      <ol class="fio denso">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido">
+            <p><strong>1 valor decidido</strong><span class="meta">Glicose de jejum, igual ao que o leitor leu.</span></p>
+            <button class="btn fraco" aria-label="Ver o valor decidido">Ver</button>
+          </div>
+        </li>
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item inteira">
+            <header class="item-topo"><h3 class="r" id="inteira-c-h">Hemoglobina glicada (HbA1c)</h3><span class="item-n"><strong>2</strong> de 17</span></header>
+            <p class="lido">O leitor leu <strong>51&nbsp;%</strong>. Referência impressa no laudo: 4,0 a 5,6&nbsp;%.</p>
+            <p class="motivo">O leitor não tem certeza desta página nem deste número. Confira no papel.</p>
+            <label class="rotulo-campo" for="inteira-c-v" id="inteira-c-l" style="margin-top:14px">Valor que está no laudo, em %</label>
+            <div class="decide">
+              <div class="campo em-uso"><input id="inteira-c-v" value="51" inputmode="decimal" autocomplete="off" aria-labelledby="inteira-c-h inteira-c-l" aria-describedby="inteira-c-p"><span class="unidade">%</span></div>
+              <button class="btn fraco a-direita">Não é exame</button>
+            </div>
+            <div class="pergunta" id="inteira-c-p" role="alert">
+              <p><strong>É 51 mesmo?</strong> Foi este o número que o leitor deixou em dúvida.</p>
+              <div class="acoes"><button class="btn">Sim, guardar 51&nbsp;%</button><button class="btn fraco">Escrever de novo</button></div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item linha">
+          <span class="ponto"></span>
+          <div class="folha fechado"><p>Colesterol total</p><span class="item-n">3 de 17</span></div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <p class="mais">E mais 14 depois deste, na ordem do laudo.</p>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="inteira-c-f">Confirmar laudo</button><span id="inteira-c-f">Faltam 16 decisões</span>
+        </li>
+      </ol>
+      <p class="nota">Cada decisão fica guardada na hora: dá para sair e continuar depois.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Página inteira em dúvida, telefone ==================== -->
+  <section class="quadro" data-tela="pagina-inteira-t"><p class="legenda">Página inteira em dúvida, telefone. Os decididos recolhem numa linha só, para o valor da vez não descer para fora da tela; o valor lido aparece em texto comum. A mãe arrastou o papel até o colesterol total, e o papel fica onde ela o deixou de um valor para o outro. "Guardar" abre o próximo e mantém o teclado e o papel. A contagem da doca é do laudo inteiro; a página 2 não tem dúvida.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1><p>Laudo Quelvara, 19/03/2024</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="inteira-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="inteira-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#inteira-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#inteira-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado, arrastada até o colesterol total" style="top:-212px">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha decidido">
+          <p><strong>2 valores decididos</strong>Glicose e hemoglobina glicada</p>
+          <button class="btn fraco" aria-label="Ver os 2 valores decididos">Ver</button>
+        </div>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <article class="folha nova item inteira">
+          <header class="item-topo"><h2 id="inteira-t-h">Colesterol total</h2><span class="item-n"><strong>3</strong> de 17</span></header>
+          <p class="ref-linha">O leitor leu <strong>156&nbsp;mg/dL</strong>.</p>
+          <p class="motivo">A página inteira ficou em dúvida. Confira este valor no papel.</p>
+          <label class="rotulo-campo" for="inteira-t-v" id="inteira-t-l">Valor que está no laudo, em mg/dL</label>
+          <div class="decide">
+            <div class="campo em-uso"><input id="inteira-t-v" value="" inputmode="decimal" autocomplete="off" aria-labelledby="inteira-t-h inteira-t-l" aria-describedby="inteira-t-a"><span class="unidade">mg/dL</span></div>
+            <button class="btn alto">Guardar</button>
+          </div>
+          <div class="linha-acoes"><button class="btn fraco">Não é exame</button><p class="ajuda" id="inteira-t-a">Vírgula ou ponto separam os decimais.</p></div>
+        </article>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="rec"><p><strong>Página 2</strong>6 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <p class="nota">Cada decisão fica guardada na hora: dá para parar e continuar depois.</p>
+      </li>
+    </ol>
+    </main>
+    <div class="doca fio-item futuro fim">
+      <span class="ponto"></span>
+      <button class="btn cheio alto desligado" aria-disabled="true">Confirmar laudo<span>Faltam 15 decisões</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Unidade diferente, computador ==================== -->
+  <section class="quadro" data-tela="unidade-c"><p class="legenda">Unidade diferente, computador. Outro laudo do acervo, o da Lumeral, quando a médica o conferiu. A pessoa digita o número como está no papel, na unidade do papel (x10³/µL), e a tela mostra em texto o que vai ser guardado na unidade de Exames, a cada tecla: é só a conta da unidade, nenhuma palavra sobre o valor. O leitor leu 353; no papel está 323, e em Exames fica 323.000&nbsp;/mm³, como em 40-exames. Hoje o back grava o número digitado na unidade do catálogo, sem converter; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Lumeral Medicina Diagnóstica, coleta em 12/08/2024</p>
+        <p>1 página, 14 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="unidade-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="unidade-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#unidade-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#unidade-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo02-p1.png" alt="Página 1 do laudo da Lumeral Medicina Diagnóstica, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 1</span><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">1 valor para conferir</h2>
+      <p>O leitor leu 14 valores. Este ficou em dúvida: confira com o papel ao lado.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r" id="unidade-c-h">Plaquetas</h3><span class="item-n">1 de 1</span></header>
+            <div class="leu">
+              <div><p class="rotulo">O leitor leu</p><p class="r leu-num">353&nbsp;x10³/µL</p></div>
+              <div><p class="rotulo">Referência impressa no laudo</p><p class="ref">150 - 450</p></div>
+            </div>
+            <p class="motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+            <label class="rotulo-campo" for="unidade-c-v" id="unidade-c-l" style="margin-top:16px">Valor que está no laudo, em x10³/µL</label>
+            <div class="decide">
+              <div class="campo em-uso"><input id="unidade-c-v" value="323" inputmode="decimal" autocomplete="off" aria-labelledby="unidade-c-h unidade-c-l" aria-describedby="unidade-c-a"><span class="unidade">x10³/µL</span></div>
+              <button class="btn">Guardar</button>
+              <button class="btn fraco a-direita">Não é exame</button>
+            </div>
+            <p class="sera" id="unidade-c-a" role="status">Será guardado como <strong>323.000&nbsp;/mm³</strong>, a unidade das plaquetas em Exames.</p>
+          </article>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>13 valores lidos sem dúvida</strong><span class="meta">Entram como o leitor leu.</span></p><button class="btn fraco" aria-label="Ver os 13 valores lidos sem dúvida">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="unidade-c-f">Confirmar laudo</button><span id="unidade-c-f">Falta 1 decisão</span>
+        </li>
+      </ol>
+      <p class="nota">Ao confirmar, os 14 valores vão para Exames e o laudo fica como conferido na linha do tempo.</p>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Nome que não confere, computador ==================== -->
+  <section class="quadro" data-tela="nome-c"><p class="legenda">O nome lido no laudo não confere com o cadastro (nomeConfere falso), e a pessoa tem as duas saídas de verdade: "É do Benício, continuar" ou "Descartar este laudo", que pede uma confirmação curta (descartar-c). O nome vem primeiro, antes dos valores, para ninguém decidir valor de um laudo de outra criança. No laudo fictício o nome é igual ao do cadastro; o quadro simula um laudo com o nome impresso de outro jeito ("Benício P. Ervedal" já basta para o back acusar). O back só diz se confere, sem devolver o nome lido; por isso a tela aponta o lugar no papel, que abre no alto à esquerda. Com nomeConfere nulo, a tela não mostra o aviso. Hoje não há rota para descartar um laudo; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="nome-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="nome-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#nome-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#nome-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Este laudo é do Benício?</h2>
+      <p>O nome impresso não é igual ao do cadastro. Confira antes dos valores.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r">Confira o nome no laudo</h3></header>
+            <p class="motivo">O nome lido neste laudo não é igual ao do cadastro, <strong class="sem-quebra">Benício Pedrassi Ervedal</strong>. No papel, ele fica no alto, em "Paciente".</p>
+            <div class="escolha"><button class="btn">É do Benício, continuar</button><button class="btn fraco">Descartar este laudo</button></div>
+            <p class="ajuda">Descartar tira o laudo da linha do tempo do Benício, e nenhum valor dele vai para Exames.</p>
+          </article>
+        </li>
+        <li class="fio-item linha">
+          <span class="ponto"></span>
+          <div class="folha fechado"><p>Hemoglobina glicada (HbA1c)</p><span class="item-n">1 de 2</span></div>
+        </li>
+        <li class="fio-item linha">
+          <span class="ponto"></span>
+          <div class="folha fechado"><p>GAMA GT</p><span class="item-n">2 de 2</span></div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="nome-c-f">Confirmar laudo</button><span id="nome-c-f">Faltam o nome e 2 valores</span>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Descartar o laudo, computador ==================== -->
+  <section class="quadro" data-tela="descartar-c"><p class="legenda">Descartar este laudo, a confirmação curta, computador: depois de "Descartar este laudo" em nome-c, o próprio item pergunta, sem janela por cima. "Descartar o laudo" tira o laudo, com as 2 páginas, e volta à linha do tempo; "Não descartar" volta às duas saídas. Só quem enviou descarta, e só antes de confirmar. Hoje não há rota para descartar; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="descartar-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="descartar-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#descartar-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#descartar-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Este laudo é do Benício?</h2>
+      <p>O nome impresso não é igual ao do cadastro. Confira antes dos valores.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item" role="alertdialog" aria-labelledby="descartar-c-h" aria-describedby="descartar-c-d">
+            <header class="item-topo"><h3 class="r" id="descartar-c-h">Descartar este laudo?</h3></header>
+            <p class="motivo" id="descartar-c-d">Ele sai da linha do tempo do Benício, com as 2 páginas, e nenhum valor dele vai para Exames. Para ter o laudo de volta, é preciso enviá-lo de novo.</p>
+            <div class="escolha"><button class="btn">Descartar o laudo</button><button class="btn fraco">Não descartar</button></div>
+          </article>
+        </li>
+        <li class="fio-item linha">
+          <span class="ponto"></span>
+          <div class="folha fechado"><p>Hemoglobina glicada (HbA1c)</p><span class="item-n">1 de 2</span></div>
+        </li>
+        <li class="fio-item linha">
+          <span class="ponto"></span>
+          <div class="folha fechado"><p>GAMA GT</p><span class="item-n">2 de 2</span></div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="descartar-c-f">Confirmar laudo</button><span id="descartar-c-f">Faltam o nome e 2 valores</span>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Sem data da coleta, computador ==================== -->
+  <section class="quadro" data-tela="sem-data-c"><p class="legenda">O leitor não achou a data da coleta (motivo sem_data_de_coleta): a pessoa escreve a data, que é uma decisão como os valores. "Guardar" grava a data no laudo, uma vez só, e ela vale para as 2 páginas. Data depois de hoje é recusada pelo back. O campo põe as barras sozinho. Hoje o back pede a data junto com a confirmação de cada página e não a grava no cabeçalho do laudo (ConfirmarPagina.cs); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, data da coleta a informar</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="sem-data-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="sem-data-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#sem-data-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#sem-data-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Falta a data da coleta</h2>
+      <p>Os 2 valores estão decididos. Sem a data, o laudo não pode ser confirmado.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido">
+            <p><strong>Hemoglobina glicada: 5,1&nbsp;%.</strong><span class="meta">O leitor tinha lido 51&nbsp;%.</span></p>
+            <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido so-texto">
+            <p><strong>GAMA GT: guardado sem gráfico.</strong><span class="meta">O leitor leu 12&nbsp;UI/L e não reconheceu o nome.</span></p>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r" id="sem-data-c-h">Data da coleta</h3></header>
+            <p class="motivo">O leitor não achou a data da coleta neste laudo. Confira no papel.</p>
+            <label class="rotulo-campo" for="sem-data-c-v" id="sem-data-c-l" style="margin-top:16px">Data que está no laudo</label>
+            <div class="decide">
+              <div class="campo em-uso data"><input id="sem-data-c-v" value="" placeholder="dd/mm/aaaa" inputmode="numeric" autocomplete="off" aria-labelledby="sem-data-c-h sem-data-c-l" aria-describedby="sem-data-c-a"></div>
+              <button class="btn desligado" aria-disabled="true">Guardar</button>
+            </div>
+            <p class="ajuda" id="sem-data-c-a">Só os números: o campo põe as barras. A data vale para as 2 páginas.</p>
+          </article>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="sem-data-c-f">Confirmar laudo</button><span id="sem-data-c-f">Falta a data da coleta</span>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Sem data da coleta, telefone ==================== -->
+  <section class="quadro" data-tela="sem-data-t"><p class="legenda">Sem data da coleta, telefone: o campo fica antes de "Confirmar laudo", e a data vale para as 2 páginas. O papel abre no alto à esquerda, onde fica a data no laudo. O teclado numérico do telefone não tem barra: a pessoa digita só os números e o campo põe as barras. Hoje o back pede a data em cada página; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t cf-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc"><h1 class="r">Benício<span class="so-leitor">: conferir o laudo</span></h1><p>Laudo Quelvara, sem data</p></div>
+      <a class="voltar-t" href="#" aria-label="Voltar à linha do tempo">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="sem-data-t-e"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="sem-data-t-c"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#sem-data-t-e)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#sem-data-t-c)" d="M28 66 L28 96"/>
+    </svg>
+    <main class="corpo">
+    <ol class="fio">
+      <li class="fio-item sem-ponto lupa visor">
+        <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler.">
+          <img src="../duplo/acervo/laudo01-p1.png" alt="Alto da página 1 do laudo do Laboratório Quelvara, como foi enviado">
+        </div>
+        <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco">Mais perto</button><button class="btn fraco" aria-label="Ver o papel em tela cheia">Tela cheia</button></div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha decidido">
+          <p><strong>Hemoglobina glicada: 5,1&nbsp;%</strong>O leitor tinha lido 51&nbsp;%</p>
+          <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+        </div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="folha decidido so-texto">
+          <p><strong>GAMA GT: guardado sem gráfico</strong>O leitor não reconheceu o nome</p>
+        </div>
+      </li>
+      <li class="fio-item sem-ponto">
+        <div class="rec"><p><strong>Página 1</strong>15 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+        <div class="rec"><p><strong>Página 2</strong>6 valores lidos sem dúvida</p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+      </li>
+      <li class="fio-item aceso">
+        <span class="ponto pulsa"></span>
+        <article class="folha nova item">
+          <header class="item-topo"><h2 id="sem-data-t-h">Data da coleta</h2></header>
+          <p class="motivo">O leitor não achou a data da coleta. Confira no laudo.</p>
+          <label class="rotulo-campo" for="sem-data-t-v" id="sem-data-t-l">Data que está no laudo</label>
+          <div class="decide">
+            <div class="campo em-uso"><input id="sem-data-t-v" value="" placeholder="dd/mm/aaaa" inputmode="numeric" autocomplete="off" aria-labelledby="sem-data-t-h sem-data-t-l" aria-describedby="sem-data-t-a"></div>
+            <button class="btn alto desligado" aria-disabled="true">Guardar</button>
+          </div>
+          <p class="ajuda" id="sem-data-t-a">Só os números: o campo põe as barras.</p>
+        </article>
+      </li>
+    </ol>
+    </main>
+    <div class="doca fio-item futuro fim">
+      <span class="ponto"></span>
+      <button class="btn cheio alto desligado" aria-disabled="true">Confirmar laudo<span>Falta a data</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Data da coleta em dúvida, computador ==================== -->
+  <section class="quadro" data-tela="data-duvida-c"><p class="legenda">A data da coleta em dúvida, computador (motivo coleta_depois_da_liberacao; data_invalida, data_diferente_entre_paginas e coleta_longe_da_liberacao seguem o mesmo desenho, cada um com a sua frase). O leitor achou uma data, mas ela fica depois da data de liberação impressa. O campo vem com a data que o leitor leu, e a médica, olhando o papel, que abre no alto à esquerda, onde fica a data, trocou 29 por 19. "Guardar" grava a data no laudo, uma vez só, para as 2 páginas. Hoje o back pede a data em cada página e não a grava no cabeçalho; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, data da coleta a conferir</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="data-duvida-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="data-duvida-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#data-duvida-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#data-duvida-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Confira a data da coleta</h2>
+      <p>Os 2 valores estão decididos. Falta a data, que ficou em dúvida.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido">
+            <p><strong>2 valores decididos.</strong><span class="meta">Hemoglobina glicada: 5,1&nbsp;%. GAMA GT: sem gráfico.</span></p>
+            <button class="btn fraco" aria-label="Ver os 2 valores decididos">Ver</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r" id="data-duvida-c-h">Data da coleta</h3></header>
+            <div class="leu">
+              <div><p class="rotulo">O leitor leu</p><p class="r leu-num">29/03/2024</p></div>
+              <div><p class="rotulo">Liberação impressa no laudo</p><p class="ref">20/03/2024</p></div>
+            </div>
+            <p class="motivo">A data lida fica depois da data de liberação. Confira no laudo.</p>
+            <label class="rotulo-campo" for="data-duvida-c-v" id="data-duvida-c-l" style="margin-top:16px">Data que está no laudo</label>
+            <div class="decide">
+              <div class="campo em-uso data"><input id="data-duvida-c-v" value="19/03/2024" inputmode="numeric" autocomplete="off" aria-labelledby="data-duvida-c-h data-duvida-c-l" aria-describedby="data-duvida-c-a"></div>
+              <button class="btn">Guardar</button>
+            </div>
+            <p class="ajuda" id="data-duvida-c-a">O campo veio com a data que o leitor leu. Só os números: o campo põe as barras.</p>
+          </article>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="data-duvida-c-f">Confirmar laudo</button><span id="data-duvida-c-f">Falta a data da coleta</span>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== A decisão pode não ter sido guardada, computador ==================== -->
+  <section class="quadro" data-tela="erro-c"><p class="legenda">A conexão caiu ao guardar: a tela não sabe se a decisão chegou. Diz o que houve e o que fazer, logo abaixo do campo, e o 5,1 continua digitado. Repetir é seguro: o back grava a decisão por cima da anterior, sem duplicar (DecidirLeitura.cs). O GAMA GT segue esperando a vez, e a contagem segue sendo do laudo inteiro.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: conferir o laudo</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="erro-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="erro-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#erro-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#erro-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como foi enviado">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">2 valores para conferir</h2>
+      <p>O leitor leu 23 valores. Estes 2 ficaram em dúvida: confira com o papel ao lado.</p>
+      <ol class="fio">
+        <li class="fio-item aceso">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova item">
+            <header class="item-topo"><h3 class="r" id="erro-c-h">Hemoglobina glicada (HbA1c)</h3><span class="item-n">1 de 2</span></header>
+            <div class="leu">
+              <div><p class="rotulo">O leitor leu</p><p class="r leu-num">51&nbsp;%</p></div>
+              <div><p class="rotulo">Referência impressa no laudo</p><p class="ref">4,0 a 5,6&nbsp;%</p></div>
+            </div>
+            <p class="motivo">O leitor não tem certeza deste número. Confira no laudo.</p>
+            <label class="rotulo-campo" for="erro-c-v" id="erro-c-l" style="margin-top:16px">Valor que está no laudo, em %</label>
+            <div class="decide">
+              <div class="campo"><input id="erro-c-v" value="5,1" inputmode="decimal" autocomplete="off" aria-labelledby="erro-c-h erro-c-l" aria-describedby="erro-c-a"><span class="unidade">%</span></div>
+              <button class="btn">Tentar de novo</button>
+              <button class="btn fraco a-direita">Não é exame</button>
+            </div>
+            <p class="falha" id="erro-c-a" role="alert"><strong>Não deu para saber se foi guardado.</strong> A conexão caiu no caminho. O 5,1 continua no campo: tente de novo, repetir não cria valor duplicado.</p>
+          </article>
+        </li>
+        <li class="fio-item" style="--py:30px">
+          <span class="ponto"></span>
+          <div class="folha sem-duvida">
+            <p><strong>GAMA GT</strong><span class="meta">2 de 2, nome não reconhecido</span></p>
+            <button class="btn fraco" aria-label="Abrir GAMA GT">Abrir</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto"></span>
+          <button class="btn desligado" aria-disabled="true" aria-describedby="erro-c-f">Confirmar laudo</button><span id="erro-c-f">Faltam 2 decisões</span>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Laudo da família, a médica confere depois, computador ==================== -->
+  <section class="quadro" data-tela="familia-c"><p class="legenda">A médica (nível tudo) abre um laudo que a família enviou e já conferiu. O registro diz "Enviado pela família, ainda sem conferência do médico". Ela vê o papel e os valores como a família deixou, inclusive o 5,1 que a família corrigiu, e "Conferir também" fecha a conferência dela. Se discordar de um valor, "Mudar" abre o campo antes de ela confirmar; o que ela mudar fica com o nome dela (caminho mais simples, nas dúvidas para o Arthur). Hoje quem confirma uma página primeiro fecha a página, e depois que a família confirma o médico não confere mais; a página do laudo da família só abre para o médico se a família liberar. A tela conta com o pedido enviado ao Kristen em 28/11 e com a decisão de 28/11.</p>
+  <div class="tela c cf">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: laudo enviado pela família</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>Enviado pela família, 2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="familia-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="familia-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#familia-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#familia-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como a família enviou">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Laudo enviado pela família</h2>
+      <p>A família já conferiu. Ainda sem conferência do médico.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha etapa">
+            <div class="selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+            <p><strong>Conferido pela família hoje, 27/11/2026.</strong></p>
+            <p>22 valores conferidos estão em Exames e 1 ficou guardado sem gráfico.</p>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido duas-linhas">
+            <p><strong>Hemoglobina glicada: 5,1&nbsp;%.</strong><span class="meta">A família corrigiu: o leitor tinha lido 51&nbsp;%.</span></p>
+            <button class="btn fraco" aria-label="Mudar o valor da hemoglobina glicada">Mudar</button>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha decidido so-texto">
+            <p><strong>GAMA GT: guardado sem gráfico.</strong><span class="meta">O leitor leu 12&nbsp;UI/L e não reconheceu o nome.</span></p>
+          </div>
+        </li>
+        <li class="fio-item sem-ponto">
+          <div class="folha recolhidos">
+            <div class="rec"><p><strong>Página 1: 15 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 15 valores lidos sem dúvida da página 1">Ver</button></div>
+            <div class="rec"><p><strong>Página 2: 6 valores lidos sem dúvida</strong></p><button class="btn fraco" aria-label="Ver os 6 valores lidos sem dúvida da página 2">Ver</button></div>
+          </div>
+        </li>
+        <li class="fio-item aceso fim">
+          <span class="ponto pulsa"></span>
+          <article class="folha nova acao-fim">
+            <button class="btn">Conferir também</button>
+            <p>Confirma que você também conferiu este laudo. O que você mudar antes fica com o seu nome.</p>
+          </article>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <!-- ==================== Laudo da família conferido pela médica, computador ==================== -->
+  <section class="quadro" data-tela="familia-conferido-c"><p class="legenda">Depois de "Conferir também", computador: o fio puxa a pipa, como em confirmado-c (o fio chega ao fim, o ponto do fim fecha e a pipa sobe 6 px e volta, uma vez). O registro passa a dizer "Conferido pela família e por Dra. Iolanda Ferraz Quintal" e, na linha do tempo, deixa de dizer "ainda sem conferência do médico". A médica não mudou nada, e a conta do laudo é a mesma: 22 conferidos em Exames e 1 guardado sem gráfico. Hoje não há rota para o médico conferir depois da família nem registro de quem conferiu; a tela conta com o back corrigido pela decisão de 28/11.</p>
+  <div class="tela c cf fecho" data-fio-atraso="1">
+    <header class="topo escuro ceu-fundo">
+      <a class="btn sec voltar" href="#">Voltar à linha do tempo</a>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: laudo conferido</span></h1>
+        <p>Laudo de exames, Laboratório Quelvara, coleta em 19/03/2024</p>
+        <p>Enviado pela família, 2 páginas, 23 valores lidos</p>
+      </div>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="familia-ok-c-e"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="familia-ok-c-c"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#familia-ok-c-e)" d="M736 82 L736 208"/>
+      <path class="no-claro" clip-path="url(#familia-ok-c-c)" d="M736 82 L736 208"/>
+    </svg>
+    <main class="corpo">
+    <div class="visor">
+      <div class="papel" role="region" tabindex="0" aria-label="Página 1 do laudo, em tamanho de leitura. Arraste para ler o resto.">
+        <img src="../duplo/acervo/laudo01-p1.png" alt="Página 1 do laudo do Laboratório Quelvara, como a família enviou">
+      </div>
+      <div class="visor-barra"><span class="pagina">Página 1 de 2</span><button class="btn fraco" aria-label="Ver a página 2 do laudo">Página 2</button><button class="btn fraco">Mais longe</button><button class="btn fraco">Mais perto</button><button class="btn fraco">Página inteira</button></div>
+    </div>
+    <div class="cf-col">
+      <h2 class="r">Laudo conferido</h2>
+      <p>Hoje, 27/11/2026, por você, depois da família.</p>
+      <ol class="fio">
+        <li class="fio-item sem-ponto">
+          <div class="folha resumo">
+            <p><strong>Você não mudou nenhum valor.</strong></p>
+            <p>22 valores conferidos estão em Exames e 1 ficou guardado sem gráfico.</p>
+          </div>
+        </li>
+        <li class="fio-item aceso fim">
+          <span class="ponto"></span>
+          <article class="folha nova registro">
+            <h3 class="r">Laudo de exames, Laboratório Quelvara</h3>
+            <p class="meta">Coleta em 19/03/2024. Conferido pela família e por Dra. Iolanda Ferraz Quintal.</p>
+            <div class="selos"><span class="selo familia">Enviado pela família</span><span class="selo conferido">Conferido</span></div>
+            <div class="acoes"><a class="btn" href="#">Ver em Exames</a></div>
+          </article>
+        </li>
+      </ol>
+    </div>
+    </main>
+  </div></section>
+
+  <section class="pendencias" aria-labelledby="pend-h">
+    <h2 id="pend-h">O que esta maquete deixa em aberto</h2>
+    <h3>Dúvidas para o Arthur</h3>
+    <ul>
+      <li><strong>A médica pode discordar de um valor que a família conferiu?</strong> Desenhei o caminho mais simples: "Mudar" no valor antes de "Conferir também", e o que ela mudar fica com o nome dela. Falta decidir se a família é avisada e se o valor da família fica guardado ao lado, como correção ligada ao registro anterior.</li>
+      <li><strong>O nome que não confere vem antes dos valores.</strong> "É do Benício, continuar" vira um passo antes de decidir qualquer valor. Manter assim ou deixar o aviso no fim, como estava.</li>
+      <li><strong>A data da coleta tem "Guardar" próprio,</strong> como um valor, e conta nas decisões que faltam. A outra saída é a data ir junto com "Confirmar laudo".</li>
+      <li><strong>Valor em dúvida na página 2.</strong> Quando ele for o da vez, o visor abre a página 2 sozinho, no alto à esquerda. É a única vez em que a tela mexe no papel.</li>
+      <li><strong>Trocar de página no telefone.</strong> A barra do visor não tem lugar para mais um botão; a troca é pelo "Ver" da linha de cada página e pela tela cheia.</li>
+      <li><strong>A cena do vídeo com um valor só em dúvida.</strong> A revisão sugere tirar o GAMA GT da cena. Aqui ele fica, porque é o caso de nome não reconhecido. A troca pelo laudo real do acervo depende do João.</li>
+      <li><strong>"Guardar sem gráfico" grava "não é exame".</strong> É a única decisão que o back aceita para nome não reconhecido. Aceitar a diferença até o back ter decisão própria, ou tirar o botão.</li>
+      <li><strong>"É 51 mesmo?"</strong> só para número que o leitor achou fora do plausível; nos outros, valor igual ao lido passa direto.</li>
+    </ul>
+    <h3>Com que back a tela conta</h3>
+    <ul>
+      <li><strong>Pedido enviado ao Kristen em 28/11:</strong> quem sou eu (o "por você"); o documento com origem, quem pode conferir, laboratório e data da coleta; descartar laudo não confirmado; converter a unidade impressa na correção; a médica que confere o laudo da família vê a página.</li>
+      <li><strong>Decisão de fluxo de 28/11 que pede mudança no back (conferir se entrou no pedido):</strong> confirmar o laudo inteiro de uma vez, em vez de página por página; o médico conferir depois da família, com registro de quem conferiu; a data da coleta informada uma vez, guardada no cabeçalho do laudo.</li>
+      <li><strong>Ainda não pedido:</strong> o nome lido no laudo em GET /readings (hoje só vem nomeConfere); decisão própria para nome não reconhecido ("fora do catálogo").</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Fim de linha LF em todo texto do front, em qualquer sistema. Sem isto, o Git do Windows (core.autocrlf=true) entrega
+# os arquivos com CRLF, e o que compara conteúdo (npm run conferir-marca, os arquivos gerados) acusa diferença onde
+# não há. Mesmo molde de backend/.gitattributes.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binários: fontes, imagens e PDF nunca passam por conversão de fim de linha.
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary

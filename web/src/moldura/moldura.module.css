@@ -1,0 +1,34 @@
+/* A moldura: o corpo da casa da criança, o carregando e as telas de falha. */
+/* overflow-y: clip recorta o que passa do fim sem criar outra rolagem: o fio que "continua" até o pé da tela (400 px
+   abaixo do último item) nunca soma altura à página. O topo encolhido e a doca são fixos e não são recortados. */
+.casa { min-height: 100vh; min-height: 100dvh; overflow-y: clip; }
+/* O corpo fica no quadro de até 1440 px, centrado, como o conteúdo do topo (estilo/tokens.css, --quadro).
+   A página rola só quando o conteúdo passa da janela, e acaba logo depois dele: 32 px de respiro no pé (no telefone,
+   16 mais o espaço que a doca reserva). Respiro maior faria a página rolar uns pixels só por causa dele. */
+/* No computador o respiro vem medido (CasaDaCrianca, useRespiroDoPe): 32 px, ou só o que sobra até o pé da janela
+   quando o conteúdo cabe nela. */
+.corpo { display: block; max-width: var(--quadro); margin-inline: auto; padding-bottom: var(--respiro-do-pe, 32px); }
+.corpo:focus { outline: none; }
+/* Telas que ocupam a janela inteira no computador (o laudo, a conferência, o registro aberto): o papel e a coluna
+   rolam por dentro, e a página não ganha respiro nenhum no pé. */
+@media (min-width: 720px) { .corpoNaJanela { padding-bottom: 0; } }
+@media (max-width: 719.98px) { .corpo { padding-bottom: 16px; } }
+
+/* Pular para o conteúdo: aparece só com o teclado */
+.pular { position: absolute; left: 16px; top: -64px; z-index: calc(var(--camada-dialogo) + 1); padding: 10px 16px; border-radius: var(--raio); background: var(--branco); color: var(--tinta); font-weight: 600; text-decoration: underline; }
+.pular:focus-visible { top: 16px; }
+
+.buscando { padding-bottom: 24px; }
+.textoBuscando { font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+.buscandoNoCeu { font-size: 17px; line-height: 24px; color: var(--luz-2); }
+.acoesNoCeu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* O aviso de saída por falta de uso: a frase do texto que se perde, separada da de cima */
+.saidaTexto { margin-top: 12px; }
+
+/* A volta a uma tela da criança já aberta nesta sessão entra direta (entradaDaTela.ts): o nome do topo não entra em
+   foco de novo e a estrela de quem usa não nasce de novo. O fio, a cena já põe inteiro (ui/fio/CenaDoFio.tsx). Os
+   seletores seguem a marcação das peças: o topo marcado com data-topo, o nome no h1, as estrelas como os span
+   escondidos do leitor de tela, filhos diretos do grupo da constelação. */
+.casa[data-entrada='direta'] [data-topo] h1,
+.casa[data-entrada='direta'] [data-topo] [role='group'] > span[aria-hidden='true'] { animation: none; }

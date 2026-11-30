@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exames e gráficos</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Exames (Fluxo 2), rodada 2 de 28/11/2026. As peças comuns estão em fio.css; aqui fica o arranjo das telas de exames.
+   Peças novas, candidatas ao sistema: .partitura (a lista em que o fio vira o eixo do tempo: .eixo-tempo, .ano-traco, .linhas),
+   .grafico (o gráfico desenhado com o fio, com o fio de entrada virando o eixo do tempo), .mini (o gráfico pequeno da linha),
+   .balao (o valor escolhido, acima da linha e preso ao ponto), .aviso (laudo aguardando), .tabela e .tab-t (a tabela
+   equivalente ao gráfico, com as mesmas ações), .nota (marca em texto do laudo da família ainda sem conferência do médico),
+   .campo.errado (código não aceito, sem cor de erro), .so-leitor (texto só para leitor de tela).
+   Nenhum estilo daqui mexe no céu do topo: ele é o .ceu-fundo do sistema, sem .ceu-anda (topo curto). */
+
+.ex-c, .ex-t { font-variant-numeric: tabular-nums; }
+.ex-c a.btn, .ex-t a.btn { text-decoration: none; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Topo curto de seção, computador: pipa e nome à esquerda; navegação e conta à direita ---------- */
+.ex-c .topo { height: 108px; }
+.ex-c .topo .pipa { position: absolute; left: 53.7px; top: 18px; height: 64px; color: var(--luz); }
+.ex-c .doc { position: absolute; left: 112px; top: 22px; }
+.ex-c .doc h1 { font-size: 28px; line-height: 34px; white-space: nowrap; }
+.ex-c .doc p { margin-top: 2px; font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.ex-c .topo-dir { position: absolute; right: 40px; top: 30px; display: flex; align-items: center; gap: 40px; }
+
+/* ---------- Topo curto e doca, telefone ---------- */
+.ex-t .topo { height: 84px; }
+.ex-t .topo .pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.ex-t .doc { position: absolute; left: 56px; top: 13px; }
+.ex-t .doc h1 { font-size: 24px; line-height: 30px; }
+.ex-t .doc p { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.ex-t .topo .conta { position: absolute; right: 16px; top: 20px; gap: 12px; }
+.ex-t .topo .conta a { display: inline-flex; align-items: center; min-height: 44px; }
+.ex-t .doca.escuro { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 16px; background: var(--escuro); }
+.ex-t .doca .nav { gap: 16px; }
+.ex-t .doca .nav a { font-size: 14px; }
+.ex-t .doca.escuro .btn { flex: 1; min-height: 48px; padding: 0 12px; }
+
+/* Voltar para a lista: tinta com sublinhado Petróleo (forte sobre o campo dá 4,3 para 1, então o texto não usa forte) */
+.volta { font-size: 15px; line-height: 24px; font-weight: 600; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--forte); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.volta:hover { text-decoration-thickness: 2.5px; }
+.ex-t .volta { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- O gráfico: o fio de entrada vira o eixo do tempo; a linha entre os pontos é o mesmo traço ---------- */
+.grafico { position: relative; margin: 0; }
+.grafico svg { display: block; overflow: visible; }
+.grafico .trecho { fill: none; stroke: var(--cor-fio); stroke-width: 1.5; stroke-linecap: round; }
+.grafico .pt { fill: var(--escuro); }
+.grafico .pt.aceso { fill: var(--forte); }
+.grafico .anel { fill: none; stroke: var(--forte); stroke-width: 1; }
+.grafico .alvo { fill: transparent; }
+.grafico .ponto-g { cursor: pointer; outline: none; }
+.grafico .ponto-g:focus-visible .alvo { stroke: var(--forte); stroke-width: 2; }
+.grafico .v { font-family: var(--titulo); font-size: 26px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.grafico .tique { fill: none; stroke: var(--tinta-2); stroke-width: 1; }
+.grafico .data { font-family: var(--texto); font-size: 14px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.grafico .lab, .grafico .marca { font-family: var(--texto); font-size: 14px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.grafico .lab { font-size: 13px; }
+.ex-t .grafico .v { font-size: 22px; }
+@keyframes ex-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+html:not(.parado) .grafico .trecho { stroke-dasharray: 1; animation: ex-traco .45s linear var(--d, 1.5s) both; }
+
+/* ---------- A lista como partitura ----------
+   O fio desce da pipa, dobra e corre na horizontal como o eixo do tempo, acima das linhas. Em cima dele, as marcas de ano
+   (2023 no começo do tempo; na virada, um tique que encosta no fio e 2024 logo depois). Embaixo, cada exame é uma linha
+   sobre o campo, com o gráfico pequeno pendurado nas mesmas datas, e da virada do ano desce um traço de 1 px.
+   Alturas fixas, as mesmas do gerador: eixo de 46 px (computador, fio em 38) ou 42 px (telefone, fio em 34); linha de 100 px. */
+.partitura { position: relative; }
+.eixo-tempo svg { display: block; overflow: visible; }
+.eixo-tempo .ano { font-family: var(--texto); font-size: 15px; font-weight: 600; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.eixo-tempo .col { font-family: var(--texto); font-size: 14px; fill: var(--tinta-2); }
+.eixo-tempo .marca-ano { fill: none; stroke: var(--tinta-2); stroke-width: 1; }
+.ex-c .eixo-tempo { height: 46px; }
+.ex-t .eixo-tempo { height: 42px; }
+.ex-t .eixo-tempo .ano { font-size: 14px; }
+.ano-traco { position: absolute; z-index: 0; width: 1px; background: var(--linha-campo); pointer-events: none; }
+
+.linha { position: relative; border-radius: var(--raio); transition: background-color .15s; }
+.linha + .linha::before { content: ''; position: absolute; top: 0; height: 1px; background: var(--linha-campo); }
+/* A folha branca aparece só na linha com o mouse ou o foco: no resto, as linhas ficam no campo */
+.linha:hover, .linha:focus-within { background: var(--branco); }
+.linha h3 a { color: inherit; text-decoration: none; }
+.linha h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.linha:hover h3 a, .linha:focus-within h3 a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.linha .mini { position: absolute; top: 0; z-index: 1; pointer-events: none; }
+.ult p:first-child { display: flex; align-items: baseline; gap: 6px; }
+.ult .un { font-size: 15px; line-height: 20px; color: var(--tinta-2); }
+
+/* O gráfico pequeno: mesmo traço, mesmo ponto, mesma regra de escala, valor escrito ao lado */
+.mini { display: block; overflow: visible; }
+.mini .trecho { fill: none; stroke: var(--cor-fio); stroke-width: 1.5; stroke-linecap: round; }
+.mini .pt { fill: var(--escuro); }
+.mini .v { font-family: var(--texto); font-size: 15px; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.mini .ano { fill: none; stroke: var(--linha-campo); stroke-width: 1; }
+.ex-t .mini .v { font-size: 14px; }
+
+/* Computador: as linhas vão de x 88 a 1416, com o texto de 104 a 1400; o svg de cada linha começa no x 0 da tela */
+.ex-c .linhas { margin: 0 24px 0 88px; }
+.ex-c .linha { height: 100px; padding: 0 16px; }
+.ex-c .linha + .linha::before { left: 16px; right: 16px; }
+.ex-c .linha .nome { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; }
+.ex-c .linha h3 { font-size: 21px; line-height: 26px; white-space: nowrap; }
+.ex-c .linha .ult { position: absolute; left: 1160px; top: 19px; }
+.ex-c .linha .ult .r { font-size: 34px; line-height: 40px; }
+.ex-c .linha .ult .meta { margin-top: 2px; }
+
+/* Telefone: as linhas vão de x 16 a 374; nome e último valor em cima, a data do último valor embaixo dele */
+.ex-t .linhas { margin: 0 16px; }
+.ex-t .linha { height: 100px; padding: 0 12px 0 32px; }
+.ex-t .linha + .linha::before { left: 32px; right: 12px; }
+.ex-t .linha .topo-l { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.ex-t .linha h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.ex-t .linha p.ult { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.ex-t .linha .ult .r { font-size: 22px; line-height: 26px; }
+.ex-t .linha .ult .un { font-size: 14px; }
+.ex-t .linha .dt { position: relative; z-index: 3; text-align: right; font-size: 14px; line-height: 18px; }
+.ex-t .linha.um-t { height: auto; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 32px; }
+.um-t p { flex: 1; font-size: 14px; line-height: 18px; color: var(--tinta-2); }
+.um-t strong { display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--tinta); }
+
+/* Com um valor só: grade sobre o campo, sem caixa */
+.ex-c .um-sec { margin: 20px 40px 0 104px; }
+.um-cab { display: flex; align-items: baseline; gap: 16px; height: 28px; }
+.um-cab h2 { font-size: 22px; line-height: 28px; white-space: nowrap; }
+.um-cab p { font-size: 15px; line-height: 20px; color: var(--tinta-2); }
+.um-grade { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 34px); grid-auto-flow: column; column-gap: 56px; margin-top: 8px; border-top: 1px solid var(--linha-campo); border-bottom: 1px solid var(--linha-campo); }
+.um-grade li { position: relative; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--linha-campo); font-size: 15px; line-height: 20px; }
+.um-grade li:nth-child(5n + 1) { border-top: 0; }
+.um-grade .n { color: inherit; text-decoration: none; }
+.um-grade .n::after { content: ''; position: absolute; inset: 0; }
+.um-grade li:hover .n, .um-grade .n:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.um-grade .val { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.um-grade .un { width: 92px; font-size: 14px; color: var(--tinta-2); }
+.um-grade .dt { font-size: 14px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+/* Laudo aguardando, pendurado no fio antes de ele virar o eixo (aguardando-c). O ponto é o do sistema (.fio-item.aceso);
+   o fio que passa por ele é o de entrada, que para 18 px antes e recomeça 18 px depois. */
+.ex-c.ls .fio-item.aviso-l { margin: 20px 40px 0 104px; padding: 0; height: 68px; --fio-x: -32px; --py: 34px; --vao: 18px; }
+.ex-c .aviso-l::before, .ex-c .aviso-l::after { display: none; }
+.ex-c .aviso { display: flex; align-items: center; gap: 20px; height: 68px; padding: 0 14px 0 16px; }
+.ex-c .aviso p { flex: 1; font-size: 15px; line-height: 22px; }
+.ex-c .aviso strong { font-weight: 600; }
+
+/* ---------- ls: cabeçalho das listas, vazio e "não encontrado", computador ---------- */
+.ex-c.ls .cab-l { display: flex; align-items: baseline; gap: 16px; height: 36px; margin: 22px 40px 0 104px; }
+.ex-c.ls .cab-l h2 { font-size: 28px; line-height: 34px; white-space: nowrap; }
+.ex-c.ls .cab-l p { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ex-c.ls .eixo-l { height: 22px; margin: 10px 40px 0 104px; }
+.ex-c.ls .fio { margin-top: 6px; --fio-x: 72px; --py: 36px; --entre: 10px; }
+.ex-c.ls .fio-item { padding: 0 40px 0 104px; }
+
+/* lh: a lista com o back de hoje, uma tabela só */
+.ex-c.lh .hoje { --py: 19px; }
+.hoje-tab { overflow: hidden; }
+.hoje-tab thead th:nth-child(n + 2) { width: 200px; }
+.hoje-tab table { width: 100%; border-collapse: collapse; }
+.hoje-tab th, .hoje-tab td { padding: 8px 20px; font-size: 15px; line-height: 21px; text-align: left; }
+.hoje-tab thead th { padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--tinta-2); border-bottom: 1px solid var(--linha-campo); }
+.hoje-tab tbody th { font-weight: 400; }
+.hoje-tab tbody th a { color: var(--tinta); text-decoration: underline; text-decoration-color: var(--linha-campo); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hoje-tab tbody th a:hover { text-decoration-color: var(--forte); }
+.hoje-tab tbody tr + tr > * { border-top: 1px solid var(--linha-clara); }
+.hoje-tab .d { text-align: right; }
+.hoje-tab .val { font-weight: 600; }
+.hoje-tab .un, .hoje-tab .dt { color: var(--tinta-2); }
+
+.ex-c .vazio { --py: 45px; }
+.ex-c .vazio-folha { max-width: 760px; padding: 28px 32px 30px; }
+.ex-c .vazio-folha :is(h2, h3) { font-size: 30px; line-height: 36px; }
+.ex-c .vazio-folha p { margin-top: 10px; max-width: 62ch; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.vazio-folha .acoes { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+
+/* ---------- ls: cabeçalho da lista e vazio, telefone ---------- */
+.ex-t.ls .cab-l { height: 52px; margin: 14px 16px 0 48px; }
+.ex-t.ls .cab-l h2 { font-size: 24px; line-height: 30px; }
+.ex-t.ls .cab-l p { margin-top: 4px; font-size: 14px; line-height: 18px; color: var(--tinta-2); }
+.ex-t.ls .eixo-l { height: 16px; margin: 6px 16px 0 48px; }
+.ex-t.ls .fio { margin-top: 6px; --fio-x: 28px; --py: 25px; --entre: 10px; }
+.ex-t.ls .fio-item { padding: 0 16px 0 48px; }
+.ex-t .vazio { --py: 34px; }
+.ex-t .vazio-folha { padding: 20px 18px 22px; }
+.ex-t .vazio-folha h3 { font-size: 22px; line-height: 28px; }
+.ex-t .vazio-folha p { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+
+/* ---------- cv: o gráfico aberto, computador ---------- */
+.ex-c.cv .cab { height: 100px; margin: 20px 40px 0 104px; }
+.ex-c.cv .cab h2 { margin-top: 8px; font-size: 34px; line-height: 40px; white-space: nowrap; }
+.ex-c.cv .cab .meta { margin-top: 6px; font-size: 15px; line-height: 22px; }
+.ex-c .escala { margin: 4px 40px 0 104px; max-width: 860px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+.tab-sec { margin: 16px 40px 0 104px; }
+.tab-sec h3 { font-size: 22px; line-height: 28px; }
+.tabela { margin-top: 8px; overflow: hidden; }
+.tabela table { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { padding: 10px 16px; text-align: left; font-size: 15px; line-height: 22px; vertical-align: top; }
+.tabela thead th { padding-top: 9px; padding-bottom: 9px; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--tinta-2); border-bottom: 1px solid var(--linha-campo); white-space: nowrap; }
+.tabela tbody th { font-weight: 400; }
+.tabela tbody tr + tr > * { border-top: 1px solid var(--linha-clara); }
+.tabela .d { text-align: right; }
+.tabela .acoes-l { white-space: nowrap; }
+.tabela .acoes-l a { font-weight: 600; color: var(--forte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tabela .acoes-l a + a { margin-left: 20px; }
+/* Laudo da família ainda sem conferência do médico: dito em texto, na linha de baixo, sem cor própria e sem ícone */
+.tabela .nota { display: block; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* O valor escolhido: balão de papel acima da linha, preso ao ponto por um traço de 1 px */
+.ligacao { position: absolute; width: 1px; background: var(--forte); }
+.balao { position: absolute; padding: 12px 20px 18px; border-color: var(--forte); }
+.b-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.b-topo h3 { font-size: 22px; line-height: 28px; }
+.b-meio { display: flex; align-items: center; gap: 24px; margin-top: 6px; }
+.b-val { display: flex; align-items: baseline; gap: 6px; }
+.b-val .r { font-size: 40px; line-height: 44px; font-variant-numeric: tabular-nums; }
+.b-val .un { font-size: 17px; color: var(--tinta-2); }
+.b-linha { font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.b-linha + .b-linha { margin-top: 2px; }
+.b-acoes { display: flex; gap: 12px; margin-top: 14px; }
+.b-texto { margin-top: 12px; font-size: 15px; line-height: 22px; }
+.balao .rotulo-campo { margin-top: 12px; }
+.balao .meta { margin-top: 10px; }
+.b-campo { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.b-campo .campo { width: 150px; }
+.campo input { letter-spacing: .12em; }
+.campo.errado { border: 2px solid var(--tinta); }
+.b-erro { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--tinta); }
+.b-erro strong { font-weight: 600; }
+.linkish { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; font-size: 15px; color: var(--forte); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Referências impressas diferentes: cada uma como veio, lado a lado, no alto à direita e acima da linha do gráfico */
+.refs-c { position: absolute; left: 640px; top: 128px; width: 540px; padding: 14px 20px 16px; }
+.refs-c h3 { font-size: 22px; line-height: 28px; }
+.refs-par { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; margin-top: 10px; }
+.rl-nome { font-size: 15px; line-height: 22px; font-weight: 600; }
+.rl-txt { margin-top: 4px; font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.refs-c > .meta { margin-top: 10px; }
+
+/* ---------- cv: o gráfico aberto, telefone ---------- */
+.ex-t.cv .cab { height: 100px; margin: 4px 16px 0 48px; }
+.ex-t.cv .cab h2 { margin-top: 2px; font-size: 22px; line-height: 28px; }
+.ex-t.cv .cab .meta { margin-top: 2px; font-size: 14px; line-height: 20px; }
+.ex-t .grafico { margin-top: 8px; }
+.ex-t .escala { margin: 4px 16px 0 48px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+.tab-t { margin: 10px 16px 0 48px; padding: 8px 12px 2px; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); }
+.tab-t h3 { padding-bottom: 6px; font-size: 15px; line-height: 20px; font-weight: 600; border-bottom: 1px solid var(--linha-campo); }
+.tab-t h3 span { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--tinta-2); }
+.tab-t li + li { border-top: 1px solid var(--linha-clara); }
+/* Cada linha é um botão de 48 px ou mais: data e valor em cima, laboratório embaixo */
+.tab-t .linha-pt { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; width: 100%; min-height: 48px; padding: 6px 0; border: 0; background: none; text-align: left; font-size: 15px; line-height: 20px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tab-t .linha-pt .c2 { font-weight: 600; }
+.tab-t .linha-pt .c3 { grid-column: 1 / -1; font-size: 14px; color: var(--tinta-2); }
+
+/* O ponto escolhido no telefone: folha presa ao pé, no lugar da doca */
+.ex-t .folha-ponto { padding: 10px 16px 16px; background: var(--branco); border-top: 1px solid var(--forte); }
+.fp-topo { display: flex; align-items: center; justify-content: space-between; }
+.fp-topo h3 { font-size: 22px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ex-t .folha-ponto .b-val { margin-top: 2px; }
+.ex-t .folha-ponto .b-linha { margin-top: 4px; }
+.ex-t .folha-ponto .quem-t { margin-top: 8px; }
+.fp-acoes { display: flex; gap: 10px; margin-top: 14px; }
+.fp-acoes .btn:first-child { flex: 1; }
+
+/* Baixar no telefone: a mesma folha, trocada pelo código do SMS */
+.ex-t .folha-baixar { padding: 14px 16px 14px; }
+.folha-baixar h3 { font-size: 21px; line-height: 26px; font-variant-numeric: tabular-nums; }
+.folha-baixar .b-texto { margin-top: 8px; }
+.folha-baixar .rotulo-campo { margin-top: 12px; }
+.folha-baixar .campo { margin-top: 6px; min-height: 48px; }
+.folha-baixar .btn.cheio { margin-top: 12px; }
+.bt-pe { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.bt-pe .btn { min-height: 44px; }
+.folha-baixar .meta { margin-top: 2px; }
+
+</style>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Exames: o gráfico de cada exame</h1><p>Fluxo 2, no sistema do fio, rodada 2 (28/11/2026), desenhado para o back corrigido: a legenda de cada quadro diz o que o back de hoje ainda não faz. Na lista, o fio desce da pipa, dobra e vira o eixo do tempo comum aos gráficos pequenos, que ficam pendurados nele; no gráfico aberto, o mesmo fio vira o eixo embaixo do gráfico, com as datas nas mesmas posições. A linha do gráfico é o mesmo traço, parando antes de cada ponto, com o valor escrito ao lado. Só valor conferido entra. A referência aparece só como texto copiado do laudo. A escala é a mesma em todo exame: de um quarto abaixo do menor valor a um quarto acima do maior. Só dado fictício.</p></header>
+
+  <section class="quadro" data-tela="lista-c"><p class="legenda">Lista com gráficos pequenos, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal. É o quadro principal de Exames. O fio desce da pipa, dobra e corre na horizontal como o eixo do tempo, acima das linhas, com 2023 e 2024 escritos em cima dele; da virada do ano desce um traço de 1 px por todas as linhas, para ler o tempo na vertical. Cada exame é uma linha sobre o campo (nome, gráfico pequeno, último valor e data), separada por 1 px; a folha branca aparece só na linha com o mouse ou o foco. Os gráficos pequenos ficam pendurados no eixo, nas mesmas posições x do gráfico aberto (11/04/2023 em 223, 17/10/2023 em 591,7, 12/08/2024 em 1177). O eixo fica acima do primeiro nome e nunca na altura de um valor. Hoje o back manda só o último valor de cada exame, e os pontos pedem uma leitura por exame (15 leituras ao abrir, cada uma no registro de acessos da família); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c ls" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="lista-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="lista-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lista-c-ce)" d="M72 82L72 179.8Q72 203.8 96 203.8L1216 203.8"/>
+      <path class="no-claro" clip-path="url(#lista-c-cc)" d="M72 82L72 179.8Q72 203.8 96 203.8L1216 203.8"/>
+    </svg>
+    <main>
+    <div class="cab-l"><h2 class="r">Exames com mais de um valor</h2><p>4 exames, em ordem alfabética, no mesmo tempo. Cada gráfico tem a escala do seu exame, pela regra do gráfico grande.</p></div>
+    <div class="partitura">
+      <div class="eixo-tempo"><svg width="1440" height="46" viewBox="0 0 1440 46" aria-hidden="true"><text class="ano" x="184" y="30">2023</text><path class="marca-ano" d="M740 16V44"/><text class="ano" x="748" y="30">2024</text><text class="col" x="1248" y="30">Último valor</text></svg></div>
+      <span class="ano-traco" style="left:739.5px;top:40px;height:406px" aria-hidden="true"></span>
+      <ul class="linhas">
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Colesterol total</a></h3><p class="meta">3 valores, em mg/dL</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de colesterol total, em mg/dL: 151 em 11/04/2023, 160 em 17/10/2023, 146 em 12/08/2024"><path class="trecho" d="M233 67.4L581.7 64"/><path class="trecho" d="M601.7 64L1167 69.4"/><circle class="pt" cx="223" cy="67.5" r="5"/><text class="v" x="211" y="72.5" text-anchor="end">151</text><circle class="pt" cx="591.7" cy="63.9" r="5"/><text class="v" x="591.7" y="53.9" text-anchor="middle">160</text><circle class="pt" cx="1177" cy="69.5" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">146</span><span class="un">mg/dL</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Glicose de jejum</a></h3><p class="meta">3 valores, em mg/dL</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de glicose de jejum, em mg/dL: 84 em 11/04/2023, 80 em 17/10/2023, 89 em 12/08/2024"><path class="trecho" d="M233 67.2L581.7 69.9"/><path class="trecho" d="M601.7 69.8L1167 63.7"/><circle class="pt" cx="223" cy="67.1" r="5"/><text class="v" x="211" y="72.1" text-anchor="end">84</text><circle class="pt" cx="591.7" cy="70" r="5"/><text class="v" x="591.7" y="91" text-anchor="middle">80</text><circle class="pt" cx="1177" cy="63.6" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">89</span><span class="un">mg/dL</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Hemoglobina</a></h3><p class="meta">3 valores, em g/dL</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de hemoglobina, em g/dL: 12,9 em 11/04/2023, 13,0 em 17/10/2023, 13,2 em 12/08/2024"><path class="trecho" d="M233 67L581.7 66.5"/><path class="trecho" d="M601.7 66.4L1167 65.4"/><circle class="pt" cx="223" cy="67" r="5"/><text class="v" x="211" y="72" text-anchor="end">12,9</text><circle class="pt" cx="591.7" cy="66.5" r="5"/><text class="v" x="591.7" y="87.5" text-anchor="middle">13,0</text><circle class="pt" cx="1177" cy="65.4" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">13,2</span><span class="un">g/dL</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Hemoglobina glicada (HbA1c)</a></h3><p class="meta">3 valores, em %</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de hemoglobina glicada, em %: 5,2 em 11/04/2023, 5,0 em 17/10/2023, 5,4 em 12/08/2024"><path class="trecho" d="M233 66.7L581.7 68.9"/><path class="trecho" d="M601.7 68.9L1167 64.3"/><circle class="pt" cx="223" cy="66.6" r="5"/><text class="v" x="211" y="71.6" text-anchor="end">5,2</text><circle class="pt" cx="591.7" cy="69" r="5"/><text class="v" x="591.7" y="90" text-anchor="middle">5,0</text><circle class="pt" cx="1177" cy="64.2" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">5,4</span><span class="un">%</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+      </ul>
+    </div>
+    <section class="um-sec" aria-labelledby="lista-c-um">
+      <div class="um-cab"><h2 class="r" id="lista-c-um">Com um valor só</h2><p>10 exames. O gráfico aparece quando chegar o segundo valor.</p></div>
+      <ul class="um-grade"><li><a class="n" href="#">Aspartato aminotransferase (AST, TGO)</a><span class="val">36</span><span class="un">U/L</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Colesterol HDL</a><span class="val">55</span><span class="un">mg/dL</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Colesterol LDL</a><span class="val">79</span><span class="un">mg/dL</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Hemácias (eritrócitos)</a><span class="val">4,62</span><span class="un">milhões/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Hematócrito</a><span class="val">39,2</span><span class="un">%</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Leucócitos</a><span class="val">5.210</span><span class="un">/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Neutrófilos (contagem absoluta)</a><span class="val">2.690</span><span class="un">/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Plaquetas</a><span class="val">323.000</span><span class="un">/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Triglicerídeos</a><span class="val">60</span><span class="un">mg/dL</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Volume corpuscular médio (VCM)</a><span class="val">84,9</span><span class="un">fL</span><span class="dt">12/08/2024</span></li></ul>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="lista-hoje-c"><p class="legenda">Como é com o back de hoje: lista de exames, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal. Uma leitura só ao abrir (GET /exams): o último valor e a data de cada exame, sem gráfico pequeno, sem contar valores e sem separar "um valor só". O gráfico fica a um clique no nome, e cada gráfico aberto é uma leitura a mais no registro de acessos. A ordem alfabética é feita no front (o back ordena pelo código). A unidade é a que o back manda em cada exame: a do catálogo, em que o valor foi gravado, e não a impressa no laudo. Fica até o pedido enviado ao Kristen em 28/11 ser atendido.</p>
+  <div class="tela c ex-c ls lh" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="lista-hoje-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="lista-hoje-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lista-hoje-c-ce)" d="M72 82 L72 204"/>
+      <path class="no-claro" clip-path="url(#lista-hoje-c-cc)" d="M72 82 L72 204"/>
+    </svg>
+    <main>
+    <div class="cab-l"><h2 class="r">Exames</h2><p>14 exames, em ordem alfabética, com o último valor de cada um. O nome abre o gráfico do exame.</p></div>
+    <div class="eixo-l"></div>
+    <ol class="fio">
+      <li class="fio-item fim hoje">
+        <span class="ponto"></span>
+        <div class="folha hoje-tab"><table>
+          <caption class="so-leitor">14 exames, com o último valor de cada um</caption>
+          <thead><tr><th scope="col">Exame</th><th scope="col" class="d">Último valor</th><th scope="col">Unidade</th><th scope="col">Coleta</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="#">Aspartato aminotransferase (AST, TGO)</a></th><td class="d val">36</td><td class="un">U/L</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Colesterol HDL</a></th><td class="d val">55</td><td class="un">mg/dL</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Colesterol LDL</a></th><td class="d val">79</td><td class="un">mg/dL</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Colesterol total</a></th><td class="d val">146</td><td class="un">mg/dL</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Glicose de jejum</a></th><td class="d val">89</td><td class="un">mg/dL</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Hemácias (eritrócitos)</a></th><td class="d val">4,62</td><td class="un">milhões/mm³</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Hematócrito</a></th><td class="d val">39,2</td><td class="un">%</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Hemoglobina</a></th><td class="d val">13,2</td><td class="un">g/dL</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Hemoglobina glicada (HbA1c)</a></th><td class="d val">5,4</td><td class="un">%</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Leucócitos</a></th><td class="d val">5.210</td><td class="un">/mm³</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Neutrófilos (contagem absoluta)</a></th><td class="d val">2.690</td><td class="un">/mm³</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Plaquetas</a></th><td class="d val">323.000</td><td class="un">/mm³</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Triglicerídeos</a></th><td class="d val">60</td><td class="un">mg/dL</td><td class="dt">12/08/2024</td></tr><tr><th scope="row"><a href="#">Volume corpuscular médio (VCM)</a></th><td class="d val">84,9</td><td class="un">fL</td><td class="dt">12/08/2024</td></tr></tbody>
+        </table></div>
+      </li>
+    </ol>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="lista-t"><p class="legenda">Lista de exames, telefone, 390 x 844. A mãe, responsável. O mesmo arranjo do computador, apertado: o fio desce da pipa, dobra e vira o eixo do tempo no alto, com 2023 e 2024 escritos; cada exame é uma linha com o nome e o último valor em cima, a data do último valor embaixo dele, e o gráfico pequeno pendurado no eixo, nas mesmas posições x do gráfico aberto (de 56 a 318). O traço do ano passa só na faixa do gráfico de cada linha, porque o nome cruza o x do ano. Os 10 exames de um valor só ficam numa linha, a um toque. Hoje o back manda só o último valor de cada exame, e os pontos pedem uma leitura por exame; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t ex-t ls" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Exames</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="lt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="lt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lt-ce)" d="M28 66L28 167.8Q28 183.8 44 183.8L318 183.8"/>
+      <path class="no-claro" clip-path="url(#lt-cc)" d="M28 66L28 167.8Q28 183.8 44 183.8L318 183.8"/>
+    </svg>
+    <main>
+    <div class="cab-l"><h2 class="r">Exames</h2><p>4 com mais de um valor, em ordem alfabética</p></div>
+    <div class="partitura">
+      <div class="eixo-tempo"><svg width="390" height="42" viewBox="0 0 390 42" aria-hidden="true"><text class="ano" x="56" y="25">2023</text><path class="marca-ano" d="M197.2 16V40"/><text class="ano" x="203.2" y="25">2024</text></svg></div>
+      <ul class="linhas">
+        <li class="linha">
+          <div class="topo-l"><h3><a href="#">Colesterol total</a></h3><p class="ult"><span class="so-leitor">Último valor: </span><span class="r">146</span><span class="un">mg/dL</span></p></div>
+          <p class="meta dt"><span class="so-leitor">Coleta do último valor: </span>12/08/2024</p>
+          <svg class="mini" width="390" height="100" viewBox="0 0 390 100" style="left:-16px" role="img" aria-label="Gráfico de colesterol total, em mg/dL: 151 em 11/04/2023, 160 em 17/10/2023, 146 em 12/08/2024"><path class="ano" d="M197.2 36V100"/><path class="trecho" d="M75.9 67L149.5 64.5"/><path class="trecho" d="M169.5 64.5L298.1 68.8"/><circle class="pt" cx="65.9" cy="67.3" r="5"/><text class="v" x="56.9" y="72.3" text-anchor="end">151</text><circle class="pt" cx="159.5" cy="64.1" r="5"/><text class="v" x="159.5" y="55.1" text-anchor="middle">160</text><circle class="pt" cx="308.1" cy="69.1" r="5"/></svg>
+        </li>
+        <li class="linha">
+          <div class="topo-l"><h3><a href="#">Glicose de jejum</a></h3><p class="ult"><span class="so-leitor">Último valor: </span><span class="r">89</span><span class="un">mg/dL</span></p></div>
+          <p class="meta dt"><span class="so-leitor">Coleta do último valor: </span>12/08/2024</p>
+          <svg class="mini" width="390" height="100" viewBox="0 0 390 100" style="left:-16px" role="img" aria-label="Gráfico de glicose de jejum, em mg/dL: 84 em 11/04/2023, 80 em 17/10/2023, 89 em 12/08/2024"><path class="ano" d="M197.2 36V100"/><path class="trecho" d="M75.9 67.3L149.5 69.2"/><path class="trecho" d="M169.5 69.1L298.1 64.3"/><circle class="pt" cx="65.9" cy="67" r="5"/><text class="v" x="56.9" y="72" text-anchor="end">84</text><circle class="pt" cx="159.5" cy="69.5" r="5"/><text class="v" x="159.5" y="88.5" text-anchor="middle">80</text><circle class="pt" cx="308.1" cy="63.9" r="5"/></svg>
+        </li>
+        <li class="linha">
+          <div class="topo-l"><h3><a href="#">Hemoglobina</a></h3><p class="ult"><span class="so-leitor">Último valor: </span><span class="r">13,2</span><span class="un">g/dL</span></p></div>
+          <p class="meta dt"><span class="so-leitor">Coleta do último valor: </span>12/08/2024</p>
+          <svg class="mini" width="390" height="100" viewBox="0 0 390 100" style="left:-16px" role="img" aria-label="Gráfico de hemoglobina, em g/dL: 12,9 em 11/04/2023, 13,0 em 17/10/2023, 13,2 em 12/08/2024"><path class="ano" d="M197.2 36V100"/><path class="trecho" d="M75.9 66.8L149.5 66.5"/><path class="trecho" d="M169.5 66.3L298.1 65.5"/><circle class="pt" cx="65.9" cy="66.9" r="5"/><text class="v" x="56.9" y="71.9" text-anchor="end">12,9</text><circle class="pt" cx="159.5" cy="66.4" r="5"/><text class="v" x="159.5" y="85.4" text-anchor="middle">13,0</text><circle class="pt" cx="308.1" cy="65.5" r="5"/></svg>
+        </li>
+        <li class="linha">
+          <div class="topo-l"><h3><a href="#">Hemoglobina glicada (HbA1c)</a></h3><p class="ult"><span class="so-leitor">Último valor: </span><span class="r">5,4</span><span class="un">%</span></p></div>
+          <p class="meta dt"><span class="so-leitor">Coleta do último valor: </span>12/08/2024</p>
+          <svg class="mini" width="390" height="100" viewBox="0 0 390 100" style="left:-16px" role="img" aria-label="Gráfico de hemoglobina glicada, em %: 5,2 em 11/04/2023, 5,0 em 17/10/2023, 5,4 em 12/08/2024"><path class="ano" d="M197.2 36V100"/><path class="trecho" d="M75.9 66.8L149.5 68.4"/><path class="trecho" d="M169.5 68.4L298.1 64.7"/><circle class="pt" cx="65.9" cy="66.5" r="5"/><text class="v" x="56.9" y="71.5" text-anchor="end">5,2</text><circle class="pt" cx="159.5" cy="68.7" r="5"/><text class="v" x="159.5" y="87.7" text-anchor="middle">5,0</text><circle class="pt" cx="308.1" cy="64.4" r="5"/></svg>
+        </li>
+        <li class="linha um-t"><p><strong>10 com um valor só</strong>O gráfico aparece com o segundo valor</p><button class="btn fraco" aria-label="Ver os 10 exames com um valor só">Ver os 10</button></li>
+      </ul>
+    </div>
+    </main>
+    <div class="doca escuro">
+      <nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav>
+      <button class="btn">Enviar documento</button>
+    </div>
+  </div></section>
+
+  <section class="quadro" data-tela="curva-c"><p class="legenda">Hemoglobina glicada aberta, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal. O fio desce da pipa pela margem, dobra com o mesmo raio da lista e vira o eixo do tempo embaixo do gráfico; as datas ficam nas mesmas posições x da lista. A linha do gráfico começa no primeiro ponto. Nenhum ponto em destaque. A tabela continua abaixo da dobra. Os dois laudos da Quelvara foram enviados pela família e ainda não têm a conferência do médico: a tabela diz isso em texto, embaixo de "Família", sem cor e sem ícone, e o gráfico não marca nada. Cada ponto traz quem enviou e o que quem olha pode fazer com o laudo: a médica vê a página dos laudos da família, que ela confere também, e baixa só o que ela enviou. Hoje o back não traz no ponto quem enviou nem o que a pessoa pode fazer, e não mostra à médica a página do laudo da família sem a família liberar; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="curva-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="curva-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#curva-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#curva-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="180" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1165 196.9"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="pt" cx="1177" cy="196" r="6"/></g></svg></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="curva-c-tab">
+      <h3 class="r" id="curva-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="curva-t"><p class="legenda">Hemoglobina glicada aberta, telefone, 390 x 844. A mãe, responsável. As datas ficam nas mesmas posições x da lista do telefone. Cada ponto tem alvo de toque de 44 px, e cada linha da tabela abre a mesma folha do ponto.</p>
+  <div class="tela t ex-t cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Exames</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="curva-t-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="curva-t-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#curva-t-ce)" d="M28 66L28 425.8Q28 441.8 44 441.8L318 441.8"/>
+      <path class="no-claro" clip-path="url(#curva-t-cc)" d="M28 66L28 425.8Q28 441.8 44 441.8L318 441.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024</p>
+    </div><figure class="grafico" style="height:286px"><svg width="390" height="286" viewBox="0 0 390 286" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M65.9 248v7"/><text class="data" x="65.9" y="274" text-anchor="middle">11/04/2023</text><path class="tique" d="M159.5 248v7"/><text class="data" x="159.5" y="274" text-anchor="middle">17/10/2023</text><path class="tique" d="M308.1 248v7"/><text class="data" x="308.1" y="274" text-anchor="middle">12/08/2024</text><path class="tique" d="M332 205h7"/><text class="marca" x="346" y="210">4,0</text><path class="tique" d="M332 145h7"/><text class="marca" x="346" y="150">5,0</text><path class="tique" d="M332 85h7"/><text class="marca" x="346" y="90">6,0</text><text class="marca" x="346" y="63">em %</text><text class="v" x="65.9" y="117" text-anchor="middle">5,2</text><text class="v" x="159.5" y="181" text-anchor="middle">5,0</text><text class="v" x="308.1" y="105" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M77.8 134.5L147.6 143.5"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M171.4 143.1L296.2 122.9"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado por você. Abrir este valor"><circle class="alvo" cx="65.9" cy="133" r="22"/><circle class="pt" cx="65.9" cy="133" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado por você. Abrir este valor"><circle class="alvo" cx="159.5" cy="145" r="22"/><circle class="pt" cx="159.5" cy="145" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado pela família, . Abrir este valor"><circle class="alvo" cx="308.1" cy="121" r="22"/><circle class="pt" cx="308.1" cy="121" r="6"/></g></svg></figure><p class="escala">O eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (3,75 a 6,75 %). Não começa em zero: leia os números.</p>
+    <section class="tab-t" aria-labelledby="curva-t-tab">
+      <h3 id="curva-t-tab">Os 3 valores <span>Toque numa linha para abrir</span></h3>
+      <ul><li><button class="linha-pt" aria-label="Abrir o valor de 11/04/2023: 5,2 %, Laboratório Quelvara de Análises Clínicas"><span class="c1">11/04/2023</span><span class="c2">5,2 %</span><span class="c3">Laboratório Quelvara de Análises Clínicas</span></button></li><li><button class="linha-pt" aria-label="Abrir o valor de 17/10/2023: 5,0 %, Laboratório Quelvara de Análises Clínicas"><span class="c1">17/10/2023</span><span class="c2">5,0 %</span><span class="c3">Laboratório Quelvara de Análises Clínicas</span></button></li><li><button class="linha-pt" aria-label="Abrir o valor de 12/08/2024: 5,4 %, Lumeral Medicina Diagnóstica"><span class="c1">12/08/2024</span><span class="c2">5,4 %</span><span class="c3">Lumeral Medicina Diagnóstica</span></button></li></ul>
+    </section>
+    </main>
+    <div class="doca escuro">
+      <nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav>
+      <button class="btn">Enviar documento</button>
+    </div>
+  </div></section>
+
+  <section class="quadro" data-tela="ponto-c"><p class="legenda">Um ponto escolhido, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal, que enviou o laudo de 12/08/2024: vê e baixa. O balão fica acima da linha, preso ao ponto, e diz quem enviou. Cada ponto traz quem enviou e o que quem olha pode fazer com o laudo: a médica vê a página dos laudos da família, que ela confere também, e baixa só o que ela enviou. Hoje o back não traz no ponto quem enviou nem o que a pessoa pode fazer, e não mostra à médica a página do laudo da família sem a família liberar; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="ponto-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="ponto-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ponto-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#ponto-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="239" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1159 197.3"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="anel" cx="1177" cy="196" r="13"/><circle class="pt aceso" cx="1177" cy="196" r="8"/></g></svg>
+      <span class="ligacao" style="left:1176.5px;top:168px;height:13px" aria-hidden="true"></span>
+      <div class="folha balao" style="left:725px;bottom:302px;width:480px" role="dialog" aria-labelledby="pc-tit">
+        <div class="b-topo"><h3 class="r" id="pc-tit">12/08/2024</h3><button class="btn fraco" aria-label="Fechar o valor de 12/08/2024">Fechar</button></div><div class="b-meio"><p class="b-val"><span class="r">5,4</span><span class="un">%</span></p><div><p class="b-linha">Lumeral Medicina Diagnóstica</p><p class="b-linha">Referência impressa neste laudo: 4,0 - 5,6</p></div></div><p class="b-texto">Enviado por você.</p><div class="b-acoes"><a class="btn" href="#">Ver o laudo</a><button class="btn sec">Baixar o laudo</button></div>
+      </div></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="ponto-c-tab">
+      <h3 class="r" id="ponto-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="ponto-familia-c"><p class="legenda">Ponto de um laudo da família, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal escolheu o valor de 17/10/2023, de um laudo que a família enviou e conferiu, ainda sem conferência do médico. "Ver o laudo" abre a página, onde ela pode conferir também (20-conferir.html, quadro familia-c). Baixar não aparece: só quem enviou baixa. Cada ponto traz quem enviou e o que quem olha pode fazer com o laudo: a médica vê a página dos laudos da família, que ela confere também, e baixa só o que ela enviou. Hoje o back não traz no ponto quem enviou nem o que a pessoa pode fazer, e não mostra à médica a página do laudo da família sem a família liberar; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="ponto-familia-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="ponto-familia-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ponto-familia-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#ponto-familia-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="281.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="180" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L573.8 237.6"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M609.7 237.4L1165 196.9"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="anel" cx="591.7" cy="238.7" r="13"/><circle class="pt aceso" cx="591.7" cy="238.7" r="8"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="pt" cx="1177" cy="196" r="6"/></g></svg>
+      <span class="ligacao" style="left:591.2px;top:194.7px;height:28px" aria-hidden="true"></span>
+      <div class="folha balao" style="left:567.7px;bottom:275.3px;width:520px" role="dialog" aria-labelledby="pf-tit">
+        <div class="b-topo"><h3 class="r" id="pf-tit">17/10/2023</h3><button class="btn fraco" aria-label="Fechar o valor de 17/10/2023">Fechar</button></div><div class="b-meio"><p class="b-val"><span class="r">5,0</span><span class="un">%</span></p><div><p class="b-linha">Laboratório Quelvara de Análises Clínicas</p><p class="b-linha">Referência impressa neste laudo: 4,0 a 5,6 %</p></div></div><p class="b-texto">Enviado pela família, ainda sem conferência do médico. No laudo, você confere também.</p><div class="b-acoes"><a class="btn" href="#">Ver o laudo</a></div>
+      </div></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="ponto-familia-c-tab">
+      <h3 class="r" id="ponto-familia-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="ponto-t"><p class="legenda">Um ponto escolhido, telefone, 390 x 844. A mãe, responsável: abre e baixa qualquer laudo do filho, então os dois botões aparecem sempre para ela. O laudo é dela e está ainda sem conferência do médico. A folha prende o foco (aria-modal) e "Fechar" devolve o foco ao ponto. Hoje o back não traz no ponto quem enviou; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t ex-t cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Exames</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="ponto-t-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="ponto-t-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ponto-t-ce)" d="M28 66L28 425.8Q28 441.8 44 441.8L318 441.8"/>
+      <path class="no-claro" clip-path="url(#ponto-t-cc)" d="M28 66L28 425.8Q28 441.8 44 441.8L318 441.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024</p>
+    </div><figure class="grafico" style="height:286px"><svg width="390" height="286" viewBox="0 0 390 286" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M65.9 248v7"/><text class="data" x="65.9" y="274" text-anchor="middle">11/04/2023</text><path class="tique" d="M159.5 248v7"/><text class="data" x="159.5" y="274" text-anchor="middle">17/10/2023</text><path class="tique" d="M308.1 248v7"/><text class="data" x="308.1" y="274" text-anchor="middle">12/08/2024</text><path class="tique" d="M332 205h7"/><text class="marca" x="346" y="210">4,0</text><path class="tique" d="M332 145h7"/><text class="marca" x="346" y="150">5,0</text><path class="tique" d="M332 85h7"/><text class="marca" x="346" y="90">6,0</text><text class="marca" x="346" y="63">em %</text><text class="v" x="65.9" y="117" text-anchor="middle">5,2</text><text class="v" x="159.5" y="188" text-anchor="middle">5,0</text><text class="v" x="308.1" y="105" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M77.8 134.5L141.7 142.7"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M177.3 142.1L296.2 122.9"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado por você. Abrir este valor"><circle class="alvo" cx="65.9" cy="133" r="22"/><circle class="pt" cx="65.9" cy="133" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="159.5" cy="145" r="22"/><circle class="anel" cx="159.5" cy="145" r="13"/><circle class="pt aceso" cx="159.5" cy="145" r="8"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado pela família, . Abrir este valor"><circle class="alvo" cx="308.1" cy="121" r="22"/><circle class="pt" cx="308.1" cy="121" r="6"/></g></svg></figure><p class="escala">O eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (3,75 a 6,75 %). Não começa em zero: leia os números.</p>
+    <section class="tab-t" aria-labelledby="ponto-t-tab">
+      <h3 id="ponto-t-tab">Os 3 valores <span>Toque numa linha para abrir</span></h3>
+      <ul><li><button class="linha-pt" aria-label="Abrir o valor de 11/04/2023: 5,2 %, Laboratório Quelvara de Análises Clínicas"><span class="c1">11/04/2023</span><span class="c2">5,2 %</span><span class="c3">Laboratório Quelvara de Análises Clínicas</span></button></li><li><button class="linha-pt" aria-label="Abrir o valor de 17/10/2023: 5,0 %, Laboratório Quelvara de Análises Clínicas"><span class="c1">17/10/2023</span><span class="c2">5,0 %</span><span class="c3">Laboratório Quelvara de Análises Clínicas</span></button></li><li><button class="linha-pt" aria-label="Abrir o valor de 12/08/2024: 5,4 %, Lumeral Medicina Diagnóstica"><span class="c1">12/08/2024</span><span class="c2">5,4 %</span><span class="c3">Lumeral Medicina Diagnóstica</span></button></li></ul>
+    </section>
+    </main>
+    <div class="doca folha-ponto" role="dialog" aria-modal="true" aria-labelledby="pt-tit">
+      <div class="fp-topo"><h3 class="r" id="pt-tit">17/10/2023</h3><button class="btn fraco" aria-label="Fechar o valor de 17/10/2023">Fechar</button></div>
+      <p class="b-val"><span class="r">5,0</span><span class="un">%</span></p>
+      <p class="b-linha">Laboratório Quelvara de Análises Clínicas</p>
+      <p class="b-linha">Referência impressa neste laudo: 4,0 a 5,6 %</p>
+      <p class="b-linha quem-t">Enviado por você, ainda sem conferência do médico.</p>
+      <div class="fp-acoes"><a class="btn alto" href="#">Ver o laudo</a><button class="btn sec alto">Baixar o laudo</button></div>
+    </div>
+  </div></section>
+
+  <section class="quadro" data-tela="aguardando-c"><p class="legenda">Laudo aguardando confirmação, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal enviou hoje o laudo da cena (Quelvara, 2 páginas, 23 valores: 17 na página 1 e 6 na página 2), e 2 valores ficaram em dúvida. O aviso pendura no fio, antes de ele virar o eixo, com o único ponto aceso da tela e o botão principal. Os valores entram em Exames de uma vez, quando ela confirmar o laudo: uma confirmação por laudo, não por página. Os 10 exames de um valor só continuam abaixo da dobra. Hoje o back não diz na linha do tempo de quem é o laudo aguardando, que laboratório, quantos valores faltam nem quem confere, e grava os valores página por página; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c ls" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="aguardando-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="aguardando-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#aguardando-c-ce)" d="M72 82L72 144M72 180L72 267.8Q72 291.8 96 291.8L1216 291.8"/>
+      <path class="no-claro" clip-path="url(#aguardando-c-cc)" d="M72 82L72 144M72 180L72 267.8Q72 291.8 96 291.8L1216 291.8"/>
+    </svg>
+    <main>
+    <div class="fio-item aceso aviso-l">
+      <span class="ponto pulsa"></span>
+      <div class="folha aviso">
+        <span class="selo aconferir">Aguardando confirmação</span>
+        <p><strong>Laudo de exames, Laboratório Quelvara</strong>, coleta em 19/03/2024, enviado hoje por você. Os valores dele aparecem aqui quando você confirmar o laudo.</p>
+        <a class="btn" href="#">Conferir 2 valores</a>
+      </div>
+    </div>
+    <div class="cab-l"><h2 class="r">Exames com mais de um valor</h2><p>4 exames, em ordem alfabética, no mesmo tempo. Cada gráfico tem a escala do seu exame, pela regra do gráfico grande.</p></div>
+    <div class="partitura">
+      <div class="eixo-tempo"><svg width="1440" height="46" viewBox="0 0 1440 46" aria-hidden="true"><text class="ano" x="184" y="30">2023</text><path class="marca-ano" d="M740 16V44"/><text class="ano" x="748" y="30">2024</text><text class="col" x="1248" y="30">Último valor</text></svg></div>
+      <span class="ano-traco" style="left:739.5px;top:40px;height:406px" aria-hidden="true"></span>
+      <ul class="linhas">
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Colesterol total</a></h3><p class="meta">3 valores, em mg/dL</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de colesterol total, em mg/dL: 151 em 11/04/2023, 160 em 17/10/2023, 146 em 12/08/2024"><path class="trecho" d="M233 67.4L581.7 64"/><path class="trecho" d="M601.7 64L1167 69.4"/><circle class="pt" cx="223" cy="67.5" r="5"/><text class="v" x="211" y="72.5" text-anchor="end">151</text><circle class="pt" cx="591.7" cy="63.9" r="5"/><text class="v" x="591.7" y="53.9" text-anchor="middle">160</text><circle class="pt" cx="1177" cy="69.5" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">146</span><span class="un">mg/dL</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Glicose de jejum</a></h3><p class="meta">3 valores, em mg/dL</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de glicose de jejum, em mg/dL: 84 em 11/04/2023, 80 em 17/10/2023, 89 em 12/08/2024"><path class="trecho" d="M233 67.2L581.7 69.9"/><path class="trecho" d="M601.7 69.8L1167 63.7"/><circle class="pt" cx="223" cy="67.1" r="5"/><text class="v" x="211" y="72.1" text-anchor="end">84</text><circle class="pt" cx="591.7" cy="70" r="5"/><text class="v" x="591.7" y="91" text-anchor="middle">80</text><circle class="pt" cx="1177" cy="63.6" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">89</span><span class="un">mg/dL</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Hemoglobina</a></h3><p class="meta">3 valores, em g/dL</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de hemoglobina, em g/dL: 12,9 em 11/04/2023, 13,0 em 17/10/2023, 13,2 em 12/08/2024"><path class="trecho" d="M233 67L581.7 66.5"/><path class="trecho" d="M601.7 66.4L1167 65.4"/><circle class="pt" cx="223" cy="67" r="5"/><text class="v" x="211" y="72" text-anchor="end">12,9</text><circle class="pt" cx="591.7" cy="66.5" r="5"/><text class="v" x="591.7" y="87.5" text-anchor="middle">13,0</text><circle class="pt" cx="1177" cy="65.4" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">13,2</span><span class="un">g/dL</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+        <li class="linha">
+          <div class="nome"><h3 class="r"><a href="#">Hemoglobina glicada (HbA1c)</a></h3><p class="meta">3 valores, em %</p></div>
+          <svg class="mini" width="1440" height="100" viewBox="0 0 1440 100" style="left:-88px" role="img" aria-label="Gráfico de hemoglobina glicada, em %: 5,2 em 11/04/2023, 5,0 em 17/10/2023, 5,4 em 12/08/2024"><path class="trecho" d="M233 66.7L581.7 68.9"/><path class="trecho" d="M601.7 68.9L1167 64.3"/><circle class="pt" cx="223" cy="66.6" r="5"/><text class="v" x="211" y="71.6" text-anchor="end">5,2</text><circle class="pt" cx="591.7" cy="69" r="5"/><text class="v" x="591.7" y="90" text-anchor="middle">5,0</text><circle class="pt" cx="1177" cy="64.2" r="5"/></svg>
+          <div class="ult"><p><span class="so-leitor">Último valor: </span><span class="r">5,4</span><span class="un">%</span></p><p class="meta">12/08/2024</p></div>
+        </li>
+      </ul>
+    </div>
+    <section class="um-sec" aria-labelledby="aguardando-c-um">
+      <div class="um-cab"><h2 class="r" id="aguardando-c-um">Com um valor só</h2><p>10 exames. O gráfico aparece quando chegar o segundo valor.</p></div>
+      <ul class="um-grade"><li><a class="n" href="#">Aspartato aminotransferase (AST, TGO)</a><span class="val">36</span><span class="un">U/L</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Colesterol HDL</a><span class="val">55</span><span class="un">mg/dL</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Colesterol LDL</a><span class="val">79</span><span class="un">mg/dL</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Hemácias (eritrócitos)</a><span class="val">4,62</span><span class="un">milhões/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Hematócrito</a><span class="val">39,2</span><span class="un">%</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Leucócitos</a><span class="val">5.210</span><span class="un">/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Neutrófilos (contagem absoluta)</a><span class="val">2.690</span><span class="un">/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Plaquetas</a><span class="val">323.000</span><span class="un">/mm³</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Triglicerídeos</a><span class="val">60</span><span class="un">mg/dL</span><span class="dt">12/08/2024</span></li><li><a class="n" href="#">Volume corpuscular médio (VCM)</a><span class="val">84,9</span><span class="un">fL</span><span class="dt">12/08/2024</span></li></ul>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="depois-c"><p class="legenda">Depois da cena, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal confirmou o laudo da Quelvara, uma vez para as 2 páginas: 22 valores conferidos estão em Exames e 1 (o GAMA GT, de nome não reconhecido) ficou guardado sem gráfico. O 5,1 de 19/03/2024 entrou no gráfico na data da coleta, entre 17/10/2023 e 12/08/2024, enviado por ela. O último valor continua 5,4. A escala não mudou, porque o menor e o maior valor são os mesmos. Os dois laudos da Quelvara foram enviados pela família e ainda não têm a conferência do médico: a tabela diz isso em texto, embaixo de "Família", sem cor e sem ícone, e o gráfico não marca nada. Cada ponto traz quem enviou e o que quem olha pode fazer com o laudo: a médica vê a página dos laudos da família, que ela confere também, e baixa só o que ela enviou. Hoje o back não traz no ponto quem enviou nem o que a pessoa pode fazer, e não mostra à médica a página do laudo da família sem a família liberar; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="depois-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="depois-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#depois-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#depois-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 4 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M892.2 404v7"/><text class="data" x="892.2" y="430" text-anchor="middle">19/03/2024</text><text class="lab" x="892.2" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="892.2" y="264" text-anchor="middle">5,1</text><text class="v" x="1177" y="180" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 238.2L880.2 228.4"/><path class="trecho" pathLength="1" style="--d:2.90s" d="M904.1 226.7L1165.1 197.3"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,1 %, coleta em 19/03/2024, Laboratório Quelvara, enviado por você. Abrir este valor"><circle class="alvo" cx="892.2" cy="228" r="22"/><circle class="pt" cx="892.2" cy="228" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="pt" cx="1177" cy="196" r="6"/></g></svg></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="depois-c-tab">
+      <h3 class="r" id="depois-c-tab">Os 4 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">19/03/2024</th><td class="d">5,1</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 19/03/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 19/03/2024">Baixar o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="unidades-c"><p class="legenda">Referências impressas diferentes, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal. As duas aparecem como texto, cada uma como o laudo imprimiu, no alto e acima da linha do gráfico, sem escolher uma; a tabela continua abaixo da dobra. A série devolve tudo numa unidade só (a do catálogo) e não diz em que unidade cada laudo imprimiu: avisar quando a referência vier em outra unidade depende de o back devolver a unidade impressa em cada ponto, que não está na lista de 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="unidades-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="unidades-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#unidades-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#unidades-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <section class="folha refs-c" aria-labelledby="refs-tit">
+      <h3 class="r" id="refs-tit">Referência impressa em cada laudo</h3>
+      <div class="refs-par">
+        <div><p class="rl-nome">Laboratório Quelvara de Análises Clínicas</p><p class="meta">Laudos de 11/04/2023 e 17/10/2023</p><p class="rl-txt">4,0 a 5,6 %</p></div>
+        <div><p class="rl-nome">Lumeral Medicina Diagnóstica</p><p class="meta">Laudo de 12/08/2024</p><p class="rl-txt">4,0 - 5,6</p></div>
+      </div>
+      <p class="meta">Cada uma como o laudo imprimiu; a da Lumeral não traz a unidade. Os valores do gráfico estão em %. A tela não escolhe uma das duas, e o gráfico não desenha nenhuma.</p>
+    </section>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="180" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1165 196.9"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="pt" cx="1177" cy="196" r="6"/></g></svg></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="unidades-c-tab">
+      <h3 class="r" id="unidades-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="baixar-c"><p class="legenda">Baixar com o código do SMS, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal enviou o laudo de 12/08/2024 e por isso pode baixá-lo; o botão só aparece para quem pode. Ao tocar em Baixar, o back conferiu quem pode e pediu o código do dia, e a tela pediu o SMS uma vez só. Hoje o back pede o código do dia antes de conferir quem pode baixar: quem não pode recebe o SMS, digita e só então leva "não encontrado"; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="baixar-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="baixar-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#baixar-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#baixar-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="239" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1159 197.3"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="anel" cx="1177" cy="196" r="13"/><circle class="pt aceso" cx="1177" cy="196" r="8"/></g></svg>
+      <span class="ligacao" style="left:1176.5px;top:168px;height:13px" aria-hidden="true"></span>
+      <div class="folha balao baixar" style="left:605px;bottom:302px;width:600px" role="dialog" aria-labelledby="bx-pedir">
+        <div class="b-topo"><h3 class="r" id="bx-pedir">Baixar o laudo de 12/08/2024</h3><button class="btn fraco" aria-label="Cancelar o download">Cancelar</button></div>
+        <p class="b-texto">Mandamos agora um código de 6 números por SMS para o celular da sua conta. Ele vale por 10&nbsp;minutos.</p>
+        <label class="rotulo-campo" for="bx-c">Código do SMS</label>
+        <div class="b-campo"><div class="campo em-uso"><input id="bx-c" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="done" placeholder="000000"></div><button class="btn">Confirmar e baixar</button><button class="linkish">Mandar outro código</button></div>
+        <p class="meta">Neste aparelho, os downloads de hoje não pedem o código de novo. Cada download fica no registro de acessos que a família vê, com o seu nome e a hora.</p>
+      </div></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="baixar-c-tab">
+      <h3 class="r" id="baixar-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="baixar-erro-c"><p class="legenda">Código errado, computador, 1440 x 900. O pedido de confirmação respondeu 400 codigo_invalido. O back não diz quantas tentativas sobram (são 5): o front conta os erros. Pedir outro código não zera a conta; com os 5 erros gastos, nenhum SMS sai até 10 minutos depois do último código, e a tela diz "Espere 10 minutos e peça outro código". Hoje o back de origin/kristina zera a conta ao pedir outro (a correção está em origin/arthur-correcoes-back); a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="baixar-erro-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="baixar-erro-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#baixar-erro-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#baixar-erro-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="239" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1159 197.3"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="anel" cx="1177" cy="196" r="13"/><circle class="pt aceso" cx="1177" cy="196" r="8"/></g></svg>
+      <span class="ligacao" style="left:1176.5px;top:168px;height:13px" aria-hidden="true"></span>
+      <div class="folha balao baixar" style="left:605px;bottom:302px;width:600px" role="dialog" aria-labelledby="bx-erro">
+        <div class="b-topo"><h3 class="r" id="bx-erro">Baixar o laudo de 12/08/2024</h3><button class="btn fraco" aria-label="Cancelar o download">Cancelar</button></div>
+        <p class="b-texto">Mandamos um código de 6 números por SMS para o celular da sua conta. Ele vale por 10&nbsp;minutos.</p>
+        <label class="rotulo-campo" for="bx-e">Código do SMS</label>
+        <div class="b-campo"><div class="campo errado"><input id="bx-e" inputmode="numeric" value="482193" aria-describedby="bx-em" aria-invalid="true"></div><button class="btn">Confirmar e baixar</button><button class="linkish">Mandar outro código</button></div>
+        <p class="b-erro" id="bx-em" role="alert"><strong>Código não aceito.</strong> Pode estar errado ou vencido. Depois de 5 erros, o código para de valer, e um novo só sai 10 minutos depois.</p>
+      </div></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="baixar-erro-c-tab">
+      <h3 class="r" id="baixar-erro-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="baixar-travado-c"><p class="legenda">Downloads parados, computador, 1440 x 900. O download respondeu 423 downloads_travados: um contato da conta foi trocado nas últimas 24 horas. O back não diz a hora em que voltam; a tela diz a regra.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="baixar-travado-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="baixar-travado-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#baixar-travado-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#baixar-travado-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="239" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1159 197.3"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="anel" cx="1177" cy="196" r="13"/><circle class="pt aceso" cx="1177" cy="196" r="8"/></g></svg>
+      <span class="ligacao" style="left:1176.5px;top:168px;height:13px" aria-hidden="true"></span>
+      <div class="folha balao baixar" style="left:605px;bottom:302px;width:600px" role="dialog" aria-labelledby="bx-travado">
+        <div class="b-topo"><h3 class="r" id="bx-travado">Baixar o laudo de 12/08/2024</h3><button class="btn fraco" aria-label="Fechar o aviso de download">Fechar</button></div>
+        <p class="b-erro"><strong>Downloads parados por enquanto.</strong></p>
+        <p class="b-texto">Um contato da sua conta foi trocado nas últimas 24 horas. Os downloads voltam 24 horas depois da troca, e o código do SMS não muda esse prazo. Ver o laudo continua liberado.</p>
+        <div class="b-acoes"><a class="btn sec" href="#">Ver o laudo</a></div>
+      </div></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="baixar-travado-c-tab">
+      <h3 class="r" id="baixar-travado-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="muitos-pedidos-c"><p class="legenda">Muitos pedidos, computador, 1440 x 900. Quadro novo. Dra. Iolanda tocou em Baixar e o pedido do código respondeu 429: o back aceita 5 pedidos por minuto a partir do mesmo endereço de rede, somando entrar, pedir código e confirmar código, e não diz quando libera. A tela diz "Espere um minuto", não pede o código sozinha de novo e deixa "Ver o laudo", que não passa pelo código. O botão do balão é de contorno: não há principal enquanto a pessoa espera.</p>
+  <div class="tela c ex-c cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="muitos-pedidos-c-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="muitos-pedidos-c-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#muitos-pedidos-c-ce)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+      <path class="no-claro" clip-path="url(#muitos-pedidos-c-cc)" d="M72 82L72 605.8Q72 629.8 96 629.8L1216 629.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024.</p>
+    </div>
+    <figure class="grafico" style="height:470px"><svg width="1440" height="470" viewBox="0 0 1440 470" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M223 404v7"/><text class="data" x="223" y="430" text-anchor="middle">11/04/2023</text><text class="lab" x="223" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M591.7 404v7"/><text class="data" x="591.7" y="430" text-anchor="middle">17/10/2023</text><text class="lab" x="591.7" y="449" text-anchor="middle">Laboratório Quelvara</text><path class="tique" d="M1177 404v7"/><text class="data" x="1177" y="430" text-anchor="middle">12/08/2024</text><text class="lab" x="1177" y="449" text-anchor="middle">Lumeral</text><path class="tique" d="M1234 345.3h7"/><text class="marca" x="1248" y="350.3">4,0</text><path class="tique" d="M1234 238.7h7"/><text class="marca" x="1248" y="243.7">5,0</text><path class="tique" d="M1234 132h7"/><text class="marca" x="1248" y="137">6,0</text><text class="marca" x="1248" y="110">em %</text><text class="v" x="223" y="201.3" text-anchor="middle">5,2</text><text class="v" x="591.7" y="274.7" text-anchor="middle">5,0</text><text class="v" x="1177" y="239" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M235 218L579.7 238"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M603.7 237.8L1159 197.3"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="223" cy="217.3" r="22"/><circle class="pt" cx="223" cy="217.3" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado pela família, ainda sem conferência do médico. Abrir este valor"><circle class="alvo" cx="591.7" cy="238.7" r="22"/><circle class="pt" cx="591.7" cy="238.7" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="1177" cy="196" r="22"/><circle class="anel" cx="1177" cy="196" r="13"/><circle class="pt aceso" cx="1177" cy="196" r="8"/></g></svg>
+      <span class="ligacao" style="left:1176.5px;top:168px;height:13px" aria-hidden="true"></span>
+      <div class="folha balao baixar" style="left:605px;bottom:302px;width:600px" role="dialog" aria-labelledby="bx-muitos">
+        <div class="b-topo"><h3 class="r" id="bx-muitos">Baixar o laudo de 12/08/2024</h3><button class="btn fraco" aria-label="Fechar o aviso de download">Fechar</button></div>
+        <p class="b-erro" role="alert"><strong>Muitos pedidos a partir desta rede agora.</strong></p>
+        <p class="b-texto">Entrar e pedir código contam juntos, e passaram do limite do último minuto. Espere um minuto e peça o código de novo. Ver o laudo continua liberado.</p>
+        <div class="b-acoes"><button class="btn sec">Pedir o código de novo</button><a class="btn fraco" href="#">Ver o laudo</a></div>
+      </div></figure><p class="escala">Escala: o eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (aqui, de 3,75 a 6,75 %), em todo exame. Não começa em zero, então diferenças pequenas parecem maiores do que são: leia os números escritos.</p>
+    <section class="tab-sec" aria-labelledby="muitos-pedidos-c-tab">
+      <h3 class="r" id="muitos-pedidos-c-tab">Os 3 valores, em tabela</h3>
+      <div class="folha tabela">
+        <table>
+          <thead><tr><th scope="col">Data da coleta</th><th scope="col" class="d">Valor, em %</th><th scope="col">Laboratório</th><th scope="col">Referência impressa no laudo</th><th scope="col">Enviado por</th><th scope="col">Laudo</th></tr></thead>
+          <tbody><tr><th scope="row">11/04/2023</th><td class="d">5,2</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 11/04/2023">Ver o laudo</a></td></tr><tr><th scope="row">17/10/2023</th><td class="d">5,0</td><td>Laboratório Quelvara de Análises Clínicas</td><td>4,0 a 5,6 %</td><td class="quem">Família<span class="nota">ainda sem conferência do médico</span></td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 17/10/2023">Ver o laudo</a></td></tr><tr><th scope="row">12/08/2024</th><td class="d">5,4</td><td>Lumeral Medicina Diagnóstica</td><td>4,0 - 5,6</td><td class="quem">Você</td><td class="acoes-l"><a href="#" aria-label="Ver o laudo de 12/08/2024">Ver o laudo</a><a href="#" aria-label="Baixar o laudo de 12/08/2024">Baixar o laudo</a></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="baixar-t"><p class="legenda">Baixar com o código do SMS, telefone, 390 x 844. Quadro novo. A mãe, responsável, tocou em "Baixar o laudo" na folha do valor de 17/10/2023: ela baixa qualquer laudo do filho. A folha troca de conteúdo no mesmo lugar, com o campo em uso, o botão principal largo e "Mandar outro código" e "Cancelar" com 44 px de toque. O teclado numérico (não desenhado) abre por baixo e empurra a folha para cima, com o campo e o botão à vista. A tela pediu o SMS uma vez só. Hoje o back pede o código do dia antes de conferir quem pode baixar: quem não pode recebe o SMS, digita e só então leva "não encontrado"; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela t ex-t cv" data-fio-atraso=".4">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Exames</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="baixar-t-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="baixar-t-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#baixar-t-ce)" d="M28 66L28 425.8Q28 441.8 44 441.8L318 441.8"/>
+      <path class="no-claro" clip-path="url(#baixar-t-cc)" d="M28 66L28 425.8Q28 441.8 44 441.8L318 441.8"/>
+    </svg>
+    <main>
+    <div class="cab">
+      <a class="volta" href="#">Todos os exames</a>
+      <h2 class="r">Hemoglobina glicada (HbA1c)</h2>
+      <p class="meta">Em %. 3 valores, de 11/04/2023 a 12/08/2024</p>
+    </div><figure class="grafico" style="height:286px"><svg width="390" height="286" viewBox="0 0 390 286" role="group" aria-label="Gráfico da hemoglobina glicada, em %. Os mesmos valores estão na tabela."><g aria-hidden="true"><path class="tique" d="M65.9 248v7"/><text class="data" x="65.9" y="274" text-anchor="middle">11/04/2023</text><path class="tique" d="M159.5 248v7"/><text class="data" x="159.5" y="274" text-anchor="middle">17/10/2023</text><path class="tique" d="M308.1 248v7"/><text class="data" x="308.1" y="274" text-anchor="middle">12/08/2024</text><path class="tique" d="M332 205h7"/><text class="marca" x="346" y="210">4,0</text><path class="tique" d="M332 145h7"/><text class="marca" x="346" y="150">5,0</text><path class="tique" d="M332 85h7"/><text class="marca" x="346" y="90">6,0</text><text class="marca" x="346" y="63">em %</text><text class="v" x="65.9" y="117" text-anchor="middle">5,2</text><text class="v" x="159.5" y="188" text-anchor="middle">5,0</text><text class="v" x="308.1" y="105" text-anchor="middle">5,4</text></g><path class="trecho" pathLength="1" style="--d:2.20s" d="M77.8 134.5L141.7 142.7"/><path class="trecho" pathLength="1" style="--d:2.55s" d="M177.3 142.1L296.2 122.9"/><g class="ponto-g" role="button" tabindex="0" aria-label="5,2 %, coleta em 11/04/2023, Laboratório Quelvara, enviado por você. Abrir este valor"><circle class="alvo" cx="65.9" cy="133" r="22"/><circle class="pt" cx="65.9" cy="133" r="6"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,0 %, coleta em 17/10/2023, Laboratório Quelvara, enviado por você. Abrir este valor" aria-expanded="true"><circle class="alvo" cx="159.5" cy="145" r="22"/><circle class="anel" cx="159.5" cy="145" r="13"/><circle class="pt aceso" cx="159.5" cy="145" r="8"/></g><g class="ponto-g" role="button" tabindex="0" aria-label="5,4 %, coleta em 12/08/2024, Lumeral, enviado pela família, . Abrir este valor"><circle class="alvo" cx="308.1" cy="121" r="22"/><circle class="pt" cx="308.1" cy="121" r="6"/></g></svg></figure><p class="escala">O eixo vai de um quarto abaixo do menor valor a um quarto acima do maior (3,75 a 6,75 %). Não começa em zero: leia os números.</p>
+    <section class="tab-t" aria-labelledby="baixar-t-tab">
+      <h3 id="baixar-t-tab">Os 3 valores <span>Toque numa linha para abrir</span></h3>
+      <ul><li><button class="linha-pt" aria-label="Abrir o valor de 11/04/2023: 5,2 %, Laboratório Quelvara de Análises Clínicas"><span class="c1">11/04/2023</span><span class="c2">5,2 %</span><span class="c3">Laboratório Quelvara de Análises Clínicas</span></button></li><li><button class="linha-pt" aria-label="Abrir o valor de 17/10/2023: 5,0 %, Laboratório Quelvara de Análises Clínicas"><span class="c1">17/10/2023</span><span class="c2">5,0 %</span><span class="c3">Laboratório Quelvara de Análises Clínicas</span></button></li><li><button class="linha-pt" aria-label="Abrir o valor de 12/08/2024: 5,4 %, Lumeral Medicina Diagnóstica"><span class="c1">12/08/2024</span><span class="c2">5,4 %</span><span class="c3">Lumeral Medicina Diagnóstica</span></button></li></ul>
+    </section>
+    </main>
+    <div class="doca folha-ponto folha-baixar" role="dialog" aria-modal="true" aria-labelledby="bt-tit">
+      <h3 class="r" id="bt-tit">Baixar o laudo de 17/10/2023</h3>
+      <p class="b-texto">Mandamos agora um código de 6 números por SMS para o celular da sua conta. Ele vale por 10&nbsp;minutos.</p>
+      <label class="rotulo-campo" for="bt-c">Código do SMS</label>
+      <div class="campo em-uso"><input id="bt-c" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="done" placeholder="000000"></div>
+      <button class="btn alto cheio">Confirmar e baixar</button>
+      <div class="bt-pe"><button class="linkish">Mandar outro código</button><button class="btn fraco" aria-label="Cancelar o download">Cancelar</button></div>
+      <p class="meta">Neste aparelho, os downloads de hoje não pedem o código de novo.</p>
+    </div>
+  </div></section>
+
+  <section class="quadro" data-tela="vazio-c"><p class="legenda">Nenhum valor conferido, computador, 1440 x 900. Dra. Iolanda Ferraz Quintal. Sem gráfico de exemplo. O ponto vazado é o que ainda não aconteceu. Sem valor não há tempo para mostrar, então aqui o fio não vira eixo.</p>
+  <div class="tela c ex-c ls" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Exames. Só valores conferidos</p>
+      </div>
+      <div class="topo-dir"><nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav><div class="conta"><span class="ficticio">Só dado fictício</span><span>Dra. Iolanda Ferraz Quintal</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="vc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="vc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#vc-ce)" d="M72 82 L72 204"/>
+      <path class="no-claro" clip-path="url(#vc-cc)" d="M72 82 L72 204"/>
+    </svg>
+    <main>
+    <div class="cab-l"><h2 class="r">Exames</h2><p>Nenhum valor conferido ainda</p></div>
+    <div class="eixo-l"></div>
+    <ol class="fio">
+      <li class="fio-item futuro fim vazio">
+        <span class="ponto"></span>
+        <div class="folha vazio-folha">
+          <h3 class="r">Ainda não há exame conferido</h3>
+          <p>Cada valor conferido vira um ponto aqui; com dois valores do mesmo exame, ele ganha gráfico. Laudo lido sem dúvida entra direto. Laudo com dúvida entra quando quem enviou confirmar o laudo, de uma vez.</p>
+          <div class="acoes"><button class="btn">Enviar documento</button><span class="meta">PDF do laudo, até 50 MB</span></div>
+        </div>
+      </li>
+    </ol>
+    </main>
+  </div></section>
+
+  <section class="quadro" data-tela="vazio-t"><p class="legenda">Nenhum valor conferido, telefone, 390 x 844. A mãe, responsável. A ação é a da doca.</p>
+  <div class="tela t ex-t ls" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Exames</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#">Conta</a></div>
+    </header>
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="vt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="vt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#vt-ce)" d="M28 66 L28 178"/>
+      <path class="no-claro" clip-path="url(#vt-cc)" d="M28 66 L28 178"/>
+    </svg>
+    <main>
+    <div class="cab-l"><h2 class="r">Exames</h2><p>Nenhum valor conferido ainda</p></div>
+    <div class="eixo-l"></div>
+    <ol class="fio">
+      <li class="fio-item futuro fim vazio">
+        <span class="ponto"></span>
+        <div class="folha vazio-folha">
+          <h3 class="r">Ainda não há exame conferido</h3>
+          <p>Cada valor conferido vira um ponto aqui; com dois valores do mesmo exame, ele ganha gráfico.</p>
+          <p>Para começar, toque em Enviar documento, aqui embaixo, e escolha o PDF do laudo.</p>
+        </div>
+      </li>
+    </ol>
+    </main>
+    <div class="doca escuro">
+      <nav class="nav" aria-label="Seções"><a href="#">Linha do tempo</a><a href="#" aria-current="page">Exames</a></nav>
+      <button class="btn">Enviar documento</button>
+    </div>
+  </div></section>
+
+  <section class="quadro" data-tela="escola-c"><p class="legenda">Escola tentando abrir o endereço de Exames, computador, 1440 x 900. Escola Girassol de Exemplo. A escola não tem navegação de seções (tem uma tela só) e nunca vê exame. O back responde 404 igual para "não existe" e "sem permissão", e o texto também não revela nada. O front decide pelo perfil e nem chama a rota de exames: chamar gravaria "negado" no registro de acessos da família.</p>
+  <div class="tela c ex-c ls" data-fio-atraso=".5">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Endereço não encontrado</p>
+      </div>
+      <div class="topo-dir"><div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Crianças</a><a href="#">Sair</a></div></div>
+    </header>
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="ec-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="ec-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ec-ce)" d="M72 82 L72 204"/>
+      <path class="no-claro" clip-path="url(#ec-cc)" d="M72 82 L72 204"/>
+    </svg>
+    <main>
+    <div class="cab-l"></div>
+    <div class="eixo-l"></div>
+    <ol class="fio">
+      <li class="fio-item fim vazio">
+        <span class="ponto"></span>
+        <div class="folha vazio-folha">
+          <h2 class="r">Não encontramos esta página</h2>
+          <p>Confira o endereço ou volte para a tela da escola.</p>
+          <div class="acoes"><a class="btn" href="#">Ir para a tela da escola</a></div>
+        </div>
+      </li>
+    </ol>
+    </main>
+  </div></section>
+
+</div>
+</body>
+</html>

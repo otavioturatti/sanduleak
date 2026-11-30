@@ -1,0 +1,87 @@
+/* Botão do sistema (maquetes/fio.css, .btn): canto pequeno, nada de pílula. Um principal por tela.
+   Petróleo forte sobre o campo dá 4,3 para 1: por isso o de contorno e o neutro têm miolo branco. */
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--forte);
+  border-radius: var(--raio);
+  background: var(--forte);
+  color: var(--branco);
+  font-family: var(--texto);
+  font-size: var(--letra-controle);
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  /* Controle: tocar duas vezes não seleciona o rótulo */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* A transição de cor é a do passar do mouse. No toque não há passar do mouse: o botão que troca de papel (principal
+   para contorno, quando chega algo que espera a pessoa) muda de cor de uma vez, sem ficar uns instantes ilegível.
+   O botão andando (carregando) não responde ao mouse nem desce no toque: ele não aceita outro clique. */
+@media (hover: hover) and (pointer: fine) {
+  .botao { transition: background-color var(--rapido), border-color var(--rapido), color var(--rapido); }
+}
+@media (hover: hover) and (pointer: fine) { .botao:not(.carregando):hover { background: var(--escuro); border-color: var(--escuro); color: var(--branco); } }
+/* Apertado (toque e clique): desce 1 px, na hora */
+.botao:not(.carregando):active { transform: translateY(1px); }
+
+.contorno { background: var(--branco); color: var(--forte); }
+@media (hover: hover) and (pointer: fine) { .contorno:not(.carregando):hover { background: var(--claro); border-color: var(--forte); color: var(--escuro); } }
+
+.neutro { background: var(--branco); border-color: var(--borda-controle); color: var(--tinta); }
+@media (hover: hover) and (pointer: fine) { .neutro:not(.carregando):hover { background: var(--campo); border-color: var(--tinta-2); color: var(--tinta); } }
+
+/* Sobre o escuro (topo, doca, céu inteiro): o principal fica branco; o de contorno tapa as estrelas de trás */
+:global(.escuro) .botao { background: var(--branco); border-color: var(--branco); color: var(--escuro); }
+@media (hover: hover) and (pointer: fine) { :global(.escuro) .botao:not(.carregando):hover { background: var(--claro); border-color: var(--claro); color: var(--escuro); } }
+:global(.escuro) .contorno { background: var(--fundo-ceu, var(--escuro)); border-color: var(--luz-2); color: var(--branco); }
+@media (hover: hover) and (pointer: fine) { :global(.escuro) .contorno:not(.carregando):hover { background: var(--fundo-ceu, var(--escuro)); border-color: var(--branco); color: var(--branco); } }
+:global(.escuro) .neutro { background: transparent; border-color: var(--linha-escura); color: var(--luz); }
+/* O neutro sobre o escuro acende um tom, como as abas (sem isto ele cairia no passar do mouse do claro) */
+@media (hover: hover) and (pointer: fine) { :global(.escuro) .neutro:not(.carregando):hover { background: var(--fundo-que-abre-no-escuro); border-color: var(--luz-2); color: var(--luz); } }
+
+.cheio { width: 100%; }
+.alto { min-height: 48px; }
+/* Barra do visor e linhas recolhidas: 36 px no computador, 44 no telefone (alvo de toque) */
+.compacto { min-height: 36px; padding: 0 12px; font-size: var(--letra-apoio); }
+@media (max-width: 719.98px) { .compacto { min-height: 44px; } }
+
+/* Desligado vem por último: vale sobre o claro e sobre o escuro. Carregando não entra aqui: o aria-disabled dele é
+   para o leitor de tela; na tela ele continua com a cor da variante. */
+.botao:disabled,
+.botao:disabled:hover,
+.botao[aria-disabled='true']:not(.carregando),
+.botao[aria-disabled='true']:not(.carregando):hover,
+:global(.escuro) .botao:disabled,
+:global(.escuro) .botao[aria-disabled='true']:not(.carregando) {
+  background: var(--campo-2);
+  border-color: var(--campo-2);
+  color: var(--tinta-2);
+  transform: none;
+  cursor: default;
+}
+
+/* Carregando ("Guardando"): a cor da variante e o fio sendo fiado embaixo do rótulo, sem número e sem prometer quanto
+   falta. O cursor de espera diz que está indo, não que travou. */
+.carregando { cursor: progress; }
+.carregando::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 7px;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  animation: fia 1.6s cubic-bezier(.3, 0, .2, 1) infinite;
+}
+@keyframes fia { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }

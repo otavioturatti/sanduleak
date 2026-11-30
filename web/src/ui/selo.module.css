@@ -1,0 +1,31 @@
+/* Selo (maquetes/fio.css, .selo): etiqueta de canto pequeno, como carimbo de documento.
+   "Aguardando confirmação" leva o ponto do fio vazado; "Conferido", o ponto cheio. A estrela fica só no céu. */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--raio-p);
+  font-size: var(--letra-minima);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.aconferir, .conferido { gap: 7px; }
+.aconferir::before, .conferido::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; }
+
+.aconferir { background: var(--forte); color: var(--branco); }
+.aconferir::before { border: 1.5px solid currentColor; }
+.conferido { background: var(--claro); color: var(--escuro); }
+.conferido::before { background: var(--forte); }
+.lendo { background: var(--branco); border: 1px solid var(--forte); color: var(--forte); }
+.familia { border: 1px solid var(--tinta-2); color: var(--tinta-2); }
+.manual { border: 1px dashed var(--tinta-2); color: var(--tinta-2); }
+/* Contorno, sem ponto e sem fundo: não pode parecer botão desligado */
+.naoConfirmado { border: 1px solid var(--tinta); color: var(--tinta); }
+
+/* Sobre o céu (tela de entrar, escolher a criança) */
+:global(.escuro) .familia, :global(.escuro) .manual { border-color: var(--luz-3); color: var(--luz-2); }
+:global(.escuro) .naoConfirmado { border-color: var(--luz-2); color: var(--luz); }
+
+.selos { display: flex; flex-wrap: wrap; gap: 8px; }

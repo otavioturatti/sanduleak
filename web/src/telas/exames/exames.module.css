@@ -1,0 +1,158 @@
+/* Exames: a lista (maquetes/40-exames.html, quadros lista-c, lista-t, aguardando-c, vazio-c, vazio-t, lista-hoje-c).
+   A lista é uma partitura: o fio desce da pipa, dobra e corre na horizontal como o eixo do tempo, com os anos
+   escritos em cima; cada exame é uma linha com o gráfico pequeno pendurado nas mesmas datas, e da virada do ano
+   desce um traço de 1 px. Alturas fixas, as do gerador da maquete: eixo de 46 px (fio em 38) no computador e de
+   42 px (fio em 34) no telefone; linha de 100 px. Os svgs começam na borda esquerda da tela: o x deles é o x dela. */
+
+.tela { font-variant-numeric: tabular-nums; }
+.redonda { composes: redonda from '../../estilo/comum.module.css'; }
+.soLeitor { composes: soLeitor from '../../estilo/comum.module.css'; }
+.meta { composes: meta from '../../estilo/comum.module.css'; }
+
+/* ---------- Cabeçalho ---------- */
+.cab { display: flex; align-items: baseline; gap: 16px; min-height: 36px; margin: 22px 40px 0 104px; }
+.cab h2 { font-size: 28px; line-height: 34px; white-space: nowrap; color: var(--tinta); }
+.cab p { font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+
+/* ---------- O eixo do tempo: o fio (desenhado pela entrada) corre em y 38; os anos ficam em cima ---------- */
+.partitura { position: relative; }
+.eixo { height: 46px; }
+.eixo svg, .mini { display: block; max-width: none; overflow: visible; }
+.ano { font-family: var(--texto); font-size: var(--letra-controle); font-weight: 600; fill: var(--tinta); }
+.coluna { font-family: var(--texto); font-size: var(--letra-apoio); fill: var(--tinta-2); }
+.marcaDoAno { fill: none; stroke: var(--tinta-2); stroke-width: 1; }
+.anoTraco { position: absolute; top: 40px; bottom: 0; z-index: 0; width: 1px; background: var(--linha-campo); pointer-events: none; }
+
+/* ---------- Cada exame, uma linha que abre o gráfico, sobre o campo ----------
+   A linha do sistema (linhaQueAbre, src/ui/LEIA.md, "A linguagem de interação"): no mouse, no foco e no dedo a folha
+   branca aparece atrás da linha e o nome sublinha; o nome é o link (data-abre) e a linha inteira é o clique. No
+   gráfico pequeno, o ponto mais perto do mouse acende (--escuro para --forte), como no gráfico aberto. O ::before da
+   linha é a folha: o fio de 1 px entre uma linha e a seguinte é o ::after. */
+.linhas { margin: 0 24px 0 88px; padding: 0; list-style: none; }
+.linha { composes: linhaQueAbre from '../../estilo/comum.module.css'; height: 100px; padding: 0 16px; }
+.linha + .linha::after { content: ''; position: absolute; top: 0; left: 16px; right: 16px; height: 1px; background: var(--linha-campo); }
+.nome { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; }
+.nome h3 { font-size: 21px; line-height: 26px; white-space: nowrap; color: var(--tinta); }
+/* A área do clique (o ::after do link, das peças) fica por cima do gráfico pequeno */
+.nome h3 a::after, .topoDaLinha h3 a::after { z-index: 2; }
+.mini { position: absolute; top: 0; left: -88px; z-index: 1; pointer-events: none; }
+
+.ult { position: absolute; left: calc(100% - 168px); top: 19px; }
+.ultValor { display: flex; align-items: baseline; gap: 6px; }
+.ultValor .redonda { font-size: 34px; line-height: 40px; color: var(--tinta); }
+.un { font-size: var(--letra-controle); line-height: 20px; color: var(--tinta-2); }
+.ult .meta { margin-top: 2px; }
+
+/* O gráfico pequeno: o mesmo traço do fio, o mesmo ponto, a mesma regra de escala, o valor escrito ao lado */
+.trecho { fill: none; stroke: var(--cor-fio); stroke-width: 1.5; stroke-linecap: round; }
+.pt { fill: var(--escuro); transition: fill var(--rapido) var(--saida); }
+/* O ponto sob o mouse, o mesmo do resumo: acende como o do gráfico aberto, sem crescer */
+.ptAceso { fill: var(--forte); }
+.v { font-family: var(--texto); font-size: var(--letra-controle); fill: var(--tinta); font-variant-numeric: tabular-nums; }
+.anoNaLinha { fill: none; stroke: var(--linha-campo); stroke-width: 1; }
+
+/* O resumo ao passar o mouse num ponto do gráfico pequeno: só data e valor, por cima do clique da linha, sem pegá-lo.
+   Entra como tudo o que entra (comum.entra) */
+.resumoPequeno { position: absolute; z-index: 4; display: flex; flex-direction: column; padding: 6px 10px; background: var(--branco); border: 1px solid var(--linha-campo); border-radius: var(--raio); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.rpData { font-size: var(--letra-minima); line-height: 18px; color: var(--tinta-2); }
+.rpValor { font-size: var(--letra-controle); line-height: 22px; font-weight: 600; color: var(--tinta); }
+
+/* ---------- Com um valor só: grade sobre o campo, sem caixa ---------- */
+.umSec { margin: 20px 40px 0 104px; }
+.umCab { display: flex; align-items: baseline; gap: 16px; min-height: 28px; }
+.umCab h2 { font-size: 22px; line-height: 28px; white-space: nowrap; color: var(--tinta); }
+.umCab p { font-size: var(--letra-controle); line-height: 20px; color: var(--tinta-2); }
+.umGrade { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; column-gap: 56px; margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha-campo); border-bottom: 1px solid var(--linha-campo); }
+/* Cada exame de um valor também é uma linha que abre o gráfico (umItem, a linha do sistema): a folha aparece atrás
+   dela e o nome sublinha. As linhas de 1 px entre os exames ficam onde estão. */
+.umItem { composes: linhaQueAbre from '../../estilo/comum.module.css'; }
+.umGrade li { display: flex; align-items: center; gap: 12px; min-height: 34px; border-top: 1px solid var(--linha-campo); font-size: var(--letra-controle); line-height: 20px; }
+.umGrade li.primeiraDaColuna { border-top: 0; }
+.umGrade .n { color: var(--tinta); }
+.umGrade .val { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.umGrade .un { width: 92px; font-size: var(--letra-apoio); }
+.umGrade .dt { font-size: var(--letra-apoio); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- Laudo aguardando, pendurado no fio antes de ele virar o eixo (aguardando-c) ----------
+   O ponto é o do sistema (aceso); o fio que passa por ele é o de entrada, que para 18 px antes e recomeça depois:
+   o item não desenha trecho próprio. */
+.avisoFio { margin: 20px 40px 0 104px; }
+.avisoItem.avisoItem::before, .avisoItem.avisoItem::after { display: none; }
+.aviso { display: flex; align-items: center; gap: 20px; min-height: 68px; padding: 10px 14px 10px 16px; }
+.aviso p { flex: 1; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta); }
+.aviso strong { font-weight: 600; }
+
+/* ---------- Vazio, falha e a lista do back de hoje: o fio desce reto até um ponto ---------- */
+.antesDoFio { height: 22px; margin-top: 10px; }
+.fioReto { margin-top: 6px; }
+.itemReto { padding: 0 40px 0 104px; }
+.folhaVazia { max-width: 760px; padding: 28px 32px 30px; }
+.folhaVazia :is(h2, h3) { font-size: 30px; line-height: 36px; color: var(--tinta); }
+.folhaVazia p { margin-top: 10px; max-width: 62ch; font-size: var(--letra-texto); line-height: 24px; color: var(--tinta-2); }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 22px; }
+.acoes .meta { margin: 0; }
+
+.hoje { overflow: hidden; }
+.hoje table { width: 100%; border-collapse: collapse; }
+.hoje th, .hoje td { padding: 8px 20px; font-size: var(--letra-controle); line-height: 21px; text-align: left; }
+.hoje thead th { font-size: var(--letra-apoio); line-height: 20px; font-weight: 600; color: var(--tinta-2); border-bottom: 1px solid var(--linha-campo); }
+.hoje thead th:nth-child(n + 2) { width: 200px; }
+.hoje tbody th { font-weight: 400; }
+/* O nome do exame é o link de texto do sistema (comum.link) */
+.hoje tbody tr + tr > * { border-top: 1px solid var(--linha-clara); }
+.hoje .d { text-align: right; }
+.hoje .val { font-weight: 600; }
+.hoje .unNoValor, .hoje .coletaNoNome { display: none; }
+.hoje .unidade, .hoje .dt { color: var(--tinta-2); }
+
+/* ---------- Telefone: o mesmo arranjo, apertado ---------- */
+@media (max-width: 719.98px) {
+  .cab { display: block; min-height: 52px; margin: 14px 16px 0 48px; }
+  .cab h2 { font-size: 24px; line-height: 30px; }
+  .cab p { margin-top: 4px; font-size: var(--letra-apoio); line-height: 18px; }
+  .eixo { height: 42px; }
+  .ano { font-size: var(--letra-apoio); }
+
+  .linhas { margin: 0 16px; }
+  .linha { display: flex; flex-direction: column; height: auto; min-height: 100px; padding: 0 12px 0 32px; }
+  .linha + .linha::after { left: 32px; right: 12px; }
+  .topoDaLinha { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 8px; }
+  .topoDaLinha h3 { font-size: var(--letra-texto); line-height: 22px; font-weight: 600; color: var(--tinta); }
+  .topoDaLinha .ultValor { gap: 4px; white-space: nowrap; }
+  .topoDaLinha .ultValor .redonda { font-size: 22px; line-height: 26px; }
+  .topoDaLinha .un { font-size: var(--letra-apoio); }
+  .dataDaLinha { position: relative; z-index: 3; text-align: right; font-size: var(--letra-apoio); line-height: 18px; color: var(--tinta-2); pointer-events: none; }
+  /* O gráfico pequeno pendura embaixo do nome, na largura da tela: 16 px acima do fim da data, até o fim da linha */
+  .mini { position: static; flex: none; margin: -16px 0 0 -48px; }
+  .v { font-size: var(--letra-apoio); }
+
+  .umT { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px 8px 32px; }
+  .umT + .umT::before, .linha + .umT::before { content: ''; position: absolute; top: 0; left: 32px; right: 12px; height: 1px; background: var(--linha-campo); }
+  .umT { position: relative; }
+  .umT p { flex: 1; font-size: var(--letra-apoio); line-height: 18px; color: var(--tinta-2); }
+  .umT strong { display: block; font-size: var(--letra-controle); line-height: 20px; font-weight: 600; color: var(--tinta); }
+  .umAberto { position: relative; padding: 0 12px 12px 32px; }
+  .umLista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linha-campo); }
+  .umLista li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--linha-campo); }
+  /* Sem passar do mouse no toque: o nome é sublinhado sempre, de leve, para se ver que abre */
+  .umLista .umItem .n[data-abre] { color: var(--tinta); font-size: var(--letra-controle); line-height: 20px; text-decoration-line: underline; text-decoration-color: var(--linha-campo); }
+  .umLista .val { font-weight: 600; font-size: var(--letra-controle); white-space: nowrap; }
+  .umLista .dataDaLinha { grid-column: 1 / -1; text-align: left; }
+
+  .avisoFio { margin: 14px 16px 0 48px; }
+  .aviso { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px 16px; }
+  .aviso > a { align-self: stretch; }
+
+  .antesDoFio { height: 16px; margin-top: 6px; }
+  .itemReto { padding: 0 16px 0 48px; }
+  .folhaVazia { padding: 20px 18px 22px; }
+  .folhaVazia :is(h2, h3) { font-size: 22px; line-height: 28px; }
+  .folhaVazia p { margin-top: 8px; }
+
+  .hoje th, .hoje td { padding: 8px 12px; }
+  .hoje thead th:nth-child(n + 2) { width: auto; }
+  /* Sem lugar para quatro colunas: a unidade vai junto do valor e a coleta embaixo do nome */
+  .hoje .unidade, .hoje .dt { display: none; }
+  .hoje .unNoValor { display: inline; font-weight: 400; color: var(--tinta-2); }
+  .hoje .coletaNoNome { display: block; font-size: var(--letra-apoio); line-height: 20px; color: var(--tinta-2); }
+}

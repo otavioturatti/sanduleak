@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "alertId": "01a21ad8-38f5-7bec-935d-5c971c94c240",
+      "texto": "Retorno em 30 dias.",
+      "origem": "profissional",
+      "autor": "01a21ad8-205d-7b15-832b-99d2aeba6b2a",
+      "verificado": true,
+      "criadoEm": "2026-11-27T02:31:47.701037+00:00",
+      "encerradoEm": null,
+      "lido": true,
+      "destinatarios": [
+        {
+          "userId": "01a21ad6-2274-7b23-87f2-51e0a3d940f3",
+          "cienteEm": "2026-11-27T02:31:53.834384+00:00"
+        }
+      ]
+    }
+  ]
+}

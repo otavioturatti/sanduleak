@@ -1,0 +1,25 @@
+# Sobreposição do compose do back para rodar o front de desenvolvimento contra a API de verdade.
+# O compose do Kristen (backend/deploy/compose.yaml) não é editado: este arquivo só troca duas configurações
+# do serviço "api" quando é passado junto.
+#
+# O que troca e por quê:
+# - App__Origem: o back não tem CORS e confere a origem de todo pedido que muda dado. O front roda no Vite,
+#   em http://localhost:5173, e fala com a API pelo proxy do Vite (mesma origem para o navegador).
+# - Limites__PedidosDeLoginPorMinuto: o padrão é 5 por minuto por endereço, somando todas as rotas de entrada.
+#   Em desenvolvimento a pessoa entra e sai muitas vezes; 300 tira o limite do caminho.
+#
+# Como subir (na pasta backend do worktree do back, com o simulador do leitor já no ar na porta 8120):
+#   docker compose -f deploy/compose.yaml -f <caminho do repositório>/web/ambiente/compose.front.yaml --env-file deploy/.env up -d
+# Depois, na pasta web/:
+#   PowerShell:  $env:SANDULEAK_API = "http://localhost:8080"; npm run dev
+#   bash:        SANDULEAK_API=http://localhost:8080 npm run dev
+# Abra http://localhost:5173 (por 127.0.0.1 a origem não bate e a API responde 403).
+#
+# Para voltar ao modo do roteiro e do Postman (origem http://localhost:8080 e limite de 5), suba de novo
+# só com o compose do back:
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d
+services:
+  api:
+    environment:
+      App__Origem: http://localhost:5173
+      Limites__PedidosDeLoginPorMinuto: "300"

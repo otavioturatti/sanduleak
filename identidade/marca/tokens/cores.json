@@ -1,0 +1,38 @@
+{
+  "marca": "Sanduleak",
+  "versao": "0.2",
+  "cores": {
+    "escuro": {
+      "nome": "Petróleo escuro",
+      "hex": "#0E2F33",
+      "uso": "Cor principal da marca e do texto."
+    },
+    "petroleo": {
+      "nome": "Petróleo",
+      "hex": "#17877A",
+      "uso": "Cor de destaque: fundos, ícone do aplicativo e a marca em uma cor."
+    },
+    "forte": {
+      "nome": "Petróleo forte",
+      "hex": "#147A6E",
+      "uso": "Texto, link e botão sobre fundo claro, quando o Petróleo não dá contraste."
+    },
+    "claro": {
+      "nome": "Petróleo claro",
+      "hex": "#E3F2EF",
+      "uso": "Fundo suave, faixas e áreas de apoio."
+    },
+    "branco": {
+      "nome": "Branco",
+      "hex": "#FFFFFF",
+      "uso": "Fundo padrão e marca em negativo."
+    }
+  },
+  "contraste": {
+    "escuro sobre branco": 14.26,
+    "branco sobre petroleo": 4.39,
+    "branco sobre forte": 5.2,
+    "forte sobre claro": 4.51,
+    "escuro sobre claro": 12.36
+  }
+}

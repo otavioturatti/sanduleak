@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo 3: a tela da escola</title>
+<link rel="stylesheet" href="ideias/base.css">
+<link rel="stylesheet" href="fio.css">
+<script src="fio.js"></script>
+<style>
+/* Fluxo 3, a tela da escola, revista em 28/11/2026 depois da leva de revisão (v3, v4, d1, d2, d3).
+   As peças comuns estão em fio.css; aqui fica o arranjo de cada tela e as peças deste fluxo,
+   candidatas ao sistema: campo de texto longo, contador, recado e o cartão da escola. Só dado fictício. */
+
+/* ---------- Peças deste fluxo (candidatas ao sistema) ---------- */
+/* Só para leitor de tela */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* "Só dado fictício" com 13 px: base.css usa 12, abaixo do mínimo da revisão. Candidato a fio.css. */
+.tela .ficticio { font-size: 13px; }
+/* Link com cara de botão (navegação): sem o sublinhado do link */
+.tela a.btn { text-decoration: none; }
+
+/* ---------- Céu (rodada 2): as estrelas e a constelação são as de fio.css e ceu.css, sem estilo local ----------
+   Peça nova, candidata ao sistema: a clareira do texto do topo. A constelação já abre uma clareira no céu; aqui o mesmo
+   vale para o nome, o contexto, a conta e o "Voltar": nenhuma estrela do fundo passa entre as letras. A clareira tem a
+   cor do fundo e não se vê; só some a estrela que estaria atrás do texto. */
+.topo > :is(.topo-nome, .doc, .conta, .voltar-t) { isolation: isolate; }
+.topo > :is(.topo-nome, .doc, .conta, .voltar-t)::before { content: ''; position: absolute; inset: -8px -24px; z-index: -1; border-radius: 16px; background: var(--fundo-ceu, var(--escuro)); }
+/* O que tem contorno próprio (botão de contorno, "Só dado fictício" solto no topo) só fica com o miolo na cor do céu:
+   uma clareira por fora passaria por cima do contorno. */
+.topo.escuro > :is(.btn.voltar, .ficticio) { background-color: var(--fundo-ceu, var(--escuro)); }
+/* A palavra da marca é uma máscara (não aceita pseudo-elemento): a clareira dela é um elemento próprio, logo antes. */
+.clareira-marca { position: absolute; border-radius: 16px; background: var(--fundo-ceu, var(--escuro)); }
+.es .clareira-marca { left: 24px; top: 14px; width: 154px; height: 34px; }
+.es-t .clareira-marca { left: 0; top: 10px; width: 138px; height: 32px; }
+/* A pipa fica por cima de qualquer clareira; a conta, por cima da clareira da constelação (no computador elas se tocam). */
+.topo > .pipa { z-index: 1; }
+.es .topo > .conta { z-index: 1; }
+/* A clareira da constelação desce 18 px abaixo dela: no telefone isso passava do topo e manchava o campo. O topo recorta. */
+.es .topo, .es-t .topo { overflow: hidden; }
+
+/* Ajuda embaixo de um campo */
+.ajuda { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+/* Campo de texto longo: o mesmo desenho do .campo, com várias linhas. Cresce com o texto até um limite e depois rola. */
+.campo-texto { margin-top: 8px; padding: 12px 14px; border: 1px solid var(--tinta-2); border-radius: var(--raio); background: var(--branco); }
+.campo-texto textarea { display: block; width: 100%; min-height: 135px; max-height: 270px; field-sizing: content; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; font-size: 18px; line-height: 27px; color: var(--tinta); resize: none; overflow-y: auto; }
+.campo-texto:focus-within, .campo-texto.em-uso { border-color: var(--forte); outline: 2px solid var(--forte); outline-offset: 1px; }
+/* Passou do limite: sem cor de erro. Borda no tom mais escuro, recado logo abaixo, contador em negrito. */
+.campo-texto.passou { border-color: var(--escuro); outline: 2px solid var(--escuro); outline-offset: 1px; }
+
+/* Contador e recado embaixo do campo */
+.sob-campo { display: flex; align-items: flex-start; gap: 24px; margin-top: 10px; }
+.contador { flex: none; margin-left: auto; font-size: 14px; line-height: 22px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.contador.passou { color: var(--tinta); font-weight: 600; }
+.problema { font-size: 16px; line-height: 24px; color: var(--tinta); }
+.problema strong { font-weight: 600; }
+
+/* Recado: o sistema avisando de uma falha. Linha escura, papel branco, perto de onde a coisa falhou. */
+.recado { padding: 12px 16px; border: 1px solid var(--escuro); border-radius: var(--raio); background: var(--branco); font-size: 16px; line-height: 24px; color: var(--tinta); }
+.recado strong { display: block; font-weight: 600; }
+
+/* Cartão "Sobre a criança": o texto que a família escreveu. Cada linha "Título: texto" vira título e texto,
+   na ordem dela; a linha "Numa crise" ganha letra maior (tamanho, não cor). Linha sem título fica como foi escrita. */
+.sobre-cab { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.sobre dl { margin: 0; }
+.sobre dt { font-weight: 600; color: var(--tinta-2); }
+.sobre dd { margin: 0; color: var(--tinta); }
+.sobre-livre { color: var(--tinta); }
+.sobre-vazio { color: var(--tinta); }
+
+/* Aviso: título (de quem e quando), texto e "Marcar ciente" ou o ciente já feito */
+.aviso-de { font-family: var(--texto); font-weight: 600; color: var(--tinta); }
+.aviso-de span { font-weight: 400; color: var(--tinta-2); }
+.aviso-msg { color: var(--tinta); }
+.ciente-feito { color: var(--tinta-2); }
+
+/* Observação: tema, data e texto. Sem autor: a lista só traz as da própria conta. */
+.nota-escola header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.nota-escola h3 { font-family: var(--texto); font-size: 16px; line-height: 22px; font-weight: 600; color: var(--tinta); }
+.nota-escola .quando { font-size: 14px; line-height: 20px; color: var(--tinta-2); white-space: nowrap; }
+.nota-escola .texto-nota { margin-top: 4px; color: var(--tinta); }
+.linha-vazia { color: var(--tinta-2); }
+/* Confirmação sobre o campo: tinta, porque o Petróleo forte sobre o campo fica abaixo de 4,5 para 1 */
+.guardou { color: var(--tinta); font-weight: 600; }
+
+/* ---------- es: a página da criança para a escola, computador ---------- */
+/* Topo grande de 176 px (decisão do Arthur, 28/11), com os números da linha do tempo (30-linha-do-tempo.html). Sem
+   idade e sem "Enviar documento": o nome fica na altura do meio da pipa. A constelação é a de 440 x 200 em escala 0,7. */
+.es .topo { height: 176px; }
+.es .marca-palavra { position: absolute; left: 48px; top: 22px; height: 18px; color: var(--luz); }
+.es .conta { position: absolute; right: 48px; top: 16px; }
+.es .topo .pipa { position: absolute; left: 60px; top: 52px; height: 92px; color: var(--luz); }
+.es .topo-nome { position: absolute; left: 168px; top: 72px; }
+.es .topo-nome h1 { font-size: 40px; line-height: 46px; white-space: nowrap; }
+.es .topo .cons { scale: .7; transform-origin: 0 0; }
+.es .topo .cons-rot { font-size: 20px; line-height: 24px; }
+.es .topo .cons-rot span { font-size: 19px; line-height: 22px; white-space: nowrap; }
+.es-corpo { display: block; padding: 16px 40px 0 168px; }
+.es .fio { --fio-x: -28px; --entre: 12px; }
+.es .item-sobre { --py: 35px; }
+.es .item-aviso { --py: 29px; }
+.es .item-aviso.visto { --py: 23px; }
+.es .item-obs, .es .item-vazio { --py: 22px; }
+
+.es .sobre { padding: 16px 28px 18px; }
+.es .sobre-cab h2 { margin-right: 4px; font-size: 30px; line-height: 36px; }
+.es .sobre-corpo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 56px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linha-clara); }
+.es .sobre dt { font-size: 15px; line-height: 20px; }
+.es .crise dd { margin-top: 6px; font-size: 26px; line-height: 36px; }
+.es .sobre-resto dl > div + div { margin-top: 10px; }
+.es .sobre-resto dd { margin-top: 2px; font-size: 18px; line-height: 26px; }
+.es .sobre-livre { margin-top: 10px; font-size: 18px; line-height: 26px; }
+.es .sobre-vazio { margin-top: 14px; font-size: 20px; line-height: 30px; }
+.es .sobre-vazio + .meta { margin-top: 6px; font-size: 15px; line-height: 22px; }
+
+/* Aviso sem ciente: maior. Aviso com ciente: o mesmo desenho, um passo menor. */
+.es .aviso { display: flex; align-items: center; gap: 32px; padding: 16px 24px; }
+.es .aviso > div { flex: 1; min-width: 0; }
+.es .aviso-de { font-size: 16px; line-height: 24px; }
+.es .aviso-msg { margin-top: 4px; font-size: 20px; line-height: 30px; }
+.es .aviso .meta { margin-top: 4px; }
+.es .aviso .btn { flex: none; min-width: 168px; }
+.es .aviso.visto { padding: 10px 24px; }
+.es .aviso.visto .aviso-de { font-size: 15px; line-height: 22px; }
+.es .aviso.visto .aviso-msg { margin-top: 2px; font-size: 18px; line-height: 26px; }
+.es .ciente-feito { flex: none; width: 236px; text-align: right; font-size: 15px; line-height: 22px; }
+.es .ciente-feito span { display: block; }
+
+.es .obs-cab { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.es .obs-cab h2 { margin-right: 12px; font-size: 26px; line-height: 32px; }
+.es .obs-cab .guardou { margin-left: 8px; font-size: 15px; line-height: 22px; }
+.es .obs-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 10px; }
+.es .nota-escola { padding: 12px 20px 14px; }
+.es .nota-escola .texto-nota { font-size: 18px; line-height: 26px; }
+.es .obs .linha-vazia { margin-top: 8px; font-size: 18px; line-height: 26px; }
+.es .item-vazio .linha-vazia { display: flex; align-items: center; min-height: 44px; font-size: 18px; line-height: 26px; }
+.es .bom-saber { margin: 22px 0 0 0; max-width: 920px; font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+
+/* ---------- es-t: a página da criança para a escola, telefone ---------- */
+/* Topo grande de 176 px, como o da linha do tempo; o nome (até duas linhas) e a constelação numa linha de 64 px a
+   partir de y = 108. "você" vai na mesma linha de "Escola", para o rótulo caber numa linha só. */
+.es-t .topo { height: 176px; }
+.es-t .marca-palavra { position: absolute; left: 20px; top: 18px; height: 16px; color: var(--luz); }
+.es-t .conta { position: absolute; right: 16px; top: 4px; gap: 12px; }
+.es-t .conta a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.es-t .topo .pipa { position: absolute; left: 20px; top: 48px; height: 64px; color: var(--luz); }
+.es-t .topo-nome { position: absolute; left: 72px; top: 50px; width: 302px; }
+.es-t .topo-nome h1 { font-size: 24px; line-height: 28px; }
+.es-t .cons-rot { font-size: 13px; line-height: 18px; }
+.es-t .cons-rot span { display: inline; }
+.es-t .fio { margin-top: 16px; --fio-x: 28px; --entre: 14px; }
+.es-t .fio-item { padding: 0 16px 0 48px; }
+.es-t .item-sobre { --py: 30px; }
+.es-t .item-aviso { --py: 26px; }
+.es-t .item-linha { --py: 22px; }
+.es-t .item-vazio { --py: 12px; }
+.es-t .item-obs { --py: 14px; }
+
+.es-t .sobre { padding: 14px 16px 16px; }
+.es-t .sobre-cab { gap: 8px 10px; }
+.es-t .sobre-cab h2 { width: 100%; font-size: 24px; line-height: 30px; }
+.es-t .sobre-cab .meta { font-size: 14px; line-height: 20px; }
+.es-t .sobre-corpo { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linha-clara); }
+.es-t .sobre dt { font-size: 14px; line-height: 20px; }
+.es-t .crise dd { margin-top: 2px; font-size: 20px; line-height: 28px; }
+.es-t .sobre-resto { margin-top: 12px; }
+.es-t .sobre-resto dl > div + div { margin-top: 10px; }
+.es-t .sobre-resto dd { margin-top: 2px; font-size: 16px; line-height: 24px; }
+.es-t .sobre-livre { margin-top: 10px; font-size: 16px; line-height: 24px; }
+.es-t .sobre-vazio { margin-top: 8px; font-size: 17px; line-height: 25px; }
+.es-t .sobre-vazio + .meta { margin-top: 8px; font-size: 14px; line-height: 20px; }
+
+.es-t .aviso { padding: 14px 16px; }
+.es-t .aviso-de { font-size: 15px; line-height: 22px; }
+.es-t .aviso-msg { margin-top: 4px; font-size: 16px; line-height: 24px; }
+.es-t .aviso .btn { margin-top: 12px; }
+.es-t .ciente-feito { margin-top: 10px; font-size: 16px; line-height: 24px; }
+.es-t .ciente-feito + .meta { margin-top: 4px; }
+
+/* Linha recolhida do telefone: o que já foi visto cabe numa linha com um botão que abre no lugar */
+.es-t .linha-ver { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 16px; line-height: 22px; color: var(--tinta); }
+.es-t .linha-ver strong { font-weight: 600; }
+.es-t .linha-ver .btn { flex: none; padding: 0 14px; }
+.es-t .obs-cab h2 { font-size: 22px; line-height: 28px; }
+.es-t .linha-vazia { font-size: 16px; line-height: 24px; }
+.es-t .obs .linha-vazia { margin-top: 6px; }
+.es-t .bom-saber { padding: 0 16px 0 48px; margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--tinta-2); }
+
+.es-t .doca { display: flex; align-items: center; height: 80px; padding: 0 16px; background: var(--escuro); }
+
+/* ---------- Topo que encolhe (rolada-c, rolada-t): rolada a página, o topo grande vira o curto, preso no alto ----------
+   Some: a palavra da marca, a pipa grande, o nome grande e a constelação. Fica: a pipa pequena presa ao fio (a ponta
+   cai no x do fio da lista), o nome, uma linha de contexto e a conta, no mesmo canto. Topo curto não anda. */
+.es .topo.curto { height: 108px; }
+.es .topo.curto .pipa { left: 121.7px; top: 18px; height: 64px; }
+.es .topo.curto .doc { position: absolute; left: 176px; top: 22px; }
+.es .topo.curto .doc h1 { font-size: 28px; line-height: 34px; white-space: nowrap; }
+.es .topo.curto .doc p { margin-top: 2px; font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.es .topo.curto .conta { top: 40px; }
+.es-t .topo.curto { height: 84px; }
+.es-t .topo.curto .pipa { left: 13.1px; top: 14px; height: 52px; }
+.es-t .topo.curto .doc { position: absolute; left: 56px; top: 13px; }
+.es-t .topo.curto .doc h1 { font-size: 24px; line-height: 30px; }
+.es-t .topo.curto .doc p { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.es-t .topo.curto .conta { top: 20px; }
+
+/* ---------- ob: nova observação, computador (tela de tarefa) ---------- */
+.ob .topo { height: 108px; }
+.ob .voltar { position: absolute; left: 40px; top: 32px; }
+.ob .topo .pipa { position: absolute; left: 345.7px; top: 18px; height: 64px; color: var(--luz); }
+.ob .doc { position: absolute; left: 400px; top: 23px; }
+.ob .doc h1 { font-size: 28px; line-height: 34px; }
+.ob .doc p { font-size: 15px; line-height: 21px; color: var(--luz-2); }
+.ob .conta { position: absolute; right: 40px; top: 24px; }
+.ob-col { width: 720px; margin: 16px 0 0 400px; }
+.ob-col > h2 { font-size: 30px; line-height: 36px; }
+.ob-col > h2 + p { margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--tinta); }
+.ob .fio { margin-top: 20px; --fio-x: -36px; --entre: 20px; }
+.ob .item-form { --py: 33px; }
+.ob .form { padding: 22px 24px 20px; }
+.ob .form .campo { width: 380px; }
+.ob .form .ajuda + .rotulo-campo { margin-top: 20px; }
+.ob .confirmar { display: flex; align-items: center; gap: 20px; --py: 22px; }
+.ob .confirmar .btn { flex: none; }
+.ob .confirmar p { font-size: 15px; line-height: 22px; color: var(--tinta-2); }
+.ob .item-falhou { --py: 25px; }
+.ob .item-falhou .acao { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+
+/* Lista inteira das observações: o fio da linha do tempo, com a data ao lado */
+.ob .fio-data { left: -158px; width: 100px; }
+.ob .item-nota { --py: 24px; --entre: 12px; }
+.ob .nota-escola { padding: 12px 20px 14px; }
+.ob .nota-escola .texto-nota { font-size: 17px; line-height: 25px; }
+
+/* ---------- ob-t: nova observação, telefone ---------- */
+.ob-t .topo { height: 84px; }
+.ob-t .topo .pipa { position: absolute; left: 13.1px; top: 14px; height: 52px; color: var(--luz); }
+.ob-t .doc { position: absolute; left: 56px; top: 12px; }
+.ob-t .doc h1 { font-size: 24px; line-height: 30px; }
+.ob-t .doc p { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--luz-2); }
+.ob-t .topo .voltar-t { position: absolute; right: 16px; top: 4px; }
+.ob-t .topo .ficticio { position: absolute; right: 16px; top: 50px; }
+.ob-t .fio { margin-top: 12px; --fio-x: 28px; --entre: 12px; }
+.ob-t .fio > .fio-item { padding: 0 16px 0 48px; }
+.ob-t .fio > .fio-item:last-child { --depois: 400px; }
+.ob-t .item-form { --py: 31px; }
+.ob-t .item-falhou { --py: 25px; }
+.ob-t .form { padding: 16px; }
+.ob-t .form > h2 { font-size: 22px; line-height: 28px; }
+.ob-t .quem { margin-top: 6px; font-size: 16px; line-height: 24px; color: var(--tinta); }
+.ob-t .quem + .rotulo-campo { margin-top: 16px; }
+.ob-t .ajuda + .rotulo-campo { margin-top: 16px; }
+.ob-t .campo-texto textarea { min-height: 120px; max-height: 168px; font-size: 16px; line-height: 24px; }
+.ob-t .sob-campo { flex-direction: column; gap: 6px; }
+.ob-t .nota { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.ob-t .doca { height: 76px; padding: 14px 16px 0 48px; background: var(--branco); border-top: 1px solid var(--linha-campo); --fio-x: 28px; --py: 38px; --antes: 0px; }
+.ob-t .doca .btn { justify-content: space-between; padding: 0 18px; }
+.ob-t .doca .btn span { font-weight: 400; font-size: 14px; }
+
+/* ---------- sa: sem acesso, computador ---------- */
+.sa .topo { height: 108px; }
+.sa .topo .pipa { position: absolute; left: 345.7px; top: 18px; height: 64px; color: var(--luz); }
+.sa .conta { position: absolute; right: 40px; top: 24px; }
+.sa-col { width: 640px; margin: 72px 0 0 400px; }
+.sa .fio { --fio-x: -36px; }
+.sa .fio-item { --py: 22px; }
+.sa h1 { font-size: 36px; line-height: 44px; }
+.sa .sa-txt { margin-top: 14px; font-size: 20px; line-height: 30px; color: var(--tinta); }
+.sa .sa-txt + p { margin-top: 10px; font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.sa .btn { margin-top: 24px; }
+
+/* ---------- inativa-c: a entrada vai fechar por falta de uso ----------
+   Véu como em conta-t (60-entrar.html): a tela de baixo fica escurecida e sem toque, cor chapada, sem desfoque. */
+.veu { position: absolute; inset: 0; background: color-mix(in srgb, var(--escuro) 74%, transparent); }
+.saida-auto { position: absolute; left: 440px; top: 236px; width: 560px; padding: 24px 32px 28px; }
+.saida-auto-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.saida-auto h2 { font-size: 28px; line-height: 34px; }
+.saida-auto .ficticio { color: var(--tinta-2); }
+.saida-auto p { margin-top: 12px; font-size: 17px; line-height: 26px; color: var(--tinta); }
+.saida-auto .acoes { display: flex; gap: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="folha-da-ideia">
+  <header><h1>Fluxo 3: a tela da escola</h1><p>Quem usa: uma professora da Escola Girassol de Exemplo, conta de escola, no computador da escola (de uso comum) e no telefone. Ela abre para saber, em segundos, o que fazer com o Benício numa crise, ler os avisos que chegaram para a escola e deixar uma observação curta. A tela mostra o que GET /children/{id}/school devolve: o cartão "Sobre a criança" (um texto livre, com a data), os avisos abertos que esta conta recebeu (texto, origem, data e a hora do ciente, sem autor) e as observações que esta conta escreveu (tema, texto e data). Rodada 2 (28/11/2026): a tela é desenhada contando com os pedidos enviados ao Kristen em 28/11 (quem sou eu, a hora do ciente na rota da escola e a saída por falta de uso na conta de escola), e cada legenda diz o que o back de hoje ainda não faz. A escola não recebe nenhum documento de saúde. Só dado fictício.</p></header>
+
+  <!-- ==================== Início, computador ==================== -->
+  <section class="quadro" data-tela="inicio-c"><p class="legenda">Início da escola, computador, 1440 x 900. Quem usa: professora da Escola Girassol de Exemplo. Topo grande, sem navegação (a escola tem uma página só); o céu anda devagar. Constelação com os três estados do sistema e sem nome de pessoa: Escola acesa, com "Você"; Família e Saúde presentes. É a única coisa da tela que diz quem mais cuida, por isso nenhuma estrela do fundo chega perto dela, nem do nome ou da conta (clareira do texto, peça nova deste arquivo). Conta: o nome no alto é o da conta, de "quem sou eu" (GET /me); sem "Crianças" porque esta conta acompanha só o Benício. Hoje o back não tem "quem sou eu"; a tela conta com o pedido enviado ao Kristen em 28/11. "Sair" fica em toda tela, e sem uso a entrada da conta de escola fecha sozinha (aviso em inativa-c). Hoje o back mantém a sessão por 30 dias corridos desde a entrada, sem fechar por falta de uso; a tela conta com o pedido enviado ao Kristen em 28/11. Rolando, o topo encolhe (rolada-c). Cartão primeiro, com a linha da crise maior, à esquerda (convenção do front, provisória: cada linha "Título: texto" do texto da família vira título e texto, na ordem dela; linha sem título fica como foi escrita; a tela não completa o que a família não escreveu). Depois, o aviso que já tem ciente: "Aviso de profissional" é a origem que o back manda ("profissional"), sem nome e sem dizer se a conta é verificada. A hora do ciente vem na própria rota da escola, numa leitura só. Hoje o back manda essa hora só em GET /children/{id}/alerts (que devolve à escola só a própria linha), e GET /school traz só se já marcou; a tela conta com o pedido enviado ao Kristen em 28/11. Por último, as duas observações mais recentes que esta conta escreveu, com "Ver todas as 5". O ponto aceso fica com o botão principal, "Nova observação".</p>
+  <div class="tela c es" data-fio-atraso=".9">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:1040px;top:42px;width:440px;height:200px">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-60px;top:134px;width:200px">Família</p>
+        <p class="cons-rot" style="left:130px;top:62px;width:160px">Saúde</p>
+        <p class="cons-rot aceso" style="left:240px;top:134px;width:280px">Escola<span>Você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="ic-ce"><rect x="0" y="0" width="1440" height="176"/></clipPath>
+        <clipPath id="ic-cc"><rect x="0" y="176" width="1440" height="724"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ic-ce)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+      <path class="no-claro" clip-path="url(#ic-cc)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+    </svg>
+
+    <main class="es-corpo">
+      <ol class="fio">
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-aviso visto">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso visto">
+            <div>
+              <h2 class="aviso-de">Aviso de profissional<span>, 24/11 às 18h20</span></h2>
+              <p class="aviso-msg">Nas próximas semanas, usar o apoio visual também na hora do lanche.</p>
+            </div>
+            <p class="ciente-feito">Você marcou ciente<span>em 25/11 às 7h55</span></p>
+          </article>
+        </li>
+        <li class="fio-item aceso fim item-obs">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="ic-obs">
+            <div class="obs-cab">
+              <h2 class="r" id="ic-obs">As observações que você escreveu</h2>
+              <button class="btn">Nova observação</button>
+              <button class="btn fraco" aria-label="Ver todas as 5 observações que você escreveu">Ver todas as 5</button>
+            </div>
+            <div class="obs-lista">
+              <article class="folha nota-escola">
+                <header><h3>Rotina</h3><span class="quando">26/11</span></header>
+                <p class="texto-nota">Participou da roda de leitura e voltou calmo do recreio.</p>
+              </article>
+              <article class="folha nota-escola">
+                <header><h3>Alimentação</h3><span class="quando">24/11</span></header>
+                <p class="texto-nota">Comeu todo o lanche. Preferiu a mesa do canto, longe do barulho.</p>
+              </article>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Início, telefone ==================== -->
+  <section class="quadro" data-tela="inicio-t"><p class="legenda">Início da escola, telefone, 390 x 844. Quem usa: professora da Escola Girassol de Exemplo. Constelação igual à do computador: Escola acesa, com "Você"; Família e Saúde presentes; sem nomes. "Conta" abre a folha com "Sair" e o nome da conta, de "quem sou eu" (quadro conta-t de 60-entrar.html); sem "Crianças", porque a conta acompanha só o Benício. O cartão vem primeiro, com a linha da crise maior (20 px; o resto do cartão em 16 px): ela fica entre y = 319 e 403, longe da doca, que começa em y = 764. O aviso que já tem ciente e as observações ficam recolhidos numa linha com um botão que abre no lugar. "Nova observação" fica na doca, sempre à mão, e o ponto aceso fica na linha das observações.</p>
+  <div class="tela t es-t" data-fio-atraso=".8">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#" aria-haspopup="dialog">Conta</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:92px;top:108px;width:282px;height:64px">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="cons-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="cons-rot aceso" style="left:188px;top:42px;width:100px">Escola<span>, você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="it-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+        <clipPath id="it-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#it-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      <path class="no-claro" clip-path="url(#it-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+    </svg>
+
+    <main>
+      <ol class="fio">
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-linha">
+          <span class="ponto" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>1 aviso</strong>, você já marcou ciente</p><button class="btn fraco" aria-label="Ver o aviso que já tem ciente">Ver o aviso</button></div>
+        </li>
+        <li class="fio-item aceso fim item-linha">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>5 observações</strong> que você escreveu</p><button class="btn fraco" aria-label="Ver as 5 observações que você escreveu">Ver as 5</button></div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca escuro">
+      <button class="btn cheio alto">Nova observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Aviso novo, computador ==================== -->
+  <section class="quadro" data-tela="aviso-c"><p class="legenda">Aviso novo da família, ainda sem ciente, computador. Quem usa: professora da Escola Girassol de Exemplo. O back já devolve primeiro os avisos sem ciente; o aviso novo vem antes do cartão e é o único ponto aceso. "Marcar ciente" é o botão principal da tela e "Nova observação" passa a contorno. O cartão vem logo depois, com a linha da crise inteira na primeira tela. A frase embaixo do aviso diz só o que existe: o ciente grava a hora (só a primeira vez) na linha desta conta, e quem lê essa linha é quem escreveu o aviso, os responsáveis e quem tiver um link de visita ativo. Rolando, o topo encolhe e vêm as observações (rolada-c). Antes este quadro se chamava alerta-c.</p>
+  <div class="tela c es" data-fio-atraso=".9">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:1040px;top:42px;width:440px;height:200px">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-60px;top:134px;width:200px">Família</p>
+        <p class="cons-rot" style="left:130px;top:62px;width:160px">Saúde</p>
+        <p class="cons-rot aceso" style="left:240px;top:134px;width:280px">Escola<span>Você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="ac-ce"><rect x="0" y="0" width="1440" height="176"/></clipPath>
+        <clipPath id="ac-cc"><rect x="0" y="176" width="1440" height="724"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ac-ce)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+      <path class="no-claro" clip-path="url(#ac-cc)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+    </svg>
+
+    <main class="es-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso item-aviso">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <article class="folha nova aviso">
+            <div>
+              <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+              <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+              <p class="meta">Ao marcar ciente, quem escreveu o aviso e a família veem a hora.</p>
+            </div>
+            <button class="btn" aria-label="Marcar ciente do aviso da família">Marcar ciente</button>
+          </article>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-aviso visto">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso visto">
+            <div>
+              <h2 class="aviso-de">Aviso de profissional<span>, 24/11 às 18h20</span></h2>
+              <p class="aviso-msg">Nas próximas semanas, usar o apoio visual também na hora do lanche.</p>
+            </div>
+            <p class="ciente-feito">Você marcou ciente<span>em 25/11 às 7h55</span></p>
+          </article>
+        </li>
+        <li class="fio-item fim item-obs">
+          <span class="ponto" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="ac-obs">
+            <div class="obs-cab">
+              <h2 class="r" id="ac-obs">As observações que você escreveu</h2>
+              <button class="btn sec">Nova observação</button>
+              <button class="btn fraco" aria-label="Ver todas as 5 observações que você escreveu">Ver todas as 5</button>
+            </div>
+            <div class="obs-lista">
+              <article class="folha nota-escola">
+                <header><h3>Rotina</h3><span class="quando">26/11</span></header>
+                <p class="texto-nota">Participou da roda de leitura e voltou calmo do recreio.</p>
+              </article>
+              <article class="folha nota-escola">
+                <header><h3>Alimentação</h3><span class="quando">24/11</span></header>
+                <p class="texto-nota">Comeu todo o lanche. Preferiu a mesa do canto, longe do barulho.</p>
+              </article>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Aviso novo, telefone ==================== -->
+  <section class="quadro" data-tela="aviso-t"><p class="legenda">Aviso novo da família, ainda sem ciente, telefone. Quem usa: professora da Escola Girassol de Exemplo. O aviso abre a lista com o único ponto aceso e "Marcar ciente" de largura toda; na doca, "Nova observação" passa a contorno. O cartão vem logo abaixo, com a linha da crise primeiro: ela fica entre y = 521 e 605, acima da doca (y = 764). Estimativa de d3: no Safari com as barras abertas sobram cerca de 660 px de página, e a doca começaria perto de y = 580; aí a linha da crise só aparece inteira depois de rolar um pouco. Ao rolar, o topo grande encolhe até o curto e a linha da crise sobe para a metade da tela (rolada-t). Antes este quadro se chamava alerta-t.</p>
+  <div class="tela t es-t" data-fio-atraso=".8">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#" aria-haspopup="dialog">Conta</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:92px;top:108px;width:282px;height:64px">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="cons-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="cons-rot aceso" style="left:188px;top:42px;width:100px">Escola<span>, você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="at-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+        <clipPath id="at-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#at-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      <path class="no-claro" clip-path="url(#at-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item aceso item-aviso">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <article class="folha nova aviso">
+            <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+            <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+            <button class="btn cheio alto" aria-label="Marcar ciente do aviso da família">Marcar ciente</button>
+          </article>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca escuro">
+      <button class="btn sec cheio alto">Nova observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Topo encolhido ao rolar, computador (novo) ==================== -->
+  <section class="quadro" data-tela="rolada-c"><p class="legenda">Quadro novo: a página de aviso-c depois de rolar, computador. Quem usa: professora da Escola Girassol de Exemplo. Neste quadro de 900 px a página quase cabe; numa janela mais baixa (computador da escola com abas e barras do navegador, ou tela de 768 px) o aviso novo já empurra as observações para baixo da dobra, e rolar encolhe o topo grande até o topo curto, que fica preso no alto. Some ao rolar: a palavra da marca, a pipa grande, o nome grande e a constelação de quem cuida, que volta inteira quando ela rola de volta ao alto. Fica: a pipa pequena presa ao fio (a ponta cai no fio da lista), o nome em Redonda, a linha de contexto e a conta no mesmo canto, com "Só dado fictício", o nome da conta e "Sair". Sem navegação, como em toda tela da escola. O conteúdo sobe os 68 px que o topo perdeu e continua igual: o aviso novo com "Marcar ciente" e o único ponto aceso, o cartão com a crise primeiro, o aviso com ciente e as observações. Topo curto não anda: o céu fica parado.</p>
+  <div class="tela c es" data-fio-atraso=".3">
+    <header class="topo escuro ceu-fundo curto">
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal</h1>
+        <p>Página da escola</p>
+      </div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="rc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="rc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#rc-ce)" d="M140 82 L140 124"/>
+      <path class="no-claro" clip-path="url(#rc-cc)" d="M140 82 L140 124"/>
+    </svg>
+
+    <main class="es-corpo">
+      <ol class="fio">
+        <li class="fio-item aceso item-aviso">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <article class="folha nova aviso">
+            <div>
+              <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+              <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+              <p class="meta">Ao marcar ciente, quem escreveu o aviso e a família veem a hora.</p>
+            </div>
+            <button class="btn" aria-label="Marcar ciente do aviso da família">Marcar ciente</button>
+          </article>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-aviso visto">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso visto">
+            <div>
+              <h2 class="aviso-de">Aviso de profissional<span>, 24/11 às 18h20</span></h2>
+              <p class="aviso-msg">Nas próximas semanas, usar o apoio visual também na hora do lanche.</p>
+            </div>
+            <p class="ciente-feito">Você marcou ciente<span>em 25/11 às 7h55</span></p>
+          </article>
+        </li>
+        <li class="fio-item fim item-obs">
+          <span class="ponto" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="rc-obs">
+            <div class="obs-cab">
+              <h2 class="r" id="rc-obs">As observações que você escreveu</h2>
+              <button class="btn sec">Nova observação</button>
+              <button class="btn fraco" aria-label="Ver todas as 5 observações que você escreveu">Ver todas as 5</button>
+            </div>
+            <div class="obs-lista">
+              <article class="folha nota-escola">
+                <header><h3>Rotina</h3><span class="quando">26/11</span></header>
+                <p class="texto-nota">Participou da roda de leitura e voltou calmo do recreio.</p>
+              </article>
+              <article class="folha nota-escola">
+                <header><h3>Alimentação</h3><span class="quando">24/11</span></header>
+                <p class="texto-nota">Comeu todo o lanche. Preferiu a mesa do canto, longe do barulho.</p>
+              </article>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Topo encolhido ao rolar, telefone (novo) ==================== -->
+  <section class="quadro" data-tela="rolada-t"><p class="legenda">Quadro novo: a página de aviso-t depois de rolar 92 px, telefone. Quem usa: professora da Escola Girassol de Exemplo. O topo grande (176 px) vira o curto (84 px), preso no alto. Some ao rolar: a palavra da marca, a pipa grande, o nome inteiro e a constelação, que volta quando ela rola de volta ao alto. Fica: a pipa pequena presa ao fio, "Benício", a linha de contexto, "Só dado fictício" e "Conta", que abre a folha com "Sair". O aviso novo continua primeiro, com o único ponto aceso e "Marcar ciente"; na doca, "Nova observação" em contorno. Com o topo encolhido, a linha da crise sobe de y = 521 a 605 (aviso-t) para y = 429 a 513, acima da doca (y = 764) e também de onde a doca começa no Safari com as barras abertas (perto de y = 580, estimativa de d3): é o que a revisão pediu, sem mudar a ordem da página.</p>
+  <div class="tela t es-t" data-fio-atraso=".3">
+    <header class="topo escuro ceu-fundo curto">
+      <div class="doc">
+        <h1 class="r">Benício</h1>
+        <p>Página da escola</p>
+      </div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#" aria-haspopup="dialog">Conta</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="rt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="rt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#rt-ce)" d="M28 66 L28 100"/>
+      <path class="no-claro" clip-path="url(#rt-cc)" d="M28 66 L28 100"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item aceso item-aviso">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <article class="folha nova aviso">
+            <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+            <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+            <button class="btn cheio alto" aria-label="Marcar ciente do aviso da família">Marcar ciente</button>
+          </article>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-linha">
+          <span class="ponto" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>1 aviso</strong>, você já marcou ciente</p><button class="btn fraco" aria-label="Ver o aviso que já tem ciente">Ver o aviso</button></div>
+        </li>
+        <li class="fio-item item-linha">
+          <span class="ponto" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>5 observações</strong> que você escreveu</p><button class="btn fraco" aria-label="Ver as 5 observações que você escreveu">Ver as 5</button></div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca escuro">
+      <button class="btn sec cheio alto">Nova observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Depois de "Marcar ciente", computador ==================== -->
+  <section class="quadro" data-tela="ciente-c"><p class="legenda">O mesmo aviso depois de "Marcar ciente", computador. Quem usa: professora da Escola Girassol de Exemplo. O aviso não pula de lugar: o ponto apaga, a borda volta ao normal e, no lugar do botão, fica o estado em tinta de apoio, com a hora gravada, que vem na própria rota da escola (GET /children/{id}/school). Hoje o back manda essa hora só em GET /children/{id}/alerts, que devolve à escola só a própria linha (duas leituras e dois eventos no histórico a cada abertura); a tela conta com o pedido enviado ao Kristen em 28/11. Na próxima abertura, ele vai para depois do cartão, como os outros avisos com ciente. "Nova observação" volta a ser o botão principal.</p>
+  <div class="tela c es" data-fio-atraso=".9">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:1040px;top:42px;width:440px;height:200px">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-60px;top:134px;width:200px">Família</p>
+        <p class="cons-rot" style="left:130px;top:62px;width:160px">Saúde</p>
+        <p class="cons-rot aceso" style="left:240px;top:134px;width:280px">Escola<span>Você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="cc-ce"><rect x="0" y="0" width="1440" height="176"/></clipPath>
+        <clipPath id="cc-cc"><rect x="0" y="176" width="1440" height="724"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#cc-ce)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+      <path class="no-claro" clip-path="url(#cc-cc)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+    </svg>
+
+    <main class="es-corpo">
+      <ol class="fio">
+        <li class="fio-item item-aviso">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso">
+            <div>
+              <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+              <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+              <p class="meta">Quem escreveu o aviso e a família veem a hora em que você marcou.</p>
+            </div>
+            <p class="ciente-feito" role="status">Você marcou ciente<span>hoje às 8h12</span></p>
+          </article>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-aviso visto">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso visto">
+            <div>
+              <h2 class="aviso-de">Aviso de profissional<span>, 24/11 às 18h20</span></h2>
+              <p class="aviso-msg">Nas próximas semanas, usar o apoio visual também na hora do lanche.</p>
+            </div>
+            <p class="ciente-feito">Você marcou ciente<span>em 25/11 às 7h55</span></p>
+          </article>
+        </li>
+        <li class="fio-item aceso fim item-obs">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="cc-obs">
+            <div class="obs-cab">
+              <h2 class="r" id="cc-obs">As observações que você escreveu</h2>
+              <button class="btn">Nova observação</button>
+              <button class="btn fraco" aria-label="Ver todas as 5 observações que você escreveu">Ver todas as 5</button>
+            </div>
+            <div class="obs-lista">
+              <article class="folha nota-escola">
+                <header><h3>Rotina</h3><span class="quando">26/11</span></header>
+                <p class="texto-nota">Participou da roda de leitura e voltou calmo do recreio.</p>
+              </article>
+              <article class="folha nota-escola">
+                <header><h3>Alimentação</h3><span class="quando">24/11</span></header>
+                <p class="texto-nota">Comeu todo o lanche. Preferiu a mesa do canto, longe do barulho.</p>
+              </article>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Depois de "Marcar ciente", telefone (novo) ==================== -->
+  <section class="quadro" data-tela="ciente-t"><p class="legenda">Quadro novo: o aviso depois de "Marcar ciente", telefone. Quem usa: professora da Escola Girassol de Exemplo. Como no computador, o aviso fica no lugar até a próxima abertura; o botão dá lugar ao estado, com a hora (da rota da escola: hoje o back manda essa hora só em GET /children/{id}/alerts; a tela conta com o pedido enviado ao Kristen em 28/11), e a frase de quem vê essa hora. A doca volta a ter "Nova observação" como principal. O ponto aceso continua na linha das observações, mais abaixo (fora desta tela).</p>
+  <div class="tela t es-t" data-fio-atraso=".8">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#" aria-haspopup="dialog">Conta</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:92px;top:108px;width:282px;height:64px">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="cons-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="cons-rot aceso" style="left:188px;top:42px;width:100px">Escola<span>, você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="ct-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+        <clipPath id="ct-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ct-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      <path class="no-claro" clip-path="url(#ct-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item item-aviso">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso">
+            <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+            <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+            <p class="ciente-feito" role="status">Você marcou ciente hoje às 8h12.</p>
+            <p class="meta">Quem escreveu o aviso e a família veem essa hora.</p>
+          </article>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-linha">
+          <span class="ponto" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>1 aviso</strong>, você já marcou ciente</p><button class="btn fraco" aria-label="Ver o aviso que já tem ciente">Ver o aviso</button></div>
+        </li>
+        <li class="fio-item aceso fim item-linha">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>5 observações</strong> que você escreveu</p><button class="btn fraco" aria-label="Ver as 5 observações que você escreveu">Ver as 5</button></div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca escuro">
+      <button class="btn cheio alto">Nova observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Nova observação, computador ==================== -->
+  <section class="quadro" data-tela="observacao-c"><p class="legenda">Escrevendo uma nova observação, computador. Quem usa: professora da Escola Girassol de Exemplo. Tela de tarefa: topo curto, "Voltar sem guardar" no lugar da navegação, a conta com "Sair" à direita. O back pede tema e texto, os dois livres: tema de 1 a 100 caracteres e texto de 1 a 1.000, contados depois de tirar os espaços das pontas (EscreverObservacao.cs). Por isso o tema é um campo de texto, e não uma lista. A frase de quem lê é a política do banco: só a conta que escreveu e os responsáveis leem; profissionais, visitante e outras contas de escola não veem. A família lê as observações na página do Benício, a casa da criança (desenhado em 30-linha-do-tempo.html), pela mesma rota: GET /children/{id}/school já devolve ao responsável as observações de todas as contas de escola (VisaoEssencial.cs, no back de hoje). Não há rota para editar nem apagar. Com texto escrito, "Voltar sem guardar" pergunta antes de descartar (diálogo não desenhado). O nome no alto vem de "quem sou eu": hoje o back não tem essa rota; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c ob">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar sem guardar</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: nova observação</span></h1>
+        <p>Observação de hoje, 28/11/2026</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="oc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="oc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#oc-ce)" d="M364 82 L364 210"/>
+      <path class="no-claro" clip-path="url(#oc-cc)" d="M364 82 L364 210"/>
+    </svg>
+
+    <main class="ob-col">
+      <h2 class="r">Nova observação</h2>
+      <p>Quem lê: você e os responsáveis pela criança, na página do Benício. Profissionais de saúde não veem.</p>
+      <ol class="fio">
+        <li class="fio-item item-form">
+          <span class="ponto" aria-hidden="true"></span>
+          <form class="folha nova form" onsubmit="return false">
+            <label class="rotulo-campo" for="oc-tema">Tema</label>
+            <div class="campo" style="margin-top:8px"><input id="oc-tema" value="Rotina" autocomplete="off" aria-describedby="oc-tema-ajuda"></div>
+            <p class="ajuda" id="oc-tema-ajuda">Uma palavra ou frase curta, como Rotina ou Recreio. Até 100 caracteres.</p>
+            <label class="rotulo-campo" for="oc-texto">Observação</label>
+            <div class="campo-texto em-uso"><textarea id="oc-texto" aria-describedby="oc-cont">Chegou cansado. Fez duas pausas no canto calmo e participou da aula de artes.</textarea></div>
+            <div class="sob-campo"><p class="contador" id="oc-cont">77 de 1.000</p></div>
+          </form>
+        </li>
+        <li class="fio-item aceso fim confirmar">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <button class="btn">Guardar observação</button>
+          <p>Depois de guardada, a observação não pode ser editada nem apagada.</p>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Nova observação, telefone ==================== -->
+  <section class="quadro" data-tela="observacao-t"><p class="legenda">Escrevendo uma nova observação, telefone. Quem usa: professora da Escola Girassol de Exemplo. "Voltar" no alto à direita, como em toda tela de tarefa do telefone; com texto escrito, ele pergunta antes de descartar. O campo cresce com o texto até 7 linhas e depois rola. A frase de quem lê é a do computador: a família lê as observações na página do Benício (30-linha-do-tempo.html). O fio termina no botão da doca. O teclado do telefone não está desenhado.</p>
+  <div class="tela t ob-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: nova observação</span></h1>
+        <p>Observação de hoje, 28/11</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar sem guardar">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="ot-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="ot-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ot-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#ot-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item item-form">
+          <span class="ponto" aria-hidden="true"></span>
+          <form class="folha nova form" onsubmit="return false">
+            <h2 class="r">Nova observação</h2>
+            <p class="quem">Quem lê: você e os responsáveis pela criança, na página do Benício.</p>
+            <label class="rotulo-campo" for="ot-tema">Tema</label>
+            <div class="campo" style="margin-top:8px"><input id="ot-tema" value="Rotina" autocomplete="off" aria-describedby="ot-tema-ajuda"></div>
+            <p class="ajuda" id="ot-tema-ajuda">Até 100 caracteres.</p>
+            <label class="rotulo-campo" for="ot-texto">Observação</label>
+            <div class="campo-texto em-uso"><textarea id="ot-texto" aria-describedby="ot-cont">Chegou cansado. Fez duas pausas no canto calmo e participou da aula de artes.</textarea></div>
+            <div class="sob-campo"><p class="contador" id="ot-cont">77 de 1.000</p></div>
+            <p class="nota">Depois de guardada, não dá para editar nem apagar.</p>
+          </form>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca fio-item aceso fim">
+      <span class="ponto pulsa" aria-hidden="true"></span>
+      <button class="btn cheio alto">Guardar observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Observação guardada, computador ==================== -->
+  <section class="quadro" data-tela="guardada-c"><p class="legenda">A observação entrou, computador. Quem usa: professora da Escola Girassol de Exemplo. Ela aparece primeiro na lista, com a borda de nova, o tema e a hora; sem autor, porque a lista só traz as observações desta conta (o back manda o autor como um id). Cabem as duas mais recentes; "Ver todas as 6" abre a lista inteira (quadro todas-c). Os dois avisos já têm ciente e ficam depois do cartão.</p>
+  <div class="tela c es" data-fio-atraso=".9">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:1040px;top:42px;width:440px;height:200px">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-60px;top:134px;width:200px">Família</p>
+        <p class="cons-rot" style="left:130px;top:62px;width:160px">Saúde</p>
+        <p class="cons-rot aceso" style="left:240px;top:134px;width:280px">Escola<span>Você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="gc-ce"><rect x="0" y="0" width="1440" height="176"/></clipPath>
+        <clipPath id="gc-cc"><rect x="0" y="176" width="1440" height="724"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#gc-ce)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+      <path class="no-claro" clip-path="url(#gc-cc)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+    </svg>
+
+    <main class="es-corpo">
+      <ol class="fio">
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-aviso visto">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso visto">
+            <div>
+              <h2 class="aviso-de">Aviso da família<span>, hoje às 7h40</span></h2>
+              <p class="aviso-msg">Nesta semana ele está dormindo mal. Pode chegar mais cansado e precisar de mais pausas.</p>
+            </div>
+            <p class="ciente-feito">Você marcou ciente<span>hoje às 8h12</span></p>
+          </article>
+        </li>
+        <li class="fio-item item-aviso visto">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha aviso visto">
+            <div>
+              <h2 class="aviso-de">Aviso de profissional<span>, 24/11 às 18h20</span></h2>
+              <p class="aviso-msg">Nas próximas semanas, usar o apoio visual também na hora do lanche.</p>
+            </div>
+            <p class="ciente-feito">Você marcou ciente<span>em 25/11 às 7h55</span></p>
+          </article>
+        </li>
+        <li class="fio-item aceso fim item-obs">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="gc-obs">
+            <div class="obs-cab">
+              <h2 class="r" id="gc-obs">As observações que você escreveu</h2>
+              <button class="btn">Nova observação</button>
+              <button class="btn fraco" aria-label="Ver todas as 6 observações que você escreveu">Ver todas as 6</button>
+              <p class="guardou" role="status">Observação guardada às 10h05.</p>
+            </div>
+            <div class="obs-lista">
+              <article class="folha nova nota-escola">
+                <header><h3>Rotina</h3><span class="quando">hoje, 10h05</span></header>
+                <p class="texto-nota">Chegou cansado. Fez duas pausas no canto calmo e participou da aula de artes.</p>
+              </article>
+              <article class="folha nota-escola">
+                <header><h3>Rotina</h3><span class="quando">26/11</span></header>
+                <p class="texto-nota">Participou da roda de leitura e voltou calmo do recreio.</p>
+              </article>
+            </div>
+          </section>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Observação guardada, telefone (novo) ==================== -->
+  <section class="quadro" data-tela="guardada-t"><p class="legenda">Quadro novo: a observação entrou, telefone. Quem usa: professora da Escola Girassol de Exemplo. Depois de "Guardar observação", ela volta à página do Benício. Como as observações ficam no fim, a confirmação vem no alto da lista, com o único ponto aceso, e um botão que abre a lista já na observação nova. O cartão continua logo abaixo.</p>
+  <div class="tela t es-t" data-fio-atraso=".8">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#" aria-haspopup="dialog">Conta</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:92px;top:108px;width:282px;height:64px">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="cons-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="cons-rot aceso" style="left:188px;top:42px;width:100px">Escola<span>, você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="gt-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+        <clipPath id="gt-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#gt-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      <path class="no-claro" clip-path="url(#gt-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item aceso item-linha">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <div class="linha-ver"><p class="guardou" role="status">Observação guardada às 10h05.</p><button class="btn fraco" aria-label="Ver a observação que você acabou de guardar">Ver</button></div>
+        </li>
+        <li class="fio-item item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2><span class="selo familia">Informado pela família</span><p class="meta">em 20/11/2026</p></header>
+            <div class="sobre-corpo">
+              <dl class="crise"><dt>Numa crise</dt><dd>Levar para um lugar calmo e falar baixo. Não segurar pelo braço.</dd></dl>
+              <div class="sobre-resto">
+                <dl>
+                  <div><dt>O que acalma</dt><dd>Fone abafador e um canto calmo.</dd></div>
+                  <div><dt>Comunicação</dt><dd>Frases curtas, com apoio visual.</dd></div>
+                </dl>
+                <p class="sobre-livre">Gosta muito de dinossauros.</p>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="fio-item item-linha">
+          <span class="ponto" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>2 avisos</strong>, você já marcou ciente</p><button class="btn fraco" aria-label="Ver os 2 avisos que já têm ciente">Ver os 2</button></div>
+        </li>
+        <li class="fio-item fim item-linha">
+          <span class="ponto" aria-hidden="true"></span>
+          <div class="linha-ver"><p><strong>6 observações</strong> que você escreveu</p><button class="btn fraco" aria-label="Ver as 6 observações que você escreveu">Ver as 6</button></div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca escuro">
+      <button class="btn cheio alto">Nova observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Todas as observações, computador (novo) ==================== -->
+  <section class="quadro" data-tela="todas-c"><p class="legenda">Quadro novo: a lista inteira das observações, computador, aberta por "Ver todas as 6". Quem usa: professora da Escola Girassol de Exemplo. Só as que esta conta escreveu, da mais nova à mais antiga, com a data ao lado do fio, como na linha do tempo. GET /school devolve até 200 observações, sem paginação: passando disso, as mais antigas não chegam. Sem botão principal e sem ponto aceso: é uma tela de leitura.</p>
+  <div class="tela c ob">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar à página do Benício</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: observações</span></h1>
+        <p>Todas as suas observações</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="tc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="tc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#tc-ce)" d="M364 82 L364 210"/>
+      <path class="no-claro" clip-path="url(#tc-cc)" d="M364 82 L364 210"/>
+    </svg>
+
+    <main class="ob-col">
+      <h2 class="r">As observações que você escreveu</h2>
+      <p>6 observações, da mais nova à mais antiga. Quem lê: você e os responsáveis pela criança, na página do Benício.</p>
+      <ol class="fio">
+        <li class="fio-item item-nota">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="fio-data"><span class="r">28 nov</span><span>hoje, 10h05</span></p>
+          <article class="folha nota-escola"><header><h3>Rotina</h3></header><p class="texto-nota">Chegou cansado. Fez duas pausas no canto calmo e participou da aula de artes.</p></article>
+        </li>
+        <li class="fio-item item-nota">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="fio-data"><span class="r">26 nov</span><span>2026</span></p>
+          <article class="folha nota-escola"><header><h3>Rotina</h3></header><p class="texto-nota">Participou da roda de leitura e voltou calmo do recreio.</p></article>
+        </li>
+        <li class="fio-item item-nota">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="fio-data"><span class="r">24 nov</span><span>2026</span></p>
+          <article class="folha nota-escola"><header><h3>Alimentação</h3></header><p class="texto-nota">Comeu todo o lanche. Preferiu a mesa do canto, longe do barulho.</p></article>
+        </li>
+        <li class="fio-item item-nota">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="fio-data"><span class="r">19 nov</span><span>2026</span></p>
+          <article class="folha nota-escola"><header><h3>Recreio</h3></header><p class="texto-nota">Brincou de bola com dois colegas. Pediu para entrar antes do sinal e voltou sozinho para a sala.</p></article>
+        </li>
+        <li class="fio-item item-nota">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="fio-data"><span class="r">13 nov</span><span>2026</span></p>
+          <article class="folha nota-escola"><header><h3>Comunicação</h3></header><p class="texto-nota">Usou o cartão de apoio visual para pedir água. Na roda, respondeu com frases curtas.</p></article>
+        </li>
+        <li class="fio-item fim item-nota">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="fio-data"><span class="r">10 nov</span><span>2026</span></p>
+          <article class="folha nota-escola"><header><h3>Rotina</h3></header><p class="texto-nota">Primeira semana com o canto calmo na sala. Usou duas vezes, por pouco tempo.</p></article>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Vazio, computador ==================== -->
+  <section class="quadro" data-tela="vazio-c"><p class="legenda">Primeiro acesso, computador. Quem usa: professora da Escola Girassol de Exemplo. A família ainda não escreveu o cartão (o back devolve "sobre" nulo) e não há avisos nem observações. O cartão e o aviso ficam com ponto vazado: é o que ainda vai aparecer. O único ponto aceso é o das observações, com o botão principal. A constelação não muda com o vazio: Família continua presente (é ela que guarda o histórico e escreve o cartão), Saúde presente, Escola acesa com "Você". No fim, duas coisas: fechar a janela não encerra a entrada na hora, mas sem uso ela fecha sozinha (aviso em inativa-c); e cada abertura desta página fica no histórico de acessos que a família lê (GET /children/{id}/audit, como o back já faz). Hoje o back mantém a sessão por 30 dias corridos, sem fechar por falta de uso; a tela conta com o pedido enviado ao Kristen em 28/11.</p>
+  <div class="tela c es" data-fio-atraso=".9">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:1040px;top:42px;width:440px;height:200px">
+        <svg width="440" height="200" viewBox="0 0 440 200" aria-hidden="true">
+          <line x1="62.4" y1="91.3" x2="191.4" y2="41.2"/>
+          <line x1="228.9" y1="40.5" x2="348.8" y2="81.3"/>
+        </svg>
+        <span class="estrela" style="left:14px;top:74px;height:52px" aria-hidden="true"></span>
+        <span class="estrela" style="left:190px;top:14px;height:40px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:342px;top:54px;height:76px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-60px;top:134px;width:200px">Família</p>
+        <p class="cons-rot" style="left:130px;top:62px;width:160px">Saúde</p>
+        <p class="cons-rot aceso" style="left:240px;top:134px;width:280px">Escola<span>Você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="vc-ce"><rect x="0" y="0" width="1440" height="176"/></clipPath>
+        <clipPath id="vc-cc"><rect x="0" y="176" width="1440" height="724"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#vc-ce)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+      <path class="no-claro" clip-path="url(#vc-cc)" d="M86.3 144 C86.3 172 140 166 140 188 L140 192"/>
+    </svg>
+
+    <main class="es-corpo">
+      <ol class="fio">
+        <li class="fio-item futuro item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2></header>
+            <p class="sobre-vazio">Aqui aparece o que a família escrever sobre o Benício: como ele se comunica, o que acalma e o que fazer numa crise.</p>
+            <p class="meta">Até lá, vale combinar esses pontos direto com a família.</p>
+          </article>
+        </li>
+        <li class="fio-item futuro item-vazio">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="linha-vazia">Nenhum aviso para a escola. Quando a família ou um profissional mandar um aviso, ele aparece aqui.</p>
+        </li>
+        <li class="fio-item aceso fim item-obs">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="vc-obs">
+            <div class="obs-cab">
+              <h2 class="r" id="vc-obs">As observações que você escreveu</h2>
+              <button class="btn">Nova observação</button>
+            </div>
+            <p class="linha-vazia">Nenhuma observação ainda. Só você e os responsáveis pela criança leem o que você escrever aqui.</p>
+          </section>
+        </li>
+      </ol>
+      <p class="bom-saber">Computador de uso comum? Use "Sair", no alto, ao terminar. Fechar a janela não encerra a entrada na hora; sem uso, ela fecha sozinha depois de um tempo. Cada vez que você abre esta página, isso fica no histórico de acessos, que a família vê.</p>
+    </main>
+  </div></section>
+
+  <!-- ==================== Vazio, telefone ==================== -->
+  <section class="quadro" data-tela="vazio-t"><p class="legenda">Primeiro acesso, telefone. Quem usa: professora da Escola Girassol de Exemplo. Mesmo conteúdo do computador, em uma coluna: cartão e aviso com ponto vazado, o único ponto aceso nas observações e "Nova observação" na doca. Na constelação, Família continua presente mesmo sem cartão; Escola acesa, com "Você".</p>
+  <div class="tela t es-t" data-fio-atraso=".8">
+    <header class="topo escuro ceu-fundo ceu-anda">
+      <span class="clareira-marca" aria-hidden="true"></span><span class="marca-palavra" role="img" aria-label="Sanduleak"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><a href="#" aria-haspopup="dialog">Conta</a></div>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="topo-nome"><h1 class="r em-foco">Benício Pedrassi Ervedal</h1></div>
+      <div class="cons" role="group" aria-label="Quem cuida" style="left:92px;top:108px;width:282px;height:64px">
+        <svg width="282" height="64" viewBox="0 0 282 64" aria-hidden="true">
+          <line x1="28.9" y1="22.2" x2="113.1" y2="11.6"/>
+          <line x1="139.9" y1="11.5" x2="219.1" y2="20"/>
+        </svg>
+        <span class="estrela" style="left:1px;top:11px;height:26px" aria-hidden="true"></span>
+        <span class="estrela" style="left:116px;top:0;height:20px" aria-hidden="true"></span>
+        <span class="estrela acesa" style="left:220px;top:4px;height:36px" aria-hidden="true"></span>
+        <p class="cons-rot" style="left:-26px;top:42px;width:80px">Família</p>
+        <p class="cons-rot" style="left:86px;top:42px;width:80px">Saúde</p>
+        <p class="cons-rot aceso" style="left:188px;top:42px;width:100px">Escola<span>, você</span></p>
+      </div>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="vt-ce"><rect x="0" y="0" width="390" height="176"/></clipPath>
+        <clipPath id="vt-cc"><rect x="0" y="176" width="390" height="668"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#vt-ce)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+      <path class="no-claro" clip-path="url(#vt-cc)" d="M38.3 112 C38.3 146 28 144 28 176 L28 192"/>
+    </svg>
+
+    <main>
+      <ol class="fio">
+        <li class="fio-item futuro item-sobre">
+          <span class="ponto" aria-hidden="true"></span>
+          <article class="folha sobre">
+            <header class="sobre-cab"><h2 class="r">Sobre a criança</h2></header>
+            <p class="sobre-vazio">Aqui aparece o que a família escrever sobre o Benício: como ele se comunica, o que acalma e o que fazer numa crise.</p>
+            <p class="meta">Até lá, vale combinar esses pontos direto com a família.</p>
+          </article>
+        </li>
+        <li class="fio-item futuro item-vazio">
+          <span class="ponto" aria-hidden="true"></span>
+          <p class="linha-vazia">Nenhum aviso para a escola. Quando chegar um, ele aparece aqui.</p>
+        </li>
+        <li class="fio-item aceso fim item-obs">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <section class="obs" aria-labelledby="vt-obs">
+            <div class="obs-cab"><h2 class="r" id="vt-obs">As observações que você escreveu</h2></div>
+            <p class="linha-vazia">Nenhuma ainda. Só você e os responsáveis pela criança leem o que você escrever.</p>
+          </section>
+        </li>
+      </ol>
+      <p class="bom-saber">Cada vez que você abre esta página, isso fica no histórico de acessos, que a família vê.</p>
+    </main>
+
+    <div class="doca escuro">
+      <button class="btn cheio alto">Nova observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Sem acesso, computador ==================== -->
+  <section class="quadro" data-tela="sem-acesso-c"><p class="legenda">Acesso encerrado pela família ou endereço que não existe, computador. Quem usa: professora da Escola Girassol de Exemplo. O back responde "não encontrado" igual nos dois casos; a tela também não diz qual, nem mostra o nome da criança. A saída leva à lista de crianças da conta (GET /me/children, que a conta de escola também tem; é a tela "Escolha a criança" de 60-entrar.html). Se a conta não tiver mais nenhuma criança, a lista vem vazia, e o texto dela para escola é de 60-entrar.html (com "quem sou eu", a tela sabe que a conta é de escola e não oferece "Criar o histórico"; hoje o back não tem essa rota; a tela conta com o pedido enviado ao Kristen em 28/11). "Sair" fica no alto, como em toda tela.</p>
+  <div class="tela c sa">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="sc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="sc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#sc-ce)" d="M364 82 L364 180"/>
+      <path class="no-claro" clip-path="url(#sc-cc)" d="M364 82 L364 180"/>
+    </svg>
+
+    <main class="sa-col">
+      <ol class="fio">
+        <li class="fio-item aceso fim">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <h1 class="r">Não encontramos esta página</h1>
+          <p class="sa-txt">O endereço pode estar errado, ou esta página não está disponível para a sua conta.</p>
+          <p>Se você acompanha uma criança por aqui, ela está na lista de crianças da sua conta.</p>
+          <a class="btn" href="#">Ver a lista de crianças</a>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Passou do limite, computador ==================== -->
+  <section class="quadro" data-tela="limite-c"><p class="legenda">A observação passou do limite, computador. Quem usa: professora da Escola Girassol de Exemplo. Os limites são os do back: texto de 1 a 1.000 caracteres e tema de 1 a 100, contados depois de tirar os espaços das pontas. Esta é a conferência da tela, que conta do mesmo jeito; se algo passar mesmo assim, o back responde 400 "dados_invalidos" com o título "Informe o tema (até 100 caracteres) e o texto (até 1000 caracteres).", que a tela mostra no mesmo lugar. Sem cor de erro: o campo ganha a borda escura, o recado fica logo abaixo dele, o contador fica em negrito e "Guardar observação" fica desligado, com ponto vazado, dizendo o que falta. O texto não é cortado nem apagado: ela decide o que tirar. O campo cresce até 10 linhas e depois rola.</p>
+  <div class="tela c ob">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar sem guardar</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: nova observação</span></h1>
+        <p>Observação de hoje, 28/11/2026</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="lc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="lc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lc-ce)" d="M364 82 L364 210"/>
+      <path class="no-claro" clip-path="url(#lc-cc)" d="M364 82 L364 210"/>
+    </svg>
+
+    <main class="ob-col">
+      <h2 class="r">Nova observação</h2>
+      <p>Quem lê: você e os responsáveis pela criança, na página do Benício. Profissionais de saúde não veem.</p>
+      <ol class="fio">
+        <li class="fio-item aceso item-form">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <form class="folha nova form" onsubmit="return false">
+            <label class="rotulo-campo" for="lc-tema">Tema</label>
+            <div class="campo" style="margin-top:8px"><input id="lc-tema" value="Rotina" autocomplete="off" aria-describedby="lc-tema-ajuda"></div>
+            <p class="ajuda" id="lc-tema-ajuda">Uma palavra ou frase curta, como Rotina ou Recreio. Até 100 caracteres.</p>
+            <label class="rotulo-campo" for="lc-texto">Observação</label>
+            <div class="campo-texto passou"><textarea id="lc-texto" aria-invalid="true" aria-describedby="lc-problema lc-cont">Hoje o Benício chegou cansado e ficou quieto na entrada. Na roda da manhã, preferiu sentar perto da janela e acompanhou a história com o cartão de apoio visual. Às 9h, pediu para usar o fone abafador e ficou uns dez minutos no canto calmo; depois voltou sozinho para a mesa. No lanche, comeu tudo e conversou com dois colegas usando frases curtas. Na aula de artes, pintou o desenho inteiro e mostrou para a turma, o que não costuma fazer. No recreio, ficou mais tempo no banco e depois brincou de bola por pouco tempo. Antes da saída, ajudou a guardar o material e esperou a família na fila sem precisar de ajuda. Ficamos atentos às pausas durante a manhã, como a família pediu no aviso desta semana, e elas ajudaram bastante. Amanhã vamos repetir o mesmo combinado para a roda e para o recreio, com o canto calmo livre desde cedo. Se a família quiser, podemos conversar na saída sobre o que funcionou melhor em casa nesta semana, para manter a mesma linguagem nos dois lugares e ajudar o Benício a atravessar estes dias de sono curto.</textarea></div>
+            <div class="sob-campo">
+              <p class="problema" id="lc-problema"><strong>O texto passou 36 caracteres do limite.</strong> Uma observação tem até 1.000. Corte um trecho para guardar; o que você escreveu continua aqui.</p>
+              <p class="contador passou" id="lc-cont">1.036 de 1.000</p>
+            </div>
+          </form>
+        </li>
+        <li class="fio-item futuro fim confirmar">
+          <span class="ponto" aria-hidden="true"></span>
+          <button class="btn desligado" disabled>Guardar observação</button>
+          <p>Corte 36 caracteres para guardar.</p>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Passou do limite, telefone (novo) ==================== -->
+  <section class="quadro" data-tela="limite-t"><p class="legenda">Quadro novo: a observação passou do limite, telefone. Quem usa: professora da Escola Girassol de Exemplo. Os mesmos limites e a mesma conta do computador (1.000 caracteres no texto, sem os espaços das pontas). O campo mostra 7 linhas e rola; o recado e o contador ficam logo abaixo dele. Na doca, "Guardar observação" desligado, com ponto vazado, diz quanto falta cortar. O único ponto aceso é o do formulário, onde está o problema.</p>
+  <div class="tela t ob-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: nova observação</span></h1>
+        <p>Observação de hoje, 28/11</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar sem guardar">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="lt-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="lt-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#lt-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#lt-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item aceso item-form">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <form class="folha nova form" onsubmit="return false">
+            <h2 class="r">Nova observação</h2>
+            <p class="quem">Quem lê: você e os responsáveis pela criança, na página do Benício.</p>
+            <label class="rotulo-campo" for="ltt-tema">Tema</label>
+            <div class="campo" style="margin-top:8px"><input id="ltt-tema" value="Rotina" autocomplete="off" aria-describedby="ltt-tema-ajuda"></div>
+            <p class="ajuda" id="ltt-tema-ajuda">Até 100 caracteres.</p>
+            <label class="rotulo-campo" for="ltt-texto">Observação</label>
+            <div class="campo-texto passou"><textarea id="ltt-texto" aria-invalid="true" aria-describedby="ltt-problema ltt-cont">Hoje o Benício chegou cansado e ficou quieto na entrada. Na roda da manhã, preferiu sentar perto da janela e acompanhou a história com o cartão de apoio visual. Às 9h, pediu para usar o fone abafador e ficou uns dez minutos no canto calmo; depois voltou sozinho para a mesa. No lanche, comeu tudo e conversou com dois colegas usando frases curtas. Na aula de artes, pintou o desenho inteiro e mostrou para a turma, o que não costuma fazer. No recreio, ficou mais tempo no banco e depois brincou de bola por pouco tempo. Antes da saída, ajudou a guardar o material e esperou a família na fila sem precisar de ajuda. Ficamos atentos às pausas durante a manhã, como a família pediu no aviso desta semana, e elas ajudaram bastante. Amanhã vamos repetir o mesmo combinado para a roda e para o recreio, com o canto calmo livre desde cedo. Se a família quiser, podemos conversar na saída sobre o que funcionou melhor em casa nesta semana, para manter a mesma linguagem nos dois lugares e ajudar o Benício a atravessar estes dias de sono curto.</textarea></div>
+            <div class="sob-campo">
+              <p class="contador passou" id="ltt-cont">1.036 de 1.000</p>
+              <p class="problema" id="ltt-problema"><strong>Passou 36 caracteres do limite.</strong> Corte um trecho para guardar; o texto continua aqui.</p>
+            </div>
+          </form>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca fio-item futuro fim">
+      <span class="ponto" aria-hidden="true"></span>
+      <button class="btn cheio alto desligado" disabled>Guardar observação<span>Corte 36 caracteres</span></button>
+    </div>
+  </div></section>
+
+  <!-- ==================== Falhou ao guardar, computador ==================== -->
+  <section class="quadro" data-tela="falhou-c"><p class="legenda">A observação não foi guardada (sem rede ou erro do servidor), computador. Quem usa: professora da Escola Girassol de Exemplo. O recado fica junto do botão, onde a ação falhou, com borda escura, e é o único ponto aceso; o texto continua no campo e o botão segue ligado para tentar de novo. Regra do front para toda falha: o campo nunca é esvaziado. Falta o quadro de 404 (o acesso foi encerrado enquanto ela escrevia), em que o texto também fica. A exceção é a entrada que fecha por falta de uso (401): o aviso vem um minuto antes (inativa-c) e, se ninguém tocar, o texto não guardado se perde, para o próximo a usar o computador não ler.</p>
+  <div class="tela c ob">
+    <header class="topo escuro ceu-fundo">
+      <button class="btn sec voltar">Voltar sem guardar</button>
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: nova observação</span></h1>
+        <p>Observação de hoje, 28/11/2026</p>
+      </div>
+      <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+    </header>
+
+    <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs>
+        <clipPath id="fc-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+        <clipPath id="fc-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#fc-ce)" d="M364 82 L364 210"/>
+      <path class="no-claro" clip-path="url(#fc-cc)" d="M364 82 L364 210"/>
+    </svg>
+
+    <main class="ob-col">
+      <h2 class="r">Nova observação</h2>
+      <p>Quem lê: você e os responsáveis pela criança, na página do Benício. Profissionais de saúde não veem.</p>
+      <ol class="fio">
+        <li class="fio-item item-form">
+          <span class="ponto" aria-hidden="true"></span>
+          <form class="folha nova form" onsubmit="return false">
+            <label class="rotulo-campo" for="fc-tema">Tema</label>
+            <div class="campo" style="margin-top:8px"><input id="fc-tema" value="Rotina" autocomplete="off" aria-describedby="fc-tema-ajuda"></div>
+            <p class="ajuda" id="fc-tema-ajuda">Uma palavra ou frase curta, como Rotina ou Recreio. Até 100 caracteres.</p>
+            <label class="rotulo-campo" for="fc-texto">Observação</label>
+            <div class="campo-texto"><textarea id="fc-texto" aria-describedby="fc-cont">Chegou cansado. Fez duas pausas no canto calmo e participou da aula de artes.</textarea></div>
+            <div class="sob-campo"><p class="contador" id="fc-cont">77 de 1.000</p></div>
+          </form>
+        </li>
+        <li class="fio-item aceso fim item-falhou">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <div class="recado" role="alert"><strong>A observação não foi guardada.</strong>A conexão caiu ou o servidor não respondeu. O texto continua no campo: tente de novo daqui a pouco.</div>
+          <div class="acao"><button class="btn">Guardar observação</button></div>
+        </li>
+      </ol>
+    </main>
+  </div></section>
+
+  <!-- ==================== Falhou ao guardar, telefone (novo) ==================== -->
+  <section class="quadro" data-tela="falhou-t"><p class="legenda">Quadro novo: a observação não foi guardada, telefone. Quem usa: professora da Escola Girassol de Exemplo. No telefone a rede cai mais. O recado fica logo acima da doca, onde está o botão que falhou, e é o único ponto aceso; o texto continua no campo e "Guardar observação" segue ligado para tentar de novo.</p>
+  <div class="tela t ob-t">
+    <header class="topo escuro ceu-fundo">
+      <span class="pipa" aria-hidden="true"></span>
+      <div class="doc">
+        <h1 class="r">Benício<span class="so-leitor">: nova observação</span></h1>
+        <p>Observação de hoje, 28/11</p>
+      </div>
+      <a class="voltar-t" href="#" aria-label="Voltar sem guardar">Voltar</a>
+      <span class="ficticio">Só dado fictício</span>
+    </header>
+
+    <svg class="fio-entrada" width="390" height="844" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <clipPath id="ft-ce"><rect x="0" y="0" width="390" height="84"/></clipPath>
+        <clipPath id="ft-cc"><rect x="0" y="84" width="390" height="760"/></clipPath>
+      </defs>
+      <path class="no-escuro" clip-path="url(#ft-ce)" d="M28 66 L28 96"/>
+      <path class="no-claro" clip-path="url(#ft-cc)" d="M28 66 L28 96"/>
+    </svg>
+
+    <main>
+      <ol class="fio continua">
+        <li class="fio-item item-form">
+          <span class="ponto" aria-hidden="true"></span>
+          <form class="folha nova form" onsubmit="return false">
+            <h2 class="r">Nova observação</h2>
+            <p class="quem">Quem lê: você e os responsáveis pela criança, na página do Benício.</p>
+            <label class="rotulo-campo" for="ft-tema">Tema</label>
+            <div class="campo" style="margin-top:8px"><input id="ft-tema" value="Rotina" autocomplete="off" aria-describedby="ft-tema-ajuda"></div>
+            <p class="ajuda" id="ft-tema-ajuda">Até 100 caracteres.</p>
+            <label class="rotulo-campo" for="ft-texto">Observação</label>
+            <div class="campo-texto"><textarea id="ft-texto" aria-describedby="ft-cont">Chegou cansado. Fez duas pausas no canto calmo e participou da aula de artes.</textarea></div>
+            <div class="sob-campo"><p class="contador" id="ft-cont">77 de 1.000</p></div>
+          </form>
+        </li>
+        <li class="fio-item aceso item-falhou">
+          <span class="ponto pulsa" aria-hidden="true"></span>
+          <div class="recado" role="alert"><strong>A observação não foi guardada.</strong>A conexão caiu ou o servidor não respondeu. O texto continua no campo: tente de novo.</div>
+        </li>
+      </ol>
+    </main>
+
+    <div class="doca fio-item fim">
+      <span class="ponto" aria-hidden="true"></span>
+      <button class="btn cheio alto">Guardar observação</button>
+    </div>
+  </div></section>
+
+  <!-- ==================== A entrada vai fechar por falta de uso, computador (novo) ==================== -->
+  <section class="quadro" data-tela="inativa-c"><p class="legenda">Quadro novo: a entrada vai fechar por falta de uso, computador. Quem usa: professora da Escola Girassol de Exemplo, no computador de uso comum; ela começou uma observação e se afastou. A conta de escola fecha a entrada depois de um tempo sem uso, e a tela avisa um minuto antes. Hoje o back mantém a sessão por 30 dias corridos desde a entrada, sem renovação e sem fechar por falta de uso; a tela conta com o pedido enviado ao Kristen em 28/11. O tempo sem uso até fechar ainda não está definido, por isso a tela não diz minutos. A tela de baixo fica escurecida e sem toque, com o véu de conta-t (60-entrar.html). "Continuar aqui" é o único botão principal e volta à observação com o texto no campo; "Sair agora" sai como o "Sair" do alto. Se ninguém tocar, a entrada fecha, a tela vai para a entrada (60-entrar.html) e o texto não guardado se perde de propósito: num computador de uso comum, quem sentar depois não pode ler o que ficou no campo. É a única exceção à regra de nunca esvaziar o campo (falhou-c).</p>
+  <div class="tela c">
+    <div class="ob" inert>
+      <header class="topo escuro ceu-fundo">
+        <button class="btn sec voltar">Voltar sem guardar</button>
+        <span class="pipa" aria-hidden="true"></span>
+        <div class="doc">
+          <h1 class="r">Benício Pedrassi Ervedal<span class="so-leitor">: nova observação</span></h1>
+          <p>Observação de hoje, 28/11/2026</p>
+        </div>
+        <div class="conta"><span class="ficticio">Só dado fictício</span><span>Escola Girassol de Exemplo</span><a href="#">Sair</a></div>
+      </header>
+
+      <svg class="fio-entrada" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">
+        <defs>
+          <clipPath id="ia-ce"><rect x="0" y="0" width="1440" height="108"/></clipPath>
+          <clipPath id="ia-cc"><rect x="0" y="108" width="1440" height="792"/></clipPath>
+        </defs>
+        <path class="no-escuro" clip-path="url(#ia-ce)" d="M364 82 L364 210"/>
+        <path class="no-claro" clip-path="url(#ia-cc)" d="M364 82 L364 210"/>
+      </svg>
+
+      <main class="ob-col">
+        <h2 class="r">Nova observação</h2>
+        <p>Quem lê: você e os responsáveis pela criança, na página do Benício. Profissionais de saúde não veem.</p>
+        <ol class="fio">
+          <li class="fio-item item-form">
+            <span class="ponto" aria-hidden="true"></span>
+            <form class="folha nova form" onsubmit="return false">
+              <label class="rotulo-campo" for="ia-tema">Tema</label>
+              <div class="campo" style="margin-top:8px"><input id="ia-tema" value="Recreio" autocomplete="off" aria-describedby="ia-tema-ajuda"></div>
+              <p class="ajuda" id="ia-tema-ajuda">Uma palavra ou frase curta, como Rotina ou Recreio. Até 100 caracteres.</p>
+              <label class="rotulo-campo" for="ia-texto">Observação</label>
+              <div class="campo-texto"><textarea id="ia-texto" aria-describedby="ia-cont">Ficou no banco no começo do recreio e depois</textarea></div>
+              <div class="sob-campo"><p class="contador" id="ia-cont">44 de 1.000</p></div>
+            </form>
+          </li>
+          <li class="fio-item aceso fim confirmar">
+            <span class="ponto pulsa" aria-hidden="true"></span>
+            <button class="btn">Guardar observação</button>
+            <p>Depois de guardada, a observação não pode ser editada nem apagada.</p>
+          </li>
+        </ol>
+      </main>
+    </div>
+    <div class="veu" aria-hidden="true"></div>
+    <section class="folha saida-auto" role="alertdialog" aria-modal="true" aria-labelledby="ia-titulo" aria-describedby="ia-aviso">
+      <div class="saida-auto-cab"><h2 class="r" id="ia-titulo">A entrada vai fechar</h2><span class="ficticio">Só dado fictício</span></div>
+      <p id="ia-aviso">Esta página está parada há um tempo. Para ninguém mais abrir a página do Benício neste computador, a entrada fecha sozinha em 1 minuto.</p>
+      <p>A observação que você começou ainda não foi guardada. Se a entrada fechar, o texto se perde.</p>
+      <div class="acoes"><button class="btn">Continuar aqui</button><button class="btn fraco">Sair agora</button></div>
+    </section>
+  </div></section>
+</div>
+</body>
+</html>

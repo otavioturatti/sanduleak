@@ -1,0 +1,223 @@
+/* A tela inteira de céu (maquetes/60-entrar.html, .tela.en). Medidas do computador a partir do canto do quadro, numa
+   janela de 900 px de altura ou mais: pipa em (96, 96) com 216 de altura, a palavra da marca em cima dela com a mesma
+   largura (as duas bordas alinhadas, como no logotipo vertical de identidade/marca), título em (264, 106) com 560
+   de largura, constelação a 476 da direita em y = 72, e o corpo começando em (232, 380), onde o fio de entrada termina.
+   O alto fica em fluxo (não absoluto): título comprido empurra o corpo, e o fio de entrada acompanha.
+
+   Janela mais baixa (até 620 px): as alturas, os respiros e os tamanhos do alto encolhem junto com ela, para a folha
+   do passo da vez (os campos e o botão principal) caber inteira sem rolar. --aperto é quanto a janela tem a menos que
+   900 px (de 0 a 280); cada medida vai do valor de 900 ao de 620 em linha reta. A composição não muda.
+
+   O céu vai de ponta a ponta; a marca, a pipa, a folha e a constelação ficam no quadro de até 1440 px, centrado
+   (--quadro): numa janela larga, a folha e a constelação ficam juntas, sem um buraco de céu no meio. */
+
+/* O fio de entrada é desenhado pela cena, fora do escuro: a cor dele vem daqui */
+.cena { --cor-fio: var(--luz-2); }
+
+.tela {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: clip;
+  background-color: var(--escuro);
+  color: var(--luz);
+  --fundo-do-fio: var(--escuro);
+  --aperto: clamp(0px, 900px - 100dvh, 280px);
+  /* A altura da pipa grande; a palavra da marca tem a largura dela */
+  --pipa: calc(216px - var(--aperto) * 0.264);
+  --largura-da-pipa: calc(var(--pipa) * 236 / 408.5);
+}
+
+.quadro { position: relative; width: 100%; max-width: var(--quadro); min-height: inherit; margin-inline: auto; }
+
+/* A linha de cima, como no topo da casa da criança: a palavra da marca à esquerda e a conta à direita, as duas com o
+   meio em y = 31; o texto da última saída a 40 px da borda do quadro */
+.marca { position: absolute; left: 96px; top: calc(31px - var(--largura-da-pipa) * 150.32 / 884.85 / 2); width: var(--largura-da-pipa); height: auto; color: var(--luz); }
+.direita {
+  position: absolute;
+  right: 30px;
+  top: 11px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: var(--letra-apoio);
+  line-height: 20px;
+  color: var(--luz-2);
+}
+/* Texto sobre o céu fica chapado no escuro: estrela do fundo não encosta na letra. Quem usa fica separado da saída
+   por um fio de 1 px. */
+.direita > span:not([class]) { background: var(--escuro); }
+.direita > span:not([class]):has(+ a) { padding-right: 12px; border-right: 1px solid var(--luz-3); }
+/* Sem saída depois (a própria tela de sair), o nome fica a 48 px da borda, como o texto das saídas */
+.direita > span:not([class]):last-child { margin-right: 10px; }
+/* "Sair" e "Voltar": o mesmo botão de texto do topo da casa da criança (ui/navegacao.module.css, .acaoDoTopo) */
+.direita a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--raio);
+  background: var(--escuro);
+  color: var(--luz);
+  font-size: var(--letra-controle);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--rapido) var(--saida);
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Como os botões de texto do topo: o fundo acende um tom no mouse, no foco (com o contorno) e no dedo (na hora) */
+@media (hover: hover) and (pointer: fine) { .direita a:hover { background-color: var(--fundo-que-abre-no-escuro); } }
+.direita a:focus-visible { background-color: var(--fundo-que-abre-no-escuro); outline: 2px solid var(--luz); outline-offset: 2px; }
+.direita a:active { background-color: var(--fundo-que-abre-no-escuro); transition: none; }
+
+.pipa { position: absolute; left: 96px; top: calc(96px - var(--aperto) * 0.2); height: var(--pipa); color: var(--luz); }
+
+.alto { padding: calc(106px - var(--aperto) * 0.22) 48px 0 264px; min-height: calc(360px - var(--aperto) * 0.5286); }
+.alto > * { max-width: 560px; }
+.titulo {
+  composes: redonda from '../estilo/comum.module.css';
+  font-size: calc(52px - var(--aperto) * 0.0643);
+  line-height: calc(58px - var(--aperto) * 0.0643);
+  color: var(--luz);
+  text-wrap: balance;
+}
+.apoio {
+  margin-top: calc(14px - var(--aperto) * 0.0286);
+  font-size: calc(18px - var(--aperto) * 0.0107);
+  line-height: calc(26px - var(--aperto) * 0.0179);
+  color: var(--luz-2);
+  text-wrap: pretty;
+}
+.emFoco { animation: foco var(--foco-tempo) var(--saida) .2s both; }
+@keyframes foco { from { filter: blur(10px); opacity: .35; } to { filter: blur(0); opacity: 1; } }
+
+.constelacao { position: absolute; left: calc(100% - 476px); top: calc(72px - var(--aperto) * 0.114); }
+.corpo { position: relative; padding: calc(20px - var(--aperto) * 0.0357) 48px calc(24px - var(--aperto) * 0.0857) 232px; }
+
+/* Criar o histórico: pipa e título menores, o formulário começa em y = 290 e o fio em x = 200. A palavra da marca
+   fica a mesma das outras telas de céu; a pipa menor fica centrada debaixo dela. */
+.criar { --pipa-criar: calc(150px - var(--aperto) * 0.25); }
+.criar .pipa { top: calc(92px - var(--aperto) * 0.15); left: calc(96px + (var(--pipa) - var(--pipa-criar)) * 236 / 408.5 / 2); height: var(--pipa-criar); }
+.criar .alto { padding: calc(100px - var(--aperto) * 0.2) 48px 0 232px; min-height: calc(270px - var(--aperto) * 0.43); }
+.criar .alto > * { max-width: 690px; }
+.criar .titulo { font-size: calc(48px - var(--aperto) * 0.05); line-height: calc(56px - var(--aperto) * 0.05); }
+.criar .apoio { margin-top: 10px; }
+.criar .corpo { padding-left: 200px; }
+.criar .corpo .fio { max-width: 932px; }
+.criar .fio > li.itemTarefa { --py: calc(34px - var(--aperto) * 0.03); }
+.criar .tarefa { padding: calc(20px - var(--aperto) * 0.03) 24px calc(22px - var(--aperto) * 0.035); }
+/* Janela baixa: a constelação entra reduzida (a 0,7, com os rótulos maiores) e mais à direita, para não descer
+   até a folha da criança (Criar.tsx liga a redução abaixo de 821 px de altura) */
+@media (min-width: 720px) and (max-height: 820px) { .criar .constelacao { left: calc(100% - 344px); } }
+.criar .tarefa :is(h1, h2) { font-size: 24px; line-height: 28px; }
+
+/* O nome da criança no título: 48 px, para nome comprido caber numa linha antes da constelação */
+.espera .alto > * { max-width: 640px; }
+.espera .titulo { font-size: calc(48px - var(--aperto) * 0.05); line-height: calc(56px - var(--aperto) * 0.05); }
+
+/* Muitas crianças: o alto fica preso e só a lista rola, embaixo dele, a partir de y = 372 */
+.presa { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.presa .quadro { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.presa .principal { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.presa .alto { flex: none; min-height: calc(372px - var(--aperto) * 0.5286); }
+.presa .corpo { display: flex; flex-direction: column; flex: 1; min-height: 0; padding: 0; }
+
+/* ---------- O fio sobre o céu, com folha branca ----------
+   Os pontos e o traço claros, como .en .ponto da maquete; o ponto vazado tem o miolo no escuro. */
+.corpo .fio { width: 100%; max-width: 632px; --entre: calc(18px - var(--aperto) * 0.0214); --cor-fio: var(--luz-2); }
+.fio > li { padding-left: 32px; }
+.fio > li > span:first-child { background: var(--luz-2); color: var(--luz-2); }
+.fio > li.aceso > span:first-child { background: var(--luz); color: var(--luz); outline-color: var(--luz); }
+.fio > li.futuro { --cor-fio: var(--luz-3); }
+.fio > li.futuro > span:first-child { background: var(--escuro); border-color: var(--luz-3); }
+
+/* Passo de texto no céu */
+.fio > li.passo { --vao: 7px; }
+.passoTitulo { display: block; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--luz); }
+.passoDetalhe { display: block; font-size: var(--letra-controle); line-height: 22px; color: var(--luz-2); text-wrap: pretty; }
+/* Texto pequeno no céu fica em luz ou luz-2: luz-3 sobre uma estrela do padrão cai para 4,3 para 1 */
+.futuro .passoTitulo { color: var(--luz-2); }
+/* Janela baixa do computador: cada passo de texto vira uma linha só (o título e, ao lado, o detalhe), para a página
+   de entrar não rolar nem uns pixels (pedido do Arthur: "sem scroll na hora de logar") */
+@media (min-width: 720px) and (max-height: 800px) {
+  .fio > li.passo .passoTitulo, .fio > li.passo .passoDetalhe { display: inline; }
+  .fio > li.passo .passoDetalhe { margin-left: 10px; }
+}
+/* Com largura de sobra, a linha do passo passa da largura da folha em vez de quebrar (é texto solto no céu) */
+@media (min-width: 1024px) and (max-height: 800px) { .fio > li.passo, .fio > li.passo .passoDetalhe { white-space: nowrap; } }
+
+/* A folha do passo atual. O ponto fica no meio da linha do título: o respiro de cima mais meia linha. */
+.fio > li.itemTarefa { --py: calc(41px - var(--aperto) * 0.0286); }
+.tarefa { padding: calc(24px - var(--aperto) * 0.0214) calc(28px - var(--aperto) * 0.0143) calc(26px - var(--aperto) * 0.0286); }
+.tarefa :is(h1, h2) {
+  font-family: var(--titulo);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: calc(28px - var(--aperto) * 0.0143);
+  line-height: calc(34px - var(--aperto) * 0.0143);
+  color: var(--tinta);
+  text-wrap: balance;
+}
+.tarefa :is(h1, h2):focus { outline: none; }
+/* Só o texto corrido da folha; ajuda, nota e convite têm classe e medida próprias */
+.tarefa > p:not([class]), .tarefa form > p:not([class]) { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); text-wrap: pretty; }
+.tarefa > p:not([class]) + p:not([class]) { margin-top: 10px; }
+/* Ajuda, convite e nota que ficam soltos na folha também têm o corpo de 15 px, como nas maquetes */
+.tarefa > p[class], .tarefa > form > p[class] { font-size: var(--letra-controle); line-height: 22px; }
+.tarefa p strong { font-weight: 600; color: var(--tinta); }
+
+/* O texto de apoio da constelação: luz-2, porque luz-3 sobre uma estrela do fundo não dá 4,5 para 1 */
+.cons p span + span { color: var(--luz-2); }
+
+@media (max-width: 1023.98px) {
+  .constelacao { display: none; }
+}
+
+/* ---------- Telefone ----------
+   A palavra de 16 px a 16 da borda; a pipa de 112 centrada debaixo dela (o meio em x = 63,1) e o título a 108.
+   Na tela baixa (até 640 px), o alto encolhe como no computador: --aperto vai de 0 (844 px) a 204 (640 px). */
+@media (max-width: 719.98px) {
+  .tela { --aperto: clamp(0px, 844px - 100dvh, 204px); --pipa: calc(112px - var(--aperto) * 0.098); }
+  /* A palavra e a conta na altura do topo grande da casa da criança (o meio em y = 26) */
+  .marca { left: 16px; top: calc(18px - var(--aperto) * 0.0294); width: auto; height: 16px; }
+  .direita { right: 6px; top: 4px; gap: 8px; }
+  .direita a { min-width: 44px; min-height: 44px; }
+  /* Sem "Sair" nem "Voltar" ao lado, "Só dado fictício" fica a 16 px da borda, como o resto do alto */
+  .direita:not(:has(a)) { right: 16px; }
+  .pipa { left: calc(16px + 16px * 884.85 / 150.32 / 2 - var(--largura-da-pipa) / 2); top: calc(60px - var(--aperto) * 0.0588); }
+  .alto { padding: calc(62px - var(--aperto) * 0.0392) 16px 0 108px; min-height: calc(192px - var(--aperto) * 0.098); }
+  .alto > * { max-width: 266px; }
+  .titulo { font-size: calc(26px - var(--aperto) * 0.0147); line-height: calc(31px - var(--aperto) * 0.0147); }
+  .apoio { margin-top: 6px; font-size: var(--letra-controle); line-height: 21px; }
+  .corpo { padding: calc(20px - var(--aperto) * 0.049) 16px 16px 28px; }
+
+  .criar { --pipa-criar: 72px; }
+  .criar .pipa { top: 58px; left: calc(16px + 16px * 884.85 / 150.32 / 2 - 72px * 236 / 408.5 / 2); }
+  .criar .alto { padding: 66px 16px 0 96px; min-height: 126px; }
+  .criar .alto > * { max-width: 278px; }
+  .criar .titulo { font-size: 26px; line-height: 31px; }
+  .criar .corpo { padding-left: 28px; }
+  .criar .fio > li.itemTarefa { --py: 28px; }
+  .criar .tarefa { padding: 14px 16px; }
+  .criar .tarefa :is(h1, h2) { font-size: 22px; line-height: 28px; }
+  .criar .tarefa > p:not([class]) { margin-top: 4px; }
+
+  .espera .alto > * { max-width: 266px; }
+  .espera .titulo { font-size: 26px; line-height: 31px; }
+
+  .presa .alto { min-height: calc(192px - var(--aperto) * 0.098); padding-bottom: 20px; }
+
+  .corpo .fio { --entre: calc(14px - var(--aperto) * 0.0196); }
+  .fio > li { padding-left: 20px; }
+  .passoTitulo { font-size: var(--letra-texto); }
+  .passoDetalhe { font-size: var(--letra-apoio); line-height: 20px; }
+  .fio > li.itemTarefa { --py: calc(32px - var(--aperto) * 0.0196); }
+  .tarefa { padding: calc(18px - var(--aperto) * 0.0196) 16px; }
+  .tarefa :is(h1, h2) { font-size: 22px; line-height: 28px; }
+  .tarefa > p:not([class]), .tarefa form > p:not([class]) { font-size: var(--letra-controle); line-height: 21px; }
+  .tarefa > p[class], .tarefa > form > p[class] { line-height: 21px; }
+}

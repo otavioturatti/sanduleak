@@ -1,0 +1,382 @@
+{
+  "items": [
+    {
+      "exameId": "colesterol_hdl",
+      "nome": "Colesterol HDL",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 56,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 56,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "colesterol_ldl",
+      "nome": "Colesterol LDL",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 61,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 61,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "colesterol_total",
+      "nome": "Colesterol total",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 128,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 128,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "creatinina",
+      "nome": "Creatinina",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 0.44,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 2,
+      "pontos": [
+        {
+          "valor": 0.44,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "glicose_jejum",
+      "nome": "Glicose de jejum",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 84,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 84,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "hemacias",
+      "nome": "Hemácias (eritrócitos)",
+      "grupo": "hematologia",
+      "unidade": "milhões/mm³",
+      "ultimo": {
+        "valor": 4.1,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 4.1,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "hematocrito",
+      "nome": "Hematócrito",
+      "grupo": "hematologia",
+      "unidade": "%",
+      "ultimo": {
+        "valor": 34.2,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 34.2,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "hemoglobina",
+      "nome": "Hemoglobina",
+      "grupo": "hematologia",
+      "unidade": "g/dL",
+      "ultimo": {
+        "valor": 11.7,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 11.7,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "hemoglobina_glicada",
+      "nome": "Hemoglobina glicada (HbA1c)",
+      "grupo": "bioquimica",
+      "unidade": "%",
+      "ultimo": {
+        "valor": 5.4,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 5.4,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "insulina",
+      "nome": "Insulina de jejum",
+      "grupo": "endocrinologia",
+      "unidade": "µUI/mL",
+      "ultimo": {
+        "valor": 7.2,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 7.2,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "leucocitos",
+      "nome": "Leucócitos",
+      "grupo": "hematologia",
+      "unidade": "/mm³",
+      "ultimo": {
+        "valor": 9560,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 9560,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "neutrofilos",
+      "nome": "Neutrófilos (contagem absoluta)",
+      "grupo": "hematologia",
+      "unidade": "/mm³",
+      "ultimo": {
+        "valor": 5110,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 5110,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "plaquetas",
+      "nome": "Plaquetas",
+      "grupo": "hematologia",
+      "unidade": "/mm³",
+      "ultimo": {
+        "valor": 353000,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 353000,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "potassio",
+      "nome": "Potássio",
+      "grupo": "bioquimica",
+      "unidade": "mEq/L",
+      "ultimo": {
+        "valor": 3.9,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 3.9,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "prolactina",
+      "nome": "Prolactina",
+      "grupo": "endocrinologia",
+      "unidade": "ng/mL",
+      "ultimo": {
+        "valor": 6.8,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 6.8,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "sodio",
+      "nome": "Sódio",
+      "grupo": "bioquimica",
+      "unidade": "mEq/L",
+      "ultimo": {
+        "valor": 141,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 141,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "t4_livre",
+      "nome": "Tiroxina livre (T4 livre)",
+      "grupo": "endocrinologia",
+      "unidade": "ng/dL",
+      "ultimo": {
+        "valor": 1.32,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 2,
+      "pontos": [
+        {
+          "valor": 1.32,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "triglicerides",
+      "nome": "Triglicerídeos",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 54,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 54,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "tsh",
+      "nome": "Hormônio tireoestimulante (TSH)",
+      "grupo": "endocrinologia",
+      "unidade": "µUI/mL",
+      "ultimo": {
+        "valor": 1.42,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 2,
+      "pontos": [
+        {
+          "valor": 1.42,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "ureia",
+      "nome": "Ureia",
+      "grupo": "bioquimica",
+      "unidade": "mg/dL",
+      "ultimo": {
+        "valor": 26,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 0,
+      "pontos": [
+        {
+          "valor": 26,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    },
+    {
+      "exameId": "vcm",
+      "nome": "Volume corpuscular médio (VCM)",
+      "grupo": "hematologia",
+      "unidade": "fL",
+      "ultimo": {
+        "valor": 83.4,
+        "dataColeta": "2024-03-06"
+      },
+      "coletas": 1,
+      "casasDecimais": 1,
+      "pontos": [
+        {
+          "valor": 83.4,
+          "dataColeta": "2024-03-06"
+        }
+      ]
+    }
+  ]
+}

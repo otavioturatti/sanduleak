@@ -1,0 +1,59 @@
+/* O que vale em toda tela, tirado da paleta. Cada peça tem o próprio CSS Module; aqui fica só o reset,
+   a seleção, o foco, a barra de rolagem, o cursor de texto e o "menos movimento".
+   Superfície escura: qualquer elemento com a classe global "escuro" (topo, doca, céu inteiro). As peças leem
+   essa classe para trocar de cor, como em maquetes/fio.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Sem o destaque azulado do navegador no toque: o estado apertado é desenhado por cada peça, no tom dela
+     (src/ui/LEIA.md, "A linguagem de interação"). A propriedade herda: vale para tudo. */
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+  background-color: var(--campo);
+  color: var(--tinta);
+  /* A barra de rolagem some no campo: trilho na cor dele, alça na linha das folhas */
+  scrollbar-color: var(--borda-controle) var(--campo);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--texto);
+  font-size: var(--letra-texto);
+  line-height: 1.5;
+  color: var(--tinta);
+  background-color: var(--campo);
+  -webkit-font-smoothing: antialiased;
+}
+#raiz { min-height: inherit; }
+
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, video { display: block; max-width: 100%; }
+table { border-collapse: collapse; }
+a { color: inherit; }
+
+::selection { background: var(--forte); color: var(--branco); }
+
+/* Foco visível em tudo que recebe teclado: Petróleo forte no claro, Petróleo claro no escuro */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--forte); outline-offset: 2px; }
+.escuro :focus-visible { outline-color: var(--claro); }
+
+/* Cursor de texto e marca de lugar vazio */
+input, textarea { caret-color: var(--forte); }
+::placeholder { color: var(--tinta-3); opacity: 1; }
+
+.escuro { color: var(--luz); scrollbar-color: var(--linha-escura) var(--escuro); }
+
+/* Menos movimento: no sistema ou com ?parado=1 (capturas), tudo aparece parado e completo. */
+html.parado *, html.parado *::before, html.parado *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

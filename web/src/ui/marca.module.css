@@ -1,0 +1,20 @@
+/* A marca como máscara na cor do texto: o desenho é o arquivo de identidade/marca (copiado em
+   estilo/gerado/marca.css); a cor é a de quem usa. Nada é redesenhado aqui. */
+.pipa, .palavra, .estrela {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.pipa { aspect-ratio: var(--proporcao-pipa); -webkit-mask-image: var(--mascara-pipa); mask-image: var(--mascara-pipa); }
+.palavra { aspect-ratio: var(--proporcao-palavra); -webkit-mask-image: var(--mascara-palavra); mask-image: var(--mascara-palavra); }
+.estrela { aspect-ratio: var(--proporcao-estrela); -webkit-mask-image: var(--mascara-estrela); mask-image: var(--mascara-estrela); }
+
+/* Fecho: ao confirmar, o fio puxa a pipa. Uma vez, em menos de 1 s; a tela não espera por isso. */
+:global(.fecho) .pipa { animation: puxa .6s var(--saida) .3s 1 both; }
+@keyframes puxa { 0% { translate: 0 0; } 40% { translate: 0 -6px; } 100% { translate: 0 0; } }
