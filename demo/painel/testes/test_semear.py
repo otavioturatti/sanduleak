@@ -60,3 +60,27 @@ def test_origem_enviada(back):
     errado = semear.Pessoa("mae", base, "https://outro.exemplo", esperar=lambda s: None)
     status, _ = errado.chamar("POST", "/auth/link", {"email": errado.email, "celular": errado.celular})
     assert status == 403
+
+
+def test_celular_ficticio_fica_na_faixa_que_nao_existe():
+    # celular no Brasil é 9 seguido de 6, 7, 8 ou 9; 9 0xxx-xxxx não é de ninguém
+    for _ in range(300):
+        celular = semear.celular_ficticio()
+        assert celular.startswith("+553490") and len(celular) == 14 and celular[1:].isdigit()
+
+
+def test_preparar_cria_a_escola_com_cartao_e_aviso(back):
+    base, caixa, para_enviar, estado = back
+    acesso = semear.preparar(base, "https://demo.exemplo", caixa, _revisor(base, caixa), ROTEIRO, para_enviar,
+                             prova=b"\x89PNG\r\n\x1a\n", esperar=lambda s: None)
+    assert acesso.escola_email.endswith("@exemplo.invalid")
+    for celular in (acesso.mae_celular, acesso.prof_celular, acesso.escola_celular):
+        assert celular.startswith("+553490")
+    assert [c["tipoUsuario"] for c in estado.convites_pedidos] == ["profissional", "escola"]
+    assert estado.convites_pedidos[1]["contato"] == acesso.escola_email
+    assert [c for c, _ in estado.sobre] == [acesso.crianca_id] and estado.sobre[0][1]["conteudo"]
+    assert [c for c, _ in estado.alertas] == [acesso.crianca_id]
+    assert estado.alertas[0][1]["destinatarios"] == "todos" and estado.alertas[0][1]["texto"]
+    # o aviso sai depois do convite da escola, para ela estar entre os destinatários
+    ordem = [c for c in estado.chamadas if c[0] == "POST" and (c[1].endswith("/invites") or c[1].endswith("/alerts"))]
+    assert [c[1].rsplit("/", 1)[1] for c in ordem] == ["invites", "invites", "alerts"]

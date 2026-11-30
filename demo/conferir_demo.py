@@ -139,6 +139,19 @@ def principal():
     pontos_prof = len(serie_prof.get("pontos") or serie_prof.get("items") or [])
     passo(f"profissional: vê a curva com o ponto que a mãe conferiu ({pontos_prof} pontos)",
           status == 200 and pontos_prof == pontos_depois, (status, serie_prof))
+
+    # a escola vê o cartão da criança e o aviso da profissional, e nunca vê exame (D79)
+    if acesso.escola_email:
+        escola = semear.Pessoa("escola", API, ORIGEM, email=acesso.escola_email, celular=acesso.escola_celular)
+        entrar_por_aparelho_novo(escola)
+        status, visao = escola.chamar("GET", f"/children/{crianca}/school")
+        visao = visao if isinstance(visao, dict) else {}
+        passo("escola: vê o cartão da criança e o aviso da profissional",
+              status == 200 and bool(visao.get("sobre")) and len(visao.get("alertas") or []) >= 1, (status, visao))
+        status, _ = escola.chamar("GET", f"/children/{crianca}/exams")
+        passo(f"escola: não vê exames ({status})", status in (403, 404), status)
+    else:
+        passo("escola: o acesso reservado tem a conta da escola", False, "acesso preparado antes da escola")
     print(f"\n{sum(RESULTADOS)} de {len(RESULTADOS)} passos OK")
 
 

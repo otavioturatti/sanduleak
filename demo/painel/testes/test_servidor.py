@@ -111,3 +111,26 @@ def test_nao_baixa_laudo_do_historico_nem_fora(painel):
     assert _pedir(base + "/demo/laudos/a.pdf")[0] == 404
     assert _pedir(base + "/demo/laudos/..%2Froteiro.json")[0] == 404
     assert _pedir(base + "/demo/laudos/roteiro.json")[0] == 404
+
+
+def test_pagina_e_codigos_da_escola(painel):
+    base, estoque, caixa = painel
+    a = _acesso(1)
+    estoque.guardar(Acesso(**{**a.__dict__, "escola_email": "escola-1@exemplo.invalid",
+                              "escola_celular": "+5534900000201"}))
+    token, _ = estoque.reservar()
+    status, _, corpo = _pedir(base + f"/demo/a/{token}")
+    texto = corpo.decode("utf-8")
+    assert status == 200 and "<h2>Escola</h2>" in texto
+    assert "escola-1@exemplo.invalid" in texto and "+5534900000201" in texto
+    (caixa / "1.txt").write_text("canal: sms\npara: +5534900000201\n\nCódigo: 333333\n", encoding="utf-8")
+    msgs = json.loads(_pedir(base + f"/demo/a/{token}/codigos")[2])["mensagens"]
+    assert [m["codigo"] for m in msgs] == ["333333"]
+
+
+def test_pagina_de_acesso_antigo_sem_escola(painel):
+    base, estoque, _ = painel
+    estoque.guardar(_acesso(1))
+    token, _ = estoque.reservar()
+    texto = _pedir(base + f"/demo/a/{token}")[2].decode("utf-8")
+    assert "mae-1@exemplo.invalid" in texto and "<h2>Escola</h2>" not in texto and "$escola" not in texto

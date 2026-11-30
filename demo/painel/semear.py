@@ -19,12 +19,26 @@ from painel.estoque import Acesso
 
 PROVA = b"\x89PNG\r\n\x1a\n\x00\x00\x00\r"  # a mesma "prova" fictícia do roteiro do back: só o início de um PNG
 NOME_DA_PROFISSIONAL = "Profissional da demonstração"
+NOME_DA_ESCOLA = "Escola da demonstração"
+SOBRE_A_CRIANCA = (
+    "{nome} entende melhor frases curtas, com uma instrução de cada vez. Barulho alto e mudança de rotina sem "
+    "aviso a deixam agitada. O que acalma: um canto mais quieto e o fone abafador que fica na mochila. Ela gosta "
+    "de desenhar e costuma contar o dia pelos desenhos.")
+AVISO_PARA_A_ESCOLA = (
+    "Para a escola: nesta fase, {nome} acompanha melhor a aula quando a sequência do dia é mostrada antes, com "
+    "imagens. Se ela ficar agitada, ofereçam o canto quieto antes de insistir na tarefa. O que notarem de "
+    "diferente, registrem aqui como observação.")
 APARELHO = "painel-da-demonstracao"
 FIM_DA_LEITURA = ("aguardando_conferencia", "sem_leitura_automatica", "recusado")
 
 
 class ErroAoPreparar(Exception):
     pass
+
+
+def celular_ficticio():
+    """Celular no formato do back que não é de ninguém: no Brasil, depois do 9 vem 6, 7, 8 ou 9, e aqui vem 0."""
+    return "+553490" + f"{secrets.randbelow(10_000_000):07d}"
 
 
 class _CookieMesmoSemHttps(http.cookiejar.DefaultCookiePolicy):
@@ -40,7 +54,7 @@ class Pessoa:
         self.base = base.rstrip("/")
         self.origem = origem
         self.email = email or f"{papel}-{secrets.token_hex(4)}@exemplo.invalid"
-        self.celular = celular or "+55349" + str(10_000_000 + secrets.randbelow(89_999_999))
+        self.celular = celular or celular_ficticio()
         self.esperar = esperar
         self.tentativas = tentativas
         self._abridor = urllib.request.build_opener(
@@ -185,7 +199,8 @@ def _enviar_e_conferir(profissional, crianca, pdf, data_coleta, esperar):
 
 
 def preparar(base, origem, caixa, revisor, roteiro, para_enviar, prova=PROVA, esperar=time.sleep):
-    """Cria a mãe, a criança aprovada, a profissional com selo e o histórico com os laudos já conferidos."""
+    """Cria a mãe, a criança aprovada, a profissional com selo, o histórico com os laudos já conferidos e a
+    escola, com o cartão da criança e um aviso da profissional."""
     mae = Pessoa("mae", base, origem, esperar=esperar)
     entrar(mae, caixa)
     corpo, tipo = _multipart({"nome": roteiro["crianca"], "dataNascimento": roteiro["nascimento"]},
@@ -201,5 +216,13 @@ def preparar(base, origem, caixa, revisor, roteiro, para_enviar, prova=PROVA, es
              extra={"conselho": "CRM", "numero": "000000", "uf": "MG"})
     for rel in roteiro["historico"]:
         _enviar_e_conferir(profissional, crianca, (Path(para_enviar) / rel).read_bytes(), roteiro["datas"][rel], esperar)
+    # a escola: a mãe escreve o cartão e convida; a profissional manda o aviso depois, com a escola já dentro
+    nome = roteiro["crianca"].split()[0]
+    mae.exigir(201, "POST", f"/children/{crianca}/about", corpo={"conteudo": SOBRE_A_CRIANCA.format(nome=nome)})
+    escola = Pessoa("escola", base, origem, esperar=esperar)
+    _aceitar_convite(mae, crianca, escola, "escola", "essencial", caixa, NOME_DA_ESCOLA)
+    profissional.exigir(201, "POST", f"/children/{crianca}/alerts",
+                        corpo={"texto": AVISO_PARA_A_ESCOLA.format(nome=nome), "destinatarios": "todos"})
     return Acesso(mae_email=mae.email, mae_celular=mae.celular, prof_email=profissional.email,
-                  prof_celular=profissional.celular, crianca_id=crianca, criado_em=time.time())
+                  prof_celular=profissional.celular, crianca_id=crianca, criado_em=time.time(),
+                  escola_email=escola.email, escola_celular=escola.celular)

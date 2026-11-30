@@ -15,6 +15,8 @@ class Acesso:
     prof_celular: str
     crianca_id: str
     criado_em: float
+    escola_email: str = ""
+    escola_celular: str = ""
 
 
 class Estoque:

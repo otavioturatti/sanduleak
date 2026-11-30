@@ -3,7 +3,7 @@
 Rotas:
     GET  /demo/                     explica a demonstração e tem o botão para começar
     POST /demo/acessos              reserva um acesso pronto e redireciona para a página dele
-    GET  /demo/a/<token>            contatos da mãe e da profissional, laudos de exemplo e avisos
+    GET  /demo/a/<token>            contatos da mãe, da profissional e da escola, laudos e avisos
     GET  /demo/a/<token>/codigos    os avisos desse acesso (link de entrada e códigos), em JSON
     GET  /demo/laudos/<arquivo>.pdf um dos laudos fictícios que o jurado envia
     GET  /demo/painel.css, /demo/painel.js
@@ -29,6 +29,21 @@ CABECALHOS_DE_SEGURANCA = {
     "Referrer-Policy": "no-referrer",
     "Cache-Control": "no-store",
 }
+
+
+def _bloco_da_escola(acesso):
+    """A terceira conta; acessos preparados antes da escola entrar na demonstração não têm."""
+    if not acesso.escola_email:
+        return ""
+    return "\n".join([
+        "    <article>",
+        "      <h2>Escola</h2>",
+        "      <dl>",
+        f"        <dt>E-mail</dt><dd><code>{html.escape(acesso.escola_email)}</code></dd>",
+        f"        <dt>Celular</dt><dd><code>{html.escape(acesso.escola_celular)}</code></dd>",
+        "      </dl>",
+        "    </article>",
+    ])
 
 
 def _modelo(nome):
@@ -115,7 +130,8 @@ class Tratador(BaseHTTPRequestHandler):
             if acesso is None or sufixo not in ("", "codigos"):
                 return self._enviar(404, "não encontrado", "text/plain; charset=utf-8")
             if sufixo == "codigos":
-                contatos = {acesso.mae_email, acesso.mae_celular, acesso.prof_email, acesso.prof_celular}
+                contatos = {acesso.mae_email, acesso.mae_celular, acesso.prof_email, acesso.prof_celular,
+                            acesso.escola_email, acesso.escola_celular} - {""}
                 avisos = caixa_de_saida.mensagens(servidor.caixa, contatos, desde=acesso.criado_em)
                 return self._enviar(200, json.dumps({"mensagens": avisos}, ensure_ascii=False),
                                     "application/json; charset=utf-8")
@@ -124,6 +140,7 @@ class Tratador(BaseHTTPRequestHandler):
             return self._pagina(200, "acesso.html", token=html.escape(token), app=html.escape(servidor.endereco_do_app),
                                 mae_email=html.escape(acesso.mae_email), mae_celular=html.escape(acesso.mae_celular),
                                 prof_email=html.escape(acesso.prof_email), prof_celular=html.escape(acesso.prof_celular),
+                                escola=_bloco_da_escola(acesso),
                                 laudos=laudos)
         return self._enviar(404, "não encontrado", "text/plain; charset=utf-8")
 

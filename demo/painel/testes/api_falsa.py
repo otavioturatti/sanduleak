@@ -27,6 +27,9 @@ class Estado:
         self.fila.append({"itemId": "antigo", "tipo": "vinculo", "subjectId": str(uuid.uuid4()), "nome": None,
                           "criadoEm": "2026-11-01T00:00:00+00:00", "provas": []})
         self.confirmacoes = []
+        self.convites_pedidos = []
+        self.sobre = []
+        self.alertas = []
         self.trava = threading.Lock()
 
     def mensagem(self, canal, para, texto):
@@ -113,6 +116,7 @@ def criar(caixa: Path):
                 estado.decisoes.append((partes[1], corpo))
                 return self._responder(204)
             if partes[0] == "children" and partes[-1] == "invites":
+                estado.convites_pedidos.append(corpo)
                 token = secrets.token_hex(8)
                 estado.convites[token] = {"contato": corpo["contato"], "passo": 0}
                 estado.mensagem("email", corpo["contato"], f"Convite: https://demo.exemplo/convite#c={token}")
@@ -128,6 +132,12 @@ def criar(caixa: Path):
                     return self._responder(202, {"precisaCodigo": True, "canal": "sms"})
                 estado.mensagem("email", convite["contato"], f"Código: {_codigo()}")
                 return self._responder(202)
+            if partes[0] == "children" and partes[-1] == "about" and metodo == "POST":
+                estado.sobre.append((partes[1], corpo))
+                return self._responder(201, {"versaoId": str(uuid.uuid4())})
+            if partes[0] == "children" and partes[-1] == "alerts" and metodo == "POST":
+                estado.alertas.append((partes[1], corpo))
+                return self._responder(201, {"alertId": str(uuid.uuid4())})
             if partes[0] == "children" and partes[-1] == "documents":
                 return self._responder(202, {"documentId": str(uuid.uuid4())})
             if partes[0] == "documents" and len(partes) == 2:

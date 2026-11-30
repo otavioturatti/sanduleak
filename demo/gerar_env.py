@@ -36,7 +36,7 @@ def _valores(dominio):
         modo = {"ORIGEM": f"https://{dominio}", "COOKIE_SEGURO": "true", "AMBIENTE": "Production",
                 "SITE": dominio, "PORTA_HTTP": "80", "PORTA_HTTPS": "443", "PAINEL_ALVO": "40"}
     contatos = {"REVISOR_EMAIL": f"demo-revisor-{secrets.token_hex(3)}@exemplo.invalid",
-                "REVISOR_CELULAR": "+55349" + str(10_000_000 + secrets.randbelow(89_999_999)),
+                "REVISOR_CELULAR": "+553490" + f"{secrets.randbelow(10_000_000):07d}",
                 # o back conta as entradas pelo IP da conexão, e atrás do Caddy todos chegam com o mesmo IP
                 "LIMITE_LOGIN": "120"}
     return {**segredos, **modo, **contatos}

@@ -8,10 +8,11 @@ Projeto inscrito no Hack Brasil 2026, trilha Saúde & bem-estar. Todo dado deste
 
 ## Experimente
 
-A demonstração no ar fica em `https://demo.sanduleak.org/demo/`. Ela dá um acesso só seu, com duas contas
-(a mãe e a profissional) e uma criança fictícia que já tem dois laudos no histórico. Os códigos de entrada,
-que no produto chegariam por e-mail ou SMS, aparecem na própria página da demonstração. Baixe um dos laudos
-de exemplo, envie, veja a leitura, confira os itens em dúvida e veja a curva.
+A demonstração no ar fica em `https://demo.sanduleak.org/demo/`. Ela dá um acesso só seu, com três contas
+(a mãe, a profissional e a escola) e uma criança fictícia que já tem dois laudos no histórico. Os códigos de
+entrada, que no produto chegariam por e-mail ou SMS, aparecem na própria página da demonstração. Baixe um dos
+laudos de exemplo, envie, veja a leitura, confira os itens em dúvida e veja a curva. Como escola, veja o
+cartão da criança e o aviso da profissional: a escola nunca vê exames.
 
 ### Na sua máquina
 
