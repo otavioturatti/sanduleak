@@ -1,0 +1,264 @@
+{
+  "versao": "0.1.0",
+  "grupos": {
+    "hematologia": "Hematologia",
+    "bioquimica": "Bioquímica",
+    "endocrinologia": "Endocrinologia",
+    "monitoramento_terapeutico": "Monitoramento terapêutico",
+    "vitaminas_minerais": "Vitaminas e minerais"
+  },
+  "exames": [
+    {
+      "id": "glicose_jejum",
+      "nome": "Glicose de jejum",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "hemoglobina_glicada",
+      "nome": "Hemoglobina glicada (HbA1c)",
+      "grupo": "bioquimica",
+      "unidade_padrao": "%",
+      "casas_decimais": 1
+    },
+    {
+      "id": "insulina",
+      "nome": "Insulina de jejum",
+      "grupo": "endocrinologia",
+      "unidade_padrao": "µUI/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "colesterol_total",
+      "nome": "Colesterol total",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "colesterol_hdl",
+      "nome": "Colesterol HDL",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "colesterol_ldl",
+      "nome": "Colesterol LDL",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "triglicerides",
+      "nome": "Triglicerídeos",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "prolactina",
+      "nome": "Prolactina",
+      "grupo": "endocrinologia",
+      "unidade_padrao": "ng/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "tgo",
+      "nome": "Aspartato aminotransferase (AST, TGO)",
+      "grupo": "bioquimica",
+      "unidade_padrao": "U/L",
+      "casas_decimais": 0
+    },
+    {
+      "id": "tgp",
+      "nome": "Alanina aminotransferase (ALT, TGP)",
+      "grupo": "bioquimica",
+      "unidade_padrao": "U/L",
+      "casas_decimais": 0
+    },
+    {
+      "id": "ggt",
+      "nome": "Gama-glutamiltransferase (GGT)",
+      "grupo": "bioquimica",
+      "unidade_padrao": "U/L",
+      "casas_decimais": 0
+    },
+    {
+      "id": "fosfatase_alcalina",
+      "nome": "Fosfatase alcalina",
+      "grupo": "bioquimica",
+      "unidade_padrao": "U/L",
+      "casas_decimais": 0
+    },
+    {
+      "id": "bilirrubina_total",
+      "nome": "Bilirrubina total",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 2
+    },
+    {
+      "id": "hemacias",
+      "nome": "Hemácias (eritrócitos)",
+      "grupo": "hematologia",
+      "unidade_padrao": "milhões/mm³",
+      "casas_decimais": 2
+    },
+    {
+      "id": "hemoglobina",
+      "nome": "Hemoglobina",
+      "grupo": "hematologia",
+      "unidade_padrao": "g/dL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "hematocrito",
+      "nome": "Hematócrito",
+      "grupo": "hematologia",
+      "unidade_padrao": "%",
+      "casas_decimais": 1
+    },
+    {
+      "id": "vcm",
+      "nome": "Volume corpuscular médio (VCM)",
+      "grupo": "hematologia",
+      "unidade_padrao": "fL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "leucocitos",
+      "nome": "Leucócitos",
+      "grupo": "hematologia",
+      "unidade_padrao": "/mm³",
+      "casas_decimais": 0
+    },
+    {
+      "id": "neutrofilos",
+      "nome": "Neutrófilos (contagem absoluta)",
+      "grupo": "hematologia",
+      "unidade_padrao": "/mm³",
+      "casas_decimais": 0
+    },
+    {
+      "id": "plaquetas",
+      "nome": "Plaquetas",
+      "grupo": "hematologia",
+      "unidade_padrao": "/mm³",
+      "casas_decimais": 0
+    },
+    {
+      "id": "tsh",
+      "nome": "Hormônio tireoestimulante (TSH)",
+      "grupo": "endocrinologia",
+      "unidade_padrao": "µUI/mL",
+      "casas_decimais": 2
+    },
+    {
+      "id": "t4_livre",
+      "nome": "Tiroxina livre (T4 livre)",
+      "grupo": "endocrinologia",
+      "unidade_padrao": "ng/dL",
+      "casas_decimais": 2
+    },
+    {
+      "id": "creatinina",
+      "nome": "Creatinina",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 2
+    },
+    {
+      "id": "ureia",
+      "nome": "Ureia",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "sodio",
+      "nome": "Sódio",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mEq/L",
+      "casas_decimais": 0
+    },
+    {
+      "id": "potassio",
+      "nome": "Potássio",
+      "grupo": "bioquimica",
+      "unidade_padrao": "mEq/L",
+      "casas_decimais": 1
+    },
+    {
+      "id": "acido_valproico",
+      "nome": "Ácido valproico (nível sérico)",
+      "grupo": "monitoramento_terapeutico",
+      "unidade_padrao": "µg/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "carbamazepina",
+      "nome": "Carbamazepina (nível sérico)",
+      "grupo": "monitoramento_terapeutico",
+      "unidade_padrao": "µg/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "amonia",
+      "nome": "Amônia",
+      "grupo": "bioquimica",
+      "unidade_padrao": "µmol/L",
+      "casas_decimais": 0
+    },
+    {
+      "id": "ferritina",
+      "nome": "Ferritina",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "ng/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "ferro_serico",
+      "nome": "Ferro sérico",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "µg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "vitamina_d",
+      "nome": "25-hidroxivitamina D",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "ng/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "vitamina_b12",
+      "nome": "Vitamina B12",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "pg/mL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "acido_folico",
+      "nome": "Ácido fólico (folato sérico)",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "ng/mL",
+      "casas_decimais": 1
+    },
+    {
+      "id": "zinco",
+      "nome": "Zinco",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "µg/dL",
+      "casas_decimais": 0
+    },
+    {
+      "id": "calcio",
+      "nome": "Cálcio total",
+      "grupo": "vitaminas_minerais",
+      "unidade_padrao": "mg/dL",
+      "casas_decimais": 1
+    }
+  ]
+}

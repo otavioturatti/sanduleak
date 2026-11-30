@@ -1,0 +1,4 @@
+*
+!ia/
+ia/**/__pycache__
+ia/**/testes

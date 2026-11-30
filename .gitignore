@@ -1,0 +1,34 @@
+# Segredos e dados locais
+.env
+*.env
+!.env.exemplo
+demo/.env
+demo/dados/
+backend/deploy/.env
+backend/deploy/caixa-de-saida/
+
+# PDF só os laudos fictícios do acervo
+*.pdf
+!demo/acervo/**/*.pdf
+!ia/simulador/acervo/**/*.pdf
+!poc/laudos-sinteticos/lote_nunca_visto_2/laudos/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Node
+node_modules/
+web/dist/
+
+# .NET
+bin/
+obj/
+*.user
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

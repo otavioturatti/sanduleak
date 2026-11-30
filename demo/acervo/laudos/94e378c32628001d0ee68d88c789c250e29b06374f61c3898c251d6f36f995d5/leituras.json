@@ -1,0 +1,452 @@
+[
+  {
+    "rodada": "R-20261121-340",
+    "versoes": {
+      "leitura": "0.1.0",
+      "modelo": "Qwen/Qwen3.5-4B",
+      "servidor_do_modelo": "vLLM 0.34.0",
+      "pedido": "3",
+      "regras": "2",
+      "catalogo": "0.1.0"
+    },
+    "documento": {
+      "laboratorio": "Laboratório Central do Hospital Universitário Dalvorim",
+      "paciente": "Aurora Fontarel Ourivel",
+      "data_coleta": {
+        "valor": "2025-08-29",
+        "situacao": "aceitar",
+        "motivos": [],
+        "ajustes": [
+          "data_normalizada"
+        ]
+      },
+      "data_liberacao": "2025-09-01"
+    },
+    "paginas": [
+      {
+        "numero": 1,
+        "estado": "pronta",
+        "endireitada": false,
+        "itens": [
+          {
+            "ordem": 1,
+            "impresso": {
+              "exame": "GLICEMIA DE JEJUM",
+              "valor": "83",
+              "unidade": "mg/dL",
+              "referencia": "70 a 99"
+            },
+            "exame_id": "glicose_jejum",
+            "valor": 83.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 83.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 2,
+            "impresso": {
+              "exame": "HEMOGLOBINA GLICOSILADA (HbA1c)",
+              "valor": "5,6",
+              "unidade": "%",
+              "referencia": "4,0 a 5,6"
+            },
+            "exame_id": null,
+            "valor": 5.6,
+            "unidade": "%",
+            "valor_padrao": null,
+            "unidade_padrao": null,
+            "situacao": "confirmar",
+            "motivos": [
+              "nome_nao_reconhecido"
+            ],
+            "ajustes": []
+          },
+          {
+            "ordem": 3,
+            "impresso": {
+              "exame": "COLESTEROL TOTAL",
+              "valor": "145",
+              "unidade": "mg/dL",
+              "referencia": "Desejável: Menor que 170"
+            },
+            "exame_id": "colesterol_total",
+            "valor": 145.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 145.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 4,
+            "impresso": {
+              "exame": "COLESTEROL HDL",
+              "valor": "58",
+              "unidade": "mg/dL",
+              "referencia": "Desejável: Maior que 45"
+            },
+            "exame_id": "colesterol_hdl",
+            "valor": 58.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 58.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 5,
+            "impresso": {
+              "exame": "COLESTEROL LDL",
+              "valor": "68",
+              "unidade": "mg/dL",
+              "referencia": "Desejável: Menor que 110"
+            },
+            "exame_id": "colesterol_ldl",
+            "valor": 68.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 68.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 6,
+            "impresso": {
+              "exame": "TRIGLICÉRIDES",
+              "valor": "94",
+              "unidade": "mg/dL",
+              "referencia": "Desejável: Menor que 90"
+            },
+            "exame_id": "triglicerides",
+            "valor": 94.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 94.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 7,
+            "impresso": {
+              "exame": "TRANSAMINASE GLUTÂMICO-OXALACÉTICA (TGO)",
+              "valor": "35",
+              "unidade": "U/L",
+              "referencia": "Até 40"
+            },
+            "exame_id": null,
+            "valor": 35.0,
+            "unidade": "U/L",
+            "valor_padrao": null,
+            "unidade_padrao": null,
+            "situacao": "confirmar",
+            "motivos": [
+              "nome_nao_reconhecido"
+            ],
+            "ajustes": []
+          },
+          {
+            "ordem": 8,
+            "impresso": {
+              "exame": "TRANSAMINASE GLUTÂMICO-PIRÚVICA (TGP)",
+              "valor": "21",
+              "unidade": "U/L",
+              "referencia": "Até 35"
+            },
+            "exame_id": null,
+            "valor": 21.0,
+            "unidade": "U/L",
+            "valor_padrao": null,
+            "unidade_padrao": null,
+            "situacao": "confirmar",
+            "motivos": [
+              "nome_nao_reconhecido"
+            ],
+            "ajustes": []
+          },
+          {
+            "ordem": 9,
+            "impresso": {
+              "exame": "GAMA-GLUTAMIL TRANSFERASE (GAMA GT)",
+              "valor": "17",
+              "unidade": "U/L",
+              "referencia": "5 a 25"
+            },
+            "exame_id": null,
+            "valor": 17.0,
+            "unidade": "U/L",
+            "valor_padrao": null,
+            "unidade_padrao": null,
+            "situacao": "confirmar",
+            "motivos": [
+              "nome_nao_reconhecido"
+            ],
+            "ajustes": []
+          },
+          {
+            "ordem": 10,
+            "impresso": {
+              "exame": "CREATININA",
+              "valor": "0,40",
+              "unidade": "mg/dL",
+              "referencia": "0,30 a 0,70"
+            },
+            "exame_id": "creatinina",
+            "valor": 0.4,
+            "unidade": "mg/dL",
+            "valor_padrao": 0.4,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 11,
+            "impresso": {
+              "exame": "UREIA",
+              "valor": "21",
+              "unidade": "mg/dL",
+              "referencia": "11 a 36"
+            },
+            "exame_id": "ureia",
+            "valor": 21.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 21.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 12,
+            "impresso": {
+              "exame": "SÓDIO",
+              "valor": "137",
+              "unidade": "mEq/L",
+              "referencia": "136 a 145"
+            },
+            "exame_id": "sodio",
+            "valor": 137.0,
+            "unidade": "mEq/L",
+            "valor_padrao": 137.0,
+            "unidade_padrao": "mEq/L",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 13,
+            "impresso": {
+              "exame": "POTÁSSIO",
+              "valor": "4,8",
+              "unidade": "mEq/L",
+              "referencia": "3,5 a 5,1"
+            },
+            "exame_id": "potassio",
+            "valor": 4.8,
+            "unidade": "mEq/L",
+            "valor_padrao": 4.8,
+            "unidade_padrao": "mEq/L",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 14,
+            "impresso": {
+              "exame": "Eritrócitos",
+              "valor": "4,42",
+              "unidade": "milhões/mm³",
+              "referencia": "4,00 a 5,20"
+            },
+            "exame_id": "hemacias",
+            "valor": 4.42,
+            "unidade": "milhões/mm³",
+            "valor_padrao": 4.42,
+            "unidade_padrao": "milhões/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 15,
+            "impresso": {
+              "exame": "Hemoglobina",
+              "valor": "13,0",
+              "unidade": "g/dL",
+              "referencia": "11,5 a 15,5"
+            },
+            "exame_id": "hemoglobina",
+            "valor": 13.0,
+            "unidade": "g/dL",
+            "valor_padrao": 13.0,
+            "unidade_padrao": "g/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 16,
+            "impresso": {
+              "exame": "Hematócrito",
+              "valor": "38,3",
+              "unidade": "%",
+              "referencia": "35,0 a 45,0"
+            },
+            "exame_id": "hematocrito",
+            "valor": 38.3,
+            "unidade": "%",
+            "valor_padrao": 38.3,
+            "unidade_padrao": "%",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 17,
+            "impresso": {
+              "exame": "VCM",
+              "valor": "86,7",
+              "unidade": "fL",
+              "referencia": "77,0 a 95,0"
+            },
+            "exame_id": "vcm",
+            "valor": 86.7,
+            "unidade": "fL",
+            "valor_padrao": 86.7,
+            "unidade_padrao": "fL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 18,
+            "impresso": {
+              "exame": "Leucócitos totais",
+              "valor": "7.850",
+              "unidade": "/mm³",
+              "referencia": "4.500 a 13.500"
+            },
+            "exame_id": "leucocitos",
+            "valor": 7850.0,
+            "unidade": "/mm³",
+            "valor_padrao": 7850.0,
+            "unidade_padrao": "/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 19,
+            "impresso": {
+              "exame": "Neutrófilos",
+              "valor": "3.490",
+              "unidade": "/mm³",
+              "referencia": "1.500 a 8.000"
+            },
+            "exame_id": "neutrofilos",
+            "valor": 3490.0,
+            "unidade": "/mm³",
+            "valor_padrao": 3490.0,
+            "unidade_padrao": "/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 20,
+            "impresso": {
+              "exame": "Plaquetas",
+              "valor": "252",
+              "unidade": "mil/mm³",
+              "referencia": "150 a 450"
+            },
+            "exame_id": "plaquetas",
+            "valor": 252.0,
+            "unidade": "mil/mm³",
+            "valor_padrao": 252000.0,
+            "unidade_padrao": "/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 21,
+            "impresso": {
+              "exame": "INSULINA BASAL",
+              "valor": "5,9",
+              "unidade": "mUI/L",
+              "referencia": "2,6 a 24,9"
+            },
+            "exame_id": "insulina",
+            "valor": 5.9,
+            "unidade": "mUI/L",
+            "valor_padrao": 5.9,
+            "unidade_padrao": "µUI/mL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 22,
+            "impresso": {
+              "exame": "PROLACTINA",
+              "valor": "61,7",
+              "unidade": "ng/mL",
+              "referencia": "4,8 a 23,3"
+            },
+            "exame_id": "prolactina",
+            "valor": 61.7,
+            "unidade": "ng/mL",
+            "valor_padrao": 61.7,
+            "unidade_padrao": "ng/mL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 23,
+            "impresso": {
+              "exame": "HORMÔNIO TIREOESTIMULANTE (TSH)",
+              "valor": "1,80",
+              "unidade": "mUI/L",
+              "referencia": "0,64 a 6,27"
+            },
+            "exame_id": "tsh",
+            "valor": 1.8,
+            "unidade": "mUI/L",
+            "valor_padrao": 1.8,
+            "unidade_padrao": "µUI/mL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          },
+          {
+            "ordem": 24,
+            "impresso": {
+              "exame": "TIROXINA LIVRE (T4 LIVRE)",
+              "valor": "1,03",
+              "unidade": "ng/dL",
+              "referencia": "0,80 a 1,70"
+            },
+            "exame_id": "t4_livre",
+            "valor": 1.03,
+            "unidade": "ng/dL",
+            "valor_padrao": 1.03,
+            "unidade_padrao": "ng/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": []
+          }
+        ],
+        "tempo_total_s": 88.976
+      }
+    ]
+  }
+]

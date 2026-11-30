@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu acesso à demonstração</title>
+<link rel="stylesheet" href="/demo/painel.css">
+<script src="/demo/painel.js" defer></script>
+</head>
+<body>
+<header class="faixa"><p class="marca">Sanduleak</p></header>
+<main>
+  <h1>Seu acesso</h1>
+  <p class="destaque">Guarde o endereço desta página: ele é o seu acesso. Abra o app numa outra aba e entre com
+    o e-mail e o celular de uma das contas.</p>
+  <p><a class="botao" href="$app" target="_blank" rel="noopener noreferrer">Abrir o app</a></p>
+
+  <section class="contas">
+    <article>
+      <h2>Mãe</h2>
+      <dl>
+        <dt>E-mail</dt><dd><code>$mae_email</code></dd>
+        <dt>Celular</dt><dd><code>$mae_celular</code></dd>
+      </dl>
+    </article>
+    <article>
+      <h2>Profissional</h2>
+      <dl>
+        <dt>E-mail</dt><dd><code>$prof_email</code></dd>
+        <dt>Celular</dt><dd><code>$prof_celular</code></dd>
+      </dl>
+    </article>
+  </section>
+
+  <section>
+    <h2>Laudos para enviar</h2>
+    <p>São da mesma criança, de datas mais novas que as do histórico. Quem envia o laudo confere a leitura, e
+      os valores conferidos entram na curva.</p>
+    <ul class="laudos">
+$laudos
+    </ul>
+  </section>
+
+  <section>
+    <h2>Link de entrada e códigos</h2>
+    <p>Aparecem aqui assim que o app os envia. A página atualiza sozinha.</p>
+    <div id="avisos" data-token="$token" aria-live="polite"><p class="vazio">Nenhum aviso ainda.</p></div>
+  </section>
+</main>
+</body>
+</html>

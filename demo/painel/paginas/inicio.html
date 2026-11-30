@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração do Sanduleak</title>
+<link rel="stylesheet" href="/demo/painel.css">
+</head>
+<body>
+<header class="faixa"><p class="marca">Sanduleak</p></header>
+<main>
+  <h1>Experimente o Sanduleak</h1>
+  <p class="destaque">Você recebe um acesso só seu: a conta de uma mãe e a de uma profissional, com uma criança
+    que já tem dois laudos de exame no histórico. Tudo aqui é fictício.</p>
+  <ol class="passos">
+    <li>Clique em começar.</li>
+    <li>Entre no app como a mãe ou como a profissional. O link de entrada e os códigos, que no produto chegariam
+      por e-mail e SMS, aparecem na página do seu acesso.</li>
+    <li>Baixe um dos laudos de exemplo e envie pelo app.</li>
+    <li>Veja o que foi lido, confira os itens em dúvida e veja a curva de cada exame.</li>
+  </ol>
+  <form method="post" action="/demo/acessos">
+    <button type="submit">Começar</button>
+  </form>
+  <aside class="nota">
+    <p>A leitura que aparece foi feita antes, pelo motor de leitura de verdade, nesses mesmos laudos fictícios.
+      Ela chega ao app pelo mesmo contrato do serviço real. O motor, com a caixa isolada que abre cada arquivo,
+      está no <a href="$repositorio">repositório do projeto</a>.</p>
+    <p>O sistema mostra e nunca indica: não diz se um valor é bom ou ruim nem recomenda nada.</p>
+  </aside>
+</main>
+</body>
+</html>

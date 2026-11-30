@@ -1,0 +1,7 @@
+*
+!web/
+!identidade/
+!demo/Caddyfile
+!demo/web-provisorio/
+web/node_modules
+web/dist

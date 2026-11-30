@@ -1,0 +1,30 @@
+# {$SITE}: o domínio da demo (HTTPS automático) ou "http://:80" na máquina de quem testa.
+{$SITE} {
+	encode gzip
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+	}
+
+	# a API e o front na mesma origem: o back não tem CORS
+	handle /api/* {
+		reverse_proxy api:8080
+	}
+
+	handle /demo* {
+		reverse_proxy painel:8200
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Outros sites desta máquina (por exemplo, a página do projeto), em arquivos *.caddy de uma pasta de fora
+# do repositório, montada em /etc/caddy/extra (EXTRAS_CADDY no .env). Sem arquivos lá, nada muda.
+import /etc/caddy/extra/*.caddy

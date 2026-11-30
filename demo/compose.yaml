@@ -1,0 +1,164 @@
+# Pilha da demonstração do Sanduleak: só dado fictício.
+#   python demo/gerar_env.py --local          (ou --dominio <nome> na máquina da demo)
+#   docker compose -f demo/compose.yaml --env-file demo/.env up -d --build
+# Só o Caddy publica portas. A leitura vem do simulador, que devolve as leituras gravadas pelo motor de
+# verdade nos laudos fictícios do acervo, pelo mesmo contrato do módulo de ingestão.
+name: sanduleak-demo
+
+x-banco: &banco
+  ConnectionStrings__App: Host=postgres;Database=sanduleak;Username=sanduleak_app;Password=${SENHA_APP}
+  ConnectionStrings__Review: Host=postgres;Database=sanduleak;Username=sanduleak_review;Password=${SENHA_REVIEW}
+
+x-api: &api
+  ASPNETCORE_ENVIRONMENT: ${AMBIENTE:?gere o demo/.env com demo/gerar_env.py}
+  App__Origem: ${ORIGEM}
+  App__ChaveDeIndice: ${CHAVE_DE_INDICE}
+  Sessao__CookieSeguro: ${COOKIE_SEGURO}
+  <<: *banco
+  S3__Endpoint: http://s3:8333
+  S3__AccessKey: ${S3_ACCESS_KEY}
+  S3__SecretKey: ${S3_SECRET_KEY}
+  Ingestao__Url: http://simulador:8120
+  Ingestao__Codigo: ${INGESTAO_CODIGO}
+  Avisos__Pasta: /caixa-de-saida
+  Limites__PedidosDeLoginPorMinuto: ${LIMITE_LOGIN}
+  # quem envia confere: a mãe confere o laudo que enviou e o valor conferido vai para a curva (D75).
+  # Ligada, esta chave esconde a leitura do laudo da família até uma profissional validar (D17).
+  Documentos__ExigirValidacaoDocumentoFamilia: "false"
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sanduleak_admin
+      POSTGRES_PASSWORD: ${SENHA_ADMIN}
+      POSTGRES_DB: sanduleak
+      SENHA_OWNER: ${SENHA_OWNER}
+      SENHA_APP: ${SENHA_APP}
+      SENHA_WORKER: ${SENHA_WORKER}
+      SENHA_REVIEW: ${SENHA_REVIEW}
+      SENHA_AUDIT: ${SENHA_AUDIT}
+    volumes:
+      - ../backend/deploy/postgres/initdb:/docker-entrypoint-initdb.d:ro
+      - ../backend/deploy/postgres/sql:/sanduleak-sql:ro
+      - dados-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sanduleak_admin -d sanduleak"]
+      interval: 2s
+      retries: 30
+
+  s3:
+    image: chrislusf/seaweedfs:4.55
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/iniciar.sh"]
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    volumes:
+      - ../backend/deploy/seaweedfs/iniciar.sh:/iniciar.sh:ro
+      - dados-s3:/data
+
+  caixa-de-saida:
+    # passo único: o volume nasce do root, e a API e o worker rodam como o usuário 1654 da imagem do .NET
+    image: busybox:1.37
+    command: ["sh", "-c", "chown 1654:1654 /caixa-de-saida && chmod 755 /caixa-de-saida"]
+    volumes:
+      - caixa-de-saida:/caixa-de-saida
+
+  migrar:
+    # usa a imagem que o serviço api compila; nunca tenta baixar
+    image: sanduleak-demo-api
+    pull_policy: never
+    command: ["migrar"]
+    environment:
+      ConnectionStrings__Owner: Host=postgres;Database=sanduleak;Username=sanduleak_owner;Password=${SENHA_OWNER}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  revisor:
+    # passo único: a conta de revisor que o painel usa para aprovar vínculo e selo dos acessos fictícios.
+    # Numa segunda subida ela já existe e o passo termina com erro, sem efeito no resto.
+    image: sanduleak-demo-api
+    pull_policy: never
+    command: ["criar-revisor", "${REVISOR_EMAIL}", "${REVISOR_CELULAR}"]
+    environment: *api
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+
+  simulador:
+    build: { context: .., dockerfile: demo/simulador.Dockerfile }
+    restart: unless-stopped
+    command: ["--endereco", "0.0.0.0", "--porta", "8120", "--acervo", "/acervo", "--velocidade", "20"]
+    environment:
+      INGESTAO_CODIGO: ${INGESTAO_CODIGO}
+    volumes:
+      - ./acervo:/acervo:ro
+
+  api:
+    build: { context: ../backend, dockerfile: src/Sanduleak.Api/Dockerfile }
+    image: sanduleak-demo-api
+    restart: unless-stopped
+    environment: *api
+    volumes:
+      - caixa-de-saida:/caixa-de-saida
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+      caixa-de-saida: { condition: service_completed_successfully }
+      s3: { condition: service_started }
+      simulador: { condition: service_started }
+
+  worker:
+    build: { context: ../backend, dockerfile: src/Sanduleak.Worker/Dockerfile }
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__Worker: Host=postgres;Database=sanduleak;Username=sanduleak_worker;Password=${SENHA_WORKER}
+      ConnectionStrings__AuditReader: Host=postgres;Database=sanduleak;Username=sanduleak_audit_reader;Password=${SENHA_AUDIT}
+      Ingestao__Url: http://simulador:8120
+      Ingestao__Codigo: ${INGESTAO_CODIGO}
+      Avisos__Pasta: /caixa-de-saida
+    volumes:
+      - caixa-de-saida:/caixa-de-saida
+    depends_on:
+      migrar: { condition: service_completed_successfully }
+      caixa-de-saida: { condition: service_completed_successfully }
+
+  painel:
+    build: { context: ., dockerfile: painel/Dockerfile }
+    restart: unless-stopped
+    command: ["--caixa", "/caixa-de-saida", "--estoque", "/dados/estoque.json", "--acervo", "/acervo",
+              "--alvo", "${PAINEL_ALVO}"]
+    environment:
+      ORIGEM: ${ORIGEM}
+      REVISOR_EMAIL: ${REVISOR_EMAIL}
+      REVISOR_CELULAR: ${REVISOR_CELULAR}
+    volumes:
+      - caixa-de-saida:/caixa-de-saida:ro
+      - dados-painel:/dados
+      - ./acervo:/acervo:ro
+    depends_on:
+      api: { condition: service_started }
+
+  caddy:
+    build: { context: .., dockerfile: demo/caddy.Dockerfile }
+    restart: unless-stopped
+    environment:
+      SITE: ${SITE}
+    ports:
+      - "${PORTA_HTTP}:80"
+      - "${PORTA_HTTPS}:443"
+    volumes:
+      - dados-caddy:/data
+      - config-caddy:/config
+      - ${EXTRAS_CADDY:-./caddy-extras}:/etc/caddy/extra:ro
+    depends_on:
+      api: { condition: service_started }
+      painel: { condition: service_started }
+
+volumes:
+  dados-postgres:
+  dados-s3:
+  caixa-de-saida:
+  dados-painel:
+  dados-caddy:
+  config-caddy:

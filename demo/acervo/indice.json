@@ -1,0 +1,46 @@
+{
+  "formato": 1,
+  "versao": {
+    "leitura": "0.1.0",
+    "regras": "2",
+    "catalogo": "0.1.0",
+    "modelo": "Qwen/Qwen3.5-4B",
+    "servidor_do_modelo": "vLLM 0.34.0",
+    "pedido": "3",
+    "modulo": "0.1.0",
+    "imagem_da_caixa": "88e7a4aa48a58e69",
+    "isolamento": "microvm"
+  },
+  "laudos": {
+    "6b1f7cdf7fa8c04e639cacbac6d882be7a5e732898a9dab8591f8be0a14e5771": {
+      "lote": "L-20261121-04",
+      "documento": "crianca01_laudo01",
+      "paginas": 1
+    },
+    "a7ef4c5bcaed733729249770231b170bce3b3a84cc0190d7f05eaac88b1a4d3d": {
+      "lote": "L-20261121-04",
+      "documento": "crianca01_laudo02",
+      "paginas": 1
+    },
+    "3f6c1572ebd29204b06e9648bc0ed0c4bcd4325207f3be33c33b86867a1ac163": {
+      "lote": "L-20261121-04",
+      "documento": "crianca01_laudo03",
+      "paginas": 1
+    },
+    "07bb419736934b96afd343a9901f2495b21d6df930ef1ce0dd01246f702564b2": {
+      "lote": "L-20261121-04",
+      "documento": "crianca01_laudo04",
+      "paginas": 1
+    },
+    "94e378c32628001d0ee68d88c789c250e29b06374f61c3898c251d6f36f995d5": {
+      "lote": "L-20261121-04",
+      "documento": "crianca01_laudo05",
+      "paginas": 1
+    },
+    "e71296e85983625b5695a415167c59c2ccdefa831c65484bb22338389c391c8e": {
+      "lote": "L-20261121-04",
+      "documento": "crianca01_laudo06",
+      "paginas": 1
+    }
+  }
+}

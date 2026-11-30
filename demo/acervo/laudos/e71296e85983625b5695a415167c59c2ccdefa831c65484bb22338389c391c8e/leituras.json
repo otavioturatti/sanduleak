@@ -1,0 +1,394 @@
+[
+  {
+    "rodada": "R-20261121-340",
+    "versoes": {
+      "leitura": "0.1.0",
+      "modelo": "Qwen/Qwen3.5-4B",
+      "servidor_do_modelo": "vLLM 0.34.0",
+      "pedido": "3",
+      "regras": "2",
+      "catalogo": "0.1.0"
+    },
+    "documento": {
+      "laboratorio": "Rede Ganduva de Análises Clínicas",
+      "paciente": "Aurora Fontarel Ourivel",
+      "data_coleta": {
+        "valor": "2026-01-06",
+        "situacao": "aceitar",
+        "motivos": [],
+        "ajustes": []
+      },
+      "data_liberacao": "2026-01-08"
+    },
+    "paginas": [
+      {
+        "numero": 1,
+        "estado": "pronta",
+        "endireitada": false,
+        "itens": [
+          {
+            "ordem": 1,
+            "impresso": {
+              "exame": "Hemácias",
+              "valor": "4,52 milhões/mm³",
+              "unidade": null,
+              "referencia": "4,00 a 5,20 milhões/mm³"
+            },
+            "exame_id": "hemacias",
+            "valor": 4.52,
+            "unidade": "milhões/mm³",
+            "valor_padrao": 4.52,
+            "unidade_padrao": "milhões/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 2,
+            "impresso": {
+              "exame": "Hemoglobina",
+              "valor": "13,0 g/dL",
+              "unidade": null,
+              "referencia": "11,5 a 15,5 g/dL"
+            },
+            "exame_id": "hemoglobina",
+            "valor": 13.0,
+            "unidade": "g/dL",
+            "valor_padrao": 13.0,
+            "unidade_padrao": "g/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 3,
+            "impresso": {
+              "exame": "Hematócrito",
+              "valor": "38,4 %",
+              "unidade": null,
+              "referencia": "35,0 a 45,0 %"
+            },
+            "exame_id": "hematocrito",
+            "valor": 38.4,
+            "unidade": "%",
+            "valor_padrao": 38.4,
+            "unidade_padrao": "%",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 4,
+            "impresso": {
+              "exame": "VCM",
+              "valor": "84,9 fL",
+              "unidade": null,
+              "referencia": "77,0 a 95,0 fL"
+            },
+            "exame_id": "vcm",
+            "valor": 84.9,
+            "unidade": "fL",
+            "valor_padrao": 84.9,
+            "unidade_padrao": "fL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 5,
+            "impresso": {
+              "exame": "Leucócitos",
+              "valor": "7.050 /mm³",
+              "unidade": null,
+              "referencia": "4.500 a 13.500 /mm³"
+            },
+            "exame_id": "leucocitos",
+            "valor": 7050.0,
+            "unidade": "/mm³",
+            "valor_padrao": 7050.0,
+            "unidade_padrao": "/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 6,
+            "impresso": {
+              "exame": "Neutrófilos",
+              "valor": "4.330 /mm³",
+              "unidade": null,
+              "referencia": "1.500 a 8.000 /mm³"
+            },
+            "exame_id": "neutrofilos",
+            "valor": 4330.0,
+            "unidade": "/mm³",
+            "valor_padrao": 4330.0,
+            "unidade_padrao": "/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 7,
+            "impresso": {
+              "exame": "Plaquetas",
+              "valor": "242 mil/mm³",
+              "unidade": null,
+              "referencia": "150 a 450 mil/mm³"
+            },
+            "exame_id": "plaquetas",
+            "valor": 242.0,
+            "unidade": "mil/mm³",
+            "valor_padrao": 242000.0,
+            "unidade_padrao": "/mm³",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 8,
+            "impresso": {
+              "exame": "Colesterol total",
+              "valor": "143 mg/dL",
+              "unidade": null,
+              "referencia": "Menor que 170 mg/dL"
+            },
+            "exame_id": "colesterol_total",
+            "valor": 143.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 143.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 9,
+            "impresso": {
+              "exame": "HDL colesterol",
+              "valor": "48 mg/dL",
+              "unidade": null,
+              "referencia": "Maior que 45 mg/dL"
+            },
+            "exame_id": "colesterol_hdl",
+            "valor": 48.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 48.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 10,
+            "impresso": {
+              "exame": "LDL colesterol",
+              "valor": "74 mg/dL",
+              "unidade": null,
+              "referencia": "Menor que 110 mg/dL"
+            },
+            "exame_id": "colesterol_ldl",
+            "valor": 74.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 74.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 11,
+            "impresso": {
+              "exame": "Triglicerídes",
+              "valor": "103 mg/dL",
+              "unidade": null,
+              "referencia": "Menor que 90 mg/dL"
+            },
+            "exame_id": "triglicerides",
+            "valor": 103.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 103.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 12,
+            "impresso": {
+              "exame": "TGO (AST)",
+              "valor": "37 U/L",
+              "unidade": null,
+              "referencia": "Até 40 U/L"
+            },
+            "exame_id": "tgo",
+            "valor": 37.0,
+            "unidade": "U/L",
+            "valor_padrao": 37.0,
+            "unidade_padrao": "U/L",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 13,
+            "impresso": {
+              "exame": "TGP (ALT)",
+              "valor": "33 U/L",
+              "unidade": null,
+              "referencia": "Até 35 U/L"
+            },
+            "exame_id": "tgp",
+            "valor": 33.0,
+            "unidade": "U/L",
+            "valor_padrao": 33.0,
+            "unidade_padrao": "U/L",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 14,
+            "impresso": {
+              "exame": "GAMA GT",
+              "valor": "16 U/L",
+              "unidade": null,
+              "referencia": "5 a 25 U/L"
+            },
+            "exame_id": "ggt",
+            "valor": 16.0,
+            "unidade": "U/L",
+            "valor_padrao": 16.0,
+            "unidade_padrao": "U/L",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 15,
+            "impresso": {
+              "exame": "GLICEMIA DE JEJUM",
+              "valor": "89 mg/dL",
+              "unidade": null,
+              "referencia": "70 a 99 mg/dL"
+            },
+            "exame_id": "glicose_jejum",
+            "valor": 89.0,
+            "unidade": "mg/dL",
+            "valor_padrao": 89.0,
+            "unidade_padrao": "mg/dL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 16,
+            "impresso": {
+              "exame": "HEMOGLOBINA GLICADA (HbA1c)",
+              "valor": "5,7 %",
+              "unidade": null,
+              "referencia": "4,0 a 5,6 %"
+            },
+            "exame_id": "hemoglobina_glicada",
+            "valor": 5.7,
+            "unidade": "%",
+            "valor_padrao": 5.7,
+            "unidade_padrao": "%",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 17,
+            "impresso": {
+              "exame": "INSULINA BASAL",
+              "valor": "5,0 mUI/L",
+              "unidade": null,
+              "referencia": "2,6 a 24,9 mUI/L"
+            },
+            "exame_id": "insulina",
+            "valor": 5.0,
+            "unidade": "mUI/L",
+            "valor_padrao": 5.0,
+            "unidade_padrao": "µUI/mL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          },
+          {
+            "ordem": 18,
+            "impresso": {
+              "exame": "PROLACTINA",
+              "valor": "51,2 ng/mL",
+              "unidade": null,
+              "referencia": "4,8 a 23,3 ng/mL"
+            },
+            "exame_id": "prolactina",
+            "valor": 51.2,
+            "unidade": "ng/mL",
+            "valor_padrao": 51.2,
+            "unidade_padrao": "ng/mL",
+            "situacao": "aceitar",
+            "motivos": [],
+            "ajustes": [
+              "texto_separado_do_valor",
+              "unidade_veio_do_valor"
+            ]
+          }
+        ],
+        "tempo_total_s": 72.684
+      }
+    ]
+  }
+]
