@@ -76,6 +76,15 @@ describe('quem conferiu o laudo da família, no gráfico', () => {
   })
 })
 
+describe('as datas dos laudos de uma referência impressa', () => {
+  it('uma data, várias datas, e a data repetida sai uma vez só, com a contagem', () => {
+    expect(GRAFICO.laudosDe(['19/03/2024'])).toBe('Laudo de 19/03/2024')
+    expect(GRAFICO.laudosDe(['11/04/2023', '17/10/2023', '12/08/2024'])).toBe('Laudos de 11/04/2023, 17/10/2023 e 12/08/2024')
+    expect(GRAFICO.laudosDe(['19/03/2024', '19/03/2024'])).toBe('2 laudos de 19/03/2024')
+    expect(GRAFICO.laudosDe(['19/03/2024', '19/03/2024', '12/08/2024'])).toBe('3 laudos, de 19/03/2024 e 12/08/2024')
+  })
+})
+
 describe('o ponto em destaque', () => {
   it('cada origem só apaga o que ela acendeu', () => {
     const peloTeclado = { indice: 1, origem: 'teclado' as const }

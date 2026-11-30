@@ -28,7 +28,7 @@ Por isso nada que só um deles manda é obrigatório no esquema; o que nasceu em
 | `podeAbrir` (documento, registro, ponto) | documento: tem (diz "não" ao nível tudo no laudo da família, corrigido); registro e ponto: LACUNA | não tem | "não" só quando o back diz, quando a matriz proíbe o perfil (escola) ou quando ela dá "só os próprios" a um laudo sabidamente de outra pessoa; o resto, por tentativa: a tela pede a página e o 404 vira "sem papel" |
 | origem, laboratório, coleta, `podeConferir`, `recusa` no registro | tem | não tem | título genérico, conferir por tentativa; a coleta do registro nunca vira data do documento |
 | recusado na linha do tempo | para quem enviou, para sempre | não aparece | a situação `recusado` só existe se vier |
-| `coletas`, `casasDecimais`, `pontos` em `/exams` | tem | não tem | gráfico pequeno a um clique |
+| `coletas`, `casasDecimais`, `pontos` em `/exams` | tem | não tem | a lista busca a série de cada exame (`useExamesComPontos`): uma leitura por exame, cada uma com a sua linha no registro de acessos. Se alguma série não vem, fica a tabela com o último valor e o gráfico a um clique |
 | `enviadoPor` no ponto da série | tem | não tem | ninguém é "você" no ponto |
 | `dataNascimento` na lista | tem | não tem | sem nascimento |
 | `dispositivoCompartilhado` na entrada | sessão de 4 horas | ignorado (30 dias) | o contrato e o servidor falso aceitam; nenhum gancho manda ainda (o controle na tela de entrar espera maquete) |
@@ -83,7 +83,8 @@ Leituras (cada uma devolve o resultado do TanStack Query com o modelo em `data` 
 | `useDocumento(documentId, childId?)` | O documento; consulta de novo sozinho só em leitura e com a aba visível, e para no 404 (documento descartado em outra aba). `espera`: `consultando`, `aba_oculta`, `espera_esgotada` (6 minutos sem novidade com a aba à vista), `terminou`; na volta da aba, consulta antes de concluir; `esperarMais()` volta a acompanhar. |
 | `useLeituras(documentId, childId?)` | A `Conferencia` do laudo. Busca de novo quando uma página fica pronta. Com `childId`, cada item diz quem guardou a decisão (`decididaPor`) e o item que veio sem unidade ganha a do catálogo. |
 | `useImagemDaPagina(documentId, numero, ligado?)` | A imagem da página para o visor (endereço `blob:`), buscada uma vez. |
-| `useExames(childId)` | A lista de exames. |
+| `useExames(childId)` | A lista de exames, como o back manda (com ou sem os pontos). |
+| `useExamesComPontos(childId)` | A lista com os pontos do gráfico pequeno em qualquer back: no que não manda os pontos, pede a série de cada exame e guarda na memória que `useSerie` usa. `buscando` e `faltou` dizem o andamento. |
 | `useSerie(childId, exameId)` | A curva de um exame. Ponto sem valor fica fora. |
 | `useSeries(childId, exameIds?)` | Várias curvas numa leitura (back da dev); nulo no back sem a rota. |
 | `useSobre(childId)` | O cartão "Sobre a criança". |

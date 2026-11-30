@@ -390,7 +390,7 @@ export interface ExameDaLista {
   ultimo: PontoPequeno
   /** Número de valores conferidos. Nulo no back que não manda (o da demonstração). */
   coletas: number | null
-  /** Pontos do gráfico pequeno, em ordem de coleta. Nulo no back que não manda (o gráfico abre a um clique). */
+  /** Pontos do gráfico pequeno, em ordem de coleta. Nulo no back que não manda (a lista busca a série de cada exame). */
   pontos: PontoPequeno[] | null
 }
 

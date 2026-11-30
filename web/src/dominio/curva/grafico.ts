@@ -156,6 +156,20 @@ export function rotuloEmCima(valores: readonly number[], i: number): boolean {
   return v >= (valores[i - 1]! + valores[i + 1]!) / 2
 }
 
+/**
+ * Quem escreve o valor quando vários pontos caem no mesmo lugar com o mesmo número (duas coletas do mesmo dia com o
+ * mesmo valor, ou o mesmo laudo enviado duas vezes): um só, para o número não sair repetido em volta de um ponto. É
+ * o escolhido, se estiver no grupo; senão, o primeiro. Devolve, para cada ponto, se ele escreve.
+ */
+export function quemEscreveOValor(pontos: readonly { x: number; texto: string }[], escolhido: number | null = null): boolean[] {
+  const dono = new Map<string, number>()
+  pontos.forEach((p, i) => {
+    const chave = `${p.x}|${p.texto}`
+    if (!dono.has(chave) || i === escolhido) dono.set(chave, i)
+  })
+  return pontos.map((p, i) => dono.get(`${p.x}|${p.texto}`) === i)
+}
+
 // ---------------------------------------------------------------------------------------------
 // O gráfico pequeno da lista
 // ---------------------------------------------------------------------------------------------
@@ -203,8 +217,10 @@ export function desenharPequeno(
   const numeros = valores.map((v) => v.valor)
   const rotulos: Rotulo[] = []
   const ocupadas: Caixa[] = []
+  const escreve = quemEscreveOValor(pontos.map((p) => ({ x: p.x, texto: formatar(p.valor) })))
   pontos.forEach((p, i) => {
     if (i === pontos.length - 1 && pontos.length > 1) return
+    if (!escreve[i]) return
     const texto = formatar(p.valor)
     const rotulo: Rotulo =
       i === 0
@@ -363,6 +379,7 @@ export function desenharGrande(pedido: PedidoDoGrafico): DesenhoGrande | null {
   // O valor escrito em cada ponto: em cima ou embaixo para não cair na linha; o do escolhido do lado oposto ao do
   // balão. Se cair em cima de outro valor, tenta o outro lado.
   const ocupadas: Caixa[] = []
+  const escreve = quemEscreveOValor(valores.map((v, i) => ({ x: posicoes[i]!.x, texto: formatar(v.valor) })), escolhido)
   const pontos: PontoDoGrafico[] = valores.map((v, i) => {
     const p = posicoes[i]!
     const eleito = i === escolhido
@@ -371,7 +388,7 @@ export function desenharGrande(pedido: PedidoDoGrafico): DesenhoGrande | null {
     const embaixo = { x: p.x, y: p.y + (raio + 30), ancora: 'middle' as const, texto: formatar(v.valor) }
     const opcoes = eleito ? [rotuloDoEscolhido === 'cima' ? emCima : embaixo] : rotuloEmCima(numeros, i) ? [emCima, embaixo] : [embaixo, emCima]
     let rotulo: Rotulo | null = null
-    for (const opcao of opcoes) {
+    for (const opcao of escreve[i] ? opcoes : []) {
       const caixa = caixaDo(opcao, m.letraDoValor)
       if (ocupadas.some((c) => cruzam(c, caixa, 4))) continue
       ocupadas.push(caixa)

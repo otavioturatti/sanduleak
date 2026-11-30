@@ -4,10 +4,10 @@
 // valem só quando a rota delas aceitaria. Dados fictícios.
 import { describe, expect, it } from 'vitest'
 import type * as e from '../../../contrato/esquemas.ts'
-import type { Eu } from '../modelos.ts'
+import type { Eu, ExameDaLista } from '../modelos.ts'
 import { contextoVazio, type ContextoDoAdaptador } from './comum.ts'
 import { adaptarConferencia, examesSemUnidade, unidadeGuardadaDe, valorParaGuardar } from './conferencia.ts'
-import { adaptarSerie } from './exames.ts'
+import { adaptarSerie, comPontosDaSerie } from './exames.ts'
 import { adaptarDocumento, adaptarLinhaDoTempo, adaptarRegistro } from './linha.ts'
 
 const FAMILIA = '01926a00-0000-7000-8000-000000000001'
@@ -171,6 +171,44 @@ describe('documento do back da dev', () => {
     const { origem: _o, podeConferir: _c, podeAbrir: _a, podeBaixar: _b, podeDescartar: _d, enviadoPorVoce: _v, ...semBandeiras } = DOCUMENTO_DEV
     const aguardando = adaptarDocumento({ ...semBandeiras, status: 'aguardando_conferencia', paginas: [{ numero: 1, estado: 'pronta', confirmada: false }] }, FAMILIA_DEV)
     expect(aguardando).toMatchObject({ podeDescartar: false, podeConferir: true, origem: null, enviadoPorVoce: false })
+  })
+})
+
+describe('lista de exames no back que não manda os pontos (o da demonstração)', () => {
+  const ponto = (dataColeta: string, valor: number | null): e.Ponto => ({ dataColeta, valor, laboratorio: null, referencia: null, documentId: DOC })
+  const daLista: ExameDaLista = {
+    id: 'hemoglobina_glicada',
+    nome: 'Hemoglobina glicada (HbA1c)',
+    grupo: null,
+    unidade: '%',
+    casasDecimais: null,
+    ultimo: { dataColeta: '2024-08-12', valor: 5.4 },
+    coletas: null,
+    pontos: null,
+  }
+  const serie: e.Serie = {
+    exameId: 'hemoglobina_glicada',
+    nome: null,
+    unidade: '%',
+    casasDecimais: 1,
+    pontos: [ponto('2023-04-11', 5.2), ponto('2023-10-17', null), ponto('2024-08-12', 5.4)],
+  }
+
+  it('os pontos do gráfico pequeno saem da série do exame; ponto sem valor fica fora', () => {
+    const exame = comPontosDaSerie(daLista, serie)
+    expect(exame.pontos).toEqual([
+      { dataColeta: '2023-04-11', valor: 5.2 },
+      { dataColeta: '2024-08-12', valor: 5.4 },
+    ])
+    expect(exame.coletas).toBe(2)
+    expect(exame.casasDecimais).toBe(1)
+    expect(exame.ultimo).toEqual(daLista.ultimo)
+  })
+
+  it('o que a lista já trazia vale mais que o que se deduz da série', () => {
+    const exame = comPontosDaSerie({ ...daLista, coletas: 3, casasDecimais: 2 }, serie)
+    expect(exame.coletas).toBe(3)
+    expect(exame.casasDecimais).toBe(2)
   })
 })
 

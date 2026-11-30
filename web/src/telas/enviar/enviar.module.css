@@ -22,15 +22,16 @@
 .titulo { composes: redonda from '../../estilo/comum.module.css'; font-size: 30px; line-height: 36px; color: var(--tinta); }
 .apoio { margin-top: 6px; font-size: var(--letra-controle); line-height: 22px; color: var(--tinta-2); }
 .cabecaDaColuna { flex: none; padding-bottom: 20px; }
-/* A parte que rola começa 44 px antes da coluna: o fio passa 36 px antes dela e não pode ser cortado pela borda */
-.rolagem { flex: 1; min-height: 0; margin-left: -44px; padding: 0 0 24px 44px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* A parte que rola começa 56 px antes da coluna: o fio passa 36 px antes dela, e o ponto aceso tem um anel de 12 px
+   de raio (mais o pulso) que a borda da parte que rola não pode cortar. Sobram 20 px do fio até a borda. */
+.rolagem { flex: 1; min-height: 0; margin-left: -56px; padding: 0 0 24px 56px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .rolagem:focus-visible { outline: 2px solid var(--forte); outline-offset: -2px; }
 /* A ação do fim ("Confirmar laudo", "Conferir também", "Enviar outro arquivo") fica presa no pé da parte que rola:
    sempre à vista, mesmo com a coluna comprida. Vai de lado a lado da parte que rola, com o fundo do campo, e o fio de
    1 px em cima separa o que rola por trás. O ponto continua no fio (--fio-x conta da borda da parte que rola). O
    item diz o py e o antes já com os 12 px de cima. O position: sticky respeita o respiro de 24 px do pé da parte que
    rola: o bottom negativo leva o pé até a borda de baixo da janela. */
-.rolagem .pe { position: sticky; bottom: -24px; z-index: 2; margin-left: -44px; padding: 12px 0 16px 44px; background: var(--campo); --fio-x: 8px; }
+.rolagem .pe { position: sticky; bottom: -24px; z-index: 2; margin-left: -56px; padding: 12px 0 16px 56px; background: var(--campo); --fio-x: 20px; }
 .rolagem.rola .pe { border-top: 1px solid var(--linha-campo); }
 /* O mesmo para o botão que fica dentro da folha (registro à mão): preso no pé, com o branco da folha */
 .rolagem .acoesNoPe { position: sticky; bottom: -24px; z-index: 2; margin: 8px -24px -24px; padding: 12px 24px 24px; background: var(--branco); border-radius: 0 0 var(--raio) var(--raio); }

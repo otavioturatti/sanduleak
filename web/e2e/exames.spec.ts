@@ -459,16 +459,53 @@ test('exame que não existe ou não é para esta conta: "não encontramos", sem 
   await expect(page.getByRole('link', { name: 'Todos os exames' }).first()).toBeVisible()
 })
 
-test('com o back da demonstração, sem os pontos, a lista é uma tabela com o último valor de cada exame', async ({ page }, info) => {
+test('com o back da demonstração, sem os pontos, a lista busca a série de cada exame e mostra os gráficos pequenos', async ({ page }, info) => {
   // Não é objeto literal: o apoio ainda não declara o modo do back (duplo/LEIA.md, "back").
   const demonstracao = { lacunas: false, back: 'demonstracao' }
   await reiniciar(demonstracao)
+  const pedidos = contarPedidos(page)
+  await abrir(page, 'medica', LISTA)
+  await expect(page.getByRole('img', { name: /^Gráfico de / })).toHaveCount(4)
+  await expect(
+    page.getByRole('img', { name: 'Gráfico de hemoglobina glicada (HbA1c), em %: 5,2 em 11/04/2023, 5,0 em 17/10/2023, 5,4 em 12/08/2024' }),
+  ).toBeVisible()
+  await expect(page.getByRole('table', { name: /com o último valor de cada um/ })).toHaveCount(0)
+  // Uma série por exame, uma vez só; o gráfico grande abre com a que já veio, sem pedir de novo.
+  expect(new Set(pedidos.series).size).toBe(14)
+  const antes = pedidos.series.length
+  await page.getByRole('link', { name: /Hemoglobina glicada/ }).first().click()
+  await expect(page.getByRole('group', { name: /^Gráfico de hemoglobina glicada/ })).toBeVisible()
+  expect(pedidos.series).toHaveLength(antes)
+  await semInterpretarValor(page)
+  await capturar(page, info, 'lista-demonstracao')
+})
+
+test('com o back da demonstração, se a série de um exame não vem, a lista vira a tabela com o último valor de cada um', async ({ page }, info) => {
+  const demonstracao = { lacunas: false, back: 'demonstracao' }
+  await reiniciar(demonstracao)
+  await page.route(SERIE_DA_HBA1C, (rota) => rota.fulfill({ status: 500, contentType: 'application/problem+json', body: '{}' }))
   await abrir(page, 'medica', LISTA)
   await expect(page.getByRole('table', { name: '14 exames, com o último valor de cada um' })).toBeVisible()
   await expect(page.getByRole('row', { name: /Hemoglobina glicada \(HbA1c\).* 5,4/ })).toBeVisible()
   await expect(page.getByRole('img', { name: /^Gráfico de / })).toHaveCount(0)
   await semInterpretarValor(page)
   await capturar(page, info, 'lista-hoje')
+})
+
+test('o mesmo laudo enviado duas vezes: dois valores iguais no mesmo dia escrevem o número uma vez só', async ({ page }, info) => {
+  // A médica envia e confirma duas vezes o laudo de 19/03/2024 (cenário "cena") e uma vez o de 12/08/2024.
+  const LEOCADIA = '01926a00-0000-7000-8000-0000000000c2'
+  for (const cenario of ['cena', 'cena', 'unidade']) await criarLaudo({ cenario, pessoa: 'medica', childId: LEOCADIA, ate: 'conferido' })
+  await abrir(page, 'medica', `/c/${LEOCADIA}/exames/colesterol_hdl`)
+  const grafico = page.getByRole('group', { name: /^Gráfico de colesterol HDL/ })
+  await expect(grafico).toBeVisible()
+  await expect(grafico.getByRole('button', { name: /coleta em 19\/03\/2024/ })).toHaveCount(2)
+  // O número fica escrito uma vez em volta do ponto (a camada de texto do gráfico é só para os olhos).
+  await expect(grafico.getByText('49', { exact: true })).toHaveCount(1)
+  await expect(grafico.getByText('55', { exact: true })).toHaveCount(1)
+  await expect(page.getByText('2 laudos de 19/03/2024')).toBeVisible()
+  await semInterpretarValor(page)
+  await capturar(page, info, 'mesmo-dia')
 })
 
 test('com o back da dev, o laudo dela que aguarda avisa que os valores dele ainda não entraram', async ({ page }) => {

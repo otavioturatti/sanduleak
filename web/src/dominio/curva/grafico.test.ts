@@ -4,6 +4,7 @@ import { numero } from '../formatar'
 import {
   caminhoDoEixo,
   desenharGrande,
+  quemEscreveOValor,
   desenharPequeno,
   faixaDoTempo,
   lugarDoBalao,
@@ -221,6 +222,33 @@ describe('o gráfico aberto', () => {
   it('cada ponto tem alvo de toque de 44 px', () => {
     const d = grande(HBA1C)
     for (const p of d.pontos) expect(p.alvo.direita - p.alvo.esquerda).toBe(44)
+  })
+})
+
+describe('dois valores iguais no mesmo dia (o mesmo laudo enviado duas vezes)', () => {
+  const REPETIDO: ValorDoGrafico[] = [
+    { dataColeta: '2024-03-19', valor: 4.9, laboratorio: 'Laboratório Quelvara' },
+    { dataColeta: '2024-03-19', valor: 4.9, laboratorio: 'Laboratório Quelvara' },
+    { dataColeta: '2024-08-12', valor: 5.5, laboratorio: 'Lumeral' },
+  ]
+
+  it('no gráfico aberto, o valor é escrito uma vez só em volta do ponto; os três pontos continuam lá', () => {
+    const d = grande(REPETIDO)
+    expect(d.pontos).toHaveLength(3)
+    expect(d.pontos.map((p) => p.rotulo?.texto ?? null)).toEqual(['4,9', null, '5,5'])
+  })
+
+  it('com um dos dois escolhido, quem escreve é o escolhido', () => {
+    expect(grande(REPETIDO, 1).pontos.map((p) => p.rotulo?.texto ?? null)).toEqual([null, '4,9', '5,5'])
+  })
+
+  it('no gráfico pequeno, também uma vez só', () => {
+    const d = desenharPequeno(REPETIDO, computador, 'computador', umaCasa)!
+    expect(d.rotulos.map((r) => r.texto)).toEqual(['4,9'])
+  })
+
+  it('mesmo dia com valores diferentes: cada um escreve o seu', () => {
+    expect(quemEscreveOValor([{ x: 10, texto: '4,9' }, { x: 10, texto: '5,2' }, { x: 40, texto: '4,9' }])).toEqual([true, true, true])
   })
 })
 

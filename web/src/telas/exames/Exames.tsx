@@ -1,10 +1,11 @@
 // Exames: a lista (maquetes/40-exames.html, quadros lista-c, lista-t, aguardando-c, vazio-c, vazio-t, lista-hoje-c).
 // O que a médica mais quer: ver o gráfico de todos os exames de uma vez, em vez de abrir laudo por laudo. Uma
-// leitura só (GET /exams) traz os pontos de todos os exames; o fio desce da pipa, dobra e vira o eixo do tempo
-// comum aos gráficos pequenos. Só valor conferido entra; nada interpreta valor.
+// leitura só (GET /exams) traz os pontos de todos os exames; no back que não manda os pontos, a lista busca a série
+// de cada exame. O fio desce da pipa, dobra e vira o eixo do tempo comum aos gráficos pequenos. Só valor conferido
+// entra; nada interpreta valor.
 import { useEffect, useId, useMemo, useState, type PointerEvent } from 'react'
 import { Link } from 'react-router'
-import { useExames, useLinhaDoTempo } from '../../api/consultas.ts'
+import { useExamesComPontos, useLinhaDoTempo } from '../../api/consultas.ts'
 import type { ExameDaLista, Registro } from '../../api/modelos.ts'
 import {
   desenharPequeno,
@@ -39,12 +40,14 @@ const EIXO: Record<Arranjo, { altura: number; fio: number; texto: number; tiqueA
 export default function Exames() {
   const { crianca } = useCriancaDaRota()
   const childId = crianca?.id ?? ''
-  const exames = useExames(childId)
+  // No back que não manda os pontos em /exams, as séries chegam uma a uma: a lista espera todas para não trocar de
+  // cara no meio. Se alguma não vier, fica a tabela, com o gráfico a um clique.
+  const { exames, lista: comPontos, buscando, faltou } = useExamesComPontos(childId)
   const telefone = useArranjo() === 'telefone'
   // O laudo que espera quem usa só pede a linha do tempo quando a lista de crianças diz que há algum (ou não diz).
   const procurarAviso = crianca?.laudosAConferir !== 0
   const [achados, setAchados] = useState<Registro[]>([])
-  const avisos = procurarAviso && exames.data && exames.data.length > 0 && exames.data.some((e) => e.pontos !== null) ? achados : []
+  const avisos = procurarAviso && comPontos && comPontos.length > 0 && comPontos.every((e) => e.pontos !== null) ? achados : []
 
   // Havendo laudo esperando, o principal é "Conferir"; na falha, "Tentar de novo". Aí "Enviar documento" da doca
   // fica de contorno.
@@ -53,7 +56,7 @@ export default function Exames() {
 
   const procura = procurarAviso && childId ? <ProcurarAvisos childId={childId} aoAchar={setAchados} /> : null
 
-  if (exames.isPending) {
+  if (exames.isPending || (buscando && !faltou)) {
     return (
       <>
         {procura}
@@ -83,10 +86,10 @@ export default function Exames() {
     )
   }
 
-  const lista = exames.data
+  const lista = comPontos ?? exames.data
   const podeEnviar = crianca?.pode.enviarDocumento ?? false
   if (lista.length === 0) return <Vazio childId={childId} podeEnviar={podeEnviar} />
-  // O back de hoje não manda os pontos: a lista é uma tabela com o último valor, e o gráfico abre a um clique.
+  // Só quando a série de algum exame não veio: a tabela com o último valor, e o gráfico abre a um clique.
   if (lista.some((e) => e.pontos === null)) return <ListaDeHoje exames={lista} childId={childId} />
   return (
     <>

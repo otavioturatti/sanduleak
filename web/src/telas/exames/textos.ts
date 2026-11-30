@@ -105,8 +105,14 @@ export const GRAFICO = {
     referencia ? `Referência impressa neste laudo: ${referencia}` : 'Sem referência impressa neste laudo.',
   semReferencia: 'Sem referência impressa',
   referencias: 'Referência impressa em cada laudo',
-  laudosDe: (datas: readonly string[]) =>
-    datas.length === 1 ? `Laudo de ${datas[0]}` : `Laudos de ${datas.slice(0, -1).join(', ')} e ${datas[datas.length - 1]}`,
+  /** As datas dos laudos de um grupo. Data repetida (dois laudos do mesmo dia) sai uma vez, com a contagem na frente. */
+  laudosDe: (datas: readonly string[]) => {
+    const unicas = [...new Set(datas)]
+    if (datas.length === 1) return `Laudo de ${datas[0]}`
+    const lista = unicas.length === 1 ? unicas[0] : `${unicas.slice(0, -1).join(', ')} e ${unicas[unicas.length - 1]}`
+    if (unicas.length === datas.length) return `Laudos de ${lista}`
+    return unicas.length === 1 ? `${datas.length} laudos de ${lista}` : `${datas.length} laudos, de ${lista}`
+  },
   referenciasNota: (unidade: string | null) =>
     `Cada uma como o laudo imprimiu.${unidade ? ` Os valores do gráfico estão em ${unidade}.` : ''} A tela não escolhe uma delas, e o gráfico não desenha nenhuma.`,
 } as const

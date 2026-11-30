@@ -29,6 +29,7 @@ import {
   QueryClientProvider,
   useInfiniteQuery,
   useMutation,
+  useQueries,
   useQuery,
   useQueryClient,
   type InfiniteData,
@@ -57,7 +58,7 @@ import { enviadosNestaAba, marcarEnviadoNestaAba } from './enviadosNestaAba.ts'
 // As contas da tela de conferir, puras, para as telas importarem daqui junto com os ganchos.
 export { faltaParaConfirmarOLaudo, valorParaGuardar } from './adaptadores/conferencia.ts'
 import { adaptarAvisos, adaptarObservacoes, adaptarSobre, adaptarVisaoDaEscola } from './adaptadores/escola.ts'
-import { adaptarExames, adaptarSerie, adaptarSeries } from './adaptadores/exames.ts'
+import { adaptarExames, adaptarSerie, adaptarSeries, comPontosDaSerie } from './adaptadores/exames.ts'
 import { adaptarDocumento, adaptarLinhaDoTempo } from './adaptadores/linha.ts'
 import { adaptarCriancas, adaptarEu, adaptarPessoas } from './adaptadores/quem.ts'
 import { criarCliente, type Cliente } from './cliente.ts'
@@ -568,6 +569,59 @@ export function useSeries(childId: string, exameIds?: readonly string[]): UseQue
     queryFn: ({ signal }) => cliente.series(childId, exameIds, signal),
     select: adaptar,
   })
+}
+
+/** O que a lista de exames tem na mão: os exames, já com os pontos quando deu para ter, e o andamento da busca. */
+export interface ExamesComPontos {
+  /** A leitura da lista (GET /exams): pendente, erro e tentar de novo saem daqui. */
+  exames: UseQueryResult<ExameDaLista[], ErroDaApi>
+  /** A lista com os pontos de cada exame. Enquanto as séries chegam (ou se alguma faltou), exame sem série fica com `pontos` nulo. */
+  lista: ExameDaLista[] | undefined
+  /** Ainda falta chegar a série de algum exame. */
+  buscando: boolean
+  /** A série de algum exame não veio: a tela mostra a tabela, com o gráfico a um clique. */
+  faltou: boolean
+}
+
+interface SeriesDaLista {
+  dados: (e.Serie | undefined)[]
+  buscando: boolean
+  faltou: boolean
+}
+
+function juntarSeries(resultados: UseQueryResult<e.Serie>[]): SeriesDaLista {
+  return {
+    dados: resultados.map((r) => r.data),
+    buscando: resultados.some((r) => r.isPending),
+    faltou: resultados.some((r) => r.isError),
+  }
+}
+
+/**
+ * Os exames com os pontos do gráfico pequeno, em qualquer back. O da dev manda os pontos em /exams, numa leitura só.
+ * O da demonstração não manda: aí a lista pede a série de cada exame (uma leitura por exame, cada uma com a sua linha
+ * no registro de acessos) e guarda na mesma memória que o gráfico grande usa, que depois abre sem pedir de novo.
+ */
+export function useExamesComPontos(childId: string): ExamesComPontos {
+  const cliente = useCliente()
+  const exames = useExames(childId)
+  const semPontos = useMemo(() => (exames.data ?? []).filter((x) => x.pontos === null).map((x) => x.id), [exames.data])
+  const series = useQueries({
+    queries: semPontos.map((exameId) => ({
+      queryKey: chaves.serie(childId, exameId),
+      queryFn: ({ signal }: { signal: AbortSignal }) => cliente.serie(childId, exameId, signal),
+    })),
+    combine: juntarSeries,
+  })
+  const lista = useMemo(() => {
+    if (!exames.data) return undefined
+    const porExame = new Map(semPontos.map((id, i) => [id, series.dados[i]]))
+    return exames.data.map((x) => {
+      const serie = porExame.get(x.id)
+      return x.pontos === null && serie ? comPontosDaSerie(x, serie) : x
+    })
+  }, [exames.data, semPontos, series.dados])
+  return { exames, lista, buscando: series.buscando, faltou: series.faltou }
 }
 
 // ---------------------------------------------------------------------------------------------

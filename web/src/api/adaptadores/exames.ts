@@ -1,7 +1,7 @@
 // Exames (GET /children/{id}/exams) e a curva de um exame (GET /children/{id}/exams/{code}/series, e várias de uma vez
 // em GET /children/{id}/exams/series). Nada aqui interpreta valor: a referência é o texto impresso em cada laudo.
-// Pontos, coletas e `enviadoPor` vêm do back da dev (d4f1cdb); o da demonstração não manda e o adaptador cai na
-// reserva (gráfico pequeno a um clique, ninguém é "você" no ponto).
+// Pontos, coletas e `enviadoPor` vêm do back da dev (d4f1cdb); o da demonstração não manda: os pontos do gráfico
+// pequeno saem da série de cada exame (`comPontosDaSerie`) e ninguém é "você" no ponto.
 import type * as e from '../../../contrato/esquemas.ts'
 import type { ExameDaLista, PontoDaSerie, Serie } from '../modelos.ts'
 import {
@@ -32,6 +32,20 @@ export function adaptarExame(bruto: e.Exame): ExameDaLista {
 /** Em ordem alfabética, feita na tela: o back ordena pelo código. */
 export function adaptarExames(bruto: e.Exames): ExameDaLista[] {
   return bruto.items.map(adaptarExame).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+}
+
+/**
+ * O exame da lista com os pontos tirados da série dele, para o back que não manda os pontos em /exams. Ponto sem valor
+ * fica fora, como no gráfico grande. O que o back já mandou (coletas, casas decimais) vale mais que o que se deduz.
+ */
+export function comPontosDaSerie(exame: ExameDaLista, serie: e.Serie): ExameDaLista {
+  const pontos = serie.pontos.filter(comValor).map((p) => ({ dataColeta: p.dataColeta, valor: p.valor }))
+  return {
+    ...exame,
+    casasDecimais: exame.casasDecimais ?? serie.casasDecimais ?? null,
+    coletas: exame.coletas ?? pontos.length,
+    pontos,
+  }
 }
 
 export function adaptarPonto(bruto: e.Ponto & { valor: number }, ctx: ContextoDoAdaptador): PontoDaSerie {

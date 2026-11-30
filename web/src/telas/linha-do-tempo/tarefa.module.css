@@ -11,10 +11,11 @@
 .coluna { grid-column: 2; min-width: 0; padding-top: 20px; }
 
 /* O registro aberto no computador: a tela tem a altura da janela e não rola; o papel ocupa a altura toda e a coluna
-   rola por dentro quando não cabe (a parte que rola começa 44 px antes dela, para o fio não ser cortado) */
+   rola por dentro quando não cabe (a parte que rola começa 56 px antes dela, para a borda não cortar o fio nem o anel
+   do ponto aceso, que tem 12 px de raio) */
 .naJanela { height: calc(100vh - 108px); height: calc(100dvh - 108px); min-height: 480px; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
 .naJanela .visor { min-height: 0; margin: 20px 0; }
-.naJanela .coluna { min-height: 0; margin-left: -44px; padding: 20px 0 24px 44px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.naJanela .coluna { min-height: 0; margin-left: -56px; padding: 20px 0 24px 56px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .naJanela .coluna:focus-visible { outline: 2px solid var(--forte); outline-offset: -2px; }
 /* Registro que a página não abre para quem olha: o lugar do papel fica marcado, em cinza de controle desligado */
 .semPapel { grid-column: 1; justify-self: center; align-self: start; width: min(460px, 100%); height: min(650px, calc(100% - 40px)); margin-top: 20px; padding: 48px 44px; background: var(--campo-2); border: 1px solid var(--linha-campo); border-radius: var(--raio-p); }
