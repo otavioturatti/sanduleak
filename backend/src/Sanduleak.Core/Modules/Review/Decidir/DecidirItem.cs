@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Http;
 using Sanduleak.Core.Modules.Audit.Contracts;
 using Sanduleak.Core.Modules.Identity.Contracts;
+using Sanduleak.Core.Modules.Notifications.Contracts;
 using Sanduleak.Core.Modules.Review.Contracts;
 using Sanduleak.Core.Shared;
 
@@ -144,6 +145,9 @@ public static partial class DecidirItem
             await audit.RecordAsync(new AuditEntry(revisor, null, approved ? "selo.aprovar" : "selo.recusar",
                 subject.ToString(), AuditResult.Permitido), ct);
         }
+
+        // Avisa o interessado, na mesma transação da decisão: nenhum dado clínico, só "entre para ver" (D63).
+        await Outboxes.For(db, clock).EnqueueAsync(new UserId(subject), Channel.Email, NotificationTemplate.SolicitacaoDecidida, ct);
 
         await tx.CommitAsync(ct);
         await PurgeEvidenceAsync(review, storage, ct);

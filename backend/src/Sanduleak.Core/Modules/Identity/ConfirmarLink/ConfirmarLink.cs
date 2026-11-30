@@ -8,7 +8,7 @@ using Sanduleak.Core.Shared;
 
 namespace Sanduleak.Core.Modules.Identity.ConfirmarLink;
 
-public sealed record ConfirmarLinkRequest(string? Token, string? DeviceId);
+public sealed record ConfirmarLinkRequest(string? Token, string? DeviceId, bool? DispositivoCompartilhado);
 
 /// <summary>
 /// POST /auth/link/confirm: o clique no botão "Entrar" (D66). Aparelho já confiável: a sessão abre na hora e o
@@ -61,7 +61,7 @@ public static partial class ConfirmarLink
                 await reader.DisposeAsync();
                 await ConsumeAsync(db, body.Token, now, ct);
                 var user = await SessionIssuer.FindOrCreateUserAsync(db, email, phone, now, ct);
-                await SessionIssuer.IssueAsync(http, db, audit, config, user, body.DeviceId, now, ct);
+                await SessionIssuer.IssueAsync(http, db, audit, config, user, body.DeviceId, body.DispositivoCompartilhado ?? false, now, ct);
                 await tx.CommitAsync(ct);
                 return Results.NoContent();
             }

@@ -76,6 +76,9 @@ public interface ISessionStarter
     /// <summary>A conta que já usa este e-mail, ou nula.</summary>
     Task<UserId?> FindByEmailAsync(string email, CancellationToken ct);
 
-    /// <summary>Abre a sessão no aparelho (cookie de 30 dias) e o marca como confiável.</summary>
-    Task StartAsync(Microsoft.AspNetCore.Http.HttpContext http, UserId user, string deviceId, CancellationToken ct);
+    /// <summary>
+    /// Abre a sessão no aparelho e o marca como confiável. Dispositivo compartilhado (D.. revisão): sessão bem mais
+    /// curta, porque mais de uma pessoa usa o mesmo aparelho.
+    /// </summary>
+    Task StartAsync(Microsoft.AspNetCore.Http.HttpContext http, UserId user, string deviceId, bool dispositivoCompartilhado, CancellationToken ct);
 }

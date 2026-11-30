@@ -83,6 +83,25 @@ public sealed class CurvaTests(SanduleakApiFactory api)
     }
 
     [Fact]
+    public async Task Given_two_collections_When_getting_exams_Then_pontos_and_coletas_embedded_without_extra_call()
+    {
+        // Given (o gráfico pequeno não pede uma série por exame)
+        var child = await ChildFactory.WithGuardian(api, await UserFactory.Responsavel(api));
+        await ConfirmedAsync(child, "hemoglobina", 12.9m, "g/dL", new DateOnly(2026, 1, 10));
+        await ConfirmedAsync(child, "hemoglobina", 13.2m, "g/dL", new DateOnly(2026, 3, 14));
+
+        // When
+        var body = await child.Guardian.Client.GetFromJsonAsync<JsonElement>($"/api/v1/children/{child.Id}/exams");
+
+        // Then
+        var item = Assert.Single(body.GetProperty("items").EnumerateArray());
+        Assert.Equal(2, item.GetProperty("coletas").GetInt32());
+        var pontos = item.GetProperty("pontos").EnumerateArray().ToList();
+        Assert.Equal(["2026-01-10", "2026-03-14"], pontos.Select(p => p.GetProperty("dataColeta").GetString()));
+        Assert.Equal([12.9m, 13.2m], pontos.Select(p => p.GetProperty("valor").GetDecimal()));
+    }
+
+    [Fact]
     public async Task Given_school_user_with_grant_tudo_When_getting_exams_Then_404()
     {
         var child = await ChildFactory.WithGuardian(api, await UserFactory.Responsavel(api));

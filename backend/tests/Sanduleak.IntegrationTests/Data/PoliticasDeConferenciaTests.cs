@@ -54,24 +54,31 @@ public sealed class PoliticasDeConferenciaTests(SanduleakApiFactory api)
         // Given: documento lido e aguardando conferência, enviado por um profissional.
         var (child, professional, document) = await ProfessionalDocumentAsync();
 
-        // When: o responsável, como sanduleak_app, tenta confirmar a página e levar o documento a conferido.
+        // When: o responsável, como sanduleak_app, tenta confirmar a página (continua invisível para ele: 0 linhas).
         int pageRows;
-        int statusRows;
         await using (var app = await ComoApp.BeginAsync(api.Database, child.Guardian.Id))
         {
             pageRows = await app.ExecAsync(
                 "update documents.pages set confirmed_by = @g, confirmed_at = now() where document_id = @d and number = 1",
                 ("g", child.Guardian.Id.Value), ("d", document));
-            statusRows = await app.ExecAsync(
-                "update documents.documents set status = 'conferido', updated_at = now() where id = @d", ("d", document));
             await app.CommitAsync();
+        }
+
+        // E tenta levar o documento a conferido: a política do descarte (DescarteDaFamilia) dá à família a visão da
+        // linha para a transição a "descartado"; tentar qualquer outro status passa pela USING e falha no WITH CHECK.
+        PostgresException statusError;
+        await using (var app = await ComoApp.BeginAsync(api.Database, child.Guardian.Id))
+        {
+            statusError = await Assert.ThrowsAsync<PostgresException>(() => app.ExecAsync(
+                "update documents.documents set status = 'conferido', updated_at = now() where id = @d", ("d", document)));
         }
 
         var after = await StateAsync(document);
         var confirm = await professional.Client.PostAsJsonAsync($"/api/v1/documents/{document}/pages/1/confirm", new { dataColeta = (string?)null });
 
         // Then: o banco não deixa o responsável mexer; quem enviou confirma depois, e a entrada sai com ele de autor.
-        Assert.Equal((0, 0), (pageRows, statusRows));
+        Assert.Equal(0, pageRows);
+        Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, statusError.SqlState);
         Assert.Equal(new State("aguardando_conferencia", null, null), after);
         Assert.Equal(HttpStatusCode.Created, confirm.StatusCode);
         Assert.Equal(new State("conferido", professional.Id.Value, professional.Id.Value), await StateAsync(document));

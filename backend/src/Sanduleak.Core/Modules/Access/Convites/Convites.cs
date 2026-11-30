@@ -13,7 +13,8 @@ namespace Sanduleak.Core.Modules.Access.Convites;
 public sealed record ConvidarRequest(string? Contato, string? TipoContato, string? TipoUsuario, string? Nivel);
 
 public sealed record AceitarRequest(
-    string? Contato, string? Codigo, string? Nome, string? Email, string? Celular, string? DeviceId, string? CodigoDoOutroContato);
+    string? Contato, string? Codigo, string? Nome, string? Email, string? Celular, string? DeviceId,
+    bool? DispositivoCompartilhado, string? CodigoDoOutroContato);
 
 /// <summary>
 /// Convites (D07, v3 seção 7, proposta adotada): o link vai ao contato que a família informou e fica preso a ele.
@@ -250,7 +251,7 @@ public static class Convites
         }
         if (existing is null)
         {
-            await sessions.StartAsync(http, user.Value, body.DeviceId, ct);
+            await sessions.StartAsync(http, user.Value, body.DeviceId, body.DispositivoCompartilhado ?? false, ct);
         }
 
         await tx.CommitAsync(ct);

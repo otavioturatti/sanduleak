@@ -62,7 +62,7 @@ public sealed class IngestionPollerTests(SanduleakApiFactory api)
     [Theory]
     [InlineData("aguardando_leitura")]
     [InlineData("lendo")]
-    public async Task Given_module_refuses_after_opening_When_polling_Then_recusado_with_event_and_out_of_timeline(string opened)
+    public async Task Given_module_refuses_after_opening_When_polling_Then_recusado_with_event_and_in_timeline_for_sender_only(string opened)
     {
         // Given (achado R4-2: tempo_esgotado, memoria_esgotada e pagina_grande_demais chegam depois de aberto, 8.4)
         var doc = await api.SendDocumentAsync(p => Q.AguardandoLeitura(p) with { Estado = opened }, p => Q.Recusado(p, "tempo_esgotado"));
@@ -78,8 +78,11 @@ public sealed class IngestionPollerTests(SanduleakApiFactory api)
         Assert.Contains("documento.recusado:permitido", await api.AuditForTargetAsync(doc.Id));
         var document = await doc.Child.Guardian.Client.GetFromJsonAsync<System.Text.Json.JsonElement>($"/api/v1/documents/{doc.Id}");
         Assert.Equal(("recusado", "tempo_esgotado"), (document.GetProperty("status").GetString(), document.GetProperty("recusa").GetString()));
+        // O recusado aparece na linha do tempo, mas só para quem enviou, com o motivo (pedido de 28/11/2026).
         var timeline = await doc.Child.Guardian.Client.GetFromJsonAsync<System.Text.Json.JsonElement>($"/api/v1/children/{doc.Child.Id}/timeline");
-        Assert.Empty(timeline.GetProperty("items").EnumerateArray());
+        var item = Assert.Single(timeline.GetProperty("items").EnumerateArray());
+        Assert.Equal(("documento", "recusado", "tempo_esgotado"),
+            (item.GetProperty("tipo").GetString(), item.GetProperty("status").GetString(), item.GetProperty("recusa").GetString()));
     }
 
     [Fact]

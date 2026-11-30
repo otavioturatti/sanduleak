@@ -6,7 +6,7 @@ using Sanduleak.Core.Shared;
 
 namespace Sanduleak.Core.Modules.Children.MinhasCriancas;
 
-public sealed record CriancaItem(Guid ChildId, string Nome, string? Perfil, string? Nivel, string? Vinculo);
+public sealed record CriancaItem(Guid ChildId, string Nome, DateOnly DataNascimento, string? Perfil, string? Nivel, string? Vinculo);
 
 public sealed record MinhasCriancasResponse(IReadOnlyList<CriancaItem> Items, string? NextCursor);
 
@@ -25,7 +25,7 @@ public static class MinhasCriancas
 
         await using var cmd = await db.CommandAsync("""
             select c.id, c.name, c.created_at, g.proof_result, a.level, a.kind,
-                   (select u.kind from identity.users u where u.id = @u)
+                   (select u.kind from identity.users u where u.id = @u), c.birth_date
             from children.children c
             left join children.guardians g on g.child_id = c.id and g.user_id = @u and g.removed_at is null
             left join lateral (
@@ -53,7 +53,7 @@ public static class MinhasCriancas
             var level = reader.IsDBNull(4) ? null : reader.GetString(4);
             var profile = AccessProfiles.From(proof == "aprovado", reader.GetString(6), level,
                 reader.IsDBNull(5) ? null : reader.GetString(5), anyGrant: false);
-            items.Add(new CriancaItem(reader.GetGuid(0), reader.GetString(1),
+            items.Add(new CriancaItem(reader.GetGuid(0), reader.GetString(1), DateOnly.FromDateTime(reader.GetDateTime(7)),
                 profile is null ? null : AccessProfiles.Code(profile.Value),
                 profile == AccessProfile.Responsavel ? null : level, proof));
             last = (new DateTimeOffset(reader.GetDateTime(2), TimeSpan.Zero), reader.GetGuid(0));

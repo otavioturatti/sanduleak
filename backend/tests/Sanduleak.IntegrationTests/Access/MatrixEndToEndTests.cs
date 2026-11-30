@@ -51,6 +51,8 @@ public sealed class MatrixEndToEndTests(SanduleakApiFactory api)
         ("GET", "/api/v1/children/{childId:guid}/audit", ChildAction.RegistroDeAcessos),
         ("POST", "/api/v1/documents/{documentId:guid}/manual", ChildAction.EnviarDocumento),
         ("POST", "/api/v1/documents/{documentId:guid}/validate", ChildAction.CurvasDeExame),
+        ("POST", "/api/v1/documents/{documentId:guid}/discard", ChildAction.DescartarDocumento),
+        ("GET", "/api/v1/children/{childId:guid}/exams/series", ChildAction.CurvasDeExame),
         ("GET", "/api/v1/documents/{documentId:guid}/download", ChildAction.Baixar),
         ("GET", "/api/v1/children/{childId:guid}/downloads/timeline.pdf", ChildAction.Baixar),
     ];

@@ -26,6 +26,7 @@ public enum ChildAction
     VisaoDaEscola,
     EscreverObservacao,
     EditarSobreACrianca,
+    DescartarDocumento,
 }
 
 public enum AccessProfile

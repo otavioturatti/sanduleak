@@ -12,6 +12,7 @@ public static class DocumentStateMachine
     private static readonly DocumentStatus[] Finals =
     [
         DocumentStatus.Conferido, DocumentStatus.NaoConfirmado, DocumentStatus.Recusado, DocumentStatus.IndisponivelNoMotor,
+        DocumentStatus.Descartado,
     ];
 
     public static DocumentStatus FromModule(IngestionQuery query)
@@ -50,6 +51,8 @@ public static class DocumentStateMachine
             DocumentStatus.Recusado => from is DocumentStatus.Recebido or DocumentStatus.Limpando
                 or DocumentStatus.AguardandoLeitura or DocumentStatus.Lendo,
             DocumentStatus.IndisponivelNoMotor => true,
+            // Descartar (manual, nunca pelo módulo): permitido de qualquer estado não final, nunca a partir de Conferido.
+            DocumentStatus.Descartado => true,
             _ => Order(to) > Order(from),
         };
     }

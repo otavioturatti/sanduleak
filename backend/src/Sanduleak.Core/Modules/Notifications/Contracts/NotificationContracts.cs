@@ -1,5 +1,7 @@
 using Sanduleak.Core.Shared;
 
+using Sanduleak.Core.Data;
+
 namespace Sanduleak.Core.Modules.Notifications.Contracts;
 
 public enum Channel
@@ -19,6 +21,7 @@ public enum NotificationTemplate
     Convite,
     PrimeiroAcesso,
     UsoDoLinkDeVisita,
+    SolicitacaoDecidida,
 }
 
 /// <summary>O ponto de saída de avisos, com destino fixo (D63). Em desenvolvimento, grava em arquivo.</summary>
@@ -37,4 +40,10 @@ public interface IOutbox
 public interface IContactDirectory
 {
     Task<string?> FindAsync(UserId user, Channel channel, CancellationToken ct);
+}
+
+/// <summary>Para quem grava fora da transação do app (a conexão do papel sanduleak_review), com o próprio contexto.</summary>
+public static class Outboxes
+{
+    public static IOutbox For(AppDbContext db, TimeProvider clock) => new Outbox(db, clock);
 }

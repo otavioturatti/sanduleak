@@ -83,8 +83,8 @@ public static class ConfirmarPagina
             return AlreadyConfirmed();
         }
 
-        // Documento que saiu da conferência (prazo do revogado vencido, D69) não recebe mais confirmação.
-        if (status == "nao_confirmado")
+        // Documento que saiu da conferência (prazo do revogado vencido, D69), ou foi descartado, não recebe mais confirmação.
+        if (status is "nao_confirmado" or "descartado")
         {
             return Problems.NotFound();
         }

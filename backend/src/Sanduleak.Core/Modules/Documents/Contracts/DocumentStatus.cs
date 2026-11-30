@@ -13,6 +13,9 @@ public enum DocumentStatus
     NaoConfirmado,
     Recusado,
     IndisponivelNoMotor,
+
+    /// <summary>Quem enviou, ou a família por engano, descartou um documento ainda não confirmado. Nunca DELETE físico.</summary>
+    Descartado,
 }
 
 public static class DocumentStatuses
@@ -28,7 +31,8 @@ public static class DocumentStatuses
         DocumentStatus.Conferido => "conferido",
         DocumentStatus.NaoConfirmado => "nao_confirmado",
         DocumentStatus.Recusado => "recusado",
-        _ => "indisponivel_no_motor",
+        DocumentStatus.IndisponivelNoMotor => "indisponivel_no_motor",
+        _ => "descartado",
     };
 
     public static DocumentStatus Parse(string code) =>

@@ -121,7 +121,7 @@ public static class LinkDeVisita
                 return Problems.NotFound();
             }
 
-            await sessions.StartAsync(http!, new UserId(visitor.Value), body.DeviceId, ct);
+            await sessions.StartAsync(http!, new UserId(visitor.Value), body.DeviceId, dispositivoCompartilhado: false, ct);
             await tx.CommitAsync(ct);
             return Results.NoContent();
         }
@@ -177,7 +177,7 @@ public static class LinkDeVisita
             }
         }
 
-        await sessions.StartAsync(http!, user, body.DeviceId, ct);
+        await sessions.StartAsync(http!, user, body.DeviceId, dispositivoCompartilhado: false, ct);
         await tx.CommitAsync(ct);
         return Results.NoContent();
     }

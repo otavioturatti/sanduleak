@@ -13,6 +13,7 @@ public static class Templates
         [NotificationTemplate.Convite] = ("Você recebeu um convite para o Sanduleak: {link}", ["link"]),
         [NotificationTemplate.PrimeiroAcesso] = ("Uma pessoa com acesso entrou no histórico pela primeira vez. Entre para ver.", []),
         [NotificationTemplate.UsoDoLinkDeVisita] = ("O link de visita foi usado. Entre para ver.", []),
+        [NotificationTemplate.SolicitacaoDecidida] = ("Sua solicitação foi decidida. Entre para ver.", []),
     };
 
     public static string RawText(NotificationTemplate template) => All[template].Text;

@@ -34,6 +34,8 @@ public static class PermissionMatrix
         [ChildAction.VisaoDaEscola] = [S, N, N, S, N, N],
         [ChildAction.EscreverObservacao] = [N, N, N, S, N, N],
         [ChildAction.EditarSobreACrianca] = [S, N, N, N, N, N],
+        // A família descarta qualquer documento não confirmado (até o enviado por outro, por engano); o resto só o próprio.
+        [ChildAction.DescartarDocumento] = [S, P, P, N, P, P],
     };
 
     public static Permission For(AccessProfile profile, ChildAction action) => Table[action][(int)profile];

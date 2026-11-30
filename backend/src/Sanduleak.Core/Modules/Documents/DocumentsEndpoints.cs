@@ -25,6 +25,8 @@ public static class DocumentsEndpoints
             .RequireChild(ChildAction.EnviarDocumento).WithTags("Documentos");
         api.MapPost("/documents/{documentId:guid}/validate", Validar.ValidarDocumento.Handle)
             .RequireChild(ChildAction.CurvasDeExame).WithTags("Documentos");
+        api.MapPost("/documents/{documentId:guid}/discard", Descartar.DescartarDocumento.Handle)
+            .RequireChild(ChildAction.DescartarDocumento).WithTags("Documentos");
         return api;
     }
 }

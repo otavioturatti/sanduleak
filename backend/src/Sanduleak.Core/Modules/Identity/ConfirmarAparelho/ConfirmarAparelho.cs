@@ -6,7 +6,7 @@ using Sanduleak.Core.Shared;
 
 namespace Sanduleak.Core.Modules.Identity.ConfirmarAparelho;
 
-public sealed record ConfirmarAparelhoRequest(string? Token, string? DeviceId, string? Codigo);
+public sealed record ConfirmarAparelhoRequest(string? Token, string? DeviceId, string? Codigo, bool? DispositivoCompartilhado);
 
 /// <summary>
 /// POST /auth/device/confirm (D40, D66): confere o código de 6 dígitos do aparelho novo. No máximo 5 tentativas;
@@ -90,7 +90,7 @@ public static class ConfirmarAparelho
         }
 
         var user = await SessionIssuer.FindOrCreateUserAsync(db, email, phone, now, ct);
-        await SessionIssuer.IssueAsync(http!, db, audit, config, user, body.DeviceId, now, ct);
+        await SessionIssuer.IssueAsync(http!, db, audit, config, user, body.DeviceId, body.DispositivoCompartilhado ?? false, now, ct);
         await tx.CommitAsync(ct);
         return Results.NoContent();
     }

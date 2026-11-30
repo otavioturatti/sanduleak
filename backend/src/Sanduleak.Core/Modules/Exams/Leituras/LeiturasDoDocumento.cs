@@ -64,7 +64,7 @@ public static class LeiturasDoDocumento
         // A criança vem por left join: o autor revogado (D69) não a vê mais, e sem o nome nomeConfere sai nulo.
         await using (var head = await db.CommandAsync($"""
             select c.name, h.printed_patient, h.collected_at, h.collected_situation, h.collected_reasons, d.versions->>'catalogo',
-                   {FamilyValidation.NotValidatedSql}, d.uploaded_by, {FamilyValidation.ValidatedByUserSql}
+                   {FamilyValidation.NotValidatedSql}, d.status, d.uploaded_by, {FamilyValidation.ValidatedByUserSql}
             from documents.documents d
             left join children.children c on c.id = d.child_id
             left join documents.headers h on h.document_id = d.id
@@ -75,9 +75,10 @@ public static class LeiturasDoDocumento
             head.Parameters.AddWithValue("u", user.Value);
             await using var r = await head.ExecuteReaderAsync(ct);
             // Interruptor ligado (D17): documento da família sem validação não mostra leituras.
+            // Descartado: deixa de existir para quem olha (D68 não impede, o registro continua no banco).
             // "Só os próprios": quem pode confirmar o documento, a mesma regra da decisão e da confirmação.
-            if (!await r.ReadAsync(ct) || (FamilyValidation.Required(config) && r.GetBoolean(6))
-                || !DecidirLeitura.CanConfirm(http, r.GetGuid(7), user, r.GetBoolean(8)))
+            if (!await r.ReadAsync(ct) || (FamilyValidation.Required(config) && r.GetBoolean(6)) || r.GetString(7) == "descartado"
+                || !DecidirLeitura.CanConfirm(http, r.GetGuid(8), user, r.GetBoolean(9)))
             {
                 return Problems.NotFound();
             }

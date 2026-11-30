@@ -24,6 +24,7 @@ public sealed class PermissionMatrixTests
         [ChildAction.VisaoDaEscola] = ["Sim", "Nao", "Nao", "Sim", "Nao", "Nao"],
         [ChildAction.EscreverObservacao] = ["Nao", "Nao", "Nao", "Sim", "Nao", "Nao"],
         [ChildAction.EditarSobreACrianca] = ["Sim", "Nao", "Nao", "Nao", "Nao", "Nao"],
+        [ChildAction.DescartarDocumento] = ["Sim", "SoProprios", "SoProprios", "Nao", "SoProprios", "SoProprios"],
     };
 
     private static readonly AccessProfile[] Profiles =

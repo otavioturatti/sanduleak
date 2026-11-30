@@ -61,7 +61,8 @@ public sealed class LeiturasDoDocumentoTests(SanduleakApiFactory api)
         var (status, nomeConfere, items) = await ReadingsAsync(author, doc.Id);
         var doubt = items.Where(i => i.GetProperty("situacao").GetString() == "confirmar")
             .Select(i => i.GetProperty("readingId").GetGuid()).SingleOrDefault();
-        var decision = await author.Client.PostAsJsonAsync($"/api/v1/readings/{doubt}/decision", new { decisao = "corrigido", valorCorrigido = 33m });
+        var decision = await author.Client.PostAsJsonAsync(
+            $"/api/v1/readings/{doubt}/decision", new { decisao = "corrigido", valorCorrigido = 33m, unidadeCorrigida = "U/L" });
         var confirm = await author.Client.PostAsJsonAsync($"/api/v1/documents/{doc.Id}/pages/1/confirm", new { dataColeta = (string?)null });
 
         // Then: o revogado não vê mais a criança, então o nome não tem com o que conferir.
@@ -103,7 +104,7 @@ public sealed class LeiturasDoDocumentoTests(SanduleakApiFactory api)
         var (_, _, items) = await ReadingsAsync(guardian, doc.Id);
         var item = Assert.Single(items);
         var decision = await guardian.Client.PostAsJsonAsync($"/api/v1/readings/{item.GetProperty("readingId").GetGuid()}/decision",
-            new { decisao = "corrigido", valorCorrigido = 94m });
+            new { decisao = "corrigido", valorCorrigido = 94m, unidadeCorrigida = "mg/dL" });
         var confirm = await guardian.Client.PostAsJsonAsync($"/api/v1/documents/{doc.Id}/pages/1/confirm", new { dataColeta = (string?)null });
 
         // Then: a leitura diz a unidade do laudo e a unidade em que a correção entra; foi nela que entrou.

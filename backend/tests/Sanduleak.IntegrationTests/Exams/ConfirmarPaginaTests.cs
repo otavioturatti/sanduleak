@@ -19,9 +19,10 @@ public sealed class ConfirmarPaginaTests(SanduleakApiFactory api)
         return (doc, items);
     }
 
-    private static Task<HttpResponseMessage> DecideAsync(HttpClient client, JsonElement item, string decisao, decimal? valor = null) =>
+    private static Task<HttpResponseMessage> DecideAsync(
+        HttpClient client, JsonElement item, string decisao, decimal? valor = null, string? unidade = null) =>
         client.PostAsJsonAsync($"/api/v1/readings/{item.GetProperty("readingId").GetGuid()}/decision",
-            new { decisao, valorCorrigido = valor });
+            new { decisao, valorCorrigido = valor, unidadeCorrigida = unidade });
 
     private static Task<HttpResponseMessage> ConfirmAsync(SentDocument doc, int page = 1, string? dataColeta = null) =>
         doc.Child.Guardian.Client.PostAsJsonAsync($"/api/v1/documents/{doc.Id}/pages/{page}/confirm", new { dataColeta });
@@ -59,7 +60,7 @@ public sealed class ConfirmarPaginaTests(SanduleakApiFactory api)
     public async Task Given_confirmar_item_corrected_When_confirming_Then_corrected_value_in_results()
     {
         var (doc, items) = await ReadyAsync([Q.Confirmar(1, "TGO", "fora_da_faixa_plausivel", "tgo", 31m)]);
-        await DecideAsync(doc.Child.Guardian.Client, items[0], "corrigido", 33m);
+        await DecideAsync(doc.Child.Guardian.Client, items[0], "corrigido", 33m, "U/L");
 
         var response = await ConfirmAsync(doc);
 
@@ -239,7 +240,10 @@ public sealed class ConfirmarPaginaTests(SanduleakApiFactory api)
         {
             await api.PollAsync();
             var reading = await ReadingIdAsync(doc.Id);
-            await doc.Child.Guardian.Client.PostAsJsonAsync($"/api/v1/readings/{reading}/decision", new { decisao = "corrigido", valorCorrigido = 80m });
+            // A decisão também usa o catálogo da versão do documento (0.2.0, com a ferritina): a unidade exigida
+            // aqui é a mesma que a rota de leituras acabou de mostrar, não a do catálogo em memória antes do poll.
+            await doc.Child.Guardian.Client.PostAsJsonAsync(
+                $"/api/v1/readings/{reading}/decision", new { decisao = "corrigido", valorCorrigido = 80m, unidadeCorrigida = "ng/mL" });
 
             // When
             var response = await ConfirmAsync(doc);

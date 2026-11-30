@@ -20,6 +20,8 @@ public static class ExamsEndpoints
             .RequireChild(ChildAction.CurvasDeExame).WithTags("Exames");
         api.MapGet("/children/{childId:guid}/exams/{code}/series", Serie.SerieDoExame.Handle)
             .RequireChild(ChildAction.CurvasDeExame).WithTags("Exames");
+        api.MapGet("/children/{childId:guid}/exams/series", Serie.SeriesDoExame.Handle)
+            .RequireChild(ChildAction.CurvasDeExame).WithTags("Exames");
         return api;
     }
 }

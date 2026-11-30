@@ -181,12 +181,12 @@ public sealed class ManualEValidacaoTests(SanduleakApiFactory api)
         var reading = readings.GetProperty("paginas")[0].GetProperty("itens")[0].GetProperty("readingId").GetGuid();
         Assert.Equal(HttpStatusCode.NoContent,
             (await doc.Child.Guardian.Client.PostAsJsonAsync($"/api/v1/readings/{reading}/decision",
-                new { decisao = "corrigido", valorCorrigido = 32m })).StatusCode);
+                new { decisao = "corrigido", valorCorrigido = 32m, unidadeCorrigida = "U/L" })).StatusCode);
         await ValidateAsync(professional.Client, doc.Id);
 
         // When
         var byProfessional = await professional.Client.PostAsJsonAsync($"/api/v1/readings/{reading}/decision",
-            new { decisao = "corrigido", valorCorrigido = 33m });
+            new { decisao = "corrigido", valorCorrigido = 33m, unidadeCorrigida = "U/L" });
 
         // Then
         Assert.Equal(HttpStatusCode.NoContent, byProfessional.StatusCode);

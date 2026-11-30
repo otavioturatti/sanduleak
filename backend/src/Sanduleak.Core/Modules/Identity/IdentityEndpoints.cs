@@ -21,6 +21,7 @@ public static class IdentityEndpoints
         // entra no limite por IP como os outros pedidos de código.
         auth.MapPost("/channel", TrocarCanal.TrocarCanal.Handle).RequireAuthorization().RequireRateLimiting(LoginRateLimit);
         auth.MapPost("/logout", Sair.Sair.Handle).RequireAuthorization();
+        api.MapGet("/me", QuemSouEu.QuemSouEu.Handle).RequireUserTransaction().WithTags("Login");
         api.MapGet("/me/personal-code", CodigoPessoal.CodigoPessoal.Handle).RequireUserTransaction().WithTags("Login");
         return api;
     }

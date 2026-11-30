@@ -58,6 +58,10 @@ public sealed class DocumentStateMachineTests
         { DocumentStatus.Conferido, DocumentStatus.AguardandoConferencia, false },
         { DocumentStatus.Lendo, DocumentStatus.IndisponivelNoMotor, true },
         { DocumentStatus.IndisponivelNoMotor, DocumentStatus.Lendo, false },
+        { DocumentStatus.AguardandoConferencia, DocumentStatus.Descartado, true },
+        { DocumentStatus.SemLeituraAutomatica, DocumentStatus.Descartado, true },
+        { DocumentStatus.Conferido, DocumentStatus.Descartado, false },
+        { DocumentStatus.Descartado, DocumentStatus.Lendo, false },
     };
 
     [Theory]
