@@ -105,7 +105,9 @@ não uma rota do back:
   estoque de acessos.
 - **Cookie repassado como veio.** O painel entrega o cookie de sessão que a API mandou e recusa repassar
   cookie sem `HttpOnly`, sem `Path=/`, com `Domain` ou, em HTTPS, sem `Secure`.
-- **Pedido embutido em página de outro site é recusado**, para que imagem ou script alheio não gaste acessos.
+- **Imagem, script ou pedido de fundo vindo de página de outro site é recusado**, para que não gaste acessos
+  por baixo do pano. Uma página de outro site que abra o endereço dentro de um quadro (iframe) conta como
+  navegação e passa: é um limite conhecido.
 
 Limites dessa entrada: é um pedido GET que reserva um acesso, então um robô que siga o link gasta um acesso
 do estoque até bater no limite por endereço; e, como o painel fala com a API de dentro da rede, todas as
