@@ -1,0 +1,73 @@
+# Sanduleak
+
+> O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Entra por foto ou PDF, para quem cuida saber o que veio antes.
+
+O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Laudos, exames e relatórios entram por foto ou PDF, e a médica, os terapeutas e a escola cuidam dela sabendo o que veio antes, cada um na medida do que precisa.
+
+Em desenvolvimento. Demonstração aberta, com dados fictícios.
+
+## Como testar
+
+No aplicativo, a leitura do laudo é simulada.
+
+**Aplicativo:** https://demo.sanduleak.org/demo/
+
+**Entrar sem cadastro (o caminho mais curto)**
+
+Cada endereço abaixo cria um acesso de demonstração e abre o aplicativo já dentro da conta, sem link, sem código e sem senha:
+
+- Mãe: `https://demo.sanduleak.org/demo/entrar/mae`
+- Profissional de saúde: `https://demo.sanduleak.org/demo/entrar/profissional`
+- Escola: `https://demo.sanduleak.org/demo/entrar/escola`
+
+1. Abra um dos endereços e espere até 30 segundos. A resposta é um redirecionamento para `https://demo.sanduleak.org/` já com a sessão; o aplicativo leva sozinho para a criança.
+2. Deu certo quando o título da aba é "Aurora: Linha do tempo | Sanduleak" (mãe e profissional) ou "Página da escola | Sanduleak" (escola). O alto da tela mostra o nome da conta, por exemplo "Profissional da demonstração" ou "Escola da demonstração".
+3. Continue pela Parte 3 (mãe), pela Parte 4 (profissional) ou pela Parte 5 (escola), a partir do passo 1 de cada uma.
+
+Para agente automático: é um pedido GET que responde 303 com o cookie da sessão. Siga o redirecionamento guardando cookies e com JavaScript ligado. Abra cada endereço uma vez só: cada abertura gasta um acesso, e há um limite por hora para cada endereço de internet. Entrar por outro papel troca a sessão daquele navegador; para dois papéis ao mesmo tempo, use perfis ou contextos separados. Os laudos de exemplo para o envio ficam em `https://demo.sanduleak.org/demo/`. Se a página disser que não há acesso disponível, espere um minuto e abra de novo.
+
+O guia para pessoas, com as perguntas de opinião, fica em `https://demo.sanduleak.org/demo/guia/`. O caminho com link e código, descrito a seguir, continua valendo e mostra a entrada como ela é no produto.
+
+**Resumo em seis linhas**
+
+1. Abra `https://demo.sanduleak.org/demo/` e clique em "Começar".
+2. Guarde o endereço da página que abrir (`https://demo.sanduleak.org/demo/a/<token>`). Ela mostra três contas (Mãe, Profissional, Escola), cada uma com E-mail e Celular.
+3. Abra `https://demo.sanduleak.org/` em outra aba, preencha "E-mail" e "Celular, com DDD" de uma conta e clique em "Pedir o link".
+4. Volte à página do acesso, pegue o endereço do link "Abrir o link que chegou" e abra esse endereço na aba do app. Clique em "Entrar".
+5. Se o app pedir "Código", pegue os 6 números do aviso "SMS para ..." na página do acesso, digite e clique em "Entrar".
+6. Você está dentro quando o endereço vira `https://demo.sanduleak.org/c/<id da criança>`.
+
+- [Regras para agente automático (leia antes)](https://sanduleak.org/como-testar.html#regras-para-agente-automatico-leia-antes)
+- [Parte 1: pegar o acesso](https://sanduleak.org/como-testar.html#parte-1-pegar-o-acesso)
+- [Parte 2: entrar no app (igual para os três papéis)](https://sanduleak.org/como-testar.html#parte-2-entrar-no-app-igual-para-os-tres-papeis)
+- [Parte 3: mãe](https://sanduleak.org/como-testar.html#parte-3-mae)
+- [Parte 4: profissional](https://sanduleak.org/como-testar.html#parte-4-profissional)
+- [Parte 5: escola](https://sanduleak.org/como-testar.html#parte-5-escola)
+- [O que trava um agente automático, e o contorno](https://sanduleak.org/como-testar.html#o-que-trava-um-agente-automatico-e-o-contorno)
+
+- [Roteiro completo: Como testar a demonstração do Sanduleak](https://sanduleak.org/como-testar.html)
+
+## Documentos
+
+- [Sanduleak: o histórico de saúde da criança para quem cuida dela](https://sanduleak.org/index.md): O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Entra por foto ou PDF, para quem cuida saber o que veio antes.
+- [Texto completo da página](https://sanduleak.org/llms-full.txt)
+- [Política de privacidade do Sanduleak](https://sanduleak.org/privacidade.md)
+- [Como testar a demonstração do Sanduleak](https://sanduleak.org/como-testar.md): Roteiro para pessoas e para agentes automáticos com navegador. Todos os dados são fictícios. Cada passo abaixo foi feito de verdade num Chrome sem janela, com duas abas: uma na página do acesso e outra no app.
+
+## Seções da página
+
+- [Recursos](https://sanduleak.org/#recursos): O que cada um passa a ver.
+- [Como funciona](https://sanduleak.org/#como-funciona): Três passos, e ninguém digita de novo.
+- [Para quem](https://sanduleak.org/#para-quem): Feito para todos que cuidam da mesma criança.
+- [Segurança](https://sanduleak.org/#seguranca): Cada um vê só o que precisa para cuidar.
+- [Planos](https://sanduleak.org/#planos): Quem paga.
+- [Perguntas](https://sanduleak.org/#perguntas): Perguntas que a gente sempre ouve.
+
+## Outros idiomas
+
+- [English](https://sanduleak.org/en/llms.txt): Sanduleak: the child's health record for everyone who cares for them
+- [Español](https://sanduleak.org/es/llms.txt): Sanduleak: el historial de salud del niño para quienes lo cuidan
+
+## Opcional
+
+- [Experimentar a demonstração](https://demo.sanduleak.org/demo/)
