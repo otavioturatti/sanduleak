@@ -1,0 +1,10 @@
+# Pacotes para rodar os testes em Python deste repositório (ia/ e demo/painel/), na raiz:
+#   python -m pip install -r demo/requirements-dev.txt
+#   python -X utf8 -m pytest ia -q -p no:cacheprovider
+#   python -X utf8 -m pytest demo/painel -q -p no:cacheprovider
+# O simulador e o painel rodam só com a biblioteca padrão: estes pacotes são para os testes.
+pytest==9.0.2
+# as mesmas versões dos contêineres (ia/modulo/conteiner/requisitos.txt e ia/leitura/conteiner/requisitos.txt)
+cryptography==50.0.0
+numpy==2.4.2
+opencv-python-headless==5.0.0.93
