@@ -1,0 +1,64 @@
+# A página do projeto, servida pela mesma máquina da demonstração. O Caddyfile da demonstração importa
+# este arquivo da pasta de extras, montada em /etc/caddy/extra (EXTRAS_CADDY no .env da demonstração).
+# No repositório público ele fica em demo/producao/pagina.caddy.
+www.sanduleak.org {
+	redir https://sanduleak.org{uri} permanent
+}
+
+sanduleak.org {
+	# zstd para os navegadores atuais, gzip para o resto.
+	encode zstd gzip
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Strict-Transport-Security "max-age=31536000"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+		# Nada vem de fora: só o que está neste endereço. A página tem o estilo e o script embutidos no
+		# HTML, por isso 'unsafe-inline'; a demonstração guiada usa arquivos, por isso 'self'.
+		# O connect-src 'self' deixa as ferramentas de medição lerem o robots.txt de dentro da página.
+		Content-Security-Policy "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	}
+
+	# Cache. O pos_montagem.py marca cada referência a /assets/ com ?v=<resumo do conteúdo>. Quando o
+	# arquivo muda, o endereço muda junto, então o navegador pode guardar por um ano sem perguntar de novo.
+	@marcado {
+		path /assets/*
+		query v=*
+	}
+	header @marcado Cache-Control "public, max-age=31536000, immutable"
+
+	# Arquivo de /assets/ pedido sem a marca, ícones e a imagem de compartilhamento: um dia.
+	@solto {
+		path /assets/*
+		not query v=*
+	}
+	header @solto Cache-Control "public, max-age=86400"
+	@icones path /favicon.ico /favicon.svg /apple-touch-icon.png /icone-app-192.png /icone-app-512.png /icone-maskable-512.png /og-imagem.png /site.webmanifest
+	header @icones Cache-Control "public, max-age=86400"
+
+	# Todo o resto (HTML, txt, xml, md e os arquivos da demonstração guiada): o navegador guarda, mas
+	# confere pelo ETag antes de usar.
+	@paginas not path /assets/* /favicon.ico /favicon.svg /apple-touch-icon.png /icone-app-192.png /icone-app-512.png /icone-maskable-512.png /og-imagem.png /site.webmanifest
+	header @paginas Cache-Control "no-cache"
+
+	# Tipos que o Caddy não conhece pela extensão.
+	@md path *.md
+	header @md Content-Type "text/markdown; charset=utf-8"
+	@txt path *.txt
+	header @txt Content-Type "text/plain; charset=utf-8"
+	@manifesto path /site.webmanifest
+	header @manifesto Content-Type "application/manifest+json"
+
+	root * /etc/caddy/extra/site
+	file_server
+
+	# Endereço que não existe: resposta curta, que ninguém guarda em cache.
+	handle_errors {
+		header Cache-Control "no-store"
+		header Content-Type "text/plain; charset=utf-8"
+		respond "{err.status_code} {err.status_text}"
+	}
+}
