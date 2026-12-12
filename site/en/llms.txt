@@ -1,0 +1,73 @@
+# Sanduleak
+
+> Sanduleak is the health record for children who see several professionals. It goes in as a photo or PDF, so everyone who cares for them knows what came before.
+
+Sanduleak is the health record for children who see several professionals. Medical reports, lab results and therapy reports go in as a photo or a PDF, and the doctor, the therapists and the school care for the child knowing what came before, each seeing as much as they need.
+
+In development. Demo open, with fictional data.
+
+## How to test
+
+In the app, the reading of the medical report is simulated.
+
+**App:** https://demo.sanduleak.org/demo/
+
+**Enter without sign-up (the shortest path)**
+
+Each address below creates a demo access and opens the app already inside the account, with no link, no code and no password:
+
+- Mother: `https://demo.sanduleak.org/demo/entrar/mae`
+- Health professional: `https://demo.sanduleak.org/demo/entrar/profissional`
+- School: `https://demo.sanduleak.org/demo/entrar/escola`
+
+1. Open one of the addresses and wait up to 30 seconds. The response is a redirect to `https://demo.sanduleak.org/` with the session already set; the app goes to the child by itself.
+2. It worked when the tab title is "Aurora: Linha do tempo | Sanduleak" (mother and professional) or "Página da escola | Sanduleak" (school). The top of the screen shows the account name, for example "Profissional da demonstração" or "Escola da demonstração".
+3. Continue with Part 3 (mother), Part 4 (professional) or Part 5 (school), from step 1 of each.
+
+For automated agents: it is a GET request that answers 303 with the session cookie. Follow the redirect keeping cookies, with JavaScript enabled. Open each address only once: every opening uses one access, and there is an hourly limit per internet address. Entering as another role replaces the session in that browser; for two roles at the same time, use separate profiles or contexts. The sample lab reports to upload are at `https://demo.sanduleak.org/demo/`. If the page says no access is available, wait a minute and open it again.
+
+The guide for people, with the opinion questions, is at `https://demo.sanduleak.org/demo/guia/`. The path with link and code, described next, still works and shows the sign-in as it is in the product.
+
+**Summary in six lines**
+
+1. Open `https://demo.sanduleak.org/demo/` and click "Começar".
+2. Keep the address of the page that opens (`https://demo.sanduleak.org/demo/a/<token>`). It lists three accounts ("Mãe" = mother, "Profissional" = health professional, "Escola" = school), each with "E-mail" and "Celular" (mobile number).
+3. Open `https://demo.sanduleak.org/` in another tab, fill "E-mail" and "Celular, com DDD" with one account and click "Pedir o link".
+4. Go back to the access page, take the address of the link "Abrir o link que chegou" and open that address in the app tab. Click "Entrar".
+5. If the app asks for "Código", take the 6 digits from the notice "SMS para ..." on the access page, type them and click "Entrar".
+6. You are signed in when the address becomes `https://demo.sanduleak.org/c/<child id>`.
+
+- [Rules for automated agents (read first)](https://sanduleak.org/en/how-to-test.html#rules-for-automated-agents-read-first)
+- [Part 1: get the access](https://sanduleak.org/en/how-to-test.html#part-1-get-the-access)
+- [Part 2: sign in to the app (same for the three roles)](https://sanduleak.org/en/how-to-test.html#part-2-sign-in-to-the-app-same-for-the-three-roles)
+- [Part 3: mother ("Mãe")](https://sanduleak.org/en/how-to-test.html#part-3-mother-mae)
+- [Part 4: health professional ("Profissional")](https://sanduleak.org/en/how-to-test.html#part-4-health-professional-profissional)
+- [Part 5: school ("Escola")](https://sanduleak.org/en/how-to-test.html#part-5-school-escola)
+- [What blocks an automated agent, and the workaround](https://sanduleak.org/en/how-to-test.html#what-blocks-an-automated-agent-and-the-workaround)
+
+- [Full walkthrough: How to test the Sanduleak demo](https://sanduleak.org/en/how-to-test.html)
+
+## Docs
+
+- [Sanduleak: the child's health record for everyone who cares for them](https://sanduleak.org/en/index.md): Sanduleak is the health record for children who see several professionals. It goes in as a photo or PDF, so everyone who cares for them knows what came before.
+- [Full text of the page](https://sanduleak.org/en/llms-full.txt)
+- [Sanduleak privacy policy](https://sanduleak.org/en/privacy.md)
+- [How to test the Sanduleak demo](https://sanduleak.org/en/how-to-test.md): A script for people and for automated agents that drive a browser. All data is fictional. Every step below was actually performed in headless Chrome with two tabs: one on the access page and one on the app. The interface is in Portuguese. Button, link and field texts are quoted exactly as they appear on screen.
+
+## Page sections
+
+- [Features](https://sanduleak.org/en/#recursos): What each person gets to see.
+- [How it works](https://sanduleak.org/en/#como-funciona): Three steps, and nobody types it all again.
+- [Who it's for](https://sanduleak.org/en/#para-quem): Made for everyone who cares for the same child.
+- [Security](https://sanduleak.org/en/#seguranca): Each person sees only what they need to care for the child.
+- [Pricing](https://sanduleak.org/en/#planos): Who pays.
+- [FAQ](https://sanduleak.org/en/#perguntas): Questions we always hear.
+
+## Other languages
+
+- [Português](https://sanduleak.org/llms.txt): Sanduleak: o histórico de saúde da criança para quem cuida dela
+- [Español](https://sanduleak.org/es/llms.txt): Sanduleak: el historial de salud del niño para quienes lo cuidan
+
+## Optional
+
+- [Try the demo (in Portuguese)](https://demo.sanduleak.org/demo/)
