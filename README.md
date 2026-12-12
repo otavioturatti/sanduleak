@@ -7,6 +7,17 @@ mostra e nunca indica: não diz se um valor é bom ou ruim nem recomenda nada.
 Projeto inscrito no Hack Brasil 2026, trilha Saúde & bem-estar. Em desenvolvimento. Todo dado deste
 repositório é fictício, e nenhum documento real de saúde entrou no sistema.
 
+## Comece por aqui
+
+- **Só quer ver funcionando?** Abra `https://demo.sanduleak.org/demo/entrar/mae`: entra no aplicativo sem
+  cadastro, com dados fictícios.
+- **Quer rodar na sua máquina?** São poucos comandos, em "Como rodar em 5 minutos".
+- **Quer ler o código?** O produto está em quatro pastas: `web/` (telas), `backend/` (API e banco), `ia/`
+  (motor de leitura e caixa isolada) e `demo/` (a pilha da demonstração). `site/` é a página do projeto.
+- **O que é apoio, e pode ficar para depois:** `poc/` (laudos fictícios e registros das medições, que os
+  testes do motor leem; é quase todo o peso do repositório), `infra/` (nuvem da prova de conceito),
+  `web/maquetes/` (desenhos das telas) e `identidade/` (marca).
+
 ## No ar
 
 | Endereço | O que é | Onde está o código |
@@ -149,11 +160,16 @@ pontos fracos conhecidos, está em `ARQUITETURA.md`.
 ## Como rodar em 5 minutos
 
 ```
-git clone https://github.com/otavioturatti/sanduleak
+git clone --depth 1 --filter=blob:none --sparse https://github.com/otavioturatti/sanduleak
 cd sanduleak
+git sparse-checkout set --no-cone '/*' '!/poc/laudos-sinteticos/' '!/poc/testes/'
 python demo/gerar_env.py --local
 docker compose -f demo/compose.yaml --env-file demo/.env up -d --build
 ```
+
+O clone acima deixa de fora `poc/laudos-sinteticos/` e `poc/testes/`, que somam cerca de 370 MB de laudos
+fictícios e registros de medição. A pilha da demonstração não usa essas duas pastas. Os testes do motor, em
+`ia/`, usam: para rodá-los, traga tudo com `git sparse-checkout disable` ou com um `git clone` comum.
 
 Depois, abra `http://localhost:8080/demo/`. Na primeira subida, o painel leva alguns minutos para preparar os
 acessos. O `demo/gerar_env.py` grava `demo/.env` com segredos novos e aleatórios e nunca sobrescreve um arquivo que
@@ -212,6 +228,22 @@ Os do back (`dotnet test`, com o Docker de pé) estão em `backend/README.md`, e
 O resumo, com o que o projeto faz e o que ainda não faz, está em `SEGURANCA.md`. Em uma frase: toda rota com
 dado de criança passa por um filtro único de permissão, com uma segunda barreira no banco, e cada acesso fica
 num registro em cadeia de hash. O sistema ainda não passou por auditoria externa e só roda com dado fictício.
+
+## Separação de ambientes
+
+O que existe só para a demonstração, e o que separa cada coisa da produção:
+
+| Só na demonstração | Onde está | O que separa |
+|---|---|---|
+| Painel de acessos, entrada sem cadastro e guia | `demo/painel/` | É um serviço que só existe em `demo/compose.yaml`. O compose do back (`backend/deploy/compose.yaml`) não tem painel, e a API não tem rota de atalho: a entrada dela é sempre por link e código |
+| E-mail e SMS simulados | pasta que o painel monta só para leitura | A entrada sem cadastro só funciona porque o painel lê o link e o código nessa pasta. Onde o aviso sai por e-mail ou SMS de verdade, ele não tem o que ler |
+| Leitura gravada | `ia/simulador/` e `demo/acervo/` | O simulador responde pelo mesmo contrato do motor de verdade e só aceita os laudos fictícios da lista do projeto; qualquer outro arquivo é recusado |
+| Servidor falso do front | `web/duplo/` | Usado nos testes e no desenvolvimento do front |
+| Dados | toda a pilha | Só dado fictício. O que falta para dado real está em `SEGURANCA.md`, em "O que o projeto ainda não faz" |
+
+Limite conhecido: essa separação é de implantação e de configuração, não uma trava no código. Quem subisse o
+`demo/compose.yaml` num ambiente de produção teria a entrada sem cadastro ligada. Por isso a pilha da
+demonstração recusa todo arquivo que não seja da lista de laudos fictícios.
 
 ## Como está organizado
 
