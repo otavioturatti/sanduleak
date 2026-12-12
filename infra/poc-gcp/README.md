@@ -2,7 +2,7 @@
 
 Infraestrutura da prova de conceito, no projeto `sanduleak-exemplo`. Só dados sintéticos.
 
-A regra de fundo está no cofre, na decisão D82: a prova de conceito usa a conta de faturamento de outra empresa e não pode afetar nada dela.
+A regra de fundo: a prova de conceito roda num projeto só dela, com travas de gasto, e não pode afetar nada fora dele.
 
 ## Como rodar comandos
 
@@ -19,7 +19,7 @@ Ele usa uma pasta de configuração própria (`C:/.sanduleak-poc/gcloud`), que s
 | Trava | Onde | Situação em 19/11/2026 |
 |---|---|---|
 | Cota de 4 GPUs no projeto inteiro | Cota `GPUS-ALL-REGIONS-per-project` | Aplicada |
-| Orçamento só deste projeto. O combinado era R$ 8.700 contando antes dos créditos; as mensagens do Google informam R$ 8.500, e a contagem antes dos créditos está por conferir no console | Conta de faturamento, criado pelo console | Criado, ligado ao tópico `orcamento-poc` |
+| Orçamento só deste projeto, com avisos por faixa de gasto | Criado pelo console | Criado, ligado ao tópico `orcamento-poc` |
 | Corte automático | Função `corte-orcamento`, em `us-central1` | No ar, em modo real |
 | Parada de todas as máquinas às 4h | Agendador `parada-noturna` | No ar, testado |
 | Prazo de vida em toda máquina com GPU | Opção `--max-run-duration` na criação | Convenção: usar sempre |
