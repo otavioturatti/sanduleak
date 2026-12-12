@@ -1,0 +1,41 @@
+/* Guia da demonstração: passos com a caixa "feito" e o formulário de opinião. Usa as cores do painel.css. */
+[hidden] { display: none !important; }
+
+.trilha { font-size: 0.9rem; margin: 0 0 4px; }
+.miudo { font-size: 0.92rem; opacity: 0.85; max-width: 62ch; }
+.andamento { font-weight: 600; margin: 0 0 8px; }
+
+.papeis { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; max-width: 62ch; }
+.papeis li { border: 1px solid var(--petroleo-claro); border-radius: 12px; padding: 14px 16px; }
+.papeis a { font-weight: 700; font-size: 1.1rem; }
+.papeis p { margin: 4px 0 0; }
+
+.guia { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: passo; max-width: 62ch; }
+.passo { border: 1px solid var(--petroleo-claro); border-left: 4px solid var(--petroleo); border-radius: 10px; padding: 4px 16px 14px; counter-increment: passo; }
+.passo h3 { font-size: 1.05rem; margin: 12px 0 6px; }
+.passo h3::before { content: counter(passo) ". "; }
+.passo p { margin: 6px 0; }
+.passo.esta-feito { background: var(--petroleo-claro); }
+.feito { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 600; cursor: pointer; min-height: 44px; }
+.feito input { width: 22px; height: 22px; accent-color: var(--petroleo-forte); }
+
+.opiniao { max-width: 62ch; }
+.aviso-topo { border-left: 4px solid var(--petroleo); background: var(--petroleo-claro); padding: 10px 14px; border-radius: 6px; }
+.perg { border: 0; padding: 0; margin: 22px 0 0; min-width: 0; }
+.perg legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--branco); color: var(--petroleo-escuro); border: 2px solid var(--petroleo-forte); border-radius: 999px; padding: 8px 16px; font-weight: 600; min-height: 44px; }
+.chip:hover { background: var(--petroleo-claro); }
+.chip[aria-pressed="true"] { background: var(--petroleo-forte); color: var(--branco); }
+.perg-rotulo { display: block; margin: 12px 0 4px; font-size: 0.95rem; }
+.area { display: block; width: 100%; font: inherit; color: inherit; padding: 10px 12px; border: 1px solid var(--petroleo-forte); border-radius: 8px; resize: vertical; }
+.area:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 2px; }
+.antes { margin-top: 26px; }
+.erro { color: #8A1C1C; font-weight: 600; }
+.linha-bts { margin: 14px 0; }
+.bt-fio { background: var(--branco); color: var(--petroleo-forte); border: 2px solid var(--petroleo-forte); }
+.bt-fio:hover { background: var(--petroleo-claro); }
+.depois { border: 1px solid var(--petroleo-claro); border-radius: 12px; padding: 4px 16px 8px; margin: 16px 0; }
+.previa { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 0.9rem; background: var(--petroleo-claro); border-radius: 10px; padding: 14px 16px; margin: 8px 0 0; }
+.recomecar { margin-top: 28px; }
+.fora-da-tela { position: fixed; top: -200px; left: 0; }

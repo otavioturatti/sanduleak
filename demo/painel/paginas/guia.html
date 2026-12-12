@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$titulo</title>
+<link rel="stylesheet" href="/demo/painel.css">
+<link rel="stylesheet" href="/demo/guia.css">
+<script src="/demo/guia.js" defer></script>
+</head>
+<body data-papel="$papel">
+<header class="faixa"><p class="marca">Sanduleak</p></header>
+<main>
+  <p class="trilha"><a href="/demo/">Demonstração</a> / <a href="/demo/guia/">Guia</a></p>
+  <h1>$titulo</h1>
+  <p class="destaque">$apresentacao</p>
+  <p><a class="botao" href="/demo/entrar/$papel" target="_blank" rel="noopener">Abrir o aplicativo como $como</a></p>
+  <p>O aplicativo abre em outra aba. Volte aqui para seguir os passos.</p>
+  <p class="miudo">Tudo é fictício e não precisa de cadastro. Cada toque no botão cria um acesso novo: se o
+    aplicativo já está aberto na outra aba, volte para ela em vez de tocar de novo.</p>
+
+  <section aria-labelledby="titulo-passos">
+    <h2 id="titulo-passos">Passos</h2>
+    <p id="andamento" class="andamento" aria-live="polite"></p>
+    <ol class="guia">
+$passos
+    </ol>
+  </section>
+
+  <section id="opiniao" class="opiniao" aria-labelledby="titulo-opiniao">
+    <h2 id="titulo-opiniao">Sua opinião</h2>
+    <noscript><p>O formulário de opinião precisa de JavaScript ligado no navegador.</p></noscript>
+  </section>
+</main>
+</body>
+</html>
