@@ -340,6 +340,50 @@ def enxuga(p):
         p.texto = novo
 
 
+# Etiquetas que um conversor de HTML para texto já separa por conta própria.
+SEPARAM = {"address", "article", "aside", "blockquote", "body", "br", "button", "dd", "details", "div", "dl", "dt",
+           "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hr",
+           "li", "main", "nav", "ol", "option", "p", "pre", "script", "section", "style", "summary", "table", "tbody",
+           "td", "th", "thead", "tr", "ul"}
+PEDACO = re.compile(r"<!--.*?-->|<(script|style|svg|pre|textarea)\b[^>]*>.*?</\1>|<[^>]+>|[^<]+", re.S)
+
+
+def separa_colados(p):
+    """Põe uma quebra de linha onde dois textos vizinhos ficam colados, como em </b><small> ou </span>texto.
+
+    Na tela nada muda onde os vizinhos são itens de um flex, de uma grade ou blocos, que é o caso das
+    ilustrações de tela. Para quem lê só o texto (conversor para Markdown, leitor de tela, buscador),
+    os rótulos deixam de sair emendados. Rodar de novo não acrescenta nada."""
+    t = p.texto
+    cortes, ultimo, etiquetas, espaco, abre = [], "", 0, True, None
+    for m in PEDACO.finditer(t, max(t.find("<body"), 0)):
+        pedaco = m.group(0)
+        if pedaco.startswith("<!--"):
+            continue
+        if pedaco.startswith("<"):
+            nome = re.match(r"</?\s*([a-zA-Z0-9]+)", pedaco)
+            if nome and nome.group(1).lower() in SEPARAM:
+                espaco = True
+            etiquetas += 1
+            if abre is None and not pedaco.startswith("</"):
+                abre = m.start()
+            continue
+        if not pedaco.strip():
+            espaco = True
+            continue
+        colado = ultimo and etiquetas and not espaco and not pedaco[0].isspace()
+        # sinal sozinho (o ponto de interrogação de abertura do espanhol, por exemplo) fica junto da palavra
+        letras = any(c.isalnum() for c in ultimo) and any(c.isalnum() for c in pedaco)
+        if colado and letras and ultimo[-1] not in "([{«“‘¿¡" and pedaco[0] not in ".,;:!?)]}%»”’":
+            cortes.append(abre if abre is not None else m.start())
+        ultimo, etiquetas, abre, espaco = pedaco.strip(), 0, None, pedaco[-1].isspace()
+    if cortes:
+        for onde in reversed(cortes):
+            t = t[:onde] + "\n" + t[onde:]
+        p.texto = t
+        p.mudancas.append(f"{len(cortes)} textos vizinhos separados por quebra de linha")
+
+
 def tira_bloco(texto, marca):
     return re.sub(r"[ \t]*" + re.escape(marca[0]) + r".*?" + re.escape(marca[1]) + r"\r?\n?", "", texto, flags=re.S)
 
@@ -1215,6 +1259,7 @@ def main():
         tira_script_das_fontes(p)
         if not args.sem_enxugar:
             enxuga(p)
+        separa_colados(p)
 
     # como testar: o roteiro (opcional) e a demonstração guiada (opcional)
     roteiros = carrega_roteiros(args.como_testar.resolve())
