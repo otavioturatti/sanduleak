@@ -1,0 +1,2280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanduleak: o histórico de saúde da criança para quem cuida dela</title>
+<meta name="description" content="O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Entra por foto ou PDF, para quem cuida saber o que veio antes.">
+<link rel="canonical" href="https://sanduleak.org/">
+<link rel="alternate" hreflang="pt-BR" href="https://sanduleak.org/">
+<link rel="alternate" hreflang="en" href="https://sanduleak.org/en/">
+<link rel="alternate" hreflang="es" href="https://sanduleak.org/es/">
+<link rel="alternate" hreflang="x-default" href="https://sanduleak.org/en/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<!-- pos_montagem: fontes e Markdown -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fontes/SanduleakRedonda-Regular.woff2?v=6a769ce8" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fontes/InterVariable.woff2?v=a5b2f174" crossorigin>
+<link rel="alternate" type="text/markdown" href="index.md">
+<!-- pos_montagem: fim das fontes -->
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0E2F33">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:site_name" content="Sanduleak">
+<meta property="og:title" content="Sanduleak: o histórico de saúde da criança para quem cuida dela">
+<meta property="og:description" content="O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Entra por foto ou PDF, para quem cuida saber o que veio antes.">
+<meta property="og:url" content="https://sanduleak.org/">
+<meta property="og:image" content="https://sanduleak.org/og-imagem.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sanduleak">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Quem acabou de trocar de idioma chega direto à mesma seção, sem a rolagem animada desde o topo. */
+try {
+  if (sessionStorage.getItem('sanduleak-idioma') !== null) document.documentElement.style.scrollBehavior = 'auto';
+} catch (e) { /* sem armazenamento, vale a rolagem padrão */ }
+/* Para conferência: ?still=1 mostra o estado final, sem movimento.
+   ?t0=1 congela o primeiro quadro, e ?t0=1&t=1800 congela o quadro dos 1800 ms. */
+(function () {
+  var q = location.search, raiz = document.documentElement;
+  if (/[?&]still=1/.test(q)) raiz.classList.add('parado');
+  if (/[?&]t0=1/.test(q)) raiz.classList.add('t0');
+  var t = /[?&]t=(\d+)/.exec(q);
+  if (t) raiz.style.setProperty('--t', t[1] + 'ms');
+})();
+</script>
+<style>
+@font-face {
+font-family: 'Sanduleak Redonda';
+font-style: normal;
+font-weight: 100 900;
+font-display: swap;
+src: url('assets/fontes/SanduleakRedonda-Regular.woff2?v=6a769ce8') format('woff2');
+}
+@font-face {
+font-family: 'Inter';
+font-style: normal;
+font-weight: 100 900;
+font-display: swap;
+src: url('assets/fontes/InterVariable.woff2?v=a5b2f174') format('woff2');
+}
+:root {
+--escuro: #0E2F33;
+--petroleo: #17877A;
+--forte: #147A6E;
+--claro: #E3F2EF;
+--branco: #FFFFFF;
+--tinta-2: #40595C;
+--tinta-3: #5E7477;
+--neve-2: #C9DEDA;
+--fio: rgba(14, 47, 51, .13);
+--fio-forte: rgba(14, 47, 51, .26);
+--fio-ceu: rgba(227, 242, 239, .18);
+--u-fio: #DAE8E5;
+--u-traco: #C4DBD6;
+--u-fundo: #F3F9F7;
+--noite: #071D20;
+--titulo: 'Sanduleak Redonda', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+--texto: Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+--calha: clamp(20px, 4vw, 48px);
+--topo-altura: 76px;
+--sombra-tela: 0 0 0 1px rgba(14, 47, 51, .07), 0 32px 60px -34px rgba(14, 47, 51, .45);
+}
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: var(--forte); color: var(--branco); }
+html {
+color-scheme: light;
+-webkit-text-size-adjust: 100%;
+text-size-adjust: 100%;
+scroll-padding-top: calc(var(--topo-altura) + 16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+html { scroll-behavior: smooth; }
+}
+body {
+margin: 0;
+font-family: var(--texto);
+font-size: 1.0625rem;
+line-height: 1.6;
+color: var(--escuro);
+background: var(--branco);
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+fieldset { padding: 0; border: 0; min-width: 0; }
+svg { display: block; }
+a { color: var(--forte); text-underline-offset: .18em; }
+h1, h2, h3, .redonda {
+font-family: var(--titulo);
+font-weight: 400;
+font-style: normal;
+font-synthesis: none;
+letter-spacing: -.008em;
+text-wrap: balance;
+}
+h1 { font-size: clamp(2.375rem, 1rem + 3.2vw, 3.875rem); line-height: 1.06; }
+h2 { font-size: clamp(2rem, 1.1rem + 2.6vw, 3.25rem); line-height: 1.08; }
+h3 { font-size: clamp(1.5rem, 1.3rem + .6vw, 1.75rem); line-height: 1.15; }
+p, li, summary { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 3px; }
+.junto { white-space: nowrap; }
+.so-leitor {
+position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.pular {
+position: absolute; left: 16px; top: -80px; z-index: 100;
+padding: 12px 18px; border-radius: 999px;
+background: var(--branco); color: var(--escuro); font-weight: 600; text-decoration: none;
+}
+.pular:focus { top: 12px; }
+.caixa { width: min(1240px, 100% - 2 * var(--calha)); margin-inline: auto; }
+.sec { padding-block: clamp(72px, 9vw, 136px); }
+.cab { max-width: 47rem; }
+.cab-apoio { margin-top: 20px; max-width: 36rem; font-size: 1.1875rem; line-height: 1.5; color: var(--tinta-2); }
+.botao {
+display: inline-flex; align-items: center; justify-content: center;
+min-height: 52px; padding: 12px 26px; border: 0; border-radius: 999px;
+font: 600 1rem/1.2 var(--texto); text-align: center; text-decoration: none; cursor: pointer;
+transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.botao:active { transform: translateY(1px); }
+.botao-neve { background: var(--branco); color: var(--escuro); }
+.botao-neve:hover { background: var(--claro); }
+.botao-fio-neve { color: var(--branco); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); }
+.botao-fio-neve:hover { box-shadow: inset 0 0 0 1.5px var(--branco); background: rgba(255, 255, 255, .07); }
+.botao-forte { background: var(--forte); color: var(--branco); }
+.botao-forte:hover { background: var(--escuro); }
+.botao-contorno { color: var(--escuro); box-shadow: inset 0 0 0 1.5px var(--escuro); }
+.botao-contorno:hover { background: var(--claro); }
+.topo {
+position: sticky; top: 0; z-index: 60;
+background: var(--escuro); color: var(--branco);
+transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.topo-barra { display: flex; align-items: center; gap: 20px; height: var(--topo-altura); }
+.marca { flex: none; display: block; color: inherit; border-radius: 4px; }
+.marca svg { height: 38px; width: auto; aspect-ratio: 662.54 / 198.68; }
+.nav { display: flex; gap: 2px; margin-left: auto; }
+.nav a {
+padding: 8px 13px; border-radius: 999px;
+font-size: .9375rem; font-weight: 500; color: inherit; text-decoration: none;
+transition: background-color .18s ease;
+}
+.nav a:hover { background: rgba(255, 255, 255, .1); }
+.botao-topo { min-height: 44px; padding: 10px 20px; font-size: .9375rem; background: var(--branco); color: var(--escuro); }
+.botao-topo:hover { background: var(--claro); }
+.menu { display: none; }
+.menu summary {
+display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+cursor: pointer; list-style: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu-icone { position: relative; width: 20px; height: 12px; }
+.menu-icone::before, .menu-icone::after {
+content: ""; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px;
+background: currentColor; transition: transform .2s ease;
+}
+.menu-icone::before { top: 0; }
+.menu-icone::after { bottom: 0; }
+.menu[open] .menu-icone::before { transform: translateY(5px) rotate(45deg); }
+.menu[open] .menu-icone::after { transform: translateY(-5px) rotate(-45deg); }
+.menu-painel {
+position: absolute; left: 0; right: 0; top: 100%;
+display: grid; padding: 4px var(--calha) 20px;
+background: var(--escuro); box-shadow: 0 24px 40px -24px rgba(7, 29, 32, .6);
+}
+.menu-painel a {
+padding: 14px 0; border-top: 1px solid var(--fio-ceu);
+font-size: 1.0625rem; font-weight: 500; color: inherit; text-decoration: none;
+}
+@media (max-width: 1040px) {
+.nav { display: none; }
+.menu { display: block; }
+.botao-topo { margin-left: auto; }
+.topo-barra { gap: 8px; }
+}
+@media (max-width: 420px) {
+:root { --topo-altura: 72px; }
+.marca svg { height: 36px; }
+.botao-topo { min-height: 40px; padding: 8px 14px; font-size: .875rem; }
+.menu summary { width: 40px; height: 40px; }
+}
+.tela {
+position: relative; background: var(--branco); color: var(--escuro);
+border-radius: 14px; box-shadow: var(--sombra-tela);
+font-size: 13px; line-height: 1.4; text-align: left;
+}
+.tela b { font-weight: 600; }
+.avatar {
+flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+background: var(--claro); color: var(--forte);
+}
+.avatar svg { height: 22px; width: auto; aspect-ratio: 236 / 408.5; }
+.quem { display: grid; line-height: 1.25; min-width: 0; }
+.quem b { font-size: 14px; }
+.quem span { font-size: 12px; color: var(--tinta-3); }
+.etq {
+display: inline-block; padding: 0 8px; border-radius: 999px; white-space: nowrap;
+font-size: 11px; font-weight: 600; line-height: 1.7;
+background: var(--claro); color: var(--forte);
+}
+.etq-exame { background: var(--escuro); color: var(--branco); }
+.etq-consulta { background: var(--forte); color: var(--branco); }
+.etq-escola { background: var(--branco); box-shadow: inset 0 0 0 1px var(--forte); }
+.t-bt {
+display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+background: var(--forte); color: var(--branco);
+}
+.t-bt-fio { background: transparent; color: var(--escuro); box-shadow: inset 0 0 0 1px var(--fio-forte); }
+.t-titulo { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.t-apoio { font-size: 12px; color: var(--tinta-3); }
+.legenda { margin-top: 14px; font-size: .8125rem; color: var(--tinta-3); }
+.heroi { position: relative; background: var(--escuro); color: var(--branco); overflow: clip; }
+.heroi-grade {
+display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+gap: clamp(40px, 4.4vw, 64px); align-items: center;
+min-height: calc(min(100svh, 920px) - var(--topo-altura));
+padding-block: 40px 72px;
+}
+.selo {
+display: inline-flex; align-items: center; gap: 10px;
+padding: 6px 14px 6px 12px; border-radius: 999px;
+box-shadow: inset 0 0 0 1px var(--fio-ceu);
+font-size: .875rem; font-weight: 500; color: var(--claro);
+}
+.selo::before {
+content: ""; width: 8px; height: 8px; border-radius: 50%;
+background: var(--petroleo); box-shadow: 0 0 0 3px rgba(23, 135, 122, .3);
+}
+.heroi h1 { margin-top: 24px; }
+.heroi-apoio { margin-top: 24px; max-width: 34rem; font-size: clamp(1.0625rem, 1rem + .35vw, 1.25rem); line-height: 1.55; color: var(--neve-2); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.heroi-nota { margin-top: 20px; font-size: .9375rem; color: var(--neve-2); }
+.heroi-visual { position: relative; z-index: 0; container-type: inline-size; }
+.janela { border-radius: 16px; box-shadow: 0 44px 80px -36px rgba(3, 16, 18, .85), 0 0 0 1px rgba(255, 255, 255, .05); }
+.j-topo { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--u-fio); }
+.j-abas { display: flex; gap: 2px; margin-left: auto; padding: 3px; border-radius: 10px; background: var(--u-fundo); }
+.aba { padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 500; color: var(--tinta-2); white-space: nowrap; }
+.aba-ativa { background: var(--branco); color: var(--escuro); box-shadow: 0 0 0 1px var(--u-fio); }
+.j-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 200px; }
+.j-linha { padding: 16px 18px 14px; }
+.j-ano { display: flex; align-items: baseline; justify-content: space-between; font-size: 12px; color: var(--tinta-3); }
+.j-ano b { font-size: 13px; color: var(--escuro); }
+.fio { position: relative; margin-top: 4px; }
+.fio::before {
+content: ""; position: absolute; left: 62px; top: 33px; bottom: 33px; width: 2px; border-radius: 2px;
+background: var(--u-traco); transform-origin: top;
+}
+.reg {
+position: relative; display: grid; grid-template-columns: 44px 14px 44px minmax(0, 1fr);
+column-gap: 12px; align-items: center; min-height: 66px; padding-block: 5px;
+}
+.reg-data { font-size: 12px; text-align: right; color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reg-no { justify-self: center; width: 9px; height: 9px; border-radius: 50%; background: var(--forte); box-shadow: 0 0 0 4px var(--branco); z-index: 1; }
+.reg-txt { min-width: 0; }
+.reg-txt b { display: block; font-size: 13.5px; line-height: 1.3; }
+.reg-txt > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin-top: 4px; font-size: 12px; color: var(--tinta-2); }
+.folha { position: relative; width: 44px; height: 56px; z-index: 3; }
+.voo { position: absolute; inset: 0; }
+.papel {
+position: absolute; left: 0; top: 0; width: 132px; height: 168px; padding: 13px 12px 11px;
+display: flex; flex-direction: column; gap: 6px;
+background: var(--branco); border-radius: 6px; color: var(--escuro);
+box-shadow: 0 0 0 2.6px rgba(14, 47, 51, .17), 0 14px 30px -6px rgba(7, 29, 32, .3);
+font-size: 10px; line-height: 1.25;
+transform-origin: 0 0; transform: scale(.33334);
+}
+.papel b { font-size: 10.5px; font-weight: 650; }
+.papel small { font-size: 7.5px; color: var(--tinta-3); margin-top: -3px; }
+.papel i { display: block; flex: none; height: 3px; border-radius: 2px; background: var(--u-traco); }
+.papel .p-fim { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
+.papel .p-assina { width: 48px; height: 12px; border-bottom: 1.5px solid var(--tinta-3); border-radius: 0 0 40% 10%; }
+.papel .p-carimbo { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--petroleo); }
+.papel .p-tab { display: grid; gap: 5px; margin-top: 2px; }
+.papel .p-tab span { display: grid; grid-template-columns: 1fr 16px 22px; gap: 6px; }
+.papel .p-tab span i:nth-child(2) { background: var(--tinta-3); }
+.papel .p-lista { display: grid; gap: 6px; margin-top: 2px; }
+.papel .p-lista span { display: grid; grid-template-columns: 7px 1fr; gap: 6px; align-items: center; }
+.papel .p-lista span::before { content: ""; width: 7px; height: 7px; border-radius: 2px; box-shadow: inset 0 0 0 1.2px var(--forte); }
+.solto { z-index: -1; transform: rotate(var(--r)); background: var(--claro); box-shadow: 0 14px 30px -6px rgba(3, 16, 18, .5); }
+.solto-1 { left: -44px; top: -62px; --r: -9deg; }
+.solto-2 { left: auto; top: auto; right: -40px; bottom: 6px; --r: 8deg; }
+.solto i { background: #B9D3CE; }
+.j-lado { display: flex; flex-direction: column; padding: 16px 16px 18px; border-left: 1px solid var(--u-fio); background: var(--u-fundo); border-radius: 0 0 16px 0; }
+.j-lado ul { margin-top: 8px; }
+.j-lado li {
+display: flex; align-items: center; justify-content: space-between; gap: 8px;
+padding: 9px 0; border-top: 1px solid var(--u-fio); font-size: 12.5px; line-height: 1.25;
+}
+.nv { flex: none; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--claro); color: var(--forte); }
+.nv-ess { background: var(--branco); box-shadow: inset 0 0 0 1px var(--forte); }
+.j-lado .t-bt { margin-top: auto; width: 100%; }
+.j-topo .quem b { white-space: nowrap; }
+@container (max-width: 590px) {
+.j-corpo { grid-template-columns: minmax(0, 1fr); }
+.j-lado { display: none; }
+}
+@container (max-width: 500px) {
+.j-abas .aba:not(.aba-ativa) { display: none; }
+}
+@container (max-width: 430px) {
+.j-topo { padding: 12px 14px; }
+.j-linha { padding: 14px 14px 10px; }
+.reg { grid-template-columns: 40px 14px 44px minmax(0, 1fr); column-gap: 10px; }
+.fio::before { left: 56px; }
+}
+.papel-var { --m: 1; }
+@keyframes voo-x { from { transform: translateX(calc(var(--dx) * var(--m))); } to { transform: translateX(0); } }
+@keyframes voo-y {
+from { transform: translateY(calc(var(--dy) * var(--m))) rotate(var(--r)) scale(1); }
+to { transform: translateY(0) rotate(0deg) scale(.33334); }
+}
+@keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
+@keyframes puxar-fio { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+.janela .voo { animation: voo-x 1050ms cubic-bezier(.3, .7, .2, 1) both; animation-delay: calc(900ms + var(--i) * 170ms - var(--t, 0ms)); }
+.janela .papel { animation: voo-y 1050ms cubic-bezier(.55, 0, .15, 1) both; animation-delay: calc(900ms + var(--i) * 170ms - var(--t, 0ms)); }
+.janela .reg-data, .janela .reg-no, .janela .reg-txt { animation: surgir 450ms ease-out both; animation-delay: calc(1650ms + var(--i) * 170ms - var(--t, 0ms)); }
+.janela .fio::before { animation: puxar-fio 1500ms cubic-bezier(.4, 0, .2, 1) both; animation-delay: calc(1500ms - var(--t, 0ms)); }
+.parado .janela *, .parado .janela *::before { animation: none; }
+.t0 .janela *, .t0 .janela *::before { animation-play-state: paused; }
+}
+@container (max-width: 335px) {
+.j-abas { display: none; }
+}
+@media (max-width: 980px) {
+.heroi-grade { grid-template-columns: minmax(0, 1fr); gap: 64px; min-height: 0; padding-block: 32px 56px; }
+.heroi-visual { max-width: 680px; }
+.solto-1 { left: auto; right: 44px; top: -46px; --r: 7deg; }
+.solto-2 { right: -22px; }
+}
+@media (max-width: 560px) {
+.papel-var { --m: .5; }
+.acoes .botao { flex: 1 1 100%; }
+.heroi-grade { gap: 56px; }
+.solto-1 { right: 26px; top: -38px; }
+.solto-2 { display: none; }
+}
+@media (max-width: 400px) {
+.t-topo .t-bt { display: none; }
+h1 { font-size: 9.6vw; }
+.selo { gap: 8px; padding: 5px 12px 5px 10px; font-size: .8125rem; }
+}
+.recs { display: grid; gap: clamp(72px, 9vw, 136px); margin-top: clamp(56px, 7vw, 104px); }
+.rec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 40px); row-gap: 32px; align-items: center; }
+.rec-texto h3 + p { margin-top: 14px; color: var(--tinta-2); max-width: 34rem; }
+.rec-grande .rec-texto h3 { font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.1; }
+.rec-grande .rec-texto h3 + p { margin-top: 18px; font-size: 1.125rem; }
+.rec-enviar .rec-texto { grid-column: 1 / span 5; }
+.rec-enviar .rec-fig { grid-column: 6 / -1; }
+.fig-enviar { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
+.celular {
+position: relative; flex: none; width: 236px; height: 476px; padding: 9px; border-radius: 40px;
+background: var(--escuro); box-shadow: 0 34px 50px -30px rgba(14, 47, 51, .7);
+}
+.cel-tela { height: 100%; display: flex; flex-direction: column; border-radius: 31px; background: var(--noite); color: var(--branco); overflow: hidden; }
+.cel-topo { padding: 18px 16px 6px; text-align: center; font-size: 12px; font-weight: 500; color: var(--neve-2); }
+.cel-cena { position: relative; flex: 1; display: grid; place-items: center; }
+.cel-quadro { position: relative; transform: rotate(-4deg); }
+.cel-papel {
+width: 150px; height: 204px; padding: 16px 14px; display: flex; flex-direction: column; gap: 7px;
+background: var(--branco); border-radius: 2px; color: var(--escuro); font-size: 8.5px; line-height: 1.3;
+}
+.cel-papel b { font-size: 10px; font-weight: 650; }
+.cel-papel i { display: block; height: 3px; border-radius: 2px; background: var(--u-traco); }
+.cel-papel .p-fim { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; }
+.cel-papel .p-assina { width: 54px; height: 13px; border-bottom: 1.5px solid var(--tinta-3); border-radius: 0 0 40% 10%; }
+.cel-papel .p-carimbo { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--petroleo); }
+.canto { position: absolute; width: 20px; height: 20px; border: 0 solid var(--claro); }
+.canto-1 { left: -8px; top: -8px; border-width: 2.5px 0 0 2.5px; border-top-left-radius: 5px; }
+.canto-2 { right: -8px; top: -8px; border-width: 2.5px 2.5px 0 0; border-top-right-radius: 5px; }
+.canto-3 { left: -8px; bottom: -8px; border-width: 0 0 2.5px 2.5px; border-bottom-left-radius: 5px; }
+.canto-4 { right: -8px; bottom: -8px; border-width: 0 2.5px 2.5px 0; border-bottom-right-radius: 5px; }
+.cel-base { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 18px 22px; font-size: 11px; color: var(--neve-2); }
+.cel-base span:last-child { text-align: right; }
+.disparo { width: 50px; height: 50px; border-radius: 50%; background: var(--branco); box-shadow: 0 0 0 3px var(--noite), 0 0 0 5px var(--branco); }
+.envios { flex: 1; min-width: 0; padding: 18px 18px 14px; }
+.envios-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.envio { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--u-fio); }
+.mini-doc { display: grid; align-content: start; gap: 3.5px; width: 34px; height: 44px; padding: 7px 6px; border-radius: 4px; background: var(--branco); box-shadow: 0 0 0 1px var(--u-traco), 0 3px 6px -3px rgba(14, 47, 51, .25); }
+.mini-doc i { display: block; height: 2px; border-radius: 2px; background: var(--u-traco); }
+.mini-doc i:first-child { width: 60%; background: var(--tinta-3); }
+.envio-txt { min-width: 0; }
+.envio-txt b { display: block; font-size: 13px; }
+.envio-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 3px; font-size: 12px; color: var(--tinta-2); }
+.estado { padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.7; background: var(--claro); color: var(--forte); white-space: nowrap; }
+.estado-feito { background: var(--forte); color: var(--branco); }
+.estado-lendo { background: var(--branco); box-shadow: inset 0 0 0 1px var(--fio-forte); color: var(--tinta-2); }
+.barra { grid-column: 2; height: 4px; margin-top: -4px; border-radius: 4px; background: var(--claro); overflow: hidden; }
+.barra::before { content: ""; display: block; width: 62%; height: 100%; border-radius: 4px; background: var(--petroleo); }
+.envios-pe { padding-top: 12px; border-top: 1px solid var(--u-fio); font-size: 12px; color: var(--tinta-2); }
+.rec-linha { row-gap: clamp(32px, 4vw, 48px); align-items: end; }
+.rec-linha .rec-cab { grid-column: 1 / span 6; }
+.rec-linha .rec-corpo { grid-column: 8 / -1; color: var(--tinta-2); font-size: 1.125rem; }
+.rec-linha .rec-fig { grid-column: 1 / -1; }
+.fig-linha { padding-bottom: 0; }
+.t-linha { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px rgba(14, 47, 51, .07), 0 12px 34px -18px rgba(14, 47, 51, .3); }
+.t-topo { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--u-fio); }
+.t-busca { flex: 1; max-width: 340px; margin-left: 16px; padding: 8px 14px; border-radius: 999px; background: var(--u-fundo); box-shadow: inset 0 0 0 1px var(--u-fio); font-size: 12.5px; color: var(--tinta-3); }
+.t-topo .t-bt { margin-left: auto; }
+.t-filtros { display: flex; gap: 6px; padding: 14px 20px 4px; overflow: hidden; }
+.chip { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--tinta-2); box-shadow: inset 0 0 0 1px var(--u-fio); white-space: nowrap; }
+.chip-on { background: var(--escuro); color: var(--branco); box-shadow: none; }
+.t-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+.t-lista { padding: 10px 12px 20px; }
+.t-ano { padding: 10px 8px 4px; font-size: 12px; font-weight: 600; color: var(--tinta-3); }
+.lt { display: grid; grid-template-columns: 46px 14px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 9px 8px; border-radius: 10px; }
+.lt-on { background: var(--claro); }
+.lt-on .reg-no { box-shadow: 0 0 0 4px var(--claro); }
+.lt .reg-txt b { font-size: 13.5px; }
+.t-fio { position: relative; }
+.t-fio::before { content: ""; position: absolute; left: 72px; top: 26px; bottom: 26px; width: 2px; border-radius: 2px; background: var(--u-traco); }
+.t-detalhe { margin: 14px 20px 0 8px; padding: 22px 24px 24px; border-radius: 14px 14px 0 0; background: var(--u-fundo); box-shadow: inset 0 0 0 1px var(--u-fio); }
+.det-topo { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--tinta-2); }
+.det-titulo { margin-top: 10px; font-size: 19px; font-weight: 600; line-height: 1.25; }
+.det-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin-top: 14px; font-size: 12.5px; }
+.det-meta span:nth-child(odd) { color: var(--tinta-3); }
+.det-sec { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--u-fio); font-size: 12px; font-weight: 600; color: var(--tinta-2); }
+.det-item { margin-top: 12px; }
+.det-item b { display: block; font-size: 13px; }
+.trecho { display: block; margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--branco); box-shadow: inset 0 0 0 1px var(--u-fio); font-size: 12px; color: var(--tinta-2); }
+.trecho em { font-style: normal; font-weight: 600; font-size: 10.5px; color: var(--forte); display: block; }
+.det-doc { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--u-fio); }
+.det-doc .mini-doc + .mini-doc { margin-left: -24px; }
+.det-doc span { font-size: 12px; color: var(--tinta-2); }
+.det-doc .t-bt { margin-left: auto; }
+.rec-exames .rec-fig { grid-column: 1 / span 7; }
+.rec-exames .rec-texto { grid-column: 9 / -1; }
+.t-exames { display: grid; grid-template-columns: 148px minmax(0, 1fr); }
+.ex-lista { padding: 16px 10px; border-right: 1px solid var(--u-fio); background: var(--u-fundo); border-radius: 14px 0 0 14px; }
+.ex-lista p { padding: 0 8px 8px; font-size: 12px; font-weight: 600; color: var(--tinta-3); }
+.ex-item { display: grid; padding: 8px; border-radius: 8px; line-height: 1.3; }
+.ex-item b { font-size: 13px; }
+.ex-item span { font-size: 11.5px; color: var(--tinta-3); }
+.ex-on { background: var(--branco); box-shadow: 0 0 0 1px var(--u-fio); }
+.ex-grafico { padding: 18px 20px 16px; min-width: 0; container-type: inline-size; }
+.ex-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.ex-cab b { font-size: 17px; }
+.ex-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11.5px; color: var(--tinta-2); }
+.ex-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.ex-leg span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--escuro); }
+.ex-leg span + span::before { width: 16px; border-radius: 2px; background: rgba(23, 135, 122, .22); box-shadow: inset 0 1px 0 rgba(23, 135, 122, .55), inset 0 -1px 0 rgba(23, 135, 122, .55); }
+.curva { margin-top: 16px; padding-left: 26px; }
+.cv-plot { position: relative; height: clamp(150px, 19vw, 196px); }
+.cv-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cv-grade line { stroke: var(--u-fio); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cv-faixa { fill: rgba(23, 135, 122, .16); }
+.cv-borda { fill: none; stroke: rgba(23, 135, 122, .55); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cv-linha { fill: none; stroke: var(--escuro); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cv-y { position: absolute; left: -26px; width: 18px; text-align: right; transform: translateY(-50%); font-size: 11px; line-height: 1; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.cv-pt { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--branco); box-shadow: inset 0 0 0 2.25px var(--escuro); }
+.cv-pt b { position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%); font-size: 12px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cv-ultimo { background: var(--escuro); }
+.cv-x { position: relative; height: 30px; margin-top: 10px; }
+.cv-x span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 11px; line-height: 1.25; color: var(--tinta-2); white-space: nowrap; }
+.ex-tab { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px; }
+.ex-tab th { padding: 6px 8px 6px 0; text-align: left; font-weight: 500; color: var(--tinta-3); border-bottom: 1px solid var(--u-fio); }
+.ex-tab td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--u-fio); font-variant-numeric: tabular-nums; }
+.ex-tab tr:last-child td { border-bottom: 0; }
+.ex-tab td:nth-child(2) { font-weight: 600; }
+.ex-tab th, .ex-tab td { white-space: nowrap; }
+@container (max-width: 430px) {
+.ex-tab .col-lab { display: none; }
+}
+.rec-par { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; column-gap: clamp(24px, 3vw, 40px); }
+.rec-par-inv { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.rec-menor { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.rec-menor .rec-texto { padding-top: 28px; }
+.t-resumo { padding: 18px 20px 6px; }
+.res-topo { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; }
+.res-topo .t-apoio { margin-left: auto; text-align: right; }
+.res-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.res-bloco { padding: 14px 16px 16px 0; border-top: 1px solid var(--u-fio); }
+.res-bloco:nth-child(even) { padding-left: 16px; padding-right: 0; border-left: 1px solid var(--u-fio); }
+.res-bloco p:first-child { font-size: 12px; font-weight: 600; color: var(--tinta-3); }
+.res-bloco b { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.3; }
+.res-bloco span { display: block; font-size: 12.5px; color: var(--tinta-2); }
+.conf { display: flex !important; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px !important; font-weight: 500; color: var(--forte) !important; }
+.conf svg { flex: none; width: 13px; height: 13px; }
+.av-quem .conf { white-space: nowrap; }
+.t-acesso { padding: 16px 18px 16px; }
+.ac-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.ac-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--u-fio); }
+.ac-linha .quem b { font-size: 13px; }
+.ac-linha .quem span { font-size: 11.5px; }
+.nivel { flex: none; display: flex; padding: 2px; border-radius: 999px; background: var(--u-fundo); box-shadow: inset 0 0 0 1px var(--u-fio); font-size: 11px; font-weight: 600; }
+.nivel span { padding: 3px 9px; border-radius: 999px; color: var(--tinta-3); }
+.nivel .on { background: var(--forte); color: var(--branco); }
+.ac-link { margin-top: 4px; padding: 12px 14px; border-radius: 10px; background: var(--u-fundo); box-shadow: inset 0 0 0 1px var(--u-fio); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fig-avisos { display: grid; gap: 14px; }
+.t-chegou { padding: 14px 16px; margin-left: clamp(0px, 8%, 48px); }
+.t-chegou .t-apoio { display: block; }
+.t-chegou b { display: block; margin-top: 2px; font-size: 14px; }
+.t-chegou .t-bt { margin-top: 10px; }
+.t-aviso { padding: 16px 18px 8px; margin-right: clamp(0px, 8%, 48px); }
+.av-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.av-titulo { margin-top: 8px; font-size: 16px; font-weight: 600; }
+.av-texto { margin-top: 4px; font-size: 13px; color: var(--tinta-2); }
+.av-quem { margin-top: 12px; }
+.av-quem li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--u-fio); font-size: 12.5px; }
+.av-quem .conf { margin-top: 0; }
+.av-quem .falta { font-size: 11.5px; color: var(--tinta-3); }
+.t-registro { padding: 16px 20px 8px; }
+.rg-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+.rg-dia { padding: 10px 0 4px; border-top: 1px solid var(--u-fio); font-size: 12px; font-weight: 600; color: var(--tinta-3); }
+.rg { display: grid; grid-template-columns: 44px 130px 58px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 6px 0; font-size: 12.5px; }
+.rg span:first-child { color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.rg span:nth-child(3) { color: var(--tinta-2); }
+.rg span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-listas .rec-texto { grid-column: 1 / span 4; }
+.rec-listas .rec-fig { grid-column: 6 / -1; }
+.fig-listas { padding-bottom: 0; }
+.ls-topo { display: flex; align-items: center; gap: 6px; margin-bottom: 18px; }
+.ls-topo .chip { background: var(--branco); }
+.ls-topo .chip-on { background: var(--escuro); }
+.ls-topo .t-bt { margin-left: auto; }
+.t-folha { padding: 28px 30px 26px; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px rgba(14, 47, 51, .07), 0 12px 34px -18px rgba(14, 47, 51, .3); }
+.fl-titulo { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.fl-meta { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 6px; font-size: 12px; color: var(--tinta-2); }
+.fl-tab { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 13px; }
+.fl-tab th { padding: 8px 12px 8px 0; text-align: left; font-size: 12px; font-weight: 600; border-bottom: 1.5px solid var(--escuro); }
+.fl-tab td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--u-traco); vertical-align: top; }
+.fl-tab td:first-child { font-weight: 600; white-space: nowrap; }
+.fl-pe { margin-top: 14px; font-size: 11.5px; color: var(--tinta-3); }
+@media (max-width: 1100px) {
+.rec-enviar .rec-texto, .rec-enviar .rec-fig,
+.rec-linha .rec-cab, .rec-linha .rec-corpo,
+.rec-exames .rec-fig, .rec-exames .rec-texto,
+.rec-listas .rec-texto, .rec-listas .rec-fig { grid-column: 1 / -1; }
+.rec-linha { row-gap: 16px; }
+.rec-linha .rec-fig { margin-top: 16px; }
+.rec-exames .rec-texto { order: -1; }
+.fig-enviar { justify-content: center; }
+.fig-enviar .envios { flex: 0 1 380px; }
+}
+@media (max-width: 980px) {
+.rec-par, .rec-par-inv { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+.rec-menor { display: block; grid-row: auto; }
+.rec-menor + .rec-menor { margin-top: clamp(56px, 9vw, 80px); }
+}
+@media (max-width: 760px) {
+.t-duas { grid-template-columns: minmax(0, 1fr); }
+.t-detalhe { display: none; }
+.t-busca { display: none; }
+.t-exames { grid-template-columns: minmax(0, 1fr); }
+.ex-lista { display: none; }
+}
+@media (max-width: 620px) {
+.fig-enviar { flex-direction: column; gap: 0; padding-top: 28px; }
+.celular { width: 220px; height: 440px; }
+.fig-enviar .envios { flex: none; width: 100%; margin-top: -34px; }
+.t-topo { padding: 12px 14px; }
+.t-topo .t-bt { padding: 7px 12px; }
+.t-topo .quem b { white-space: nowrap; }
+.t-filtros { padding: 12px 14px 2px; }
+.t-lista { padding: 8px 6px 14px; }
+.ex-grafico { padding: 16px 14px 12px; }
+.res-grade { grid-template-columns: minmax(0, 1fr); }
+.res-bloco, .res-bloco:nth-child(even) { padding: 12px 0 14px; border-left: 0; }
+.res-topo .t-apoio { display: none; }
+.rg { grid-template-columns: 40px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; }
+.rg span:nth-child(3) { display: none; }
+.rg span:last-child { grid-column: 2; color: var(--tinta-2); white-space: normal; }
+.t-folha { padding: 20px 16px 18px; }
+.fl-tab { font-size: 12.5px; }
+.ls-topo .chip:not(.chip-on) { display: none; }
+}
+.sec-ia { position: relative; overflow: clip; }
+.ia-texto p { margin-top: 24px; max-width: 34rem; font-size: 1.1875rem; line-height: 1.55; color: var(--neve-2); }
+.confere { padding: 18px 20px 20px; box-shadow: 0 44px 80px -36px rgba(3, 16, 18, .85); }
+.cf-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.foto-trecho {
+margin-top: 12px; padding: 16px 16px 14px; border-radius: 8px; overflow: hidden;
+background: linear-gradient(104deg, #EDF4F2 0%, #DCE8E5 58%, #C2D3CF 100%);
+font-size: 13px; color: #24484C;
+}
+.foto-trecho div { transform: rotate(-1.6deg) skewX(-3deg); filter: blur(.55px); display: grid; gap: 7px; }
+.ft { display: grid; grid-template-columns: auto minmax(8px, 1fr) auto; gap: 8px; align-items: baseline; }
+.ft i { border-bottom: 1.5px dotted currentColor; opacity: .5; }
+.ft-alvo { font-weight: 600; }
+.ft-alvo span:last-child { outline: 2px solid var(--forte); outline-offset: 3px; border-radius: 3px; }
+.cf-campos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin-top: 16px; font-size: 13px; }
+.cf-campos span:nth-child(odd) { color: var(--tinta-3); }
+.cf-campos span:nth-child(even) { font-weight: 600; }
+.cf-motivo { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: var(--u-fundo); box-shadow: inset 0 0 0 1px var(--u-fio); font-size: 12.5px; color: var(--tinta-2); }
+.cf-acoes { display: flex; gap: 8px; margin-top: 14px; }
+@media (max-width: 900px) {
+.ia-grade { grid-template-columns: minmax(0, 1fr); }
+.confere { max-width: 460px; }
+}
+.faq details { border-top: 1px solid var(--fio-forte); }
+.faq details:first-child { border-top: 0; }
+.faq summary {
+display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+padding: 22px 0; cursor: pointer; list-style: none;
+font-family: var(--titulo); font-weight: 400; font-synthesis: none;
+font-size: clamp(1.3125rem, 1.15rem + .6vw, 1.5625rem); line-height: 1.22;
+}
+.faq details:first-child summary { padding-top: 4px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+content: ""; flex: none; width: 15px; height: 15px; margin-top: .38em;
+background:
+linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+transition: transform .2s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--forte); }
+.faq details p { padding: 0 44px 26px 0; max-width: 42rem; color: var(--tinta-2); }
+@media (max-width: 860px) {
+.faq-grade { grid-template-columns: minmax(0, 1fr); }
+.faq details p { padding-right: 0; }
+}
+.final h2 { font-size: clamp(2.25rem, 1.2rem + 3.2vw, 3.75rem); line-height: 1.06; }
+.final-texto p { margin-top: 24px; max-width: 34rem; font-size: 1.1875rem; line-height: 1.55; color: var(--neve-2); }
+.form { padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: var(--branco); color: var(--escuro); }
+.form label, .form legend { display: block; padding: 0; font-size: .9375rem; font-weight: 600; }
+.form input[type="email"] {
+display: block; width: 100%; height: 54px; margin-top: 8px; padding: 0 18px;
+border: 0; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--fio-forte); background: var(--branco);
+font: 400 1.0625rem/1 var(--texto); color: var(--escuro);
+}
+.form input[type="email"]::placeholder { color: var(--tinta-3); opacity: 1; }
+.form input[type="email"]:hover { box-shadow: inset 0 0 0 1.5px var(--escuro); }
+.perfis { margin-top: 22px; }
+.perfis-opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.perfil { position: relative; font-weight: 500 !important; cursor: pointer; }
+.perfil input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.perfil span { display: flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--fio-forte); font-size: .9375rem; transition: background-color .15s ease, box-shadow .15s ease, color .15s ease; }
+.perfil:hover span { box-shadow: inset 0 0 0 1.5px var(--escuro); }
+.perfil input:checked + span { background: var(--escuro); color: var(--branco); box-shadow: none; }
+.perfil input:focus-visible + span { outline: 3px solid var(--petroleo); outline-offset: 3px; }
+.form .botao { width: 100%; margin-top: 26px; min-height: 56px; }
+.form-aviso:not(:empty) { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--claro); font-weight: 600; }
+.form-nota { margin-top: 14px; font-size: .8125rem; color: var(--tinta-3); text-align: center; }
+@media (max-width: 900px) {
+.final { grid-template-columns: minmax(0, 1fr); }
+}
+.rodape { background: var(--escuro); color: var(--branco); }
+.rodape-grade { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); padding-block: clamp(48px, 6vw, 80px); border-top: 1px solid var(--fio-ceu); }
+.rodape .marca svg { height: 44px; }
+.rodape-lema { margin-top: 26px; max-width: 18rem; font-size: 1.0625rem; color: var(--neve-2); }
+.rodape-nav { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 10px 36px; align-content: start; }
+.rodape-nav a { color: var(--branco); text-decoration: none; font-size: .9375rem; }
+.rodape-nav a:hover { text-decoration: underline; }
+.porque h2 { font-family: var(--texto); font-size: .9375rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.porque p { margin-top: 10px; font-size: .9375rem; line-height: 1.6; color: var(--neve-2); }
+.rodape-pe { display: flex; flex-wrap: wrap; gap: 6px 32px; padding-block: 22px 28px; border-top: 1px solid var(--fio-ceu); font-size: .8125rem; color: var(--neve-2); }
+.rodape-pe p:last-child { margin-left: auto; }
+@media (max-width: 860px) {
+.rodape-grade { grid-template-columns: minmax(0, 1fr); }
+.rodape-pe p:last-child { margin-left: 0; flex-basis: 100%; }
+}
+body { background: var(--escuro); }
+main { position: relative; }
+main > section { position: relative; }
+main > section > .caixa { position: relative; z-index: 2; container-type: inline-size; }
+.campo-noite {
+background: var(--escuro); color: var(--branco);
+--campo: var(--escuro); --apoio: var(--neve-2); --traco: var(--fio-ceu); --no: var(--claro);
+--sombra: 0 44px 80px -36px rgba(3, 16, 18, .85), 0 0 0 1px rgba(255, 255, 255, .05);
+}
+.campo-petroleo {
+background: var(--forte); color: var(--branco);
+--campo: var(--forte); --apoio: rgba(255, 255, 255, .94); --traco: rgba(255, 255, 255, .3); --no: var(--branco);
+--sombra: 0 34px 64px -30px rgba(4, 38, 35, .72);
+}
+.campo-claro {
+background: var(--claro); color: var(--escuro);
+--campo: var(--claro); --apoio: var(--tinta-2); --traco: var(--fio-forte); --no: var(--forte);
+--sombra: 0 0 0 1px rgba(14, 47, 51, .05), 0 30px 56px -30px rgba(14, 47, 51, .4);
+}
+.campo-noite :focus-visible,
+.campo-petroleo :focus-visible,
+.topo :focus-visible,
+.rodape :focus-visible { outline-color: var(--branco); }
+.form :focus-visible { outline-color: var(--petroleo); }
+.topo { box-shadow: 0 1px 0 rgba(227, 242, 239, .1); }
+.nav a[aria-current="true"] { background: rgba(255, 255, 255, .12); }
+.cab-apoio { color: var(--apoio); }
+.painel { position: relative; }
+.legenda { color: var(--apoio); }
+.janela, .t-linha, .confere, .t-folha, .tela { box-shadow: var(--sombra); }
+.marca-no { flex: none; display: block; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+.fio-pagina { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.fio-traco { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.longe .brilho, .longe .pipa-voa svg, .longe .sv-pipa, .longe .no-fim::after { animation-play-state: paused !important; }
+.fio-cor-noite { stop-color: #BDCFCD; }
+.fio-cor-petroleo { stop-color: #BEDCD8; }
+.fio-cor-claro { stop-color: var(--petroleo); }
+[data-fio] { position: absolute; left: calc(var(--calha) * -.5); top: auto; width: 0; height: 0; pointer-events: none; }
+.so-largo { display: none; }
+.no {
+width: 9px; height: 9px; margin: 0 0 0 -4.5px; border-radius: 50%;
+background: var(--no); box-shadow: 0 0 0 4px var(--campo);
+}
+.movimento .no { transition: background-color .5s ease-out; }
+.movimento .no:not(.aceso) { background: var(--campo); box-shadow: inset 0 0 0 2px var(--no), 0 0 0 4px var(--campo); }
+@keyframes no-acende { from { scale: .4; } to { scale: 1; } }
+.movimento .no.aceso { animation: no-acende .7s cubic-bezier(.16, 1, .3, 1); }
+.no-fim::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.no-fim { --halo: 5.44; }
+.no-fim::after { background: rgba(227, 242, 239, .55); opacity: 0; }
+@keyframes chama { from { transform: scale(1); opacity: 1; } to { transform: scale(var(--halo)); opacity: 0; } }
+.movimento .no-fim.aceso::after { animation: chama 2.6s ease-out .4s infinite; }
+@media (min-width: 1101px) {
+.so-largo { display: block; }
+.so-estreito { display: none; }
+.no { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; box-shadow: 0 0 0 7px var(--campo); }
+.no-fim { --halo: 4.08; }
+.movimento .no:not(.aceso) { box-shadow: inset 0 0 0 2px var(--no), 0 0 0 7px var(--campo); }
+.via-a { top: 0; }
+.via-b { top: 100%; }
+}
+.ceu {
+position: absolute; inset: -140px 0; z-index: 0; pointer-events: none;
+background: url('assets/marca/padrao-escuro.svg?v=6f9f8c71') 50% 0 / 240px 240px;
+translate: 0 calc(var(--p, 0) * 1px);
+--e: #0E2F33; --e0: rgba(14, 47, 51, 0);
+}
+.ceu::after { content: ""; position: absolute; inset: 0; background: var(--veu, none); }
+.brilhos { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.brilho { position: absolute; width: var(--s, 18px); height: var(--s, 18px); color: var(--petroleo); }
+@keyframes piscar { 0%, 100% { opacity: .2; scale: .6; } 50% { opacity: 1; scale: 1; } }
+.movimento .brilho { animation: piscar var(--v, 5s) ease-in-out var(--d, 0s) infinite; }
+.heroi { --pipa-h: clamp(150px, 30svh, 300px); --fio-livre: clamp(64px, 9svh, 110px); }
+.heroi-grade { padding-block: 28px 64px; }
+.heroi .ceu {
+--veu: linear-gradient(98deg, var(--e) 32%, var(--e0) 66%), linear-gradient(180deg, var(--e0) 62%, var(--e) 86%), linear-gradient(rgba(14, 47, 51, .34), rgba(14, 47, 51, .34));
+}
+.heroi-visual { margin-top: calc(var(--pipa-h) + var(--fio-livre) + 12px); }
+@media (min-width: 981px) {
+.heroi-texto { align-self: start; padding-top: clamp(28px, 10svh, 104px); }
+}
+.heroi-visual .legenda { text-align: center; }
+.solto-1 { left: auto; right: 44px; top: -58px; --r: 7deg; }
+.pipa-voa { position: absolute; left: 150px; top: calc(var(--fio-livre) * -1); width: 0; height: 0; z-index: 2; rotate: calc(13deg + var(--puxa, 0) * 13deg); pointer-events: none; }
+.pipa-voa svg {
+position: absolute; left: calc(var(--pipa-h) * -.2888); bottom: 0;
+height: var(--pipa-h); width: auto; aspect-ratio: 236 / 408.5;
+color: var(--branco); transform-origin: 50% 100%;
+}
+.pipa-voa .ponta { left: 0; top: 0; }
+.janela > .via { left: 81px; }
+.janela > .via-a { top: 0; }
+.janela > .via-b { top: 100%; }
+@container (max-width: 430px) {
+.janela > .via { left: 71px; }
+}
+@keyframes pipa-chega { from { rotate: 44deg; scale: .6; opacity: 0; } to { rotate: 13deg; scale: 1; opacity: 1; } }
+@keyframes pipa-vento {
+0%, 100% { transform: rotate(-3deg); }
+32% { transform: rotate(3.5deg); }
+58% { transform: rotate(.5deg); }
+80% { transform: rotate(4.5deg); }
+}
+.movimento .pipa-voa { animation: pipa-chega 1.9s cubic-bezier(.16, 1, .3, 1) .15s backwards; transition: rotate .9s cubic-bezier(.16, 1, .3, 1); }
+.movimento .pipa-voa svg { animation: pipa-vento 9s ease-in-out 2s infinite; }
+@media (max-width: 980px) {
+.heroi { --pipa-h: 132px; --fio-livre: 58px; }
+.pipa-voa { left: 120px; }
+.brilhos { display: none; }
+.heroi .ceu { --veu: linear-gradient(180deg, var(--e) 40%, var(--e0) 54%, var(--e0) 74%, var(--e) 86%), linear-gradient(rgba(14, 47, 51, .34), rgba(14, 47, 51, .34)); }
+.heroi-grade { gap: 20px; }
+.heroi-visual { margin-top: calc(var(--pipa-h) + var(--fio-livre) + 8px); }
+.solto-1 { top: -46px; }
+}
+@media (max-width: 560px) {
+.heroi { --pipa-h: 120px; }
+.heroi-visual .legenda { text-align: right; }
+.heroi-grade { gap: 12px; }
+.solto-1 { right: 26px; top: -38px; }
+}
+.contexto {
+--g: clamp(32px, 6vw, 96px);
+display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--g); align-items: center;
+padding-block: clamp(64px, 8vw, 120px);
+}
+.contexto h2 { font-size: clamp(1.875rem, 1.1rem + 2.4vw, 3.125rem); line-height: 1.1; }
+.contexto > .via { align-self: start; margin-top: -28px; }
+.pastas { display: grid; grid-template-columns: repeat(7, 28px); gap: 14px 13px; margin-bottom: 24px; }
+.pastas i { position: relative; display: block; width: 28px; height: 18px; margin-top: 6px; border-radius: 0 3px 3px 3px; box-shadow: inset 0 0 0 1.5px currentColor; }
+.pastas i::before { content: ""; position: absolute; left: 0; top: -5.5px; width: 13px; height: 7px; border-radius: 3px 3px 0 0; box-shadow: inset 0 1.5px 0 currentColor, inset 1.5px 0 0 currentColor, inset -1.5px 0 0 currentColor; }
+.pastas i.cheia, .pastas i.cheia::before { background: currentColor; }
+.pastas i:not(.cheia) { opacity: .62; }
+.contexto-dado p { color: var(--apoio); max-width: 30rem; }
+.contexto-dado p + p { margin-top: 12px; }
+.contexto-dado .fonte { margin-top: 12px; font-size: .8125rem; }
+.movimento .pastas i.cheia, .movimento .pastas i.cheia::before { transition: background-color .35s ease-out calc(var(--k, 0) * 55ms + 150ms); }
+.movimento .pastas:not(.visto) i.cheia, .movimento .pastas:not(.visto) i.cheia::before { background-color: transparent; }
+@media (min-width: 1101px) {
+.contexto-dado { position: relative; }
+.contexto-dado > .no { left: calc(var(--g) / -2); top: 15px; }
+}
+@media (max-width: 860px) {
+.contexto { grid-template-columns: minmax(0, 1fr); }
+}
+.fim {
+--g: clamp(32px, 6vw, 96px);
+display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr;
+grid-template-areas: "cab lista" "nota lista"; column-gap: var(--g);
+}
+.fim-cab { grid-area: cab; }
+.fim-lista { grid-area: lista; display: grid; align-content: start; gap: clamp(36px, 4.4vw, 60px); padding-top: .5rem; }
+.fim-nota { grid-area: nota; align-self: start; }
+.fim h2 { font-size: clamp(2.125rem, .9rem + 3.17vw, 3.75rem); line-height: 1.05; }
+.fim-l { display: inline-block; }
+.fim-apoio { margin-top: clamp(22px, 3vw, 36px); max-width: 27rem; font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.4375rem); line-height: 1.42; font-weight: 500; }
+.fim-nota { margin-top: clamp(28px, 3.4vw, 44px); padding-top: 20px; border-top: 1px solid var(--traco); max-width: 27rem; font-size: .9375rem; color: var(--apoio); }
+.fim-item h3 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem); line-height: 1.1; }
+.fim-item p { margin-top: 12px; max-width: 30rem; color: var(--apoio); }
+.fim-item > .no { margin-top: .75rem; }
+.hoje-liga { display: inline-block; margin-top: 14px; margin-right: 18px; font-weight: 600; color: var(--petroleo-forte, #147A6E); text-underline-offset: .2em; }
+.movimento .fim-foco { transition: filter 1.3s cubic-bezier(.16, 1, .3, 1) .2s, opacity 1s ease-out .2s; }
+.movimento .fim-cab:not(.visto) .fim-foco { filter: blur(9px); opacity: .3; }
+@media (min-width: 1101px) {
+.fim, .fim-item { position: relative; }
+.fim > .via { left: calc((100% - var(--g)) * 7 / 12 + var(--g) / 2); }
+.fim-item > .no { left: calc(var(--g) / -2); top: 1.05rem; margin-top: -6.5px; }
+}
+@media (max-width: 1100px) {
+.fim { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "cab" "nota" "lista"; }
+.fim-lista { margin-top: clamp(40px, 6vw, 64px); padding-top: 0; }
+}
+.recs { gap: clamp(88px, 10vw, 152px); margin-top: 0; }
+.cab + .recs { margin-top: clamp(64px, 8vw, 112px); }
+.rec-texto h3 + p { color: var(--apoio); }
+.rec-linha .rec-corpo { color: var(--apoio); }
+.sec-rec-a { padding-bottom: clamp(88px, 10vw, 152px); }
+.sec-rec-a .t-linha { border-radius: 14px; }
+.sec-rec-a .t-detalhe { margin-bottom: 20px; border-radius: 14px; }
+.campo-noite .celular { box-shadow: 0 0 0 1.5px rgba(227, 242, 239, .3), 0 34px 60px -30px rgba(3, 16, 18, .9); }
+.sec-rec-a .cab { max-width: 36rem; }
+.sec-exames { padding-top: 0; overflow: clip; }
+.sec-exames .ceu {
+--veu: linear-gradient(90deg, var(--e0) 30%, var(--e) 58%), linear-gradient(180deg, var(--e) 140px, var(--e0) 330px), linear-gradient(rgba(14, 47, 51, .5), rgba(14, 47, 51, .5));
+}
+.sec-rec-b { padding-bottom: 0; overflow: clip; }
+.sec-rec-b .ls-topo .t-bt { background: var(--branco); color: var(--forte); }
+.rec-menor .painel { align-self: end; }
+.rec-listas { align-items: end; }
+.rec-listas .rec-texto { padding-bottom: clamp(48px, 7vw, 104px); }
+.cv-traco { pointer-events: none; }
+@media (min-width: 1101px) {
+.celular > .via { left: 50%; }
+.rec-linha, .rec-linha .rec-fig, .rec-exames, .rec-exames .rec-texto, .rec-par, .rec-listas { position: relative; }
+.rec-linha > .via { left: 54.2%; top: -8px; }
+.rec-linha .rec-fig > .via { left: 54.2%; }
+.rec-exames > .via { left: 62.8%; }
+.rec-exames .rec-texto > .no { left: -5.9cqw; top: 1.4rem; }
+.rec-par { --g: clamp(24px, 3vw, 40px); }
+.rec-par > .via { left: calc((100% - var(--g)) * 7 / 12 + var(--g) / 2); }
+.rec-par-inv > .via { left: calc((100% - var(--g)) * 5 / 12 + var(--g) / 2); }
+.rec-listas > .via { left: 37.1%; }
+}
+@media (max-width: 1100px) {
+.sec-exames .ceu { --veu: linear-gradient(180deg, var(--e) 38%, var(--e0) 56%), linear-gradient(rgba(14, 47, 51, .5), rgba(14, 47, 51, .5)); }
+.rec-exames .rec-texto > .no { margin-top: 1.1rem; }
+.rec-listas .rec-texto { padding-bottom: 0; }
+}
+.cel-quadro::after { content: ""; position: absolute; left: -8px; right: -8px; top: 0; height: 2px; border-radius: 2px; background: var(--claro); opacity: 0; }
+@keyframes varrer { 0% { top: 0; opacity: 0; } 12%, 86% { opacity: .9; } 100% { top: 100%; opacity: 0; } }
+@keyframes disparar { 0% { scale: 1; } 40% { scale: .86; } 100% { scale: 1; } }
+.canto-1 { --cx: -12px; --cy: -12px; } .canto-2 { --cx: 12px; --cy: -12px; } .canto-3 { --cx: -12px; --cy: 12px; } .canto-4 { --cx: 12px; --cy: 12px; }
+.movimento .fig-enviar .canto { transition: translate .8s cubic-bezier(.16, 1, .3, 1) .15s, opacity .4s ease-out .15s; }
+.movimento .fig-enviar:not(.visto) .canto { translate: var(--cx) var(--cy); opacity: 0; }
+.movimento .fig-enviar.visto .cel-quadro::after { animation: varrer 1.1s cubic-bezier(.45, 0, .2, 1) .45s both; }
+.movimento .fig-enviar.visto .disparo { animation: disparar .5s cubic-bezier(.16, 1, .3, 1) 1.45s both; }
+.movimento .fig-enviar .envio { transition: opacity .5s ease-out, translate .7s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(1.25s + var(--k, 0) * .16s); }
+.movimento .fig-enviar:not(.visto) .envio { opacity: 0; translate: 0 10px; }
+.envio:nth-of-type(3) { --k: 1; } .envio:nth-of-type(4) { --k: 2; }
+.movimento .fig-enviar .barra::before { transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.3, 0, .2, 1) 1.7s; }
+.movimento .fig-enviar:not(.visto) .barra::before { transform: scaleX(0); }
+.movimento .t-linha .t-fio::before { transform-origin: top; transition: transform 1.3s cubic-bezier(.4, 0, .2, 1) .2s; }
+.movimento .t-linha:not(.visto) .t-fio::before { transform: scaleY(0); }
+.movimento .t-linha .lt { transition: opacity .5s ease-out, translate .7s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(.25s + var(--k, 0) * .13s); }
+.movimento .t-linha:not(.visto) .lt { opacity: 0; translate: -10px 0; }
+.t-fio .lt:nth-child(2) { --k: 1; } .t-fio .lt:nth-child(3) { --k: 2; } .t-fio .lt:nth-child(4) { --k: 3; } .t-fio .lt:nth-child(5) { --k: 4; } .t-fio .lt:nth-child(6) { --k: 5; }
+.t-lista > .lt { --k: 6; }
+.movimento .t-linha .t-detalhe { transition: clip-path 1s cubic-bezier(.16, 1, .3, 1) .9s; clip-path: inset(0 0 0 0); }
+.movimento .t-linha:not(.visto) .t-detalhe { clip-path: inset(0 100% 0 0); }
+.movimento .t-exames .cv-traco { transition: clip-path 1.7s cubic-bezier(.45, 0, .2, 1) .5s; clip-path: inset(-12px -12px -12px -12px); }
+.movimento .t-exames:not(.visto) .cv-traco { clip-path: inset(-12px 100% -12px -12px); }
+.movimento .t-exames .cv-faixa, .movimento .t-exames .cv-borda { transition: opacity .9s ease-out .1s; }
+.movimento .t-exames:not(.visto) .cv-faixa, .movimento .t-exames:not(.visto) .cv-borda { opacity: 0; }
+.movimento .t-exames .cv-pt { transition: scale .6s cubic-bezier(.16, 1, .3, 1), opacity .3s ease-out; transition-delay: calc(.55s + var(--k, 0) * .36s); }
+.movimento .t-exames:not(.visto) .cv-pt { scale: 0; opacity: 0; }
+.cv-pt:nth-of-type(6) { --k: 1; } .cv-pt:nth-of-type(7) { --k: 2; } .cv-pt:nth-of-type(8) { --k: 3; } .cv-pt:nth-of-type(9) { --k: 4; }
+.movimento [data-anima] .conf { transition: opacity .4s ease-out; transition-delay: calc(.5s + var(--k, 0) * .45s); }
+.movimento [data-anima] .conf svg { stroke-dasharray: 16; transition: stroke-dashoffset .5s ease-out; transition-delay: calc(.6s + var(--k, 0) * .45s); }
+.movimento [data-anima]:not(.visto) .conf { opacity: 0; }
+.movimento [data-anima]:not(.visto) .conf svg { stroke-dashoffset: 16; }
+.res-bloco:nth-child(2), .av-quem li:nth-child(2) { --k: 1; } .res-bloco:nth-child(3), .av-quem li:nth-child(3) { --k: 2; } .res-bloco:nth-child(4) { --k: 3; }
+@keyframes nivel-liga { from { background-color: transparent; color: var(--tinta-3); } to { background-color: var(--forte); color: var(--branco); } }
+@keyframes nivel-desliga { from { background-color: var(--forte); color: var(--branco); } to { background-color: transparent; color: var(--tinta-3); } }
+.movimento .t-acesso.visto .ac-muda .nivel span:first-child { animation: nivel-desliga .4s ease-out 1.5s both; }
+.movimento .t-acesso.visto .ac-muda .nivel span:last-child { animation: nivel-liga .4s ease-out 1.5s both; }
+.movimento .t-acesso:not(.visto) .ac-muda .nivel span:first-child { background-color: var(--forte); color: var(--branco); }
+.movimento .t-acesso:not(.visto) .ac-muda .nivel span:last-child { background-color: transparent; color: var(--tinta-3); }
+@keyframes apertar { 0% { scale: 1; } 45% { scale: .92; } 100% { scale: 1; } }
+.movimento .fig-avisos.visto .t-chegou .t-bt { animation: apertar .5s cubic-bezier(.16, 1, .3, 1) 2.1s both; }
+.movimento .fig-avisos .t-chegou { transition: translate .9s cubic-bezier(.16, 1, .3, 1), opacity .5s ease-out; }
+.movimento .fig-avisos:not(.visto) .t-chegou { translate: 0 -18px; opacity: 0; }
+.movimento .t-registro .rg { transition: opacity .45s ease-out, translate .6s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(.2s + var(--k, 0) * .16s); }
+.movimento .t-registro:not(.visto) .rg { opacity: 0; translate: 0 -8px; }
+.t-registro .rg:nth-of-type(2) { --k: 5; } .t-registro .rg:nth-of-type(3) { --k: 4; } .t-registro .rg:nth-of-type(4) { --k: 3; } .t-registro .rg:nth-of-type(5) { --k: 2; } .t-registro .rg:nth-of-type(6) { --k: 1; }
+.movimento .fig-listas .t-folha { transition: translate 1.2s cubic-bezier(.16, 1, .3, 1) .15s; }
+.movimento .fig-listas:not(.visto) .t-folha { translate: 0 72px; }
+.como { --g: clamp(32px, 6vw, 104px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--g); align-items: start; }
+.como-cab { position: sticky; top: calc(var(--topo-altura) + 40px); }
+.aviso-ia { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--traco); max-width: 24rem; font-size: 1.125rem; font-weight: 600; }
+.passos { --n: clamp(4.5rem, 3rem + 4vw, 7rem); display: grid; gap: clamp(40px, 5vw, 72px); }
+.passo { display: grid; grid-template-columns: calc(var(--n) * .62) minmax(0, 1fr); column-gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.passo-n { font-size: var(--n); line-height: .9; color: var(--forte); }
+.passo h3 { margin-top: calc(var(--n) * .1); }
+.passo p { margin-top: 12px; color: var(--apoio); max-width: 30rem; }
+.passo > .no { margin-top: calc(var(--n) * .42 - 4.5px); }
+.movimento .passo-n { transition: color .6s ease-out; -webkit-text-stroke: 1.5px var(--forte); }
+.movimento .passo:not(.aceso) .passo-n { color: transparent; }
+@media (min-width: 1101px) {
+.passo { position: relative; padding-left: 56px; }
+.passo > .no { left: 7px; top: calc(var(--n) * .42); margin-top: -6.5px; }
+}
+@media (max-width: 860px) {
+.como { grid-template-columns: minmax(0, 1fr); }
+.como-cab { position: static; }
+}
+.ia-grade { --g: clamp(40px, 6vw, 104px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--g); align-items: center; }
+.fatos {
+--g: clamp(40px, 6vw, 104px);
+display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--g); align-items: center;
+margin-top: clamp(72px, 9vw, 136px);
+}
+.fatos-zero { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(18px, 2.2vw, 30px); }
+.fatos-frase { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.375rem); line-height: 1.2; color: var(--neve-2); max-width: 16em; }
+.fatos-frase .conta { color: var(--branco); font-variant-numeric: tabular-nums; }
+.zero { flex: none; font-size: clamp(6rem, 2.5rem + 9vw, 11rem); line-height: .8; color: var(--branco); }
+.zero-r { font-size: clamp(1.25rem, 1.05rem + .9vw, 1.75rem); line-height: 1.25; max-width: 15em; }
+.nota-ceu { margin-top: 20px; max-width: 30rem; font-size: 1.0625rem; color: var(--neve-2); }
+.nota-base { margin-top: 12px; font-size: .9375rem; }
+.movimento .confere .ft-alvo span:last-child { transition: outline-color .5s ease-out .5s, outline-offset .9s cubic-bezier(.16, 1, .3, 1) .5s; }
+.movimento .confere:not(.visto) .ft-alvo span:last-child { outline-color: transparent; outline-offset: 14px; }
+.movimento .confere .cf-motivo, .movimento .confere .cf-acoes { transition: opacity .6s ease-out 1.2s, translate .8s cubic-bezier(.16, 1, .3, 1) 1.2s; }
+.movimento .confere:not(.visto) .cf-motivo, .movimento .confere:not(.visto) .cf-acoes { opacity: 0; translate: 0 8px; }
+@media (min-width: 1101px) {
+.ia-grade, .fatos { position: relative; }
+.ia-grade > .via, .fatos > .via { left: calc((100% - var(--g)) * 6 / 11 + var(--g) / 2); }
+}
+@media (max-width: 900px) {
+.ia-grade { grid-template-columns: minmax(0, 1fr); }
+.fatos { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+.zero { font-size: clamp(5.5rem, 27vw, 9rem); }
+}
+.sec-quem .cab { max-width: 34rem; }
+.quem-grade { --g: clamp(32px, 6vw, 104px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--g); align-items: start; margin-top: clamp(56px, 7vw, 104px); }
+.quem-mapa { position: sticky; top: calc(var(--topo-altura) + 40px); width: min(100%, 440px); justify-self: center; }
+.simbolo-vivo { width: 100%; height: auto; aspect-ratio: 528 / 605.5; overflow: visible; }
+.simbolo-vivo path { fill: var(--branco); transform-box: fill-box; transform-origin: center; }
+.quem-mapa figcaption { position: absolute; inset: 0; }
+.rotulo { position: absolute; translate: -50% 0; font-size: clamp(1.25rem, 1rem + .7vw, 1.5rem); line-height: 1; white-space: nowrap; }
+.rotulo-1 { left: 9.85%; top: 31.6%; }
+.rotulo-2 { left: 47.7%; top: 17%; }
+.rotulo-3 { left: 85.6%; top: 34.6%; }
+.rotulo-4 { left: 74.5%; top: 64%; translate: 0 0; }
+.quem-lista { display: grid; gap: clamp(56px, 7vw, 96px); }
+.pub h3 { font-size: clamp(1.875rem, 1.3rem + 1.8vw, 2.75rem); line-height: 1.08; }
+.pub-quem, .pub-frase { display: block; }
+.pub-frase { opacity: .78; }
+.pub h3 + p { margin-top: 18px; max-width: 34rem; font-size: 1.125rem; color: var(--apoio); }
+.pontos { display: grid; gap: 10px; margin-top: 22px; }
+.pontos li { display: grid; grid-template-columns: 9px minmax(0, 1fr); column-gap: 14px; font-weight: 500; }
+.pontos .marca-no { margin-top: .52em; }
+.pub > .no { margin-top: 1rem; }
+.simbolo-vivo [class^="sv-est"], .rotulo { transition: opacity .5s ease-out, scale .7s cubic-bezier(.16, 1, .3, 1); }
+.sec-quem[data-ativo] .simbolo-vivo [class^="sv-est"] { opacity: .5; }
+.sec-quem[data-ativo] .rotulo-1, .sec-quem[data-ativo] .rotulo-2, .sec-quem[data-ativo] .rotulo-3 { opacity: .78; }
+.sec-quem[data-ativo="1"] .simbolo-vivo .sv-est-1, .sec-quem[data-ativo="2"] .simbolo-vivo .sv-est-2, .sec-quem[data-ativo="3"] .simbolo-vivo .sv-est-3 { opacity: 1; scale: 1.12; }
+.sec-quem[data-ativo="1"] .rotulo-1, .sec-quem[data-ativo="2"] .rotulo-2, .sec-quem[data-ativo="3"] .rotulo-3 { opacity: 1; }
+@keyframes est-nasce { from { scale: 0; rotate: -45deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes fio-liga { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pipa-sobe { from { translate: 0 60px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes pipa-balanca { 0%, 100% { rotate: -2.2deg; } 50% { rotate: 2.6deg; } }
+@keyframes surge { from { opacity: 0; } to { opacity: 1; } }
+.movimento .quem-mapa:not(.visto) .simbolo-vivo path, .movimento .quem-mapa:not(.visto) .rotulo { opacity: 0; }
+.movimento .quem-mapa.visto .sv-est-1 { animation: est-nasce .9s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
+.movimento .quem-mapa.visto .sv-fio-1 { animation: fio-liga .5s ease-out .55s backwards; }
+.movimento .quem-mapa.visto .sv-est-2 { animation: est-nasce .9s cubic-bezier(.16, 1, .3, 1) .85s backwards; }
+.movimento .quem-mapa.visto .sv-fio-2 { animation: fio-liga .5s ease-out 1.3s backwards; }
+.movimento .quem-mapa.visto .sv-est-3 { animation: est-nasce .9s cubic-bezier(.16, 1, .3, 1) 1.6s backwards; }
+.movimento .quem-mapa.visto .sv-pipa { transform-origin: 50% 0; animation: pipa-sobe 1.3s cubic-bezier(.16, 1, .3, 1) 1.9s backwards, pipa-balanca 8s ease-in-out 3.2s infinite; }
+.movimento .quem-mapa.visto .rotulo { animation: surge .6s ease-out backwards; }
+.movimento .quem-mapa.visto .rotulo-1 { animation-delay: .5s; } .movimento .quem-mapa.visto .rotulo-2 { animation-delay: 1.25s; }
+.movimento .quem-mapa.visto .rotulo-3 { animation-delay: 2s; } .movimento .quem-mapa.visto .rotulo-4 { animation-delay: 2.7s; }
+.oferta {
+display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: center;
+margin-top: clamp(72px, 9vw, 128px); padding: clamp(28px, 4.4vw, 56px); border-radius: 28px;
+background: var(--escuro); color: var(--branco);
+}
+.oferta h3 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.1; }
+.oferta-corpo p { font-size: 1.0625rem; color: var(--neve-2); }
+.oferta-corpo p b { font-weight: 600; color: var(--branco); }
+.oferta-corpo .botao { margin-top: 24px; }
+@media (min-width: 1101px) {
+.sec-quem > .caixa > .via { left: 54.2%; top: 0; }
+.quem-grade, .pub { position: relative; }
+.quem-grade > .via { left: calc((100% - var(--g)) * 5 / 12 + var(--g) / 2); }
+.pub > .no { left: calc(var(--g) / -2); top: 1.35rem; margin-top: -6.5px; }
+}
+@media (max-width: 860px) {
+.quem-grade, .oferta { grid-template-columns: minmax(0, 1fr); }
+.quem-mapa { position: relative; top: auto; width: min(78%, 320px); justify-self: start; margin-left: 4%; }
+}
+.seg h2 { max-width: 36rem; }
+.seg-par { margin-top: clamp(48px, 6vw, 88px); }
+.seg-corpo { --g: clamp(32px, 6vw, 104px); margin-top: clamp(64px, 8vw, 112px); }
+.seg-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); }
+.seg-grade > li {
+display: grid; grid-template-columns: 11px minmax(0, 1fr); column-gap: 20px; align-content: start;
+padding: 26px 0; border-top: 1px solid var(--traco);
+font-size: clamp(1.125rem, 1.05rem + .3vw, 1.3125rem); line-height: 1.45; font-weight: 500;
+}
+.seg-grade .marca-no { width: 11px; height: 11px; margin-top: .45em; color: var(--claro); }
+.seg-grade > .seg-nota { display: block; font-size: 1.0625rem; font-weight: 400; line-height: 1.6; color: var(--neve-2); }
+.seg-nota .redonda { display: block; margin-bottom: 12px; font-size: clamp(1.5rem, 1.3rem + .8vw, 2rem); line-height: 1.12; color: var(--branco); }
+.movimento .seg-grade .marca-no { transition: scale .8s cubic-bezier(.16, 1, .3, 1), opacity .4s ease-out; transition-delay: calc(var(--k, 0) * .14s + .1s); }
+.movimento .seg-grade:not(.visto) .marca-no { scale: 0; opacity: 0; }
+.seg-grade > li:nth-child(2) { --k: 1; } .seg-grade > li:nth-child(3) { --k: 2; } .seg-grade > li:nth-child(4) { --k: 3; } .seg-grade > li:nth-child(5) { --k: 4; }
+@media (min-width: 1101px) {
+.seg-corpo { position: relative; }
+.seg-corpo > .via { left: 50%; }
+}
+@media (max-width: 860px) {
+.seg-grade { grid-template-columns: minmax(0, 1fr); }
+}
+.planos { --g: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--g); margin-top: clamp(40px, 5vw, 64px); }
+.plano { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 4vw, 52px); border-radius: 28px; }
+.plano-contrato { background: var(--forte); color: var(--branco); overflow: hidden; }
+.plano-contrato > * { position: relative; }
+.plano-pipa { position: absolute !important; right: clamp(-48px, -3vw, -16px); bottom: -34%; height: 128%; width: auto; aspect-ratio: 236 / 408.5; rotate: 16deg; color: var(--branco); opacity: .13; pointer-events: none; }
+.plano-assina { box-shadow: inset 0 0 0 1.5px var(--escuro); }
+.plano-contrato h3 { font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem); line-height: 1.08; }
+.plano-assina h3 { font-size: clamp(1.5rem, 1.25rem + .8vw, 1.875rem); line-height: 1.15; }
+.plano h3 + p { margin: 14px 0 36px; max-width: 26rem; }
+.plano-assina h3 + p { color: var(--apoio); }
+.plano p b { font-weight: 600; }
+.plano .botao { margin-top: auto; }
+.plano-contrato :focus-visible { outline-color: var(--branco); }
+.sec-faq { padding-top: 0; }
+.faq-grade { --g: clamp(32px, 6vw, 104px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--g); }
+@media (prefers-reduced-motion: no-preference) {
+@supports selector(::details-content) {
+:root { interpolate-size: allow-keywords; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size .4s cubic-bezier(.16, 1, .3, 1), content-visibility .4s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+}
+}
+@media (min-width: 1101px) {
+.planos, .faq-grade { position: relative; }
+.planos > .via { left: calc((100% - var(--g)) * 7 / 12 + var(--g) / 2); }
+.faq-grade > .via { left: calc((100% - var(--g)) * 4 / 12 + var(--g) / 2); }
+}
+@media (max-width: 860px) {
+.planos, .faq-grade { grid-template-columns: minmax(0, 1fr); }
+}
+.sec-final { overflow: clip; }
+.sec-final .ceu {
+--veu: linear-gradient(180deg, var(--e) 0, var(--e0) 150px, var(--e0) 250px, var(--e) 420px), linear-gradient(rgba(14, 47, 51, .4), rgba(14, 47, 51, .4));
+}
+.final { --g: clamp(40px, 6vw, 104px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--g); align-items: center; }
+.final > .no { align-self: start; margin-top: 1.2rem; }
+@media (min-width: 1101px) {
+.final { position: relative; }
+.final > .no { left: calc((100% - var(--g)) * 6 / 11 + var(--g) / 2); top: 20px; margin-top: -6.5px; }
+}
+@media (max-width: 900px) {
+.final { grid-template-columns: minmax(0, 1fr); }
+.sec-final { padding-top: 136px; }
+.sec-final .ceu { --veu: linear-gradient(180deg, var(--e) 130px, var(--e0) 190px, var(--e0) 240px, var(--e) 300px), linear-gradient(rgba(14, 47, 51, .4), rgba(14, 47, 51, .4)); }
+}
+.heroi h1 { margin-top: 0; }
+.selo { display: flex; margin-top: 24px; padding: 0; box-shadow: none; font-size: .9375rem; color: var(--branco); }
+.selo::before { flex: none; }
+.heroi-nota { margin-top: 6px; }
+@media (max-width: 1100px) {
+.contexto-dado, .fim-item, .passo, .pub, .rec-exames .rec-texto, .final-texto { padding-left: 16px; }
+}
+@media (max-width: 560px) {
+.acoes .botao-fio-neve { flex: 0 0 auto; min-height: 44px; padding: 8px 2px; box-shadow: none; text-decoration: underline; text-underline-offset: .24em; }
+}
+@media (min-width: 1101px) {
+.sec-rec-a .cab { max-width: min(36rem, 50%); }
+.sec-quem .cab { max-width: min(34rem, 50%); }
+.sec-quem > .caixa > .via-cab { top: auto; }
+.seg h2 { max-width: min(36rem, 36%); }
+}
+.form-titulo { font-size: clamp(1.375rem, 1.1rem + .9vw, 1.75rem); line-height: 1.2; }
+.form-texto { margin-top: 12px; font-size: 1.0625rem; line-height: 1.55; color: var(--tinta-2); }
+.form .botao + .botao { margin-top: 12px; }
+.form-nota a { color: var(--forte); text-underline-offset: .2em; }
+.rodape-pe a { color: inherit; text-underline-offset: .2em; }
+.rodape-pe a:hover { color: var(--branco); }
+.idioma {
+position: relative; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(227, 242, 239, .34);
+}
+.idioma::before {
+content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3);
+border-radius: 999px; background: var(--claro); translate: calc(var(--i, 0) * 100%) 0;
+}
+.idioma a {
+position: relative; display: grid; place-items: center; min-width: 36px; height: 30px; border-radius: 999px;
+font-size: .8125rem; font-weight: 600; letter-spacing: .03em; color: var(--branco); text-decoration: none;
+transition: background-color .18s ease;
+}
+.idioma a[aria-current="true"] { color: var(--escuro); }
+.idioma a:not([aria-current]):hover { background: rgba(255, 255, 255, .12); }
+.idioma-menu { display: none; }
+.idioma-pe { width: max-content; margin-top: 26px; }
+@keyframes chave-vem { from { translate: calc(var(--de, 0) * 100%) 0; } }
+@keyframes chave-acende { from { color: var(--branco); } }
+@keyframes chave-apaga { from { color: var(--escuro); } }
+.movimento .idioma.veio::before { animation: chave-vem .5s cubic-bezier(.16, 1, .3, 1) .12s backwards; }
+.movimento .idioma.veio a[aria-current="true"] { animation: chave-acende .3s ease-out .2s backwards; }
+.movimento .idioma.veio a[data-de] { animation: chave-apaga .3s ease-out .12s backwards; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1199px) {
+.nav { display: none; }
+.menu { display: block; }
+.topo-barra { gap: 8px; }
+.idioma-topo { margin-left: auto; }
+.topo .botao-topo { margin-left: 0; }
+}
+@media (max-width: 560px) {
+.idioma-topo { display: none; }
+.topo .botao-topo { margin-left: auto; }
+.idioma-menu { display: grid; width: max-content; margin-top: 18px; }
+.menu-painel .idioma a { min-width: 54px; height: 42px; padding: 0; border: 0; font-size: .9375rem; }
+}
+.q-abre > [aria-hidden] { display: inline-block; rotate: 180deg; translate: 0 .16em; user-select: none; }
+</style>
+<!-- pos_montagem: dados estruturados -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sanduleak.org/#organizacao","name":"Sanduleak","url":"https://sanduleak.org/","logo":"https://sanduleak.org/icone-app-512.png","sameAs":["https://github.com/otavioturatti/sanduleak"]},{"@type":"WebSite","@id":"https://sanduleak.org/#site","name":"Sanduleak","url":"https://sanduleak.org/","inLanguage":"pt-BR","publisher":{"@id":"https://sanduleak.org/#organizacao"}},{"@type":"WebPage","@id":"https://sanduleak.org/#pagina","url":"https://sanduleak.org/","name":"Sanduleak: o histórico de saúde da criança para quem cuida dela","inLanguage":"pt-BR","isPartOf":{"@id":"https://sanduleak.org/#site"},"description":"O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Entra por foto ou PDF, para quem cuida saber o que veio antes.","about":{"@id":"https://sanduleak.org/#aplicativo"}},{"@type":"SoftwareApplication","@id":"https://sanduleak.org/#aplicativo","name":"Sanduleak","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Entra por foto ou PDF, para quem cuida saber o que veio antes.","url":"https://sanduleak.org/","inLanguage":"pt-BR","publisher":{"@id":"https://sanduleak.org/#organizacao"}},{"@type":"FAQPage","@id":"https://sanduleak.org/#perguntas","inLanguage":"pt-BR","isPartOf":{"@id":"https://sanduleak.org/#pagina"},"mainEntity":[{"@type":"Question","name":"O Sanduleak já está disponível?","acceptedAnswer":{"@type":"Answer","text":"Ainda não. Estamos em desenvolvimento e, por enquanto, testamos só com dados fictícios. Entre na lista de espera e avisamos quando abrir."}},{"@type":"Question","name":"Preciso digitar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Não. Você envia o documento como ele é, em foto ou PDF, e o Sanduleak organiza."}},{"@type":"Question","name":"A IA dá diagnóstico?","acceptedAnswer":{"@type":"Answer","text":"Não. Ela lê e organiza o que os profissionais escreveram. Não diagnostica nem indica conduta."}},{"@type":"Question","name":"E se a IA ler errado?","acceptedAnswer":{"@type":"Answer","text":"Toda leitura passa por conferências automáticas. O que elas não aprovam vai para uma pessoa conferir antes de aparecer no histórico. Nos nossos testes de leitura, com laudos fictícios, todo valor lido errado foi marcado para conferência humana."}},{"@type":"Question","name":"Quem pode ver o histórico?","acceptedAnswer":{"@type":"Answer","text":"Só quem a família convidar, pelo tempo que ela escolher. Cada acesso fica registrado, e a família pode encerrar quando quiser."}},{"@type":"Question","name":"O profissional precisa trocar de sistema?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele recebe um convite da família, lê o que ela liberou e envia o relatório que já escreve."}},{"@type":"Question","name":"Serve só para crianças autistas?","acceptedAnswer":{"@type":"Answer","text":"Não. Serve para qualquer criança ou adolescente acompanhado por vários profissionais. Começamos pelas famílias de crianças autistas, que é onde a necessidade apareceu primeiro."}},{"@type":"Question","name":"E se eu mudar de clínica, de plano ou de cidade?","acceptedAnswer":{"@type":"Answer","text":"O histórico é da família, e não da clínica nem do plano. Dá para baixar tudo quando quiser."}},{"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"Profissionais e escolas não pagam. Quem paga é o plano de saúde, a rede pública ou a clínica, por contrato, para as crianças que atende. Sem contrato, a família pode assinar por conta própria. Os valores ainda estão sendo definidos."}}]}]}</script>
+<!-- pos_montagem: fim dos dados -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="m-horizontal" viewBox="0 0 662.54 198.68"><path fill="currentColor" d="M38.22,28.63c8.47,-3.39 16.93,-6.78 25.4,-10.17c1.09,-0.44 2.33,0.09 2.77,1.19c0.44,1.09 -0.09,2.33 -1.19,2.77c-8.47,3.39 -16.93,6.78 -25.4,10.17c-1.09,0.44 -2.33,-0.09 -2.77,-1.19c-0.44,-1.09 0.09,-2.33 1.19,-2.77zM101.88,18.05c5.9,2.21 11.79,4.42 17.69,6.63c1.1,0.41 1.66,1.64 1.25,2.75c-0.41,1.1 -1.64,1.66 -2.75,1.25c-5.9,-2.21 -11.79,-4.42 -17.69,-6.63c-1.1,-0.41 -1.66,-1.64 -1.25,-2.75c0.41,-1.1 1.64,-1.66 2.75,-1.25zM15.82,23.19c0.01,-0.02 0.01,-0.04 0.02,-0.05c0.07,-0.17 0.17,-0.32 0.29,-0.44c0.12,-0.12 0.27,-0.22 0.44,-0.29c0.15,-0.06 0.32,-0.09 0.48,-0.09c0.17,0 0.33,0.03 0.48,0.09c0.17,0.07 0.32,0.17 0.44,0.29c0.12,0.12 0.22,0.27 0.29,0.44c0.01,0.02 0.01,0.04 0.02,0.05c2.58,7.17 7.77,12.36 14.94,14.94c0.02,0.01 0.04,0.01 0.05,0.02c0.17,0.07 0.32,0.17 0.44,0.29c0.12,0.12 0.22,0.27 0.29,0.44c0.06,0.15 0.09,0.32 0.09,0.48c0,0.17 -0.03,0.33 -0.09,0.48c-0.07,0.17 -0.17,0.32 -0.29,0.44c-0.12,0.12 -0.27,0.22 -0.44,0.29c-0.02,0.01 -0.04,0.01 -0.05,0.02c-7.17,2.58 -12.36,7.77 -14.94,14.94c-0.01,0.02 -0.01,0.04 -0.02,0.05c-0.07,0.17 -0.17,0.32 -0.29,0.44c-0.12,0.12 -0.27,0.22 -0.44,0.29c-0.15,0.06 -0.32,0.09 -0.48,0.09c-0.17,0 -0.33,-0.03 -0.48,-0.09c-0.17,-0.07 -0.32,-0.17 -0.44,-0.29c-0.12,-0.12 -0.22,-0.27 -0.29,-0.44c-0.01,-0.02 -0.01,-0.04 -0.02,-0.05c-2.58,-7.17 -7.77,-12.36 -14.94,-14.94c-0.02,-0.01 -0.04,-0.01 -0.05,-0.02c-0.17,-0.07 -0.32,-0.17 -0.44,-0.29c-0.12,-0.12 -0.22,-0.27 -0.29,-0.44c-0.06,-0.15 -0.09,-0.32 -0.09,-0.48c0,-0.17 0.03,-0.33 0.09,-0.48c0.07,-0.17 0.17,-0.32 0.29,-0.44c0.12,-0.12 0.27,-0.22 0.44,-0.29c0.02,-0.01 0.04,-0.01 0.05,-0.02c7.17,-2.58 12.36,-7.77 14.94,-14.94zM81.45,0.88c0.01,-0.02 0.01,-0.03 0.02,-0.05c0.07,-0.17 0.17,-0.32 0.29,-0.44c0.12,-0.12 0.27,-0.22 0.44,-0.29c0.14,-0.05 0.29,-0.09 0.44,-0.09c0.18,-0.01 0.37,0.03 0.53,0.09c0.17,0.07 0.32,0.17 0.44,0.29c0.12,0.12 0.22,0.27 0.29,0.44c0.01,0.02 0.01,0.03 0.02,0.05c1.92,5.29 5.72,9.08 11.01,11.01c0.02,0.01 0.03,0.01 0.05,0.02c0.17,0.07 0.32,0.17 0.44,0.29c0.12,0.12 0.22,0.27 0.29,0.44c0.07,0.17 0.1,0.35 0.09,0.53c-0.01,0.15 -0.04,0.3 -0.09,0.44c-0.07,0.17 -0.17,0.32 -0.29,0.44c-0.12,0.12 -0.27,0.22 -0.44,0.29c-0.02,0.01 -0.03,0.01 -0.05,0.02c-5.29,1.92 -9.08,5.72 -11.01,11.01c-0.01,0.02 -0.01,0.03 -0.02,0.05c-0.07,0.17 -0.17,0.32 -0.29,0.44c-0.12,0.12 -0.27,0.22 -0.44,0.29c-0.17,0.07 -0.35,0.1 -0.53,0.09c-0.15,-0.01 -0.3,-0.04 -0.44,-0.09c-0.17,-0.07 -0.32,-0.17 -0.44,-0.29c-0.12,-0.12 -0.22,-0.27 -0.29,-0.44c-0.01,-0.02 -0.01,-0.03 -0.02,-0.05c-1.92,-5.29 -5.72,-9.08 -11.01,-11.01c-0.02,-0.01 -0.03,-0.01 -0.05,-0.02c-0.17,-0.07 -0.32,-0.17 -0.44,-0.29c-0.12,-0.12 -0.22,-0.27 -0.29,-0.44c-0.07,-0.17 -0.1,-0.35 -0.09,-0.53c0.01,-0.15 0.04,-0.3 0.09,-0.44c0.07,-0.17 0.17,-0.32 0.29,-0.44c0.12,-0.12 0.27,-0.22 0.44,-0.29c0.02,-0.01 0.03,-0.01 0.05,-0.02c5.29,-1.92 9.08,-5.72 11.01,-11.01zM147.07,13.68c0.01,-0.02 0.01,-0.04 0.02,-0.06c0.07,-0.17 0.17,-0.32 0.29,-0.44c0.12,-0.12 0.27,-0.22 0.44,-0.29c0.15,-0.06 0.32,-0.09 0.48,-0.09c0.17,0 0.33,0.03 0.48,0.09c0.17,0.07 0.32,0.17 0.44,0.29c0.12,0.12 0.22,0.27 0.29,0.44c0.01,0.02 0.01,0.04 0.02,0.06c3.89,10.93 11.88,18.92 22.81,22.81c0.02,0.01 0.04,0.01 0.06,0.02c0.17,0.07 0.32,0.17 0.44,0.29c0.12,0.12 0.22,0.27 0.29,0.44c0.06,0.15 0.09,0.32 0.09,0.48c0,0.17 -0.03,0.33 -0.09,0.48c-0.07,0.17 -0.17,0.32 -0.29,0.44c-0.12,0.12 -0.27,0.22 -0.44,0.29c-0.02,0.01 -0.04,0.01 -0.06,0.02c-10.93,3.89 -18.92,11.88 -22.81,22.81c-0.01,0.02 -0.01,0.04 -0.02,0.06c-0.07,0.17 -0.17,0.32 -0.29,0.44c-0.12,0.12 -0.27,0.22 -0.44,0.29c-0.15,0.06 -0.32,0.09 -0.48,0.09c-0.17,0 -0.33,-0.03 -0.48,-0.09c-0.17,-0.07 -0.32,-0.17 -0.44,-0.29c-0.12,-0.12 -0.22,-0.27 -0.29,-0.44c-0.01,-0.02 -0.01,-0.04 -0.02,-0.06c-3.89,-10.93 -11.88,-18.92 -22.81,-22.81c-0.02,-0.01 -0.04,-0.01 -0.06,-0.02c-0.17,-0.07 -0.32,-0.17 -0.44,-0.29c-0.12,-0.12 -0.22,-0.27 -0.29,-0.44c-0.06,-0.15 -0.09,-0.32 -0.09,-0.48c0,-0.17 0.03,-0.33 0.09,-0.48c0.07,-0.17 0.17,-0.32 0.29,-0.44c0.12,-0.12 0.27,-0.22 0.44,-0.29c0.02,-0.01 0.04,-0.01 0.06,-0.02c10.93,-3.89 18.92,-11.88 22.81,-22.81zM54.99,114.68c8.19,14.05 16.39,28.09 24.58,42.14c0,-14.05 0,-28.09 0,-42.14c-8.19,0 -16.39,0 -24.58,0zM79.31,66.3c0.11,-0.14 0.23,-0.28 0.36,-0.41c0.35,-0.35 0.76,-0.63 1.19,-0.84c0.58,-0.28 1.21,-0.41 1.83,-0.41c0.62,0 1.25,0.13 1.83,0.41c0.43,0.2 0.84,0.49 1.19,0.84c0.13,0.13 0.25,0.27 0.36,0.41c11.44,14.17 22.89,28.34 34.33,42.51c0.18,0.21 0.33,0.43 0.47,0.67c0.31,0.55 0.49,1.16 0.53,1.76c0.05,0.61 -0.04,1.23 -0.26,1.82c-0.1,0.25 -0.21,0.5 -0.36,0.73c-11.14,19.1 -22.29,38.2 -33.43,57.31c2.3,3.51 1.56,7.49 -0.39,10.98c-1.07,1.92 -2.41,3.67 -3.4,5.63c-0.47,0.93 -1,2.1 -0.69,3.16c0.28,0.94 1.07,1.66 1.79,2.27c1.34,1.09 1.54,3.05 0.45,4.38c-1.09,1.34 -3.05,1.54 -4.38,0.45c-0.97,-0.82 -1.88,-1.7 -2.6,-2.75c-2.42,-3.55 -1.68,-7.58 0.29,-11.12c1.07,-1.92 2.41,-3.67 3.4,-5.63c0.47,-0.93 1,-2.1 0.69,-3.16c-0.04,-0.15 -0.1,-0.3 -0.17,-0.44c-0.48,-0.04 -0.95,-0.16 -1.41,-0.37c-0.46,-0.21 -0.89,-0.5 -1.26,-0.87c-0.28,-0.28 -0.52,-0.6 -0.71,-0.93c-11.45,-19.64 -22.91,-39.27 -34.36,-58.91c-0.14,-0.23 -0.26,-0.48 -0.36,-0.73c-0.22,-0.59 -0.31,-1.22 -0.26,-1.82c0.05,-0.61 0.22,-1.21 0.53,-1.76c0.13,-0.24 0.29,-0.46 0.47,-0.67c11.44,-14.17 22.89,-28.34 34.33,-42.51zM109.14,108.45c-7.78,-9.63 -15.56,-19.26 -23.33,-28.89c0,9.63 0,19.26 0,28.89c7.78,0 15.56,0 23.33,0zM247.37,96.57c-0.91,-1.38 -2.39,-2.3 -3.9,-2.9c-3.23,-1.28 -7.06,-1.28 -10.29,-0.02c-2.14,0.83 -5.18,2.87 -4.48,5.59c0.29,1.13 1.14,2.05 2.05,2.74c1.95,1.47 4.47,2.14 6.88,2.24c0.98,0.04 1.95,0.03 2.93,0.12c6.48,0.62 13.51,4.24 15.45,10.89c0.28,0.97 0.44,1.98 0.46,2.99c0.13,5.88 -4.25,10.56 -9.39,12.75c-8.19,3.49 -19.79,1.89 -24.97,-5.96c-1.28,-1.96 -0.72,-4.59 1.24,-5.87c1.96,-1.28 4.59,-0.72 5.87,1.24c0.91,1.38 2.39,2.3 3.9,2.9c3.23,1.28 7.06,1.28 10.29,0.02c2.14,-0.83 5.18,-2.87 4.48,-5.59c-0.29,-1.13 -1.14,-2.05 -2.05,-2.74c-1.95,-1.47 -4.47,-2.14 -6.88,-2.24c-0.98,-0.04 -1.95,-0.03 -2.93,-0.12c-6.48,-0.62 -13.51,-4.24 -15.45,-10.89c-0.28,-0.97 -0.44,-1.98 -0.46,-2.99c-0.13,-5.88 4.25,-10.56 9.39,-12.75c8.19,-3.49 19.79,-1.89 24.97,5.96c1.28,1.96 0.72,4.59 -1.24,5.87c-1.96,1.28 -4.59,0.72 -5.87,-1.24zM302.54,108.49c-0.01,-2.21 -0.46,-4.4 -1.36,-6.42c-2.83,-6.33 -9.66,-10.13 -16.53,-9.2c-1.59,0.21 -3.14,0.67 -4.59,1.36c-1.72,0.81 -3.29,1.94 -4.61,3.31c-1.35,1.4 -2.44,3.05 -3.19,4.84c-0.81,1.93 -1.23,4.01 -1.23,6.11c0,2.09 0.41,4.18 1.23,6.11c0.75,1.79 1.84,3.44 3.19,4.84c1.32,1.37 2.89,2.5 4.61,3.31c1.45,0.68 3,1.14 4.59,1.36c6.87,0.93 13.7,-2.87 16.53,-9.2c0.9,-2.02 1.35,-4.21 1.36,-6.42zM302.54,126.86c-5.21,4.42 -12.21,6.63 -19.21,5.63c-2.5,-0.36 -4.95,-1.11 -7.22,-2.22c-2.58,-1.26 -4.92,-2.99 -6.9,-5.06c-2.06,-2.17 -3.72,-4.71 -4.86,-7.48c-1.21,-2.92 -1.82,-6.08 -1.82,-9.24c0,-3.16 0.62,-6.31 1.82,-9.24c1.14,-2.76 2.8,-5.31 4.86,-7.48c1.98,-2.08 4.32,-3.8 6.9,-5.06c2.27,-1.11 4.71,-1.87 7.22,-2.22c7,-1 14,1.21 19.21,5.63c0,-0.54 0,-1.09 0,-1.63c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24c0,13.33 0,26.67 0,40c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-0.54 0,-1.09 0,-1.63zM331.63,88.49c0,0.12 0,0.24 0,0.36c4.1,-3.16 9.3,-4.89 14.65,-4.57c2.49,0.15 4.96,0.73 7.26,1.71c2.5,1.07 4.79,2.61 6.73,4.51c3.55,3.49 5.83,8.17 6.38,13.12c0.18,1.58 0.13,3.17 0.13,4.77c0,1.85 0,3.71 0,5.56c0,4.84 0,9.69 0,14.53c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-4.84 0,-9.69 0,-14.53c0,-1.85 0,-3.71 0,-5.56c0,-1.31 0.06,-2.64 -0.1,-3.94c-0.29,-2.44 -1.27,-4.77 -2.8,-6.69c-1.06,-1.32 -2.36,-2.45 -3.83,-3.29c-1.37,-0.78 -2.88,-1.32 -4.43,-1.57c-6.19,-1.01 -12.41,2.56 -14.64,8.43c-0.57,1.51 -0.86,3.12 -0.86,4.73c0,7.47 0,14.95 0,22.42c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-13.33 0,-26.67 0,-40c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24zM415.26,108.49c-0.01,-2.21 -0.46,-4.4 -1.36,-6.42c-2.83,-6.33 -9.66,-10.13 -16.53,-9.2c-1.59,0.21 -3.14,0.67 -4.59,1.36c-1.72,0.81 -3.29,1.94 -4.61,3.31c-1.35,1.4 -2.44,3.05 -3.19,4.84c-0.81,1.93 -1.23,4.01 -1.23,6.11c0,2.09 0.41,4.18 1.23,6.11c0.75,1.79 1.84,3.44 3.19,4.84c1.32,1.37 2.89,2.5 4.61,3.31c1.45,0.68 3,1.14 4.59,1.36c6.87,0.93 13.7,-2.87 16.53,-9.2c0.9,-2.02 1.35,-4.21 1.36,-6.42zM415.26,126.86c-5.21,4.42 -12.21,6.63 -19.21,5.63c-2.5,-0.36 -4.95,-1.11 -7.22,-2.22c-2.58,-1.26 -4.92,-2.99 -6.9,-5.06c-2.06,-2.17 -3.72,-4.71 -4.86,-7.48c-1.21,-2.92 -1.82,-6.08 -1.82,-9.24c0,-3.16 0.62,-6.31 1.82,-9.24c1.14,-2.76 2.8,-5.31 4.86,-7.48c1.98,-2.08 4.32,-3.8 6.9,-5.06c2.27,-1.11 4.71,-1.87 7.22,-2.22c7,-1 14,1.21 19.21,5.63c0,-9.43 0,-18.87 0,-28.3c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24c0,22.22 0,44.44 0,66.67c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-0.54 0,-1.09 0,-1.63zM444.35,88.49c0,4.84 0,9.69 0,14.53c0,1.85 0,3.71 0,5.56c0,1.31 -0.06,2.64 0.1,3.94c0.29,2.44 1.27,4.77 2.8,6.69c1.06,1.32 2.36,2.45 3.83,3.29c1.37,0.78 2.88,1.32 4.43,1.57c6.19,1.01 12.41,-2.56 14.64,-8.43c0.57,-1.51 0.86,-3.12 0.86,-4.73c0,-7.47 0,-14.95 0,-22.42c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24c0,13.33 0,26.67 0,40c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-0.12 0,-0.24 0,-0.36c-4.1,3.16 -9.3,4.89 -14.65,4.57c-2.49,-0.15 -4.96,-0.73 -7.26,-1.71c-2.5,-1.07 -4.79,-2.61 -6.73,-4.51c-3.55,-3.49 -5.83,-8.17 -6.38,-13.12c-0.18,-1.58 -0.13,-3.17 -0.13,-4.77c0,-1.85 0,-3.71 0,-5.56c0,-4.84 0,-9.69 0,-14.53c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24zM500.11,61.82c0,22.22 0,44.44 0,66.67c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-22.22 0,-44.44 0,-66.67c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24zM517.09,108.04c9.82,-2.45 19.63,-4.9 29.45,-7.34c-0.23,-0.4 -0.47,-0.79 -0.73,-1.16c-4.13,-5.97 -12.06,-8.38 -18.81,-5.69c-1.74,0.7 -3.36,1.71 -4.75,2.97c-1.47,1.33 -2.68,2.94 -3.56,4.72c-0.92,1.87 -1.45,3.91 -1.58,5.99c-0.01,0.17 -0.02,0.34 -0.02,0.51zM556.35,102.59c0,0.01 0.01,0.03 0.01,0.04c0.57,2.27 -0.82,4.58 -3.09,5.14c-11.38,2.84 -22.75,5.67 -34.13,8.51c0.51,0.89 1.1,1.73 1.77,2.51c1.23,1.42 2.71,2.62 4.36,3.52c6.37,3.49 14.54,2.07 19.36,-3.36c1.26,-1.42 2.24,-3.05 2.93,-4.82c0.84,-2.19 3.29,-3.28 5.48,-2.44c2.19,0.84 3.28,3.29 2.44,5.48c-0.99,2.55 -2.39,4.93 -4.16,7.02c-5.57,6.55 -14.44,9.71 -22.9,8.14c-2.52,-0.47 -4.97,-1.34 -7.23,-2.57c-2.54,-1.39 -4.82,-3.23 -6.7,-5.42c-1.99,-2.31 -3.54,-4.99 -4.55,-7.87c-1.05,-3.02 -1.49,-6.25 -1.3,-9.44c0.19,-3.19 1.02,-6.34 2.44,-9.22c1.35,-2.74 3.21,-5.21 5.47,-7.26c2.14,-1.94 4.63,-3.5 7.31,-4.57c2.39,-0.95 4.92,-1.52 7.48,-1.68c8.59,-0.53 17.01,3.67 21.74,10.86c1.5,2.28 2.59,4.8 3.27,7.44zM602.54,108.49c-0.01,-2.21 -0.46,-4.4 -1.36,-6.42c-2.83,-6.33 -9.66,-10.13 -16.53,-9.2c-1.59,0.21 -3.14,0.67 -4.59,1.36c-1.72,0.81 -3.29,1.94 -4.61,3.31c-1.35,1.4 -2.44,3.05 -3.19,4.84c-0.81,1.93 -1.23,4.01 -1.23,6.11c0,2.09 0.41,4.18 1.23,6.11c0.75,1.79 1.84,3.44 3.19,4.84c1.32,1.37 2.89,2.5 4.61,3.31c1.45,0.68 3,1.14 4.59,1.36c6.87,0.93 13.7,-2.87 16.53,-9.2c0.9,-2.02 1.35,-4.21 1.36,-6.42zM602.54,126.86c-5.21,4.42 -12.21,6.63 -19.21,5.63c-2.5,-0.36 -4.95,-1.11 -7.22,-2.22c-2.58,-1.26 -4.92,-2.99 -6.9,-5.06c-2.06,-2.17 -3.72,-4.71 -4.86,-7.48c-1.21,-2.92 -1.82,-6.08 -1.82,-9.24c0,-3.16 0.62,-6.31 1.82,-9.24c1.14,-2.76 2.8,-5.31 4.86,-7.48c1.98,-2.08 4.32,-3.8 6.9,-5.06c2.27,-1.11 4.71,-1.87 7.22,-2.22c7,-1 14,1.21 19.21,5.63c0,-0.54 0,-1.09 0,-1.63c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24c0,13.33 0,26.67 0,40c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-0.54 0,-1.09 0,-1.63zM631.63,61.82c0,14.34 0,28.68 0,43.01c7.13,-6.49 14.26,-12.99 21.39,-19.48c1.73,-1.58 4.42,-1.45 5.99,0.28c1.58,1.73 1.45,4.42 -0.28,5.99c-4.52,4.11 -9.03,8.23 -13.55,12.34c5.5,7.32 11,14.65 16.51,21.97c1.41,1.87 1.03,4.53 -0.84,5.94c-1.87,1.41 -4.53,1.03 -5.94,-0.84c-5.34,-7.11 -10.68,-14.22 -16.02,-21.33c-2.42,2.2 -4.83,4.4 -7.25,6.61c0,4.06 0,8.12 0,12.17c0,2.34 -1.9,4.24 -4.24,4.24c-2.34,0 -4.24,-1.9 -4.24,-4.24c0,-22.22 0,-44.44 0,-66.67c0,-2.34 1.9,-4.24 4.24,-4.24c2.34,0 4.24,1.9 4.24,4.24z"/></symbol>
+<symbol id="m-pipa" viewBox="0 0 236 408.5"><path fill="currentColor" d="M107.71,5.05c0.33,-0.43 0.7,-0.85 1.09,-1.24c1.08,-1.08 2.31,-1.93 3.62,-2.56c1.77,-0.84 3.67,-1.25 5.57,-1.25c1.9,0 3.8,0.41 5.57,1.25c1.32,0.62 2.55,1.48 3.62,2.56c0.39,0.39 0.76,0.81 1.09,1.24c34.88,43.18 69.76,86.37 104.64,129.55c0.54,0.64 1.01,1.32 1.42,2.04c0.95,1.69 1.48,3.52 1.62,5.38c0.14,1.85 -0.11,3.75 -0.79,5.56c-0.29,0.77 -0.65,1.52 -1.09,2.23c-33.96,58.22 -67.92,116.43 -101.88,174.65c7.01,10.7 4.75,22.82 -1.18,33.46c-3.25,5.84 -7.34,11.19 -10.37,17.16c-1.44,2.84 -3.06,6.39 -2.11,9.64c0.84,2.88 3.25,5.05 5.45,6.92c4.07,3.31 4.69,9.29 1.38,13.36c-3.31,4.07 -9.29,4.69 -13.36,1.38c-2.96,-2.5 -5.72,-5.18 -7.91,-8.4c-7.36,-10.81 -5.13,-23.12 0.88,-33.9c3.25,-5.84 7.34,-11.19 10.37,-17.16c1.44,-2.84 3.06,-6.39 2.11,-9.64c-0.13,-0.46 -0.31,-0.9 -0.52,-1.33c-1.46,-0.12 -2.91,-0.48 -4.3,-1.11c-1.41,-0.64 -2.72,-1.53 -3.84,-2.65c-0.86,-0.85 -1.58,-1.81 -2.15,-2.84c-34.91,-59.85 -69.82,-119.69 -104.73,-179.54c-0.44,-0.71 -0.8,-1.46 -1.09,-2.23c-0.68,-1.81 -0.94,-3.71 -0.79,-5.56c0.14,-1.85 0.68,-3.69 1.62,-5.38c0.4,-0.72 0.88,-1.41 1.42,-2.04c34.88,-43.18 69.76,-86.37 104.64,-129.55zM33.59,152.5c24.97,42.8 49.94,85.61 74.91,128.41c0,-42.8 0,-85.61 0,-128.41c-24.97,0 -49.94,0 -74.91,0zM198.62,133.5c-23.71,-29.35 -47.41,-58.7 -71.12,-88.05c0,29.35 0,58.7 0,88.05c23.71,0 47.41,0 71.12,0z"/></symbol>
+<symbol id="m-estrela" viewBox="0 0 608 608"><path fill="currentColor" d="M300.22,2.71c0.02,-0.06 0.04,-0.12 0.07,-0.18c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.46,-0.18 0.97,-0.28 1.48,-0.28c0.51,0 1.01,0.1 1.48,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.02,0.06 0.05,0.12 0.07,0.18c16.35,46.35 38.4,90.75 67.23,130.64c57.15,79.06 138.82,134.62 230.28,166.87c0.06,0.02 0.12,0.04 0.18,0.07c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.18,0.46 0.28,0.97 0.28,1.48c0,0.51 -0.1,1.01 -0.28,1.48c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.06,0.02 -0.12,0.05 -0.18,0.07c-46.35,16.35 -90.75,38.4 -130.64,67.23c-79.06,57.15 -134.62,138.82 -166.87,230.28c-0.02,0.06 -0.04,0.12 -0.07,0.18c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.46,0.18 -0.97,0.28 -1.48,0.28c-0.51,0 -1.01,-0.1 -1.48,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.02,-0.06 -0.05,-0.12 -0.07,-0.18c-16.35,-46.35 -38.4,-90.75 -67.23,-130.64c-57.15,-79.06 -138.82,-134.62 -230.28,-166.87c-0.06,-0.02 -0.12,-0.04 -0.18,-0.07c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.18,-0.46 -0.28,-0.97 -0.28,-1.48c0,-0.51 0.1,-1.01 0.28,-1.48c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.06,-0.02 0.12,-0.05 0.18,-0.07c46.35,-16.35 90.75,-38.4 130.64,-67.23c79.06,-57.15 134.62,-138.82 166.87,-230.28z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1 6.5-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<div class="caixa topo-barra">
+<a class="marca" href="#inicio">
+<svg viewBox="0 0 662.54 198.68" role="img" aria-label="Sanduleak"><use href="#m-horizontal"/></svg>
+</a>
+<nav class="nav" aria-label="Seções da página">
+<a href="#recursos">Recursos</a>
+<a href="#como-funciona">Como funciona</a>
+<a href="#para-quem">Para quem</a>
+<a href="#seguranca">Segurança</a>
+<a href="#planos">Planos</a>
+<a href="#perguntas">Perguntas</a>
+</nav>
+<div class="idioma idioma-topo" role="group" aria-label="Idioma" style="--i:0">
+<a href="index.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="so-leitor">Português</span></a>
+<a href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="so-leitor">English</span></a>
+<a href="es/index.html" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="so-leitor">Español</span></a>
+</div>
+<a class="botao botao-topo" href="#lista">Entrar na lista</a>
+<details class="menu">
+<summary><span class="so-leitor">Menu</span><span class="menu-icone" aria-hidden="true"></span></summary>
+<nav class="menu-painel" aria-label="Seções da página, menu">
+<a href="#recursos">Recursos</a>
+<a href="#como-funciona">Como funciona</a>
+<a href="#para-quem">Para quem</a>
+<a href="#seguranca">Segurança</a>
+<a href="#planos">Planos</a>
+<a href="#perguntas">Perguntas</a>
+<div class="idioma idioma-menu" role="group" aria-label="Idioma, menu" style="--i:0">
+<a href="index.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="so-leitor">Português</span></a>
+<a href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="so-leitor">English</span></a>
+<a href="es/index.html" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="so-leitor">Español</span></a>
+</div>
+</nav>
+</details>
+</div>
+</header>
+<main id="conteudo">
+<svg class="fio-pagina" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="fio-cor" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"></linearGradient>
+</defs>
+<g class="fio-tracos"></g>
+</svg>
+<section class="heroi campo-noite" id="inicio" data-campo="noite" aria-labelledby="t-inicio">
+<div class="ceu" aria-hidden="true"></div>
+<div class="brilhos" aria-hidden="true">
+<svg class="brilho" style="left:47%;top:11%;--s:16px;--v:5.2s;--d:.4s" viewBox="0 0 608 608"><use href="#m-estrela"/></svg>
+<svg class="brilho" style="left:79%;top:13%;--s:13px;--v:4.6s;--d:2.4s" viewBox="0 0 608 608"><use href="#m-estrela"/></svg>
+<svg class="brilho" style="left:91%;top:7%;--s:20px;--v:7s;--d:.9s" viewBox="0 0 608 608"><use href="#m-estrela"/></svg>
+<svg class="brilho" style="left:45.5%;top:74%;--s:12px;--v:6.2s;--d:2s" viewBox="0 0 608 608"><use href="#m-estrela"/></svg>
+<svg class="brilho" style="left:95%;top:86%;--s:22px;--v:5s;--d:1.2s" viewBox="0 0 608 608"><use href="#m-estrela"/></svg>
+</div>
+<div class="caixa heroi-grade">
+<div class="heroi-texto">
+<h1 id="t-inicio">O melhor tratamento começa com a história inteira.</h1>
+<p class="heroi-apoio">O Sanduleak é o histórico de saúde da criança acompanhada por vários profissionais. Laudos, exames e relatórios entram por foto ou PDF, e a médica, os terapeutas e a escola cuidam dela sabendo o que veio antes, cada um na medida do que precisa.</p>
+<div class="acoes">
+<a class="botao botao-neve" href="#lista">Entrar na lista de espera</a>
+<a class="botao botao-fio-neve" href="https://demo.sanduleak.org/demo/">Experimentar a demonstração</a>
+</div>
+<p class="selo">Em desenvolvimento. Demonstração aberta, com dados fictícios.</p>
+<p class="heroi-nota">Ninguém digita de novo, e ninguém troca de sistema.</p>
+</div>
+<figure class="heroi-visual">
+<span class="pipa-voa" aria-hidden="true"><svg viewBox="0 0 236 408.5"><use href="#m-pipa"/></svg><i class="ponta" data-fio></i></span>
+<span class="papel solto solto-1" aria-hidden="true">
+<b>Relatório do psicólogo</b><small>Criança de exemplo</small>
+<i style="width:100%"></i><i style="width:90%"></i><i style="width:96%"></i><i style="width:70%"></i><i style="width:100%"></i><i style="width:84%"></i>
+<span class="p-fim"><span class="p-assina"></span></span>
+</span>
+<span class="papel solto solto-2" aria-hidden="true">
+<b>Receita</b><small>Criança de exemplo</small>
+<i style="width:100%"></i><i style="width:76%"></i><i style="width:92%"></i><i style="width:58%"></i>
+<span class="p-fim"><span class="p-assina"></span><span class="p-carimbo"></span></span>
+</span>
+<div class="tela janela papel-var" role="img" aria-label="Ilustração da tela do Sanduleak. Cinco documentos soltos da criança (relatório da fonoaudióloga, hemograma, orientação para a escola, avaliação da terapeuta ocupacional e laudo da neuropediatra) aparecem organizados por data numa linha do tempo. Ao lado, a lista de quem cuida da criança e o quanto cada um vê.">
+<i class="via via-a" data-fio></i>
+<i class="via via-b" data-fio></i>
+<div class="j-topo">
+<span class="avatar"><svg viewBox="0 0 236 408.5"><use href="#m-pipa"/></svg></span>
+<span class="quem"><b>Criança de exemplo</b><span>8 anos</span></span>
+<span class="j-abas"><span class="aba aba-ativa">Linha do tempo</span><span class="aba">Exames</span><span class="aba">Resumo</span></span>
+</div>
+<div class="j-corpo">
+<div class="j-linha">
+<p class="j-ano"><b>2026</b><span>5 documentos</span></p>
+<div class="fio">
+<div class="reg" style="--i:0">
+<span class="reg-data">12 nov</span><span class="reg-no"></span>
+<span class="folha"><span class="voo" style="--dx:236px"><span class="papel" style="--dy:-178px;--r:6deg">
+<b>Relatório da fonoaudióloga</b><small>Criança de exemplo</small>
+<i style="width:100%"></i><i style="width:92%"></i><i style="width:97%"></i><i style="width:64%"></i><i style="width:100%"></i><i style="width:88%"></i><i style="width:45%"></i>
+<span class="p-fim"><span class="p-assina"></span></span>
+</span></span></span>
+<span class="reg-txt"><b>Relatório da fonoaudióloga</b><span><span class="etq">Terapia</span>Fonoaudióloga</span></span>
+</div>
+<div class="reg" style="--i:1">
+<span class="reg-data">3 nov</span><span class="reg-no"></span>
+<span class="folha"><span class="voo" style="--dx:-176px"><span class="papel" style="--dy:-118px;--r:-8deg">
+<b>Hemograma</b><small>Laboratório de exemplo</small>
+<span class="p-tab"><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span></span>
+<span class="p-fim"><span class="p-assina"></span></span>
+</span></span></span>
+<span class="reg-txt"><b>Hemograma</b><span><span class="etq etq-exame">Exame</span>Laboratório de exemplo</span></span>
+</div>
+<div class="reg" style="--i:2">
+<span class="reg-data">21 out</span><span class="reg-no"></span>
+<span class="folha"><span class="voo" style="--dx:452px"><span class="papel" style="--dy:-150px;--r:-5deg">
+<b>Orientação para a escola</b><small>Criança de exemplo</small>
+<span class="p-lista"><span><i style="width:90%"></i></span><span><i style="width:72%"></i></span><span><i style="width:96%"></i></span><span><i style="width:58%"></i></span><span><i style="width:80%"></i></span></span>
+<span class="p-fim"><span class="p-assina"></span></span>
+</span></span></span>
+<span class="reg-txt"><b>Orientação para a escola</b><span><span class="etq etq-escola">Escola</span>Psicólogo</span></span>
+</div>
+<div class="reg" style="--i:3">
+<span class="reg-data">2 out</span><span class="reg-no"></span>
+<span class="folha"><span class="voo" style="--dx:136px"><span class="papel" style="--dy:-100px;--r:4deg">
+<b>Avaliação da terapeuta ocupacional</b>
+<i style="width:100%"></i><i style="width:86%"></i><i style="width:95%"></i><i style="width:100%"></i><i style="width:70%"></i><i style="width:92%"></i>
+<span class="p-fim"><span class="p-assina"></span></span>
+</span></span></span>
+<span class="reg-txt"><b>Avaliação da terapeuta ocupacional</b><span><span class="etq">Terapia</span>Terapeuta ocupacional</span></span>
+</div>
+<div class="reg" style="--i:4">
+<span class="reg-data">15 set</span><span class="reg-no"></span>
+<span class="folha"><span class="voo" style="--dx:372px"><span class="papel" style="--dy:-64px;--r:9deg">
+<b>Laudo da neuropediatra</b><small>Criança de exemplo</small>
+<i style="width:100%"></i><i style="width:94%"></i><i style="width:100%"></i><i style="width:78%"></i><i style="width:90%"></i>
+<span class="p-fim"><span class="p-assina"></span><span class="p-carimbo"></span></span>
+</span></span></span>
+<span class="reg-txt"><b>Laudo da neuropediatra</b><span><span class="etq etq-consulta">Consulta</span>Neuropediatra</span></span>
+</div>
+</div>
+</div>
+<div class="j-lado">
+<p class="t-titulo">Quem cuida</p>
+<ul>
+<li><span>Neuropediatra</span><span class="nv">Tudo</span></li>
+<li><span>Fonoaudióloga</span><span class="nv">Tudo</span></li>
+<li><span>Terapeuta ocupacional</span><span class="nv">Tudo</span></li>
+<li><span>Psicólogo</span><span class="nv">Tudo</span></li>
+<li><span>Professora</span><span class="nv nv-ess">Essencial</span></li>
+<li><span>Instrutor de natação</span><span class="nv nv-ess">Essencial</span></li>
+</ul>
+<span class="t-bt t-bt-fio">Convidar</span>
+</div>
+</div>
+</div>
+<figcaption class="legenda">Ilustração com dados fictícios</figcaption>
+</figure>
+</div>
+</section>
+<section class="campo-petroleo" data-campo="petroleo" aria-labelledby="t-contexto">
+<div class="caixa contexto">
+<i class="via so-estreito" data-fio></i>
+<h2 id="t-contexto">Hoje cada um que cuida da criança vê só um pedaço da história.</h2>
+<div class="contexto-dado">
+<i class="no" data-fio></i>
+<div class="pastas" data-anima role="img" aria-label="Vinte e uma pastas: treze cheias e oito vazias.">
+<i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i>
+<i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i class="cheia"></i><i></i>
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<p>Das 21 mães que ouvimos, 13 contam que os profissionais só trocam informação quando é ela quem leva, ou nunca trocam. E 17 guardam os documentos de saúde do filho em pasta de papel.</p>
+<p>Nas escolas, as 8 pessoas que ouvimos recebem laudos e orientações em papel, pela mão da família.</p>
+<p class="fonte">Pesquisa própria, novembro de 2026.</p>
+</div>
+</div>
+</section>
+<section class="sec campo-claro sec-fim" data-campo="claro" aria-labelledby="t-fim">
+<div class="caixa">
+<div class="fim">
+<i class="via via-a so-largo" data-fio></i>
+<div class="fim-cab" data-anima>
+<h2 id="t-fim"><span class="fim-l">Para a criança ser mais bem tratada,</span> <span class="fim-l fim-foco">quem cuida precisa saber o que veio antes.</span></h2>
+<p class="fim-apoio">O Sanduleak não trata ninguém. Ele faz a história chegar inteira a quem trata.</p>
+</div>
+<ul class="fim-lista" role="list">
+<li class="fim-item" data-acende>
+<i class="no" data-fio></i>
+<h3>A avaliação não recomeça do zero.</h3>
+<p>Quem começa a atender lê o que os colegas já avaliaram e parte dali, em vez de reconstruir a história de memória.</p>
+</li>
+<li class="fim-item" data-acende>
+<i class="no" data-fio></i>
+<h3>A terapia não espera por papel.</h3>
+<p>O exame e o relatório já estão lá quando o atendimento começa. Ninguém fica parado por causa do documento que ficou em casa.</p>
+</li>
+<li class="fim-item" data-acende>
+<i class="no" data-fio></i>
+<h3>A escola sabe o que fazer.</h3>
+<p>A professora recebe o que importa para o dia a dia: o que ajuda, o que evitar e o que fazer numa crise.</p>
+</li>
+</ul>
+<p class="fim-nota">Esse é o objetivo do Sanduleak, e ainda não um resultado medido. O produto está em desenvolvimento.</p>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+</div>
+</section>
+<section class="sec campo-noite sec-rec-a" id="recursos" data-campo="noite" aria-labelledby="t-recursos">
+<div class="caixa">
+<div class="cab">
+<h2 id="t-recursos">O que cada um passa a ver.</h2>
+<p class="cab-apoio">O Sanduleak está em desenvolvimento. As telas abaixo são ilustrações, com dados fictícios.</p>
+</div>
+<div class="recs">
+<article class="rec rec-grande rec-enviar">
+<div class="rec-texto">
+<h3>Entra por foto, sem ninguém digitar.</h3>
+<p>Tire uma foto do laudo de papel, e ele vira PDF no próprio celular. O que já está em PDF entra como está. Como é só fotografar, fica mais fácil não deixar nada de fora.</p>
+</div>
+<div class="rec-fig">
+<div class="painel fig-enviar" data-anima role="img" aria-label="Ilustração: o celular enquadra a foto de um laudo de papel. Ao lado, a lista de envios do dia mostra um laudo que virou PDF, um hemograma já organizado e um relatório em leitura.">
+<div class="celular"><i class="via via-a so-largo" data-fio></i><i class="via via-b so-largo" data-fio></i>
+<div class="cel-tela">
+<p class="cel-topo">Enquadre o documento</p>
+<div class="cel-cena">
+<div class="cel-quadro">
+<div class="cel-papel">
+<b>Laudo médico</b>
+<span>Criança de exemplo, 8 anos</span>
+<i style="width:100%"></i><i style="width:93%"></i><i style="width:98%"></i><i style="width:60%"></i>
+<i style="width:100%;margin-top:6px"></i><i style="width:88%"></i><i style="width:95%"></i><i style="width:72%"></i><i style="width:40%"></i>
+<span class="p-fim"><span class="p-assina"></span><span class="p-carimbo"></span></span>
+</div>
+<span class="canto canto-1"></span><span class="canto canto-2"></span><span class="canto canto-3"></span><span class="canto canto-4"></span>
+</div>
+</div>
+<div class="cel-base"><span>Página 1</span><span class="disparo"></span><span>Concluir</span></div>
+</div>
+</div>
+<div class="tela envios">
+<div class="envios-topo"><span class="t-titulo">Enviados hoje</span><span class="t-apoio">3 documentos</span></div>
+<div class="envio">
+<span class="mini-doc"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="envio-txt"><b>Laudo da neuropediatra</b><span class="envio-linha">Foto, 2 páginas <span class="estado">Virou PDF</span></span></span>
+</div>
+<div class="envio">
+<span class="mini-doc"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="envio-txt"><b>Hemograma</b><span class="envio-linha">PDF, 1 página <span class="estado estado-feito">Organizado</span></span></span>
+</div>
+<div class="envio">
+<span class="mini-doc"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="envio-txt"><b>Relatório da fonoaudióloga</b><span class="envio-linha">Foto, 3 páginas <span class="estado estado-lendo">Lendo</span></span></span>
+<span class="barra"></span>
+</div>
+<p class="envios-pe">Nada para digitar.</p>
+</div>
+</div>
+</div>
+</article>
+<article class="rec rec-grande rec-linha">
+<i class="via" data-fio></i>
+<div class="rec-texto rec-cab">
+<h3>Quem atende vê o que veio antes.</h3>
+</div>
+<p class="rec-corpo">Consulta, exame, relatório de terapia e orientação da escola numa só linha do tempo. Cada registro mostra quem escreveu e leva ao documento original.</p>
+<div class="rec-fig">
+<i class="via via-a so-largo" data-fio></i>
+<div class="painel fig-linha" role="img" aria-label="Ilustração da linha do tempo: sete registros de 2025 e 2026, cada um com a data, o tipo e quem escreveu. O relatório da fonoaudióloga está aberto ao lado, com o trecho de onde cada informação saiu e o botão para abrir o documento original.">
+<div class="tela t-linha" data-anima>
+<div class="t-topo">
+<span class="avatar"><svg viewBox="0 0 236 408.5"><use href="#m-pipa"/></svg></span>
+<span class="quem"><b>Criança de exemplo</b><span>8 anos</span></span>
+<span class="t-busca">Buscar no histórico</span>
+<span class="t-bt">Enviar documento</span>
+</div>
+<div class="t-filtros"><span class="chip chip-on">Tudo</span><span class="chip">Consultas</span><span class="chip">Exames</span><span class="chip">Terapias</span><span class="chip">Escola</span></div>
+<div class="t-duas">
+<div class="t-lista">
+<p class="t-ano">2026</p>
+<div class="t-fio">
+<div class="lt lt-on"><span class="reg-data">12 nov</span><span class="reg-no"></span><span class="reg-txt"><b>Relatório da fonoaudióloga</b><span><span class="etq">Terapia</span>Fonoaudióloga</span></span></div>
+<div class="lt"><span class="reg-data">3 nov</span><span class="reg-no"></span><span class="reg-txt"><b>Hemograma</b><span><span class="etq etq-exame">Exame</span>Laboratório de exemplo</span></span></div>
+<div class="lt"><span class="reg-data">21 out</span><span class="reg-no"></span><span class="reg-txt"><b>Orientação para a escola</b><span><span class="etq etq-escola">Escola</span>Psicólogo</span></span></div>
+<div class="lt"><span class="reg-data">2 out</span><span class="reg-no"></span><span class="reg-txt"><b>Avaliação da terapeuta ocupacional</b><span><span class="etq">Terapia</span>Terapeuta ocupacional</span></span></div>
+<div class="lt"><span class="reg-data">15 set</span><span class="reg-no"></span><span class="reg-txt"><b>Laudo da neuropediatra</b><span><span class="etq etq-consulta">Consulta</span>Neuropediatra</span></span></div>
+<div class="lt"><span class="reg-data">4 ago</span><span class="reg-no"></span><span class="reg-txt"><b>Relato da professora</b><span><span class="etq etq-escola">Escola</span>Professora</span></span></div>
+</div>
+<p class="t-ano">2025</p>
+<div class="lt"><span class="reg-data">18 dez</span><span class="reg-no"></span><span class="reg-txt"><b>Relatório do psicólogo</b><span><span class="etq">Terapia</span>Psicólogo</span></span></div>
+</div>
+<div class="t-detalhe">
+<p class="det-topo"><span class="etq">Terapia</span>12 de novembro de 2026</p>
+<p class="det-titulo">Relatório da fonoaudióloga</p>
+<div class="det-meta"><span>Escrito por</span><span>Fonoaudióloga</span><span>Enviado por</span><span>Família, em 12 de novembro</span></div>
+<p class="det-sec">O que o documento registra</p>
+<div class="det-item"><b>Uma sessão por semana, de 45 minutos</b><span class="trecho"><em>Trecho de origem</em>“atendimento semanal, com sessões de 45 minutos”</span></div>
+<div class="det-item"><b>Apoio visual nas instruções, em casa e na escola</b><span class="trecho"><em>Trecho de origem</em>“recomenda-se o uso de apoio visual nas instruções”</span></div>
+<div class="det-doc">
+<span class="mini-doc"><i></i><i></i><i></i><i></i><i></i></span><span class="mini-doc"><i></i><i></i><i></i><i></i><i></i></span>
+<span>Documento original, 3 páginas</span>
+<span class="t-bt t-bt-fio">Abrir</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<i class="via via-b" data-fio></i>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="sec campo-noite sec-exames" data-campo="noite" data-nav="recursos" aria-labelledby="t-exames">
+<div class="ceu" aria-hidden="true"></div>
+<div class="caixa">
+<article class="rec rec-grande rec-exames">
+<i class="via via-a so-largo" data-fio></i>
+<div class="rec-fig">
+<div class="painel fig-exames" role="img" aria-label="Ilustração: gráfico de linha com cinco resultados de hemoglobina entre março de 2025 e novembro de 2026, de 11,9 a 12,9 gramas por decilitro, sobre a faixa de referência que veio em cada laudo. Abaixo, a tabela com data, valor, faixa do laudo e laboratório.">
+<div class="tela t-exames" data-anima>
+<div class="ex-lista">
+<p>Exames</p>
+<span class="ex-item ex-on"><b>Hemoglobina</b><span>5 resultados</span></span>
+<span class="ex-item"><b>Ferritina</b><span>4 resultados</span></span>
+<span class="ex-item"><b>Vitamina D</b><span>3 resultados</span></span>
+<span class="ex-item"><b>TSH</b><span>2 resultados</span></span>
+<span class="ex-item"><b>Glicose</b><span>2 resultados</span></span>
+</div>
+<div class="ex-grafico">
+<div class="ex-cab">
+<b>Hemoglobina, em g/dL</b>
+<span class="ex-leg"><span>Valor do laudo</span><span>Faixa de referência do laudo</span></span>
+</div>
+<div class="curva">
+<div class="cv-plot">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+<g class="cv-grade"><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="33.33" x2="100" y2="33.33"/><line x1="0" y1="66.67" x2="100" y2="66.67"/><line x1="0" y1="100" x2="100" y2="100"/></g>
+<path class="cv-faixa" d="M0 25H39.25V8.33H100V75H39.25V83.33H0Z"/>
+<path class="cv-borda" d="M0 25H39.25V8.33H100M0 83.33H39.25V75H100"/>
+</svg>
+<svg class="cv-traco" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline class="cv-linha" points="7,65 28.5,68.33 50,56.67 71.5,60 93,51.67"/></svg>
+<span class="cv-y" style="top:0">16</span><span class="cv-y" style="top:33.33%">14</span><span class="cv-y" style="top:66.67%">12</span><span class="cv-y" style="top:100%">10</span>
+<span class="cv-pt" style="left:7%;top:65%"><b>12,1</b></span>
+<span class="cv-pt" style="left:28.5%;top:68.33%"><b>11,9</b></span>
+<span class="cv-pt" style="left:50%;top:56.67%"><b>12,6</b></span>
+<span class="cv-pt" style="left:71.5%;top:60%"><b>12,4</b></span>
+<span class="cv-pt cv-ultimo" style="left:93%;top:51.67%"><b>12,9</b></span>
+</div>
+<div class="cv-x"><span style="left:7%">mar<br>2025</span><span style="left:28.5%">ago<br>2025</span><span style="left:50%">jan<br>2026</span><span style="left:71.5%">jun<br>2026</span><span style="left:93%">nov<br>2026</span></div>
+</div>
+<table class="ex-tab">
+<tr><th>Data</th><th>Valor</th><th>Faixa do laudo</th><th class="col-lab">Laboratório</th></tr>
+<tr><td>3 nov 2026</td><td>12,9</td><td>11,5 a 15,5</td><td class="col-lab">Laboratório de exemplo</td></tr>
+<tr><td>9 jun 2026</td><td>12,4</td><td>11,5 a 15,5</td><td class="col-lab">Laboratório de exemplo</td></tr>
+<tr><td>20 jan 2026</td><td>12,6</td><td>11,5 a 15,5</td><td class="col-lab">Laboratório de exemplo</td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="rec-texto">
+<i class="no" data-fio></i>
+<h3 id="t-exames">A médica vê a evolução, e não só o último exame.</h3>
+<p>Os valores de cada exame aparecem ao longo do tempo, com a faixa de referência que veio no laudo. O Sanduleak mostra. Quem interpreta é o profissional.</p>
+</div>
+<i class="via via-b so-largo" data-fio></i>
+</article>
+</div>
+</section>
+<section class="sec campo-petroleo sec-rec-b" data-campo="petroleo" data-nav="recursos" aria-labelledby="t-resumo">
+<div class="caixa">
+<div class="recs">
+<div class="rec-par">
+<i class="via via-a so-largo" data-fio></i>
+<article class="rec-menor">
+<div class="painel" role="img" aria-label="Ilustração do resumo no topo do histórico: diagnósticos, medicações em uso, alergias e o último atendimento de urgência, cada item com o profissional que confirmou.">
+<div class="tela t-resumo" data-anima>
+<div class="res-topo">
+<span class="avatar"><svg viewBox="0 0 236 408.5"><use href="#m-pipa"/></svg></span>
+<span class="quem"><b>Resumo de Criança de exemplo</b><span>8 anos</span></span>
+<span class="t-apoio">Atualizado em<br>12 nov 2026</span>
+</div>
+<div class="res-grade">
+<div class="res-bloco"><p>Diagnósticos</p><b>Transtorno do espectro autista</b><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Confirmado pela neuropediatra</span></div>
+<div class="res-bloco"><p>Medicações em uso</p><b>Sulfato ferroso</b><span>1 vez ao dia, depois do almoço</span><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Confirmado pela pediatra</span></div>
+<div class="res-bloco"><p>Alergias</p><b>Amendoim</b><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Confirmado pela pediatra</span></div>
+<div class="res-bloco"><p>Último atendimento de urgência</p><b>14 mar 2026, pronto atendimento</b><span>Febre e vômitos</span><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Confirmado pela médica do plantão</span></div>
+</div>
+</div>
+</div>
+<div class="rec-texto">
+<h3 id="t-resumo">O essencial em 30 segundos.</h3>
+<p>Diagnósticos, medicações em uso, alergias e o último atendimento de urgência, no topo do histórico. Só entra o que um profissional confirmou. É o que a família repete em toda consulta nova e no <span class="junto">pronto-socorro</span>.</p>
+</div>
+</article>
+<article class="rec-menor">
+<div class="painel fig-avisos" data-anima role="img" aria-label="Ilustração de um aviso da família para a equipe, sobre uma mudança de medicação. A professora recebe o aviso com o botão Estou ciente. Três pessoas já marcaram ciente e uma ainda não abriu.">
+<div class="tela t-chegou">
+<span class="t-apoio">Aviso da família de Criança de exemplo</span>
+<b>A medicação mudou</b>
+<span class="t-bt">Estou ciente</span>
+</div>
+<div class="tela t-aviso">
+<div class="av-topo"><span class="t-apoio">Aviso para a equipe</span><span class="t-apoio">Hoje, 7h40</span></div>
+<p class="av-titulo">A medicação mudou</p>
+<p class="av-texto">A partir de hoje, o ferro passa a ser dado depois do almoço.</p>
+<ul class="av-quem">
+<li><span>Fonoaudióloga</span><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Ciente, 8h02</span></li>
+<li><span>Professora</span><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Ciente, 8h15</span></li>
+<li><span>Terapeuta ocupacional</span><span class="conf"><svg viewBox="0 0 16 16"><use href="#i-ok"/></svg>Ciente, 9h30</span></li>
+<li><span>Neuropediatra</span><span class="falta">Ainda não abriu</span></li>
+</ul>
+</div>
+</div>
+<div class="rec-texto">
+<h3>Quando algo muda, o aviso chega a todos que cuidam.</h3>
+<p>A medicação mudou? Houve uma crise na aula? Um aviso curto chega à equipe da criança, sem virar grupo de conversa. Cada um marca que está ciente, e dá para ver quem ainda não abriu.</p>
+</div>
+</article>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+<article class="rec rec-listas">
+<i class="via via-a so-largo" data-fio></i>
+<div class="rec-texto">
+<h3>Quem cuida de um grupo sabe do que cada criança precisa.</h3>
+<p>Restrições alimentares para a cozinha da escola, cuidados na aula de educação física, o resumo para uma urgência. Cada um recebe só o que importa para a sua função, pronto para imprimir.</p>
+</div>
+<div class="rec-fig">
+<div class="painel fig-listas" data-anima role="img" aria-label="Ilustração de uma lista pronta para imprimir: restrições alimentares de uma turma, para a cozinha da escola, com a criança, a restrição e o que fazer. Sem diagnósticos e sem exames.">
+<div class="ls-topo"><span class="chip chip-on">Cozinha</span><span class="chip">Educação física</span><span class="chip">Urgência</span><span class="t-bt">Imprimir</span></div>
+<div class="tela t-folha">
+<p class="fl-titulo">Restrições alimentares</p>
+<p class="fl-meta"><span>Para a cozinha da escola</span><span>Turma de exemplo</span><span>Gerada em 12 nov 2026</span></p>
+<table class="fl-tab">
+<tr><th>Criança</th><th>Restrição</th><th>O que fazer</th></tr>
+<tr><td>Criança A</td><td>Amendoim</td><td>Não servir. Conferir o rótulo dos industrializados.</td></tr>
+<tr><td>Criança B</td><td>Lactose</td><td>Servir a opção sem lactose.</td></tr>
+<tr><td>Criança C</td><td>Glúten</td><td>Servir a opção sem glúten, em utensílio separado.</td></tr>
+</table>
+<p class="fl-pe">Informado pelas famílias. Sem diagnósticos e sem exames.</p>
+</div>
+</div>
+</div>
+<i class="via via-b so-largo" data-fio></i>
+</article>
+</div>
+</div>
+</section>
+<section class="sec campo-claro" id="como-funciona" data-campo="claro" aria-labelledby="t-como">
+<div class="caixa como">
+<div class="como-cab">
+<h2 id="t-como">Três passos, e ninguém digita de novo.</h2>
+<p class="aviso-ia">A IA organiza. Não diagnostica nem indica conduta.</p>
+</div>
+<ol class="passos" role="list">
+<li class="passo" data-acende>
+<i class="no" data-fio></i>
+<span class="passo-n redonda" aria-hidden="true">1</span>
+<div>
+<h3>Entra o que já existe.</h3>
+<p>Laudo, exame ou relatório, em PDF ou em foto. Quem envia é a família ou o próprio profissional.</p>
+</div>
+</li>
+<li class="passo" data-acende>
+<i class="no" data-fio></i>
+<span class="passo-n redonda" aria-hidden="true">2</span>
+<div>
+<h3>A IA lê e organiza.</h3>
+<p>Cada documento vira um registro na linha do tempo, com a frase de onde cada informação saiu. O que as conferências automáticas não aprovam na leitura vai para uma pessoa conferir antes de aparecer.</p>
+</div>
+</li>
+<li class="passo" data-acende>
+<i class="no" data-fio></i>
+<span class="passo-n redonda" aria-hidden="true">3</span>
+<div>
+<h3>Quem cuida sabe o que veio antes.</h3>
+<p>A família convida a médica, os terapeutas e a escola. Cada um abre o histórico antes de atender e vê o que precisa.</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+<section class="sec campo-noite sec-ia" data-campo="noite" aria-labelledby="t-ia">
+<div class="caixa">
+<div class="ia-grade">
+<i class="via via-a so-largo" data-fio></i>
+<div class="ia-texto">
+<h2 id="t-ia">A leitura de exames já foi construída e testada.</h2>
+<p>A de relatórios vem em seguida. O modelo de IA é aberto e roda em máquinas que o time controla: nenhum serviço de IA de terceiros recebe os dados.</p>
+<p>Cada valor lido passa por conferências automáticas, e o que levanta dúvida não aparece até uma pessoa confirmar.</p>
+</div>
+<figure>
+<div class="tela confere" data-anima role="img" aria-label="Ilustração da tela de conferência: um trecho pouco nítido da foto de um hemograma, o valor que a IA leu e os botões para confirmar ou corrigir. O valor fica fora do histórico até uma pessoa conferir.">
+<div class="cf-topo"><span class="t-titulo">Para conferir</span><span class="t-apoio">1 de 3</span></div>
+<div class="foto-trecho"><div>
+<span class="ft"><span>Hemácias</span><i></i><span>4,61 milhões/mm³</span></span>
+<span class="ft ft-alvo"><span>Hemoglobina</span><i></i><span>12,9 g/dL</span></span>
+<span class="ft"><span>Hematócrito</span><i></i><span>38,2 %</span></span>
+</div></div>
+<div class="cf-campos"><span>Documento</span><span>Hemograma, foto enviada pela família</span><span>A IA leu</span><span>Hemoglobina: 12,9 g/dL</span></div>
+<p class="cf-motivo">A foto está pouco nítida neste trecho. O valor fica fora do histórico até uma pessoa conferir.</p>
+<div class="cf-acoes"><span class="t-bt">Confirmar valor</span><span class="t-bt t-bt-fio">Corrigir</span></div>
+</div>
+<figcaption class="legenda">Ilustração com dados fictícios</figcaption>
+</figure>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+<div class="fatos" data-anima>
+<div class="fatos-texto">
+<p class="fatos-frase redonda"><span class="conta" data-conta="24102">24.102</span> valores lidos nos nossos testes. Somando todos os leitores que testamos, <span class="conta">1,6%</span> foi lido errado, a maioria por foto torta.</p>
+<p class="nota-ceu">Identificamos o problema, escolhemos o leitor, e agora o sistema endireita a foto antes de ler. Nesses testes, todo valor lido errado foi marcado para conferência humana.</p>
+<p class="nota-ceu nota-base">Testes de bancada de novembro de 2026, com laudos fictícios, em escâner e foto simulados.</p>
+</div>
+<p class="fatos-zero redonda"><span class="zero" aria-hidden="true">0,1%</span><span class="zero-r"><span class="so-leitor">0,1% </span>de erro no leitor escolhido, com a foto endireitada: 4 valores em 2.808.</span></p>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+</div>
+</section>
+<section class="sec campo-claro sec-fim sec-hoje" id="hoje" data-campo="claro" aria-labelledby="t-hoje">
+<div class="caixa">
+<div class="fim">
+<i class="via via-a so-largo" data-fio></i>
+<div class="fim-cab">
+<h2 id="t-hoje">O que já dá para abrir hoje.</h2>
+<p class="fim-apoio">O Sanduleak está em desenvolvimento. O que já existe está aberto, só com dados fictícios.</p>
+</div>
+<ul class="fim-lista" role="list">
+<li class="fim-item" data-acende>
+<i class="no" data-fio></i>
+<h3>O aplicativo, sem cadastro.</h3>
+<p>A mãe envia um exame em PDF, confere o valor em dúvida e vê a curva ao longo do tempo. A profissional e a escola têm a visão delas. Só dados fictícios; nesta versão, a leitura do laudo é simulada.</p>
+<a class="hoje-liga" href="https://demo.sanduleak.org/demo/entrar/mae">Entrar como mãe</a>
+<a class="hoje-liga" href="https://demo.sanduleak.org/demo/entrar/profissional">Entrar como profissional</a>
+<a class="hoje-liga" href="https://demo.sanduleak.org/demo/entrar/escola">Entrar como escola</a>
+</li>
+<li class="fim-item" data-acende>
+<i class="no" data-fio></i>
+<h3>O guia.</h3>
+<p>Um passo a passo para cada papel e, no fim, quatro perguntas curtas sobre o que você achou.</p>
+<a class="hoje-liga" href="https://demo.sanduleak.org/demo/guia/">Abrir o guia</a>
+<a class="hoje-liga" href="como-testar.html">Como testar, passo a passo</a>
+</li>
+<li class="fim-item" data-acende>
+<i class="no" data-fio></i>
+<h3>O código.</h3>
+<p>O aplicativo, o servidor, a leitura de exames e este site estão num repositório público, com licença AGPL.</p>
+<a class="hoje-liga" href="https://github.com/otavioturatti/sanduleak">Ver o código no GitHub</a>
+</li>
+</ul>
+<p class="fim-nota">Finalista do Hack Brasil 2026. Seis pessoas testaram uma prévia simulada do produto: duas mães, duas pessoas de escola, um médico e uma psicóloga. As seis entenderam o que o Sanduleak faz e disseram que usariam.</p>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+</div>
+</section>
+<section class="sec campo-petroleo sec-quem" id="para-quem" data-campo="petroleo" aria-labelledby="t-quem">
+<div class="caixa">
+<i class="via so-largo" data-fio></i>
+<div class="cab"><h2 id="t-quem">Feito para todos que cuidam da mesma criança.</h2></div>
+<i class="via via-cab so-largo" data-fio></i>
+<div class="quem-grade">
+<i class="via via-a so-largo" data-fio></i>
+<figure class="quem-mapa" data-anima>
+<svg class="simbolo-vivo" viewBox="0 0 528 605.5" role="img" aria-label="O símbolo do Sanduleak: três estrelas ligadas por um fio, que são a família, a saúde e a escola. Embaixo delas, uma pipa, que é a criança.">
+<path class="sv-fio-1" d="M116.48,87.27c25.8,-10.33 51.6,-20.67 77.4,-31c3.33,-1.33 7.12,0.28 8.45,3.62c1.33,3.33 -0.28,7.12 -3.62,8.45c-25.8,10.33 -51.6,20.67 -77.4,31c-3.33,1.33 -7.12,-0.28 -8.45,-3.62c-1.33,-3.33 0.28,-7.12 3.62,-8.45z"/>
+<path class="sv-fio-2" d="M310.48,55.01c17.97,6.73 35.93,13.47 53.9,20.2c3.36,1.26 5.07,5.01 3.81,8.37c-1.26,3.36 -5.01,5.07 -8.37,3.81c-17.97,-6.73 -35.93,-13.47 -53.9,-20.2c-3.36,-1.26 -5.07,-5.01 -3.81,-8.37c1.26,-3.36 5.01,-5.07 8.37,-3.81z"/>
+<path class="sv-est-1" d="M48.22,70.69c0.02,-0.06 0.04,-0.11 0.06,-0.16c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.47,-0.18 0.97,-0.28 1.48,-0.28c0.51,0 1.01,0.1 1.48,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.02,0.05 0.04,0.11 0.06,0.16c7.86,21.84 23.69,37.67 45.53,45.53c0.06,0.02 0.11,0.04 0.16,0.06c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.18,0.47 0.28,0.97 0.28,1.48c0,0.51 -0.1,1.01 -0.28,1.48c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.05,0.02 -0.11,0.04 -0.16,0.06c-21.84,7.86 -37.67,23.69 -45.53,45.53c-0.02,0.06 -0.04,0.11 -0.06,0.16c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.47,0.18 -0.97,0.28 -1.48,0.28c-0.51,0 -1.01,-0.1 -1.48,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.02,-0.05 -0.04,-0.11 -0.06,-0.16c-7.86,-21.84 -23.69,-37.67 -45.53,-45.53c-0.06,-0.02 -0.11,-0.04 -0.16,-0.06c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.18,-0.47 -0.28,-0.97 -0.28,-1.48c0,-0.51 0.1,-1.01 0.28,-1.48c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.05,-0.02 0.11,-0.04 0.16,-0.06c21.84,-7.86 37.67,-23.69 45.53,-45.53z"/>
+<path class="sv-est-2" d="M248.23,2.68c0.02,-0.05 0.04,-0.11 0.06,-0.16c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.37,-0.38 0.83,-0.68 1.35,-0.89c0.42,-0.17 0.87,-0.26 1.33,-0.28c0.56,-0.02 1.11,0.08 1.62,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.37 0.68,0.83 0.89,1.35c0.02,0.05 0.04,0.1 0.06,0.16c5.86,16.11 17.43,27.69 33.54,33.54c0.05,0.02 0.11,0.04 0.16,0.06c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.37 0.68,0.83 0.89,1.35c0.2,0.51 0.3,1.06 0.28,1.62c-0.02,0.46 -0.11,0.91 -0.28,1.33c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.37,0.38 -0.83,0.68 -1.35,0.89c-0.05,0.02 -0.1,0.04 -0.16,0.06c-16.11,5.86 -27.69,17.43 -33.54,33.54c-0.02,0.05 -0.04,0.11 -0.06,0.16c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.37,0.38 -0.83,0.68 -1.35,0.89c-0.51,0.2 -1.06,0.3 -1.62,0.28c-0.46,-0.02 -0.91,-0.11 -1.33,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.37 -0.68,-0.83 -0.89,-1.35c-0.02,-0.05 -0.04,-0.1 -0.06,-0.16c-5.86,-16.11 -17.43,-27.69 -33.54,-33.54c-0.05,-0.02 -0.11,-0.04 -0.16,-0.06c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.37 -0.68,-0.83 -0.89,-1.35c-0.2,-0.51 -0.3,-1.06 -0.28,-1.62c0.02,-0.46 0.11,-0.91 0.28,-1.33c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.37,-0.38 0.83,-0.68 1.35,-0.89c0.05,-0.02 0.1,-0.04 0.16,-0.06c16.11,-5.86 27.69,-17.43 33.54,-33.54z"/>
+<path class="sv-est-3" d="M448.22,41.7c0.02,-0.06 0.04,-0.12 0.06,-0.17c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.46,-0.18 0.96,-0.28 1.48,-0.28c0.51,0 1.01,0.1 1.48,0.28c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.02,0.06 0.04,0.11 0.06,0.17c11.86,33.31 36.21,57.66 69.52,69.52c0.06,0.02 0.12,0.04 0.17,0.06c0.52,0.21 0.98,0.51 1.35,0.89c0.38,0.38 0.68,0.83 0.89,1.35c0.18,0.46 0.28,0.96 0.28,1.48c0,0.51 -0.1,1.01 -0.28,1.48c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.06,0.02 -0.11,0.04 -0.17,0.06c-33.31,11.86 -57.66,36.21 -69.52,69.52c-0.02,0.06 -0.04,0.12 -0.06,0.17c-0.21,0.52 -0.51,0.98 -0.89,1.35c-0.38,0.38 -0.83,0.68 -1.35,0.89c-0.46,0.18 -0.96,0.28 -1.48,0.28c-0.51,0 -1.01,-0.1 -1.48,-0.28c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.02,-0.06 -0.04,-0.11 -0.06,-0.17c-11.86,-33.31 -36.21,-57.66 -69.52,-69.52c-0.06,-0.02 -0.12,-0.04 -0.17,-0.06c-0.52,-0.21 -0.98,-0.51 -1.35,-0.89c-0.38,-0.38 -0.68,-0.83 -0.89,-1.35c-0.18,-0.46 -0.28,-0.96 -0.28,-1.48c0,-0.51 0.1,-1.01 0.28,-1.48c0.21,-0.52 0.51,-0.98 0.89,-1.35c0.38,-0.38 0.83,-0.68 1.35,-0.89c0.06,-0.02 0.11,-0.04 0.17,-0.06c33.31,-11.86 57.66,-36.21 69.52,-69.52z"/>
+<path class="sv-pipa" d="M167.59,349.5c24.97,42.8 49.94,85.61 74.91,128.41c0,-42.8 0,-85.61 0,-128.41c-24.97,0 -49.94,0 -74.91,0z M241.71,202.05c0.33,-0.43 0.7,-0.85 1.09,-1.24c1.08,-1.08 2.31,-1.93 3.62,-2.56c1.77,-0.84 3.67,-1.25 5.57,-1.25c1.9,0 3.8,0.41 5.57,1.25c1.32,0.62 2.55,1.48 3.62,2.56c0.39,0.39 0.76,0.81 1.09,1.24c34.88,43.18 69.76,86.37 104.64,129.55c0.54,0.64 1.01,1.32 1.42,2.04c0.95,1.69 1.48,3.52 1.62,5.38c0.14,1.85 -0.11,3.75 -0.79,5.56c-0.29,0.77 -0.65,1.52 -1.09,2.23c-33.96,58.22 -67.92,116.43 -101.88,174.65c7.01,10.7 4.75,22.82 -1.18,33.46c-3.25,5.84 -7.34,11.19 -10.37,17.16c-1.44,2.84 -3.06,6.39 -2.11,9.64c0.84,2.88 3.25,5.05 5.45,6.92c4.07,3.31 4.69,9.29 1.38,13.36c-3.31,4.07 -9.29,4.69 -13.36,1.38c-2.96,-2.5 -5.72,-5.18 -7.91,-8.4c-7.36,-10.81 -5.13,-23.12 0.88,-33.9c3.25,-5.84 7.34,-11.19 10.37,-17.16c1.44,-2.84 3.06,-6.39 2.11,-9.64c-0.13,-0.46 -0.31,-0.9 -0.52,-1.33c-1.46,-0.12 -2.91,-0.48 -4.3,-1.11c-1.41,-0.64 -2.72,-1.53 -3.84,-2.65c-0.86,-0.85 -1.58,-1.81 -2.15,-2.84c-34.91,-59.85 -69.82,-119.69 -104.73,-179.54c-0.44,-0.71 -0.8,-1.46 -1.09,-2.23c-0.68,-1.81 -0.94,-3.71 -0.79,-5.56c0.14,-1.85 0.68,-3.69 1.62,-5.38c0.4,-0.72 0.88,-1.41 1.42,-2.04c34.88,-43.18 69.76,-86.37 104.64,-129.55z M332.62,330.5c-23.71,-29.35 -47.41,-58.7 -71.12,-88.05c0,29.35 0,58.7 0,88.05c23.71,0 47.41,0 71.12,0z"/>
+</svg>
+<figcaption aria-hidden="true">
+<span class="rotulo rotulo-1 redonda">família</span>
+<span class="rotulo rotulo-2 redonda">saúde</span>
+<span class="rotulo rotulo-3 redonda">escola</span>
+<span class="rotulo rotulo-4 redonda">a criança</span>
+</figcaption>
+</figure>
+<div class="quem-lista">
+<article class="pub" data-estrela="1">
+<i class="no" data-fio></i>
+<h3><span class="pub-quem">Família</span> <span class="pub-frase">Você deixa de ser o correio.</span></h3>
+<p>Guarde tudo num lugar só, sem digitar. Chegue à consulta sem depender da memória nem da pasta, e sem ter de contar tudo de novo.</p>
+<ul class="pontos" role="list">
+<li><i class="marca-no" aria-hidden="true"></i>Envie por foto ou PDF.</li>
+<li><i class="marca-no" aria-hidden="true"></i>Avise todos de uma vez quando algo mudar.</li>
+<li><i class="marca-no" aria-hidden="true"></i>Mais de um responsável no mesmo histórico.</li>
+</ul>
+</article>
+<article class="pub" data-estrela="2">
+<i class="no" data-fio></i>
+<h3><span class="pub-quem">Profissionais de saúde</span> <span class="pub-frase">Você não troca de sistema.</span></h3>
+<p>Antes de atender, veja o que os colegas já registraram. Depois, envie o relatório que você já escreve.</p>
+<ul class="pontos" role="list">
+<li><i class="marca-no" aria-hidden="true"></i>Acesso por link, sem instalar nada.</li>
+<li><i class="marca-no" aria-hidden="true"></i>O resumo da criança antes da primeira consulta.</li>
+<li><i class="marca-no" aria-hidden="true"></i>Avisos para a equipe, sem grupo de conversa.</li>
+</ul>
+</article>
+<article class="pub" data-estrela="3">
+<i class="no" data-fio></i>
+<h3><span class="pub-quem">Escola e instrutores</span> <span class="pub-frase">A orientação chega a tempo.</span></h3>
+<p>Receba o essencial para o dia a dia: o que ajuda, o que evitar, o que fazer numa crise e quem chamar. Sem exames e sem laudo completo.</p>
+<ul class="pontos" role="list">
+<li><i class="marca-no" aria-hidden="true"></i>Só o que a escola precisa saber.</li>
+<li><i class="marca-no" aria-hidden="true"></i>Registre o que observa num formulário curto.</li>
+<li><i class="marca-no" aria-hidden="true"></i>Listas da turma prontas para imprimir.</li>
+</ul>
+</article>
+</div>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+<aside class="oferta" aria-labelledby="t-oferta">
+<h3 id="t-oferta">A terapia que o plano de saúde paga chega ao médico e à escola.</h3>
+<div class="oferta-corpo">
+<p><b>Para planos de saúde, redes públicas e clínicas.</b> Quem contrata o Sanduleak para as crianças que atende paga pelo serviço, nunca pelo dado: não recebe nada além do que cada família autorizar. Regra de contrato: o histórico não serve para negar terapia.</p>
+<a class="botao botao-neve" href="https://wa.me/5534991312220?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Sanduleak." target="_blank" rel="noopener">Falar com a gente</a>
+</div>
+</aside>
+</div>
+</section>
+<section class="sec campo-noite" id="seguranca" data-campo="noite" aria-labelledby="t-seg">
+<div class="caixa seg">
+<h2 id="t-seg">Cada um vê só o que precisa para cuidar.</h2>
+<div class="rec-par rec-par-inv seg-par">
+<i class="via via-a so-largo" data-fio></i>
+<article class="rec-menor">
+<div class="painel" role="img" aria-label="Ilustração da lista de quem tem acesso: neuropediatra, fonoaudióloga e terapeuta ocupacional veem tudo, a professora vê só o essencial, e há um link de 24 horas para uma consulta avulsa.">
+<div class="tela t-acesso" data-anima>
+<div class="ac-topo"><span class="t-titulo">Quem tem acesso</span><span class="t-bt">Convidar</span></div>
+<div class="ac-linha"><span class="quem"><b>Neuropediatra</b><span>Desde 15 set 2026</span></span><span class="nivel"><span class="on">Tudo</span><span>Essencial</span></span></div>
+<div class="ac-linha"><span class="quem"><b>Fonoaudióloga</b><span>Desde 2 out 2026</span></span><span class="nivel"><span class="on">Tudo</span><span>Essencial</span></span></div>
+<div class="ac-linha"><span class="quem"><b>Terapeuta ocupacional</b><span>Desde 2 out 2026</span></span><span class="nivel"><span class="on">Tudo</span><span>Essencial</span></span></div>
+<div class="ac-linha ac-muda"><span class="quem"><b>Professora</b><span>Desde 21 out 2026</span></span><span class="nivel"><span>Tudo</span><span class="on">Essencial</span></span></div>
+<div class="ac-link"><span class="quem"><b>Link de 24 horas</b><span>Consulta avulsa. Expira em 23 h</span></span><span class="t-bt t-bt-fio">Encerrar</span></div>
+</div>
+</div>
+<div class="rec-texto">
+<h3>Quem decide é a família.</h3>
+<p>Cada pessoa entra por um convite da família e vê tudo ou só o essencial, pelo tempo que a família escolher. Para a consulta avulsa, um link que dura 24 horas.</p>
+</div>
+</article>
+<article class="rec-menor">
+<div class="painel" role="img" aria-label="Ilustração do registro de acessos: em cada linha, a hora, quem acessou, se leu ou enviou, e qual documento. Há um botão para baixar tudo.">
+<div class="tela t-registro" data-anima>
+<div class="rg-topo"><span class="t-titulo">Registro de acessos</span><span class="t-bt t-bt-fio">Baixar tudo</span></div>
+<p class="rg-dia">Hoje</p>
+<div class="rg"><span>8h15</span><b>Professora</b><span>leu</span><span>Aviso: a medicação mudou</span></div>
+<div class="rg"><span>8h02</span><b>Fonoaudióloga</b><span>leu</span><span>Aviso: a medicação mudou</span></div>
+<p class="rg-dia">Ontem</p>
+<div class="rg"><span>17h31</span><b>Neuropediatra</b><span>abriu</span><span>Hemograma, documento original</span></div>
+<div class="rg"><span>10h12</span><b>Professora</b><span>leu</span><span>Orientação para a escola</span></div>
+<p class="rg-dia">12 de novembro</p>
+<div class="rg"><span>19h48</span><b>Família</b><span>enviou</span><span>Relatório da fonoaudióloga</span></div>
+<div class="rg"><span>9h10</span><b>Link de 24 horas</b><span>leu</span><span>Resumo</span></div>
+</div>
+</div>
+<div class="rec-texto">
+<h3>Todo acesso fica registrado.</h3>
+<p>Cada leitura e cada envio aparecem para a família, num registro feito para não ser apagado, nem por nós. O histórico é dela: dá para baixar tudo quando quiser.</p>
+</div>
+</article>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+<div class="seg-corpo">
+<i class="via via-a so-largo" data-fio></i>
+<ul class="seg-grade" role="list" data-anima>
+<li><i class="marca-no" aria-hidden="true"></i><span>Não vendemos dados. Quem paga pelo Sanduleak paga pelo serviço, nunca pela informação de ninguém.</span></li>
+<li><i class="marca-no" aria-hidden="true"></i><span>O Sanduleak mostra e não indica. Organiza o que os profissionais escreveram, sem diagnosticar nem sugerir tratamento.</span></li>
+<li><i class="marca-no" aria-hidden="true"></i><span>O formato do histórico e o módulo que lê os documentos são de código aberto.</span></li>
+<li class="seg-nota"><span class="redonda">Nenhum documento real entrou no Sanduleak.</span> Dado de saúde de criança pede cuidado antes de pressa. O primeiro documento de verdade só entra depois de cumprirmos cada obrigação da lei.</li>
+</ul>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+</div>
+</section>
+<section class="sec campo-claro" id="planos" data-campo="claro" aria-labelledby="t-planos">
+<div class="caixa">
+<div class="cab"><h2 id="t-planos">Quem paga.</h2></div>
+<div class="planos">
+<i class="via via-a so-largo" data-fio></i>
+<article class="plano plano-contrato">
+<svg class="plano-pipa" viewBox="0 0 236 408.5" aria-hidden="true"><use href="#m-pipa"/></svg>
+<h3>Por contrato, por criança acompanhada.</h3>
+<p><b>Para planos de saúde, redes públicas e clínicas.</b> O contrato cobre as crianças que você atende, com um valor mensal por criança.</p>
+<a class="botao botao-neve" href="https://wa.me/5534991312220?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Sanduleak." target="_blank" rel="noopener">Falar com a gente</a>
+</article>
+<article class="plano plano-assina">
+<h3>A família também pode assinar por conta própria.</h3>
+<p><b>Para a família.</b> O valor e os recursos ainda estão sendo definidos. Profissionais e escolas não pagam.</p>
+<a class="botao botao-contorno" href="#lista">Entrar na lista de espera</a>
+</article>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+</div>
+</section>
+<section class="sec campo-claro sec-faq" id="perguntas" data-campo="claro" aria-labelledby="t-faq">
+<div class="caixa">
+<div class="faq-grade">
+<i class="via via-a so-largo" data-fio></i>
+<h2 id="t-faq">Perguntas que a gente sempre ouve.</h2>
+<div class="faq">
+<details open>
+<summary>O Sanduleak já está disponível?</summary>
+<p>Ainda não. Estamos em desenvolvimento e, por enquanto, testamos só com dados fictícios. Entre na lista de espera e avisamos quando abrir.</p>
+</details>
+<details>
+<summary>Preciso digitar alguma coisa?</summary>
+<p>Não. Você envia o documento como ele é, em foto ou PDF, e o Sanduleak organiza.</p>
+</details>
+<details>
+<summary>A IA dá diagnóstico?</summary>
+<p>Não. Ela lê e organiza o que os profissionais escreveram. Não diagnostica nem indica conduta.</p>
+</details>
+<details>
+<summary>E se a IA ler errado?</summary>
+<p>Toda leitura passa por conferências automáticas. O que elas não aprovam vai para uma pessoa conferir antes de aparecer no histórico. Nos nossos testes de leitura, com laudos fictícios, todo valor lido errado foi marcado para conferência humana.</p>
+</details>
+<details>
+<summary>Quem pode ver o histórico?</summary>
+<p>Só quem a família convidar, pelo tempo que ela escolher. Cada acesso fica registrado, e a família pode encerrar quando quiser.</p>
+</details>
+<details>
+<summary>O profissional precisa trocar de sistema?</summary>
+<p>Não. Ele recebe um convite da família, lê o que ela liberou e envia o relatório que já escreve.</p>
+</details>
+<details>
+<summary>Serve só para crianças autistas?</summary>
+<p>Não. Serve para qualquer criança ou adolescente acompanhado por vários profissionais. Começamos pelas famílias de crianças autistas, que é onde a necessidade apareceu primeiro.</p>
+</details>
+<details>
+<summary>E se eu mudar de clínica, de plano ou de cidade?</summary>
+<p>O histórico é da família, e não da clínica nem do plano. Dá para baixar tudo quando quiser.</p>
+</details>
+<details>
+<summary>Quanto custa?</summary>
+<p>Profissionais e escolas não pagam. Quem paga é o plano de saúde, a rede pública ou a clínica, por contrato, para as crianças que atende. Sem contrato, a família pode assinar por conta própria. Os valores ainda estão sendo definidos.</p>
+</details>
+</div>
+<i class="via via-b so-largo" data-fio></i>
+</div>
+</div>
+</section>
+<section class="sec campo-noite sec-final" id="lista" data-campo="noite" aria-labelledby="t-lista">
+<div class="ceu" aria-hidden="true"></div>
+<div class="caixa final">
+<i class="no no-fim" data-fio></i>
+<div class="final-texto">
+<h2 id="t-lista"><span class="fim-l">Queremos que a criança seja mais bem tratada.</span> <span class="fim-l">Venha testar com a gente.</span></h2>
+<p>Vamos abrir o Sanduleak aos poucos, começando por famílias, profissionais e escolas que queiram testar com a gente. Deixe seu <span class="junto">e-mail</span> e avisamos quando chegar a sua vez.</p>
+</div>
+<div class="form">
+<p class="form-titulo redonda">A lista fica num formulário do Google.</p>
+<p class="form-texto">Pedimos só seu nome e seu <span class="junto">e-mail</span>, e usamos os dois só para avisar quando chegar a sua vez.</p>
+<a class="botao botao-forte" href="https://docs.google.com/forms/d/e/1FAIpQLSeXQWey69-Ixutcska07P3SzDQn8E5QWzWuEc-LkWTz9r1_sg/viewform" target="_blank" rel="noopener">Entrar na lista de espera</a>
+<a class="botao botao-contorno" href="https://demo.sanduleak.org/demo/">Experimentar a demonstração</a>
+<p class="form-nota">Como cuidamos desses dados: <a href="privacidade.html">política de privacidade</a>.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="rodape">
+<div class="caixa">
+<div class="rodape-grade">
+<div>
+<a class="marca" href="#inicio">
+<svg viewBox="0 0 662.54 198.68" role="img" aria-label="Sanduleak"><use href="#m-horizontal"/></svg>
+</a>
+<p class="rodape-lema">IA que aproxima quem cuida da mesma criança.</p>
+<div class="idioma idioma-pe" role="group" aria-label="Idioma, rodapé" style="--i:0">
+<a href="index.html" hreflang="pt-BR" lang="pt-BR" aria-current="true"><span aria-hidden="true">PT</span><span class="so-leitor">Português</span></a>
+<a href="en/index.html" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="so-leitor">English</span></a>
+<a href="es/index.html" hreflang="es" lang="es"><span aria-hidden="true">ES</span><span class="so-leitor">Español</span></a>
+</div>
+</div>
+<nav class="rodape-nav" aria-label="Seções da página, rodapé">
+<a href="#recursos">Recursos</a>
+<a href="#como-funciona">Como funciona</a>
+<a href="#para-quem">Para quem</a>
+<a href="#seguranca">Segurança</a>
+<a href="#planos">Planos</a>
+<a href="#perguntas">Perguntas</a>
+</nav>
+<div class="porque">
+<h2>Por que Sanduleak</h2>
+<p>É o nome de uma estrela. Em 1987, os astrônomos só conseguiram reconhecê-la porque alguém tinha registrado onde ela estava, anos antes. Na nossa marca, três estrelas ligadas por um fio são a família, a saúde e a escola. A pipa, no centro, é a criança.</p>
+</div>
+</div>
+<div class="rodape-pe">
+<p>Uberlândia, Brasil</p>
+<p>© 2026 Sanduleak</p>
+<p><a href="privacidade.html">Política de privacidade</a></p>
+<p>Este site não coleta dados de saúde.</p>
+</div>
+</div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  var raiz = document.documentElement;
+  var principal = document.getElementById('conteudo');
+  var parado = raiz.classList.contains('parado') || raiz.classList.contains('t0');
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vivo = !parado && !calmo && 'IntersectionObserver' in window;
+  if (vivo) raiz.classList.add('movimento');
+
+  /* Menu do celular: fecha ao escolher um link ou apertar Esc. */
+  var menu = document.querySelector('.menu');
+  if (menu) {
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) menu.removeAttribute('open');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.hasAttribute('open')) {
+        menu.removeAttribute('open');
+        menu.querySelector('summary').focus();
+      }
+    });
+  }
+
+  /* A barra do topo marca a seção que está na tela. */
+  var links = {};
+  document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var onde = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var nome = e.target.dataset.nav || e.target.id;
+        Object.keys(links).forEach(function (k) {
+          if (k === nome) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    principal.querySelectorAll('section').forEach(function (s) { onde.observe(s); });
+  }
+
+  /* Cada pasta enche na sua vez. */
+  document.querySelectorAll('.pastas i').forEach(function (el, i) { el.style.setProperty('--k', i); });
+
+  /* Os números contam até o valor medido. A largura fica reservada para a frase não pular. */
+  function contar(caixa) {
+    caixa.querySelectorAll('[data-conta]').forEach(function (el, i) {
+      var alvo = +el.dataset.conta, fim = el.textContent, inicio = null, dura = 1500 + i * 400;
+      el.style.display = 'inline-block';
+      el.style.minWidth = el.getBoundingClientRect().width + 'px';
+      function passo(agora) {
+        if (inicio === null) inicio = agora;
+        var p = Math.min(1, (agora - inicio) / dura);
+        el.textContent = p >= 1 ? fim : Math.round(alvo * (1 - Math.pow(1 - p, 4))).toLocaleString(raiz.lang || 'pt-BR');
+        if (p < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    });
+  }
+
+  /* Cada figura se move uma vez, quando entra na tela. */
+  if (vivo) {
+    var olho = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visto');
+        olho.unobserve(e.target);
+        if (e.target.classList.contains('fatos')) contar(e.target);
+      });
+    }, { rootMargin: '0px 0px -14% 0px', threshold: .22 });
+    document.querySelectorAll('[data-anima]').forEach(function (el) { olho.observe(el); });
+
+    /* As animações que nunca param (estrelas, pipa, ponto final) descansam quando a seção delas sai da tela. */
+    var perto = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { e.target.classList.toggle('longe', !e.isIntersecting); });
+    }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('.heroi, .sec-quem, .sec-final').forEach(function (s) { perto.observe(s); });
+
+    /* Para quem: a estrela de quem está no meio da tela acende. */
+    var quem = document.querySelector('.sec-quem');
+    if (quem) {
+      var foco = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { if (e.isIntersecting) quem.dataset.ativo = e.target.dataset.estrela; });
+      }, { rootMargin: '-40% 0px -48% 0px' });
+      quem.querySelectorAll('.pub').forEach(function (p) { foco.observe(p); });
+      new IntersectionObserver(function (entradas) {
+        if (!entradas[0].isIntersecting) delete quem.dataset.ativo;
+      }, { rootMargin: '-40% 0px -48% 0px' }).observe(quem.querySelector('.quem-lista'));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     O fio da página. Passa por todos os elementos com data-fio, na ordem em
+     que aparecem, e é desenhado até a altura em que a leitura está.
+     Cada trecho entre dois pontos é um traço próprio. Na rolagem só muda o
+     trecho que está sendo desenhado, e o navegador repinta só aquele pedaço.
+     Num traço único da altura da página, o Safari repintava a tela inteira
+     a cada quadro.
+     ------------------------------------------------------------------------ */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var desenho = principal.querySelector('.fio-pagina');
+  var grupo = desenho.querySelector('.fio-tracos');
+  var cor = document.getElementById('fio-cor');
+  var ceus = [].slice.call(document.querySelectorAll('.ceu'));
+  var PASSO = 12, trechos = [], pontos = [], total = 0, mostrado = 0, alvo = 0, topoDoMain = 0;
+  var larguraMedida = -1, alturaMedida = -1;
+  var pedido = false, solto = !vivo;
+
+  function n(v) { return Math.round(v * 10) / 10; }
+
+  function medir() {
+    var base = principal.getBoundingClientRect();
+    topoDoMain = base.top + window.scrollY;
+    larguraMedida = principal.offsetWidth;
+    alturaMedida = principal.offsetHeight;
+
+    pontos = [];
+    principal.querySelectorAll('[data-fio]').forEach(function (el) {
+      if (!el.offsetParent) return;
+      var r = el.getBoundingClientRect();
+      var p = { x: r.left + r.width / 2 - base.left, y: r.top + r.height / 2 - base.top, el: el, no: el.classList.contains('no'), aceso: null };
+      if (pontos.length && p.y < pontos[pontos.length - 1].y + 4) return;
+      pontos.push(p);
+    });
+
+    /* Um traço por trecho. Só as curvas precisam de tabela de alturas: no trecho reto a conta é direta. */
+    var quantos = Math.max(0, pontos.length - 1);
+    while (grupo.childNodes.length > quantos) grupo.removeChild(grupo.lastChild);
+    while (grupo.childNodes.length < quantos) {
+      var novo = document.createElementNS(SVGNS, 'path');
+      novo.setAttribute('class', 'fio-traco');
+      novo.setAttribute('stroke', 'url(#fio-cor) #BDCFCD');
+      grupo.appendChild(novo);
+    }
+    trechos = [];
+    total = 0;
+    for (var i = 1; i < pontos.length; i++) {
+      var a = pontos[i - 1], p = pontos[i], el = grupo.childNodes[i - 1];
+      var reto = Math.abs(p.x - a.x) < 1.5, k = (p.y - a.y) * .5;
+      el.setAttribute('d', 'M' + n(a.x) + ' ' + n(a.y) + (reto
+        ? 'L' + n(p.x) + ' ' + n(p.y)
+        : 'C' + n(a.x) + ' ' + n(a.y + k) + ' ' + n(p.x) + ' ' + n(p.y - k) + ' ' + n(p.x) + ' ' + n(p.y)));
+      var t = { el: el, reto: reto, y0: a.y, y1: p.y, antes: total, len: el.getTotalLength(), tab: null, estado: -1, visto: -1 };
+      if (!reto) {
+        t.tab = [];
+        for (var c = 0; c <= t.len; c += PASSO) t.tab.push(el.getPointAtLength(c).y);
+      }
+      trechos.push(t);
+      total += t.len;
+    }
+
+    /* O fio é claro sobre os campos escuros e Petróleo sobre o campo claro: um degradê em faixas, na altura de cada seção. */
+    var faixas = '';
+    principal.querySelectorAll('section[data-campo]').forEach(function (s) {
+      var r = s.getBoundingClientRect(), classe = 'fio-cor-' + s.dataset.campo;
+      faixas += '<stop class="' + classe + '" offset="' + ((r.top - base.top) / base.height).toFixed(5) + '"/>' +
+        '<stop class="' + classe + '" offset="' + ((r.bottom - base.top) / base.height).toFixed(5) + '"/>';
+    });
+    cor.setAttribute('y2', n(base.height));
+    cor.innerHTML = faixas;
+
+    mostrado = Math.min(mostrado, total);
+    atualizar();
+  }
+
+  /* Quanto do fio fica acima da altura y. */
+  function comprimentoAte(y) {
+    for (var i = 0; i < trechos.length; i++) {
+      var t = trechos[i];
+      if (y >= t.y1) continue;
+      if (y <= t.y0) return t.antes;
+      if (t.reto) return t.antes + t.len * (y - t.y0) / (t.y1 - t.y0);
+      var lo = 0, hi = t.tab.length - 1;
+      while (lo < hi) { var m = (lo + hi + 1) >> 1; if (t.tab[m] <= y) lo = m; else hi = m - 1; }
+      return t.antes + Math.min(t.len, lo * PASSO);
+    }
+    return total;
+  }
+
+  /* A altura em que a ponta do fio está quando ele tem c de comprimento desenhado. */
+  function alturaEm(c) {
+    for (var i = 0; i < trechos.length; i++) {
+      var t = trechos[i];
+      if (c > t.antes + t.len) continue;
+      var local = Math.max(0, c - t.antes);
+      return t.reto ? t.y0 + (t.y1 - t.y0) * local / t.len : t.tab[Math.min(t.tab.length - 1, Math.floor(local / PASSO))];
+    }
+    return Infinity;
+  }
+
+  function atualizar() {
+    if (!total) return;
+    if (!vivo) alvo = total;
+    else if (!solto) alvo = 0;
+    else {
+      var ponta = window.scrollY + window.innerHeight * .64 - topoDoMain;
+      var noFim = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      alvo = noFim ? total : comprimentoAte(ponta);
+    }
+    if (!vivo) mostrado = alvo;
+    if (!pedido) { pedido = true; requestAnimationFrame(quadro); }
+  }
+
+  /* O fio alcança a leitura em cerca de um segundo, no relógio e não em número de quadros:
+     num aparelho lento ele não fica se desenhando muito depois de a rolagem parar. */
+  var ultimoQuadro = 0;
+  function quadro(agora) {
+    pedido = false;
+    var passou = ultimoQuadro && agora ? Math.min(100, Math.max(1, agora - ultimoQuadro)) : 16.7;
+    ultimoQuadro = agora || 0;
+    var falta = alvo - mostrado;
+    mostrado = Math.abs(falta) < .6 ? alvo : mostrado + falta * (1 - Math.pow(.86, passou / 16.7));
+    /* Os trechos de cima ficam inteiros e os de baixo escondidos. Só o trecho da ponta muda a cada quadro. */
+    for (var i = 0; i < trechos.length; i++) {
+      var t = trechos[i], local = mostrado - t.antes;
+      var estado = local <= 0 ? 0 : local >= t.len ? 2 : 1;
+      if (estado === 1) {
+        var resto = n(t.len - local);
+        if (t.estado !== 1) { t.el.style.visibility = ''; t.el.style.strokeDasharray = n(t.len) + ' ' + n(t.len + 20); }
+        if (resto !== t.visto) { t.el.style.strokeDashoffset = resto; t.visto = resto; }
+      } else if (estado !== t.estado) {
+        t.el.style.visibility = estado ? '' : 'hidden';
+        t.el.style.strokeDasharray = '';
+        t.el.style.strokeDashoffset = '';
+        t.visto = -1;
+      }
+      t.estado = estado;
+    }
+    var yPonta = mostrado >= total - 1 ? Infinity : mostrado <= 0 ? -Infinity : alturaEm(mostrado);
+    pontos.forEach(function (p) {
+      if (!p.no) return;
+      var aceso = p.y <= yPonta + 2;
+      if (aceso === p.aceso) return;
+      p.aceso = aceso;
+      p.el.classList.toggle('aceso', aceso);
+      var dono = p.el.closest('[data-acende]');
+      if (dono) dono.classList.toggle('aceso', aceso);
+    });
+    if (mostrado !== alvo) { pedido = true; requestAnimationFrame(quadro); } else ultimoQuadro = 0;
+  }
+
+  /* O céu anda um pouco mais devagar que a página. No motor do Safari esse movimento obriga a repintar
+     o padrão de estrelas inteiro a cada quadro, então lá o céu fica parado. */
+  var motorSafari = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg\/|OPR\/|Android/.test(navigator.userAgent);
+  var pipa = document.querySelector('.pipa-voa');
+  var puxa = -1;
+  function andarCeu() {
+    var novoPuxa = n(Math.min(1, window.scrollY / 520));
+    if (pipa && novoPuxa !== puxa) { puxa = novoPuxa; pipa.style.setProperty('--puxa', puxa); }
+    if (motorSafari) return;
+    ceus.forEach(function (c) {
+      var r = c.parentNode.getBoundingClientRect();
+      if (r.bottom < -160 || r.top > window.innerHeight + 160) return;
+      c.style.setProperty('--p', n(r.top * -.12));
+    });
+  }
+
+  /* No celular a barra do navegador some e volta durante a rolagem, e cada vez chega um aviso de
+     redimensionamento. O fio só é medido de novo se a largura ou a altura do conteúdo mudou de fato. */
+  var espera;
+  function remedir() {
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      if (principal.offsetWidth === larguraMedida && principal.offsetHeight === alturaMedida) atualizar();
+      else medir();
+    }, 150);
+  }
+  window.addEventListener('scroll', function () { atualizar(); if (vivo) andarCeu(); }, { passive: true });
+  window.addEventListener('resize', remedir);
+  window.addEventListener('load', medir);
+  /* Quando a altura da página muda (fonte que chega, pergunta que abre), o fio é medido de novo. */
+  if ('ResizeObserver' in window) new ResizeObserver(remedir).observe(principal);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  medir();
+  if (vivo) setTimeout(function () { solto = true; atualizar(); }, 1100);
+  /* Chave de idioma: leva a pessoa para a mesma seção na outra língua.
+     Na página que abre, o cursor da chave desliza de onde estava. */
+  var veioDe = null;
+  try {
+    veioDe = sessionStorage.getItem('sanduleak-idioma');
+    sessionStorage.removeItem('sanduleak-idioma');
+  } catch (e) { /* sem armazenamento, a chave só não desliza */ }
+  if (veioDe !== null) window.addEventListener('load', function () {
+    setTimeout(function () { raiz.style.scrollBehavior = ''; }, 400);
+  });
+  document.querySelectorAll('.idioma').forEach(function (chave) {
+    var opcoes = chave.querySelectorAll('a');
+    var atual = 0;
+    opcoes.forEach(function (a, k) { if (a.hasAttribute('aria-current')) atual = k; });
+    opcoes.forEach(function (a, k) {
+      /* Num servidor o endereço fica limpo, sem index.html. */
+      if (/^https?:$/.test(location.protocol)) a.setAttribute('href', a.getAttribute('href').replace(/index\.html$/, '') || './');
+      a.addEventListener('click', function () {
+        var secao = document.querySelector('.nav a[aria-current="true"]');
+        if (secao && k !== atual) a.hash = secao.getAttribute('href');
+        try { sessionStorage.setItem('sanduleak-idioma', String(atual)); } catch (e) { /* idem */ }
+      });
+    });
+    if (vivo && veioDe !== null && +veioDe !== atual && opcoes[+veioDe]) {
+      chave.style.setProperty('--de', veioDe);
+      opcoes[+veioDe].setAttribute('data-de', '');
+      chave.classList.add('veio');
+    }
+  });
+})();
+</script>
+</body>
+</html>
