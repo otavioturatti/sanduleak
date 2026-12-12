@@ -44,6 +44,18 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--petroleo); outl
 
 a { color: var(--petroleo-forte); }
 
+.direto p { max-width: 62ch; }
+.entradas { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.entradas a {
+  display: inline-block;
+  border: 2px solid var(--petroleo-forte);
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.entradas a:hover { background: var(--petroleo-claro); }
+
 .nota { margin-top: 32px; padding: 16px; background: var(--petroleo-claro); border-radius: 12px; max-width: 62ch; }
 .nota p { margin: 0 0 8px; }
 .nota p:last-child { margin: 0; }

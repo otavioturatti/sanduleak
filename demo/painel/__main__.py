@@ -76,7 +76,7 @@ def principal(argv=None, ambiente=None):
     threading.Thread(target=encher, args=(estoque, opcoes.alvo, preparar_um), daemon=True).start()
     srv = servidor.criar((opcoes.endereco, opcoes.porta), estoque=estoque, caixa=opcoes.caixa,
                          acervo=opcoes.acervo, endereco_do_app=opcoes.app,
-                         reservas_por_hora=opcoes.reservas_por_hora)
+                         reservas_por_hora=opcoes.reservas_por_hora, api=opcoes.api, origem=opcoes.origem)
     print(f"painel em {opcoes.endereco}:{opcoes.porta}; alvo de {opcoes.alvo} acessos", flush=True)
     srv.serve_forever()
 
