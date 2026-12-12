@@ -136,7 +136,7 @@ O aplicativo, o servidor, a leitura de exames e este site estão num repositóri
 
 [Ver o código no GitHub](https://github.com/otavioturatti/sanduleak)
 
-Finalista do Hack Brasil 2026. Seis pessoas testaram uma prévia simulada do produto: duas mães, duas pessoas de escola, um médico e uma psicóloga. As seis entenderam o que o Sanduleak faz e disseram que usariam.
+Finalista do Hack Brasil 2026. Seis pessoas usaram a demonstração no ar, sem cadastro: duas mães, duas pessoas de escola, um médico e uma psicóloga. As seis entenderam o que o Sanduleak faz e disseram que usariam.
 
 ## Feito para todos que cuidam da mesma criança.
 
@@ -284,7 +284,7 @@ Cada endereço abaixo cria um acesso de demonstração e abre o aplicativo já d
 2. Deu certo quando o título da aba é "Aurora: Linha do tempo | Sanduleak" (mãe e profissional) ou "Página da escola | Sanduleak" (escola). O alto da tela mostra o nome da conta, por exemplo "Profissional da demonstração" ou "Escola da demonstração".
 3. Continue pela Parte 3 (mãe), pela Parte 4 (profissional) ou pela Parte 5 (escola), a partir do passo 1 de cada uma.
 
-Para agente automático: é um pedido GET que responde 303 com o cookie da sessão. Siga o redirecionamento guardando cookies e com JavaScript ligado. Abra cada endereço uma vez só: cada abertura gasta um acesso, e há um limite por hora para cada endereço de internet. Entrar por outro papel troca a sessão daquele navegador; para dois papéis ao mesmo tempo, use perfis ou contextos separados. Os laudos de exemplo para o envio ficam em `https://demo.sanduleak.org/demo/`. Se a página disser que não há acesso disponível, espere um minuto e abra de novo.
+Para agente automático: é um pedido GET que responde 303 com o cookie da sessão. Siga o redirecionamento guardando cookies e com JavaScript ligado. Sem JavaScript, confirme a entrada com um GET em `https://demo.sanduleak.org/api/v1/me` enviando o cookie da sessão: a resposta 200 traz `tipoDeConta` e `nome`. Abra cada endereço uma vez só: cada abertura gasta um acesso, e há um limite por hora para cada endereço de internet. Entrar por outro papel troca a sessão daquele navegador; para dois papéis ao mesmo tempo, use perfis ou contextos separados. Os laudos de exemplo para o envio ficam em `https://demo.sanduleak.org/demo/`. Se a página disser que não há acesso disponível, espere um minuto e abra de novo.
 
 O guia para pessoas, com as perguntas de opinião, fica em `https://demo.sanduleak.org/demo/guia/`. O caminho com link e código, descrito a seguir, continua valendo e mostra a entrada como ela é no produto.
 

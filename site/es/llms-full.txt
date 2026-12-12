@@ -136,7 +136,7 @@ La aplicación, el servidor, la lectura de exámenes y este sitio están en un r
 
 [Ver el código en GitHub](https://github.com/otavioturatti/sanduleak)
 
-Finalista del Hack Brasil 2026. Seis personas probaron una versión simulada del producto: dos madres, dos personas de escuela, un médico y una psicóloga. Las seis entendieron lo que hace Sanduleak y dijeron que lo usarían.
+Finalista del Hack Brasil 2026. Seis personas usaron la demostración en línea, sin registro: dos madres, dos personas de escuela, un médico y una psicóloga. Las seis entendieron lo que hace Sanduleak y dijeron que lo usarían.
 
 ## Hecho para todos los que cuidan al mismo niño.
 
@@ -285,7 +285,7 @@ Cada dirección de abajo crea un acceso de demostración y abre la aplicación y
 2. Funcionó cuando el título de la pestaña es "Aurora: Linha do tempo | Sanduleak" (madre y profesional) o "Página da escola | Sanduleak" (escuela). La parte superior de la pantalla muestra el nombre de la cuenta, por ejemplo "Profissional da demonstração" o "Escola da demonstração".
 3. Siga con la Parte 3 (madre), la Parte 4 (profesional) o la Parte 5 (escuela), desde el paso 1 de cada una.
 
-Para agentes automáticos: es una petición GET que responde 303 con la cookie de la sesión. Siga la redirección guardando cookies y con JavaScript activado. Abra cada dirección una sola vez: cada apertura gasta un acceso, y hay un límite por hora para cada dirección de internet. Entrar con otro papel reemplaza la sesión de ese navegador; para dos papeles a la vez, use perfiles o contextos separados. Los informes de ejemplo para el envío están en `https://demo.sanduleak.org/demo/`. Si la página dice que no hay acceso disponible, espere un minuto y ábrala de nuevo.
+Para agentes automáticos: es una petición GET que responde 303 con la cookie de la sesión. Siga la redirección guardando cookies y con JavaScript activado. Sin JavaScript, confirme la entrada con un GET a `https://demo.sanduleak.org/api/v1/me` enviando la cookie de la sesión: la respuesta 200 trae `tipoDeConta` y `nome`. Abra cada dirección una sola vez: cada apertura gasta un acceso, y hay un límite por hora para cada dirección de internet. Entrar con otro papel reemplaza la sesión de ese navegador; para dos papeles a la vez, use perfiles o contextos separados. Los informes de ejemplo para el envío están en `https://demo.sanduleak.org/demo/`. Si la página dice que no hay acceso disponible, espere un minuto y ábrala de nuevo.
 
 La guía para personas, con las preguntas de opinión, está en `https://demo.sanduleak.org/demo/guia/`. El camino con enlace y código, descrito a continuación, sigue funcionando y muestra la entrada como es en el producto.
 
