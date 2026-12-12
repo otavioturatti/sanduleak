@@ -429,10 +429,17 @@ def injeta(p, principal, tem_markdown):
 
     dados = "\n".join([MARCA_DADOS[0], '<script type="application/ld+json">' + dados_estruturados(p, principal) + "</script>",
                        MARCA_DADOS[1]]) + "\n"
-    if p.texto.count("</head>") != 1:
-        falha(f"{p.relativo}: esperava um </head> só")
-    p.texto = p.texto.replace("</head>", dados + "</head>", 1)
-    p.mudancas.append("preload das fontes, link para o Markdown e JSON-LD no <head>")
+    # Os dados estruturados vão no começo do <head>, antes do CSS embutido: um coletor que corta o HTML
+    # por tamanho ainda os encontra.
+    if p.texto.count(MARCA_CEDO[1] + "\n") != 1:
+        falha(f"{p.relativo}: perdi o bloco do começo do <head>")
+    p.texto = p.texto.replace(MARCA_CEDO[1] + "\n", MARCA_CEDO[1] + "\n" + dados, 1)
+    # O texto alternativo da imagem de compartilhamento descreve a página, em vez de repetir só o nome.
+    titulo = re.search(r"<title>(.*?)</title>", p.texto, re.S)
+    if titulo:
+        p.texto = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(">)',
+                         lambda m: m.group(1) + titulo.group(1).strip().replace('"', "&quot;") + m.group(2), p.texto, count=1)
+    p.mudancas.append("preload das fontes, link para o Markdown e JSON-LD no começo do <head>")
 
 
 # --------------------------------------------------------------------------------------------------
