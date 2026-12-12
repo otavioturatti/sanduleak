@@ -1,9 +1,5 @@
 # Front do produto
 
-**Estado em 29/11/2026:** as telas dos cinco fluxos estão escritas, juntas, e rodam com o servidor falso (`npm run dev` e `npm run duplo`): entrar e crianças, linha do tempo, enviar e conferir, exames e escola. Os roteiros de ponta a ponta rodam contra o servidor falso, um arquivo por vez, no computador e no telefone, e `e2e/travessia.spec.ts` atravessa o produto inteiro (a médica confere a cena e vê o valor em Exames, a mãe vê o laudo, a escola não vê nada disso). O front ainda não foi ligado no back de verdade: o caminho existe (abaixo, "Front e back juntos"), mas nenhum fluxo de tela foi conferido contra ele. O plano do código e os contratos entre as partes estão em `src/LEIA.md`; as maquetes aprovadas, em `maquetes/`.
-
-O front de 21/11/2026, feito sobre dados simulados, foi recusado e apagado desta pasta. Ele continua no histórico do git (commit `7dcc9c6`). Dele ficaram só as ferramentas: a configuração do Vite e dos testes, os scripts, a formatação de datas e números (`src/dominio/formatar.ts`) e a matemática das curvas de exame (`src/dominio/curva/`).
-
 As maquetes foram aprovadas pelo Arthur em 28/11/2026. Tela nova ou mudança de cara continua passando por maquete antes do código.
 
 ## Como rodar
@@ -49,8 +45,6 @@ Ainda não existem, e ficam para depois: a conferência de contraste (`conferir-
 **Fim de linha.** `web/.gitattributes` fixa LF em todo texto do front e marca fontes e imagens como binário. Um clone novo no Windows (com `core.autocrlf=true`) recebe LF; uma pasta clonada antes dele pode continuar com CRLF nos arquivos, o que o git normaliza no commit e o `conferir-marca` já não acusa.
 
 ## Front e back juntos
-
-O back fica na pasta `backend/` das branches `kristina` e `dev` (na `arthur` não há `backend/`: use um clone ou uma worktree de uma delas). **O contrato do front está travado no commit `d4f1cdb` do back** (`contrato/fonte.json`): o `conferir-fonte` acusa qualquer arquivo de origem do back que mude depois dele. Em 29/11/2026 o contrato estava sendo regravado de `608967d` para `d4f1cdb`; enquanto isso, o `conferir-fonte` pode falhar.
 
 Passo a passo, para quem tem Docker (no Windows, o Docker Desktop ligado):
 
@@ -99,5 +93,3 @@ O nome do produto fica num lugar só: `src/config.ts`.
 - Mostrar e nunca indicar: nada de aviso de valor alto ou baixo, cor de alterado ou faixa de referência pintada no gráfico. O eixo de valor das curvas sai só dos resultados. `npm run conferir-regras` confere as palavras.
 - Sem sombra, degradê, emoji, ícone decorativo ou pílula; cor só pelos tokens. `npm run conferir-regras` confere.
 - Textos em português do Brasil, sem travessão.
-
-O registro do produto para o trabalho de interface está em `PRODUCT.md`.

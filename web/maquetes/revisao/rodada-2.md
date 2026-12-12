@@ -1,7 +1,5 @@
 # Rodada 2 (28/11/2026, de manhã): o que o Arthur decidiu depois da revisão
 
-O Arthur leu `09-revisao.html` e respondeu. Este arquivo é a especificação da rodada. Vale junto com `LEIA.md` (o sistema, atualizado) e com `diretrizes.md` (a triagem da rodada 1: termos, acesso, um botão principal, um ponto aceso).
-
 ## O que ele disse
 
 - Cor do campo: "gostei de névoa mesmo". Fechado.

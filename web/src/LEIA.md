@@ -1,16 +1,7 @@
 # O código do front: plano e contratos entre as partes
 
-Em 28/11/2026 o Arthur aprovou as maquetes do fio e mandou construir tudo, rodando integrado no computador ("pode meter bala e fazer tudo e deixar prontinho rodando tudo integrado local que depois subimos pro git"). Este arquivo é o contrato entre quem escreve cada parte. As telas vêm das maquetes de `web/maquetes/` (leia `maquetes/LEIA.md` e `maquetes/revisao/rodada-2.md`); aqui fica só o que o código precisa combinar.
-
-Ajustes que ele pediu junto com a aprovação, e que valem para o código:
-- O topo grande da casa da criança encolhe para 176 px no computador e 176 px no telefone (era 280 e 248). Desde 29/11/2026, na janela do computador com menos de 704 px de altura, ele tem 152 px.
-- A miniatura da primeira página fica pendurada no ponto de cada laudo da linha do tempo (a ideia do "varal" virou o padrão).
-- O céu descendo pela coluna da direita não entra.
-- Escolher a criança é a lista no fio (proposta A): uma pipa, um fio, cada criança um ponto, quem tem laudo esperando primeiro.
-
 ## Como roda
 
-- `npm run dev` sobe o Vite; `npm run duplo` sobe o servidor falso. Os dois juntos são o aplicativo "integrado local". O back de verdade (pasta `backend/` das branches `kristina` e `dev`) entra trocando o alvo do proxy (`SANDULEAK_API`); o passo a passo, com Docker, está em `web/LEIA.md` ("Front e back juntos"). Nenhum fluxo de tela foi conferido contra ele ainda.
 - O contrato (`contrato/`) está travado no commit `d4f1cdb` do back (`contrato/fonte.json`); `npm run conferir-fonte` acusa o que mudar no back depois dele.
 - As portas vêm de variável de ambiente, para vários agentes testarem ao mesmo tempo: `PORTA_FRONT` (padrão 5173) e `PORTA_DUPLO` (padrão 8180). O Vite, o servidor falso e o Playwright leem as duas.
 - `npm run conferir` (tipos, testes, travessão, regras do sistema, cópias da marca, fonte do contrato) e `npm run e2e` têm de passar no fim. No PowerShell, `npm.cmd`.
@@ -22,8 +13,6 @@ Ajustes que ele pediu junto com a aprovação, e que valem para o código:
 | `contrato/`, `duplo/`, `src/api/`, `e2e/apoio/`, `vite.config.ts`, `playwright.config.ts` | Os dados: contrato, servidor falso, porta HTTP, adaptadores, modelos de tela e consultas | Agente "dados" |
 | `src/estilo/`, `src/ui/`, `src/moldura/`, `src/textos/`, `src/rotas.tsx`, `src/main.tsx`, `index.html`, `public/`, `scripts/` | A cara e a moldura: tokens, peças, sessão, guarda, rotas | Agente "peças" |
 | `src/telas/<fluxo>/` e `e2e/<fluxo>.spec.ts` | Uma pasta por fluxo | Um agente por fluxo |
-
-Ninguém edita a pasta de outro. Quem precisar de uma peça ou de um dado que não existe cria dentro da própria pasta e avisa na entrega; o principal sobe para o lugar comum depois.
 
 ## Dados: o que as telas recebem
 

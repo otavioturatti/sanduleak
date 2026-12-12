@@ -16,7 +16,6 @@ Nenhuma tela recebe código antes de a maquete dela ser aprovada por ele.
 | `00-sistema.html` | A folha do sistema: cores, cantos, letras, peças e estados. |
 | `10-enviar`, `20-conferir`, `30-linha-do-tempo`, `40-exames`, `50-escola`, `60-entrar` | Uma maquete por fluxo, com todos os estados. |
 | `capturar.py` | Captura cada quadro de uma maquete no tamanho exato. |
-| `09-revisao.html`, `revisao/` | A revisão de 28/11: relatórios, a triagem (`diretrizes.md`) e o que o Arthur decidiu (`rodada-2.md`). |
 | `ideias/LEIA.md` | Os dados fictícios e as regras decididas. Vale inteiro, menos o que este arquivo muda. |
 
 ## Como montar uma maquete

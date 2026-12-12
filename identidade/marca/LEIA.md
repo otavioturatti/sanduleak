@@ -2,8 +2,6 @@
 
 Versão 0.2, de 21/11/2026. Constelação "arco", rabiola "original" e favicon "inteiro", escolhido na rodada 4.
 
-Tudo aqui é gerado pelo código em `identidade/gerador`. Não edite à mão: mude o gerador e rode de novo. As regras de uso estão em `identidade/manual-de-marca.html`.
-
 Todos os SVG são vetor em contorno: um caminho só, sem traço e sem fonte. Abrem igual em qualquer programa.
 
 ## Por onde começar

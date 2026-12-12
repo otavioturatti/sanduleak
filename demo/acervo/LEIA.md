@@ -8,5 +8,3 @@ Laudos fictícios de uma criança fictícia, com as leituras que o motor de leit
 - `laudos/<sha256>/`: o que o simulador devolve para cada PDF (leitura gravada, imagens das páginas e cópia
   limpa).
 - `roteiro.json`: qual criança, quais laudos vão para o histórico e quais ficam para o jurado.
-
-Gerado por `escolher_acervo.py` a partir do acervo completo de 96 laudos.
