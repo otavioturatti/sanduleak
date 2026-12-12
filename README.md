@@ -245,6 +245,9 @@ Limite conhecido: essa separação é de implantação e de configuração, não
 `demo/compose.yaml` num ambiente de produção teria a entrada sem cadastro ligada. Por isso a pilha da
 demonstração recusa todo arquivo que não seja da lista de laudos fictícios.
 
+O inventário completo dos atalhos, com arquivo e linha, está em `SEGURANCA.md`, e o que dá para conferir
+sem subir nada é conferido por teste em `demo/painel/testes/test_fronteira.py`.
+
 ## Como está organizado
 
 | Pasta | O que tem |

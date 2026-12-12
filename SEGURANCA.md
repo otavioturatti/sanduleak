@@ -118,6 +118,42 @@ Os testes estão em `demo/painel/testes/test_entrada.py`. O `demo/painel/` mudou
 versão no ar é trocada com `demo/producao/atualizar-painel.sh`, que atualiza só o serviço do painel, confere
 a página inicial e uma entrada de verdade, e volta à imagem anterior se a conferência falhar.
 
+## Atalhos de desenvolvimento e de demonstração: inventário
+
+O repositório tem rotas e peças que só existem para desenvolver ou para a demonstração. A tabela diz onde está
+cada uma, o que a separa de uma implantação de verdade e se ela responde em `demo.sanduleak.org`. Em toda a
+pilha da demonstração, só o Caddy publica porta (`demo/compose.yaml:147`). No bloco do aplicativo, ele só
+encaminha `/api/*` para a API e `/demo*` para o painel (`demo/Caddyfile:13` e `demo/Caddyfile:17`), e o resto
+é o front, em arquivos estáticos. A última linha do `demo/Caddyfile` importa blocos de uma pasta opcional,
+usada para a página do projeto (`demo/producao/pagina.caddy`), que também é só arquivo estático.
+
+O que dá para conferir sem subir nada é conferido por teste, em `demo/painel/testes/test_fronteira.py`: o
+que o Caddy encaminha, quem publica porta, o ambiente gravado com domínio, o proxy do servidor falso e a
+vitrine de peças.
+
+| Atalho | Onde está | O que o separa | Responde na demonstração no ar? |
+|---|---|---|---|
+| `/__duplo/*`: entrar como pessoa fictícia e criar laudo pronto, no servidor falso do front | `web/vite.config.ts:19`, `web/duplo/servidor.ts:121` | O proxy só existe nos servidores de desenvolvimento e de prévia do Vite, e só quando nenhum back de verdade foi configurado. O que o Caddy serve é a montagem, sem proxy. O servidor falso escuta só em `127.0.0.1`. Nenhum código de `web/src/` chama essa rota | Não |
+| `/pecas`: vitrine das peças da interface | `web/src/rotas.tsx:83` | Só entra com `import.meta.env.DEV`. A montagem de produção não leva a rota | Não |
+| Servidor falso do front | `web/duplo/` | Fica fora de `web/src/`. Da pasta `web/`, a imagem do Caddy leva só o front já montado (`demo/caddy.Dockerfile:13`) | Não |
+| `GET` e `PUT /_simulador/situacao`: provoca situações no simulador da leitura | `ia/simulador/servidor.py:365` | Toda rota do simulador exige o código do módulo de ingestão (`ia/simulador/servidor.py:167`), e o Caddy não encaminha nada para o simulador | Só na rede interna |
+| Contrato OpenAPI da API | `backend/src/Sanduleak.Api/Program.cs:104` | Só é publicado fora de produção, e o Caddy da demonstração não encaminha `/openapi` | Não |
+| Cookie de sessão sem `Secure` | `backend/src/Sanduleak.Api/Program.cs:92` | Em produção a API se recusa a subir assim | Não |
+| `criar-revisor`: cria a conta de revisor do time | `backend/src/Sanduleak.Api/Program.cs:35`, `demo/compose.yaml:79` | É comando de linha, nunca rota. Na demonstração roda uma vez na subida, com contato fictício gerado na hora (`demo/gerar_env.py:38`) | Não é rota |
+| Compose de desenvolvimento do back | `backend/deploy/compose.yaml` | Ambiente `Development` (linha 52) e portas presas a `127.0.0.1` (linhas 21, 38 e 71) | Não é usado |
+| Sobreposição para o front de desenvolvimento | `web/ambiente/compose.front.yaml` | Só troca a origem aceita e o limite de entrada, e só quando é passada junto com o compose do back | Não é usada |
+| Painel: reservar um acesso (`POST /demo/acessos`) | `demo/painel/servidor.py:221` | Limite por endereço e por hora (`demo/painel/servidor.py:86`). Só contas fictícias | Sim, de propósito |
+| Painel: página do acesso e `/demo/a/<token>/codigos` | `demo/painel/servidor.py:207` | Só abre com o token do acesso, de 192 bits (`demo/painel/estoque.py:46`). Mostra só os avisos das contas fictícias daquele acesso. Sem cache e sem `Referer` (`demo/painel/servidor.py:31`). O registro omite o token (`demo/painel/servidor.py:105`) | Sim, de propósito: faz o papel do e-mail e do SMS |
+| Painel: entrada sem cadastro (`/demo/entrar/...`) | `demo/painel/entrada.py`, `demo/painel/servidor.py:153` | Descrita na seção acima | Sim, de propósito |
+| Painel: laudos de exemplo (`/demo/laudos/...`) | `demo/painel/servidor.py:195` | Os nomes vêm de uma lista fixa, sem caminho livre | Sim |
+| Validação do documento da família desligada | `demo/compose.yaml:27` | Configuração que só o compose da demonstração faz | Sim, de propósito |
+| Limite de pedidos de entrada mais folgado, de 120 por minuto | `demo/gerar_env.py:41` | Atrás do Caddy todos chegam pelo mesmo endereço. O padrão da API é 5 por minuto (`backend/src/Sanduleak.Api/Program.cs:80`) | Sim |
+| Trava de fictícios | `ia/comum/ficticios.py`, `ia/modulo/comandante.py:376` | Não é atalho, é proteção: PDF fora da lista de 228 laudos fictícios é recusado, e um teste garante que nenhuma variável de ambiente desliga a trava (`ia/comum/testes/test_ficticios.py`) | Sim |
+
+Conferido de fora em 12/12/2026: `https://demo.sanduleak.org/__duplo/entrar`, `/pecas`, `/openapi/v1.json` e
+`/_simulador/situacao` devolvem a página do aplicativo, que não tem essas rotas, e
+`/api/v1/_simulador/situacao` devolve 404.
+
 ## O que o projeto ainda não faz
 
 - **Limite de pedidos por visitante.** O limite conta pelo endereço da conexão, que atrás do Caddy é o do
@@ -129,6 +165,11 @@ a página inicial e uma entrada de verdade, e volta à imagem anterior se a conf
 - **E-mail e SMS de verdade.** O único remetente grava a mensagem, com o link e o código, num arquivo. Na
   demonstração, a página do acesso mostra esses códigos a quem tiver o endereço dela. Isso só é aceitável
   com contas fictícias.
+- **Trava por ambiente para as peças simuladas.** O remetente que grava os avisos em arquivo
+  (`backend/src/Sanduleak.Api/Program.cs:73`, `backend/src/Sanduleak.Worker/Program.cs:23`) e o carimbo de
+  tempo local da conferência diária do registro (`backend/src/Sanduleak.Worker/Program.cs:44`) são ligados
+  em qualquer ambiente. Antes de dado real, os dois dão lugar a serviços de verdade, e hoje o código não
+  impede subir sem essa troca.
 - **Conferência do tipo do arquivo na API.** A API confere o tamanho; o conteúdo é conferido pelo módulo de
   ingestão.
 - **Criptografia dos dados em repouso** além do que o disco do servidor oferece.

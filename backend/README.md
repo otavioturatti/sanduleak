@@ -7,8 +7,8 @@ Só dado fictício até a seção 18 da estrutura-backend v3 ser cumprida.
 ## Subir local
 
 1. Copie `.env.exemplo` para `deploy/.env` e preencha (senhas e o `INGESTAO_CODIGO`). O arquivo fica fora do git.
-2. Suba o simulador do motor, na pasta do pacote do João, com o mesmo código:
-   `INGESTAO_CODIGO=<o mesmo do deploy/.env> python -m ia.simulador --porta 8120 --velocidade 20`
+2. Suba o simulador do motor, que está em `ia/simulador`. Da raiz deste repositório, com o mesmo código:
+   `INGESTAO_CODIGO=<o mesmo do deploy/.env> python -m ia.simulador --porta 8120 --velocidade 20 --acervo demo/acervo`
 3. `docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build`
 4. API em `http://localhost:8080/api/v1`; contrato OpenAPI em `http://localhost:8080/openapi/v1.json`.
 5. Avisos (link de entrada, códigos, convites) caem em `deploy/caixa-de-saida/`, que simula o e-mail e o SMS.

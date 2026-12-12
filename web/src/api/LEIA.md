@@ -10,6 +10,8 @@ As telas são desenhadas para o **back corrigido** (pedidos de 28/11/2026, `maqu
 
 ## Os backs vivos (29/11/2026)
 
+Registro de 29/11/2026, de antes da junção dos dois backs. Os ramos e commits citados nesta página (`origin/kristina`, `origin/arthur-correcoes-back`, `d4f1cdb`, `608967d` e os demais) são do repositório privado do time e não existem neste. O back deste repositório está em `backend/`. Os nomes dos modos ficaram como estavam.
+
 Há dois backs rodando, e um terceiro vem quando o Kristen juntar os dois:
 
 - **o da dev**: `origin/kristina` em d4f1cdb (o `backend/` da `dev` em 76ea066). É o de referência: `contrato/fonte.json` está travado nele e `npm run conferir-fonte` lê `origin/kristina`.

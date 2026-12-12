@@ -2,6 +2,8 @@
 
 Servidor falso do back do Sanduleak, para o front ser desenvolvido e testado sem o back real. Ele imita a borda HTTP do back: as rotas de `contrato/rotas.ts`, com os mesmos status, corpos, cabeçalhos, códigos de erro e a mesma ordem de checagem. Trocar o duplo pelo back real é só mudar o alvo do proxy do Vite (`SANDULEAK_API`).
 
+Registro de 29/11/2026: os ramos e commits citados nesta página (`origin/kristina`, `origin/arthur-correcoes-back`, `d4f1cdb`, `608967d` e os demais) são do repositório privado do time e não existem neste. O back deste repositório está em `backend/`. Os nomes dos modos continuam os mesmos.
+
 Há três backs para imitar (29/11/2026), e o duplo tem um modo para cada:
 
 | Modo | Como ligar | O que é |

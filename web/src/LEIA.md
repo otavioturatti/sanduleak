@@ -2,7 +2,7 @@
 
 ## Como roda
 
-- O contrato (`contrato/`) está travado no commit `d4f1cdb` do back (`contrato/fonte.json`); `npm run conferir-fonte` acusa o que mudar no back depois dele.
+- O contrato (`contrato/`) está conferido contra o commit `5c50ac4` do back (`contrato/fonte.json`); `npm run conferir-fonte` acusa o que mudar no back depois dele.
 - As portas vêm de variável de ambiente, para vários agentes testarem ao mesmo tempo: `PORTA_FRONT` (padrão 5173) e `PORTA_DUPLO` (padrão 8180). O Vite, o servidor falso e o Playwright leem as duas.
 - `npm run conferir` (tipos, testes, travessão, regras do sistema, cópias da marca, fonte do contrato) e `npm run e2e` têm de passar no fim. No PowerShell, `npm.cmd`.
 
