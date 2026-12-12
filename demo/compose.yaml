@@ -127,7 +127,7 @@ services:
     build: { context: ., dockerfile: painel/Dockerfile }
     restart: unless-stopped
     command: ["--caixa", "/caixa-de-saida", "--estoque", "/dados/estoque.json", "--acervo", "/acervo",
-              "--alvo", "${PAINEL_ALVO}"]
+              "--alvo", "${PAINEL_ALVO}", "--reservas-por-hora", "${PAINEL_RESERVAS_POR_HORA:-10}"]
     environment:
       ORIGEM: ${ORIGEM}
       REVISOR_EMAIL: ${REVISOR_EMAIL}
